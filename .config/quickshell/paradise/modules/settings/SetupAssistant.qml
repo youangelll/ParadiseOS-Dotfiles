@@ -446,7 +446,7 @@ Item {
     }
     Component {
         id: artHello
-        AngelLogo {
+        GuardianLogo {
             pixel: Theme.u * 2
             fontSize: Theme.sizeHuge
         }

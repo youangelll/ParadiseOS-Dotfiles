@@ -8,7 +8,7 @@ import qs.services
 // (= `qs -c paradise ipc listen events [signal]`) prints a line each time one fires, so a stream
 // bot, a fader script or a status bar follows ParadiseOS without polling it. `paradise eventsNow`
 // gives the state they describe right now, as JSON. Quickshell lets a signal carry one value:
-// awake gives its reason ("" = off), angelSaid a line of JSON.
+// awake gives its reason ("" = off), guardianSaid a line of JSON.
 Scope {
     id: root
 
@@ -29,7 +29,7 @@ Scope {
         signal idle(bool active)                // the idle screen
         signal theme(string mode)               // dark | light
         signal dnd(bool on)                     // Do not disturb
-        signal angelSaid(string line)           // the corner helper spoke: {"who": guardian|demoness, "text": …}
+        signal guardianSaid(string line)           // the corner helper spoke: {"who": guardian|demoness, "text": …}
 
         function now(): string {
             return JSON.stringify({
@@ -82,7 +82,7 @@ Scope {
             ev.character(Guardian.demoness ? "demoness" : "guardian");
         }
         function onSaid(text) {
-            ev.angelSaid(JSON.stringify({
+            ev.guardianSaid(JSON.stringify({
                 "who": Guardian.demoness ? "demoness" : "guardian",
                 "text": text
             }));

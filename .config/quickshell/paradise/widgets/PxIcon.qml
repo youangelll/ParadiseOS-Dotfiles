@@ -14,7 +14,7 @@ Image {
     property string name: "heart"
     property var bitmap: null   // optional custom rows, overrides `name`
     property int pixel: Theme.u
-    // a fractional art pixel when the size has to match something exactly (AngelLogo's
+    // a fractional art pixel when the size has to match something exactly (GuardianLogo's
     // pixel wordmarks next to text); 0 = `pixel`
     property real exactPixel: 0
     readonly property real _px: exactPixel > 0 ? exactPixel : pixel

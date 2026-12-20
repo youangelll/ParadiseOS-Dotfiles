@@ -231,7 +231,7 @@ Item {
         x: Theme.u * 12
         y: Theme.u * 10
         spacing: Theme.u * 3
-        AngelLogo {
+        GuardianLogo {
             visible: Config.lock.logo
             pixel: Theme.u * 2
             fontSize: Theme.sizeHuge
@@ -791,7 +791,7 @@ Item {
                             dark: root.dark
                             fill: root.dark ? "#1b2452" : "#eaf4ff"
                         }
-                        AngelLogo {
+                        GuardianLogo {
                             anchors.centerIn: parent
                             emblemOnly: true
                             pixel: Theme.u

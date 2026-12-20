@@ -884,7 +884,7 @@ JsonAdapter {
         property bool manual: false         // stream mode by hand (button, `paradise stream on`)
         property int port: 4455             // obs-websocket port (OBS → Tools → WebSocket Server Settings)
         property var screens: []            // the streamed screens; empty = every screen
-        property bool hideAngel: true       // the guardian leaves the streamed screens (or hides)
+        property bool hideGuardian: true       // the guardian leaves the streamed screens (or hides)
         property bool mute: true            // ParadiseOS sounds stay quiet
         property bool dnd: true             // Do not disturb while live
         property bool effects: true         // no sparkles, loading screen or guardian/demoness effects on the streamed screens

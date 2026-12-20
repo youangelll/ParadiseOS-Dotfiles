@@ -30,7 +30,7 @@ CatPage {
     }
     // the main screen: where the desk lives (Shell.primaryScreen)
     readonly property int widgetsElsewhere: DesktopWidgets.widgets.filter(w => w.screen !== Shell.primaryName).length
-    readonly property string angelOwn: Config.y2k.helperScreen && Config.y2k.helperScreen !== "focus" && Config.y2k.helperScreen !== Shell.primaryName ? Config.y2k.helperScreen : ""
+    readonly property string angelOwn: Config.y2k.guardianScreen && Config.y2k.guardianScreen !== "focus" && Config.y2k.guardianScreen !== Shell.primaryName ? Config.y2k.guardianScreen : ""
     CatGroup {
         name: "arrangement"
         title: I18n.t("Расположение", "Arrangement")
@@ -466,7 +466,7 @@ CatPage {
         CatNote {
             textKind: "tiny"
             dim: true
-            present: StreamMode.active && Config.stream.hideAngel && StreamMode.onStream(Shell.primaryName)
+            present: StreamMode.active && Config.stream.hideGuardian && StreamMode.onStream(Shell.primaryName)
             text: I18n.t("Сейчас идёт эфир: ангел и её эффекты ушли с этого экрана (Стрим → Стрим-режим)", "You're live: the guardian and her effects have left this screen (Streaming → Stream mode)")
         }
     }

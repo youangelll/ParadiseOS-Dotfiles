@@ -327,8 +327,8 @@ CatPage {
             present: Config.lock.style === "heaven"
             label: I18n.t("Ангел у врат", "The guardian by the gate")
             hint: I18n.t("дремлет, просыпается, не подглядывает пароль, грустит при ошибке, радуется входу", "dozes, wakes up, never peeks at the password, is sad at a mistake, cheers at the unlock")
-            checked: Config.lock.heavenAngel
-            onToggled: c => Config.lock.heavenAngel = c
+            checked: Config.lock.guardianHeaven
+            onToggled: c => Config.lock.guardianHeaven = c
         }
         CatToggle {
             label: I18n.t("Крутка при входе", "A wish at the unlock")
@@ -817,8 +817,8 @@ CatPage {
         CatToggle {
             label: I18n.t("Спящий ангел", "The guardian asleep")
             hint: I18n.t("На других экранах дремлет ангел.", "The guardian dozes on the other screens.")
-            checked: Config.idle.aodAngel
-            onToggled: c => Config.idle.aodAngel = c
+            checked: Config.idle.guardianAod
+            onToggled: c => Config.idle.guardianAod = c
             enabled: Config.idle.aod
         }
         CatButton {

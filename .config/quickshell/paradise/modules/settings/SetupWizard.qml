@@ -177,7 +177,7 @@ Scope {
                     anchors.centerIn: parent
                     width: Math.min(parent.width - Theme.u * 24, Theme.u * 200)
                     spacing: Theme.u * 8
-                    AngelLogo {
+                    GuardianLogo {
                         anchors.horizontalCenter: parent.horizontalCenter
                         pixel: Theme.u * 2
                         fontSize: Theme.sizeHuge

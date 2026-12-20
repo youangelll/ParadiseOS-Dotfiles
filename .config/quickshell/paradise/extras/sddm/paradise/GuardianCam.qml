@@ -1,5 +1,5 @@
 import QtQuick
-import "AngelRig.js" as Rig
+import "GuardianRig.js" as Rig
 
 // The guardian asleep on the second camera: ParadiseOS's own picture-rig (modules/y2k/sprites/guardian,
 // copied in by `paradise sddm build` with its rig.json as AngelRig.js). Eyes shut, the wings

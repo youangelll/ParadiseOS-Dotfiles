@@ -44,7 +44,7 @@ Item {
         downColor: Theme.mix(Theme.face, Theme.lo, Theme.dark ? 0.6 : 0.45)
         implicitWidth: logo.implicitWidth + Theme.u * 8
         implicitHeight: Math.max(Theme.u * 15, logo.implicitHeight + Theme.u * 3)
-        AngelLogo {
+        GuardianLogo {
             id: logo
             anchors.centerIn: parent
             anchors.horizontalCenterOffset: btn.down && !Theme.desktop10 ? Theme.u : 0
@@ -153,7 +153,7 @@ Item {
             x: (root.small ? Math.max(1, Math.floor((cap.width - width) / cap.u / 2) - Math.floor(cap.maxInset / 2)) * cap.u : cap.u * 3) + (cap.down ? cap.u : 0)
             y: Math.floor((cap.height - height) / 2 / cap.u) * cap.u + (cap.down ? cap.u : 0)
             spacing: cap.u * 2
-            AngelLogo {
+            GuardianLogo {
                 anchors.verticalCenter: parent.verticalCenter
                 emblemOnly: true
                 underworld: cap.underworld

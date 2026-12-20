@@ -24,8 +24,8 @@ CatPage {
         CatToggle {
             label: I18n.t("Свой слух guardian-ear", "ParadiseOS's own hearing, guardian-ear")
             hint: Bass.earGone ? I18n.t("guardian-ear не запустился, слушает cava. Выключи и включи, чтобы попробовать снова", "guardian-ear didn't start, cava is listening. Turn off and on to try again") : I18n.t("своя программа ParadiseOS: ловит бочку, малый барабан и тарелки; выключено — их ловит cava", "ParadiseOS's own program: it catches the kick, the snare and the cymbals; off — cava catches them")
-            checked: Config.system.angelEar
-            onToggled: c => Config.system.angelEar = c
+            checked: Config.system.guardianEar
+            onToggled: c => Config.system.guardianEar = c
         }
     }
 }

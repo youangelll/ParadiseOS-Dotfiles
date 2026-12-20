@@ -1,8 +1,8 @@
 .pragma library
 
-// ParadiseOS logos (widgets/AngelLogo.qml; Settings → Bar → Logo). ASCII bitmaps in the
+// ParadiseOS logos (widgets/GuardianLogo.qml; Settings → Bar → Logo). ASCII bitmaps in the
 // Icons.js alphabet ('#' ink, 'o' accent, 'x' accent2, 'y' gold, 'w' white, 'f' lavender,
-// 'r' red) plus a few colours of their own that AngelLogo passes as a palette.
+// 'r' red) plus a few colours of their own that GuardianLogo passes as a palette.
 
 // ---- emblems: 19 wide; the first `halo` rows are the halo (horns while the demoness rules) ----
 const emblems = {
@@ -111,7 +111,7 @@ function emblemHasHalo(name) {
     return !!(emblems[name] || emblems.heart).halo;
 }
 
-// ---- pixel wordmarks (the text ones — classic, guardian — are drawn by AngelLogo) ----
+// ---- pixel wordmarks (the text ones — classic, guardian — are drawn by GuardianLogo) ----
 // Made by scripts/wordmark-art.py from pixel fonts, on the 9 px title font's grid, so
 // their letters are as tall as "guardian" set in it; `scale` is the art pixel against that
 // grid (underworld: Jacquard 24 at half of it).

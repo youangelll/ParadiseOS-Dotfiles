@@ -237,7 +237,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.round(angelNap.height * 0.78)
         }
-        AngelCam {
+        GuardianCam {
             id: angelNap
             px: root.u
             time: g.secs
@@ -734,7 +734,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter
             }
-            AngelCam {
+            GuardianCam {
                 id: camAngel
                 px: root.u * 2
                 time: g.secs

@@ -283,7 +283,7 @@ Item {
         color: hubMouse.containsMouse ? Theme.hellFaceAlt : look.pit
         border.width: Math.max(1, Theme.u)
         border.color: look.blood
-        AngelLogo {
+        GuardianLogo {
             anchors.centerIn: parent
             emblemOnly: true
             underworld: true

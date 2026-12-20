@@ -74,8 +74,8 @@ CatPage {
         CatToggle {
             label: I18n.t("Ангел уходит с экрана", "The guardian leaves the screen")
             hint: I18n.t("на другой экран, а если его нет — прячется", "To another screen, or hides if there is none")
-            checked: Config.stream.hideAngel
-            onToggled: c => Config.stream.hideAngel = c
+            checked: Config.stream.hideGuardian
+            onToggled: c => Config.stream.hideGuardian = c
         }
         CatToggle {
             label: I18n.t("Тишина", "Quiet")
@@ -466,7 +466,7 @@ CatPage {
         required property var modelData
         property string who: "guardian"
         // the guardian's: the look she wears (a locked pick waits — services/Heaven)
-        readonly property string current: who === "demoness" ? Config.y2k.demonLook || "glitch" : Heaven.lookOk(Config.y2k.angelLook) ? Config.y2k.angelLook || "glitch" : "glitch"
+        readonly property string current: who === "demoness" ? Config.y2k.demonLook || "glitch" : Heaven.lookOk(Config.y2k.guardianLook) ? Config.y2k.guardianLook || "glitch" : "glitch"
         readonly property bool locked: who !== "demoness" && !Heaven.lookOk(modelData.value)
         // (P5 slants the card: its corners eat into the words)
         width: Math.max(Theme.u * 64, lookLabel.implicitWidth + Theme.u * (card.p5 ? 20 : 8))
@@ -477,7 +477,7 @@ CatPage {
             if (who === "demoness")
                 Config.y2k.demonLook = modelData.value;
             else
-                Config.y2k.angelLook = modelData.value;
+                Config.y2k.guardianLook = modelData.value;
         }
         Item {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -664,8 +664,8 @@ CatPage {
                         "label": n,
                         "value": n
                     })))
-            currentValue: Config.y2k.helperScreen
-            onActivated: v => Config.y2k.helperScreen = v
+            currentValue: Config.y2k.guardianScreen
+            onActivated: v => Config.y2k.guardianScreen = v
         }
         CatSlider {
             label: I18n.t("Размер в углу", "Size in the corner")

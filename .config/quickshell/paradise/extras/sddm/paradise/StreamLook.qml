@@ -1012,7 +1012,7 @@ Rectangle {
                             opacity: 0.3 + 0.7 * Math.abs(Math.sin(root.secs * 0.8 + index * 1.7))
                         }
                     }
-                    AngelCam {
+                    GuardianCam {
                         id: guardian
                         objectName: "guardian"
                         anchors.horizontalCenter: parent.horizontalCenter

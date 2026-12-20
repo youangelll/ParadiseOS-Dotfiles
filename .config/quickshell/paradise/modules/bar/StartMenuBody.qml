@@ -187,7 +187,7 @@ PxBox {
         width: parent.width
         height: root.px(27)
         color: root.prefs.accent ? Theme.mix(Theme.menuHeader, root.prefs.accentColor, 0.45) : Theme.menuHeader
-        AngelLogo {
+        GuardianLogo {
             x: Math.floor((parent.width - width) / 2)
             y: Math.floor((parent.height - height) / 2)
             pixel: root.iu

@@ -33,7 +33,7 @@
 #   paradise discord <file> — a video squeezed under Discord's limit onto the Halo's shelf
 #   paradise updates [status] | check | update — Settings → Updates from the terminal: follows the
 #   run to its end and says what happened (without a running shell the update runs right here)
-#   paradise events [signal] — follow ParadiseOS (stream, awake, realm, circle, locked, angelSaid…) line by
+#   paradise events [signal] — follow ParadiseOS (stream, awake, realm, circle, locked, guardianSaid…) line by
 #   line; paradise eventsNow — the same state right now, as JSON
 #   paradise awake on|off|toggle|status — stay awake: no idle screen, lock or sleep (also by itself
 #   while streaming or with a full-screen window: Settings → Lock → Stay awake)
@@ -739,12 +739,12 @@ case "$1" in
     exit 0 ;;
   events)
     # follow ParadiseOS: one line per event (stream, awake, realm, character, circle, locked,
-    # idle, theme, dnd, angelSaid); a signal name narrows it; `paradise eventsNow` = the state now
+    # idle, theme, dnd, guardianSaid); a signal name narrows it; `paradise eventsNow` = the state now
     shift
     [ $# -gt 0 ] && qs_shell ipc listen events "$@"
     # all of them: a listener per signal, each line as "<signal> <value>"
     trap 'kill 0' INT TERM
-    for sig in stream awake realm character circle locked idle theme dnd angelSaid; do
+    for sig in stream awake realm character circle locked idle theme dnd guardianSaid; do
       qs_shell ipc listen events "$sig" | sed -u "s/^/$sig /" &
     done
     wait ;;

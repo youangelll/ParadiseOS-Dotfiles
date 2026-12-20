@@ -260,7 +260,7 @@ Scope {
                     spacing: Theme.u * 6
                     width: Math.min(win.width * 0.7, Theme.u * 300)
 
-                    AngelLogo {
+                    GuardianLogo {
                         anchors.horizontalCenter: parent.horizontalCenter
                         pixel: Theme.u * 3
                         fontSize: Math.round(Theme.sizeHuge * 1.6)

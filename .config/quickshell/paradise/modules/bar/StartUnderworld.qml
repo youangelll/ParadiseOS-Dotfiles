@@ -184,7 +184,7 @@ PxBox {
                 color: Theme.hellFace
             }
         }
-        AngelLogo {
+        GuardianLogo {
             anchors.left: parent.left
             anchors.leftMargin: root.u * 6
             anchors.verticalCenter: parent.verticalCenter

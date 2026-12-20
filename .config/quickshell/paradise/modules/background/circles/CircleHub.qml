@@ -33,7 +33,7 @@ Item {
         border.width: Math.max(1, Theme.u)
         border.color: hub.rim
     }
-    AngelLogo {
+    GuardianLogo {
         anchors.centerIn: parent
         scale: hub.menu.reveal
         emblemOnly: true

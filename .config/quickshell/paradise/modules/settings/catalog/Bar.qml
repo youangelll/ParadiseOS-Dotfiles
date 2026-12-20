@@ -928,7 +928,7 @@ CatPage {
                             height: preview.implicitHeight + caption.implicitHeight + Theme.u * 14
                             checked: Config.bar.logoStyle === modelData.value
                             onClicked: Config.bar.logoStyle = modelData.value
-                            AngelLogo {
+                            GuardianLogo {
                                 id: preview
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 y: Theme.u * 5
@@ -985,7 +985,7 @@ CatPage {
                             height: emblemPreview.implicitHeight + emblemCaption.implicitHeight + Theme.u * 14
                             checked: Config.bar.logoEmblem === modelData.value
                             onClicked: Config.bar.logoEmblem = modelData.value
-                            AngelLogo {
+                            GuardianLogo {
                                 id: emblemPreview
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 y: Theme.u * 5
