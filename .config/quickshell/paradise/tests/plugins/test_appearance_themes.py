@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def write(rel,text):
         p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
     write('imports/qs/config/qmldir','module qs.config\nsingleton Config 1.0 Config.qml\n')
-    write('imports/qs/config/Config.qml','pragma Singleton\nimport QtQuick\nQtObject { property QtObject appearance: QtObject { property string flavor: "overdose" } }')
+    write('imports/qs/config/Config.qml','pragma Singleton\nimport QtQuick\nQtObject { property QtObject appearance: QtObject { property string flavor: "paradise" } }')
     write('imports/qs/services/qmldir','module qs.services\nsingleton Cursors 1.0 Cursors.qml\nsingleton Shell 1.0 Shell.qml\n')
     write('imports/qs/services/Cursors.qml','pragma Singleton\nimport QtQuick\nQtObject { property bool busy: false; property var other: ["Bibata-Modern-Ice","Bibata-Wallpaper-123456"]; property int size: 24; property string theme: ""; function apply(n,s) { theme=n; size=s } }')
     write('imports/qs/services/Shell.qml','pragma Singleton\nimport QtQuick\nQtObject { property string page: ""; function openSettings(p) { page=p } }')

@@ -1,10 +1,10 @@
 {
   "number": 1,
-  "codename": "Angel",
+  "codename": "Paradise",
   "date": "2026-10-07",
   "walls": [
     {
-      "name": "Перья",
+      "name": "Перо",
       "night": "perya-night.png"
     },
     {

@@ -17,7 +17,7 @@ Scope {
     property bool capturing: false
     property bool runningAction: false
     readonly property var view: Shell.settingsView
-    readonly property string defaultWall: Config.home + "/Pictures/ParadiseOS/03-principality/wall-1-night.png"
+    readonly property string defaultWall: Config.home + "/Pictures/ParadiseOS/03-gate/wall-1-night.png"
     readonly property string customWall: Config.home + "/custom.png"
     readonly property string removeWall: Config.home + "/remove.png"
     readonly property string output: "TEST-1"

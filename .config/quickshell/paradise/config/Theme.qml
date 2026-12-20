@@ -4,8 +4,8 @@ import QtQuick
 import Quickshell
 import qs.config
 
-// Pixel pink palette in the spirit of NEEDY GIRL OVERDOSE.
-// Night = "overdose" (night stream). By day the wallpaper and the programs are light and the
+// Pixel pastel palette in the spirit of ParadiseOS.
+// Night = "gate" (night stream). By day the wallpaper and the programs are light and the
 // interface wears a day look (dayLooks): mostly not a white one.
 Singleton {
     id: root
@@ -161,7 +161,7 @@ Singleton {
         // circle's: a new Theme.accent re-binds the whole shell, and following the circle made
         // the switch in the dark between circles freeze it for 170–440 ms (the circles' own
         // colours come through Theme.hell*)
-        const seed = Qt.color(root.hell ? HellLook.fallback.palette.accent : Config.appearance.customAccent || "#c77dff");
+        const seed = Qt.color(root.hell ? HellLook.fallback.palette.accent : Config.appearance.customAccent || "#f0b3ff");
         if (!isDark) {
             // the paper and the ink stay; the wallpaper gives the spot colour (a grey one stays grey)
             const sat = seed.hslSaturation < 0.1 ? seed.hslSaturation : 0.95;
@@ -409,8 +409,8 @@ Singleton {
                     title2: "#7b4dff"
                 }
             },
-            overdose: {
-                name: "Overdose",
+            paradise: {
+                name: "Paradise",
                 light: {
                     accent: "#fb407f",
                     accent2: "#7b4fc9",
@@ -424,8 +424,8 @@ Singleton {
                     title2: "#5b1a8f"
                 }
             },
-            cyberangel: {
-                name: "Cyber Angel",
+            cybergate: {
+                name: "Cyber Gate",
                 light: {
                     accent: "#c41f72",
                     accent2: "#126f9a",
@@ -492,10 +492,10 @@ Singleton {
         const look = isDark || dayLookId === "scheme" ? null : dayLooks[dayLookId];
         if (look)
             return Object.assign({}, legacyFor(look.dark), look);
-        const f = (flavors[Config.appearance.flavor] || flavors.overdose)[isDark ? "dark" : "light"];
+        const f = (flavors[Config.appearance.flavor] || flavors.paradise)[isDark ? "dark" : "light"];
         return f.desk ? f : Object.assign({}, legacyFor(isDark), f);
     }
-    readonly property var schemeFlavor: (flavors[Config.appearance.flavor] || flavors.overdose)[night ? "dark" : "light"]
+    readonly property var schemeFlavor: (flavors[Config.appearance.flavor] || flavors.paradise)[night ? "dark" : "light"]
     // Windows 10's own colours (1909): the dark and the light «mode for Windows», its blue (or the
     // accent picked in Personalization → Colors); surfaces neutral grey, never tinted by the accent
     readonly property color desktop10Accent: /^#[0-9a-f]{6}$/i.test(Config.desktop10Appearance.accent || "") ? Config.desktop10Appearance.accent : "#0078d7"

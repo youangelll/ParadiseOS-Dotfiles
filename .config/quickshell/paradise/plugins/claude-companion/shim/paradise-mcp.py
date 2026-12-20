@@ -530,7 +530,7 @@ TOOLS = {
         "Set the ParadiseOS palette flavor.",
         {
             "name": {"type": "string",
-                     "enum": ["overdose", "bubblegum", "cyberangel", "wallpaper", "gruvbox", "rosepine",
+                     "enum": ["paradise", "bubblegum", "cybergate", "wallpaper", "gruvbox", "rosepine",
                               "catppuccin", "nord", "dracula", "tokyonight", "solarized", "everforest"],
                      "description": "Palette flavor ('wallpaper' derives it from the wallpaper)"},
         },

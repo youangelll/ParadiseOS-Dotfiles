@@ -773,7 +773,7 @@ polkit работают всегда.
   Windows 11 (в Win11-стиле поиск превращается в список, в полноэкранном — карточки как
   Spotlight); у классического «Пуска» — в лаунчере. Enter открывает нужную строку и
   подсвечивает её. Выключается в Панель → Кнопка «Пуск» → Поиск. `paradise startText "…"`.
-- **Логотипы**: 5 надписей (Classic 95, Angel +, **Windose** с таблеткой вместо «O»,
+- **Логотипы**: 5 надписей (Classic 95, Paradise +, **Windose** с таблеткой вместо «O»,
   **Hell** — готические буквы с каплями и крестами, **Y2K Chrome**) и 5 значков (сердце с
   крыльями, **таблетка**, **звезда**, **CD**, **котик**) — Панель → Логотип. Виден на кнопке
   и в меню «Пуск», на загрузке, экране блокировки, в мастере и настройках; fastfetch рисует
@@ -1135,7 +1135,7 @@ paradise switch paradise      # бэкап, правка niri/тем прило�
 ### Настройка интерфейса / Interface setup
 
 - «Внешний вид» / Appearance: Русский и English, основная Overdose,
-  Bubblegum, Cyber Angel, Gruvbox, Rosé Pine, Catppuccin, Nord, Dracula,
+  Bubblegum, Cyber Paradise, Gruvbox, Rosé Pine, Catppuccin, Nord, Dracula,
   Tokyo Night, Solarized, Everforest. «Создать из обоев» извлекает акцент
   текущих обоев (Python Pillow); полученная палитра сохраняется в настройках.
 - «Панель» / Bar → «Подписывать окна» / Show window titles: выключить для
@@ -1160,7 +1160,7 @@ only** hides usage percentages. **Lyrics → Beside the lyrics** selects a music
 note or album cover (missing covers fall back to a note).
 
 The Start button and menu use a theme-aware heart-window emblem and a font-based
-wordmark. **Bar → ParadiseOS logo** offers Classic 95 (Liberation Sans) and Angel +
+wordmark. **Bar → ParadiseOS logo** offers Classic 95 (Liberation Sans) and Paradise +
 (Pixeloid Sans), with clickable previews. The tray scrolls within a clipped viewport when many apps register.
 Only the destination workspace heart bounces. Night light compares its actual
 command parameters before restarting wlsunset; unrelated settings do not

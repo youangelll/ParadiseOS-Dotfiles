@@ -4,7 +4,7 @@
 
 [English](README.md) · **Русский**
 
-![кассета](https://img.shields.io/badge/%D0%BA%D0%B0%D1%81%D1%81%D0%B5%D1%82%D0%B0-03%20·%20Uriel%20(Beta)-ff5cad?style=flat-square&labelColor=241432)
+![кассета](https://img.shields.io/badge/%D0%BA%D0%B0%D1%81%D1%81%D0%B5%D1%82%D0%B0-03%20·%20Paradise%20(Beta)-ff5cad?style=flat-square&labelColor=241432)
 ![niri](https://img.shields.io/badge/niri-26.04-4fe3ff?style=flat-square&labelColor=241432)
 ![quickshell](https://img.shields.io/badge/quickshell-0.3-b36bff?style=flat-square&labelColor=241432)
 ![cachyos](https://img.shields.io/badge/CachyOS%20%2F%20Arch-♡-ffb3d9?style=flat-square&labelColor=241432)
@@ -195,16 +195,16 @@ Gruvbox, Rosé Pine, Catppuccin или цвета, вытянутые из об�
 ![Обои ночью: звёзды, рябь на воде, блик бежит по кольцу, круги на воде](docs/demo/live-wall.gif)
 
 <div align="center">
-<img src="docs/readme/release-01-angel.png" width="100%" alt="Релиз 01 Angel: Перья, Озеро, Офаним, Провода; день над ночью">
-<img src="docs/readme/release-02-archangel.png" width="75%" alt="Релиз 02 Archangel: Dead, Life, Numb; день над ночью">
-<img src="docs/readme/release-03-uriel-beta.png" width="66%" alt="Релиз 03 Uriel (Beta): край мира в 16:9, 9:16 и 21:9; день над ночью">
+<img src="docs/readme/release-01-paradise.png" width="100%" alt="Релиз 01 Paradise: Перо, Озеро, Офаним, Провода; день над ночью">
+<img src="docs/readme/release-02-garden.png" width="75%" alt="Релиз 02 Garden: Цветок, Расцвет, Закат; день над ночью">
+<img src="docs/readme/release-03-gate.png" width="66%" alt="Релиз 03 Gate: Ворота в 16:9, 9:16 и 21:9; день над ночью">
 
-<sub>▶ <b>ВЕЩДОК 03-А</b> · содержимое <code>~/Pictures/ParadiseOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), день над ночью</sub>
+<sub>▶ <b>ВЕЩДОК 03-А</b> · содержимое <code>~/Pictures/ParadiseOS/</code>: 01 Paradise · 02 Garden · 03 Gate, день над ночью</sub>
 </div>
 
 ![Пиксельная мозаика при смене обоев трёх релизов](docs/demo/wallpaper.gif)
 
-<sub><b>ДЕТЕКТИВ.</b> В кадре 03 пепельница. Окурки затушены до фильтра, все. Аккуратная.</sub>
+<sub><b>ВЕЩДОК.</b> В кадре 03 пепельница. Окурки затушены до фильтра, все. Аккуратная.</sub>
 
 <details>
 <summary>✉ <b>опись к кассете 3</b> · живые обои</summary>

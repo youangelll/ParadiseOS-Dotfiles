@@ -1,10 +1,10 @@
 {
   "number": 3,
-  "codename": "Uriel (Beta)",
+  "codename": "Gate",
   "date": "2026-10-09",
   "walls": [
     {
-      "name": "",
+      "name": "Ворота",
       "day": "wall-1.png",
       "night": "wall-1-night.png",
       "variants": [

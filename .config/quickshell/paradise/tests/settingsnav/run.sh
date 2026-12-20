@@ -46,10 +46,10 @@ JSON
 
 if [[ $driver == Desktop10Driver ]]; then
   walls="${PARADISE_TEST_WALLPAPERS:-$DIR/../../../Pictures/ParadiseOS}"
-  mkdir -p "$H/Pictures/ParadiseOS/03-principality"
-  cp "$walls/03-principality/"*.png "$H/Pictures/ParadiseOS/03-principality/" || exit 2
-  cp "$walls/01-angel/ozero.png" "$H/custom.png" || exit 2
-  cp "$walls/01-angel/ozero-night.png" "$H/remove.png" || exit 2
+  mkdir -p "$H/Pictures/ParadiseOS/03-gate"
+  cp "$walls/03-gate/"*.png "$H/Pictures/ParadiseOS/03-gate/" || exit 2
+  cp "$walls/01-paradise/ozero.png" "$H/custom.png" || exit 2
+  cp "$walls/01-paradise/ozero-night.png" "$H/remove.png" || exit 2
 fi
 
 log="${PARADISE_TEST_LOG:-$T/qs.log}"

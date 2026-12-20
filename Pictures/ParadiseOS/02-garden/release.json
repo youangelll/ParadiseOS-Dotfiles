@@ -1,20 +1,20 @@
 {
   "number": 2,
-  "codename": "Archangel",
+  "codename": "Garden",
   "date": "2026-10-08",
   "walls": [
     {
-      "name": "Dead",
+      "name": "Цветок",
       "day": "dead.png",
       "night": "dead-night.png"
     },
     {
-      "name": "Life",
+      "name": "Расцвет",
       "day": "life.png",
       "night": "life-night.png"
     },
     {
-      "name": "Numb",
+      "name": "Закат",
       "day": "numb.png",
       "night": "numb-night.png"
     }

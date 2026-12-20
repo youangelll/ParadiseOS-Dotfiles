@@ -146,7 +146,7 @@ Singleton {
     readonly property bool desktop10: Theme.desktop10 && !hellOn
     readonly property var heavenWall: desktop10 ? Config.desktop10Wall : Config.wallpaper
     readonly property var shown: hellOn && hellWall ? hellWall : heavenWall
-    readonly property string desktop10Default: releasesDir + "/03-principality/wall-1-night.png"
+    readonly property string desktop10Default: releasesDir + "/03-gate/wall-1-night.png"
     readonly property int fillMode: !desktop10 ? Image.PreserveAspectCrop
         : Config.desktop10Wall.fit === "contain" ? Image.PreserveAspectFit
         : Config.desktop10Wall.fit === "stretch" ? Image.Stretch : Image.PreserveAspectCrop

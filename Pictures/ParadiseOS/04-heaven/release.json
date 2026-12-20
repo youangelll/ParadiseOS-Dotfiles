@@ -1,10 +1,10 @@
 {
   "number": 4,
-  "codename": "Uriel",
+  "codename": "Heaven",
   "date": "2026-10-11",
   "walls": [
     {
-      "name": "Uriel Free",
+      "name": "Свобода",
       "day": "uriel-free.png",
       "night": "uriel-free-night.png",
       "variants": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "Uriel Space",
+      "name": "Пространство",
       "day": "uriel-space.png",
       "variants": [
         {
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "Uriel Forest",
+      "name": "Лес",
       "day": "uriel-forest.png",
       "night": "uriel-forest-night.png",
       "variants": [

@@ -17,7 +17,7 @@ JsonAdapter {
         property string dayLook: "dusk"     // the interface by day (Theme.dayLooks): dusk | sage | lavender | olive | amber | glass | scheme
         property int lightFrom: 8           // auto: light theme from this hour
         property int darkFrom: 20           // auto: dark theme from this hour
-        property string flavor: "overdose" // bubblegum | overdose | cyberangel
+        property string flavor: "paradise" // bubblegum | paradise | cybergate
         property real opacity: 0.84         // panel background opacity (blur shows through)
         property bool blur: true
         property int px: 2                  // size of one "art pixel" in screen pixels
@@ -683,9 +683,9 @@ JsonAdapter {
         property bool boot: true            // CD-ROM style loading screen once per login
         property var bootScreens: []        // empty = every screen
         property string soundPack: "y2k"    // y2k (synthesised here) | overdose (NEEDY GIRL OVERDOSE sounds, downloaded on first use) | pc2k («Нулевые», data/sounds/pc2k)
-        property bool cuteSounds: true      // overdose pack: little sounds on cute actions (Start, toggles, screenshots…)
-        // angel ↔ demon (services/Angel): who lives in the corner
-        property string character: "angel"  // angel | demon
+        property bool cuteSounds: true      // little sounds on cute actions (Start, toggles, screenshots…)
+        // guardian ↔ demoness (services/Story): who lives in the corner
+        property string character: "guardian"  // guardian | demoness
         property double demonSince: 0       // ms; the demon arrived
         property var pleas: []              // ms of the lucky "come back, angel" pleas; 3 within 2 h bring her back
         property double lastPlea: 0         // pleas count once per 10 minutes
