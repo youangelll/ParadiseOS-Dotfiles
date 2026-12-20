@@ -5,13 +5,13 @@
 #   scripts/demo/shots.sh ID…             some of them (pixel-dark, macos-dock, installer, …)
 #   scripts/demo/shots.sh --list
 #
-# Raw recordings land in $DEMO_RAW (default /tmp/angelos-demo-raw), the results in docs/.
+# Raw recordings land in $DEMO_RAW (default /tmp/paradise-demo-raw), the results in docs/.
 # DEMO_START=/path/to/script replaces `rig.sh start THEME PALETTE` (a visible stand parked on a
 # test screen, for instance); it must leave the stand up the way rig.sh does.
 set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 RIG="$ROOT/scripts/demo/rig.sh" GIF="$ROOT/scripts/demo/gif.sh"
-RAW="${DEMO_RAW:-/tmp/angelos-demo-raw}"; mkdir -p "$RAW"
+RAW="${DEMO_RAW:-/tmp/paradise-demo-raw}"; mkdir -p "$RAW"
 SHOTS="$ROOT/docs/screenshots" DEMO="$ROOT/docs/demo"
 CURRENT=""
 
@@ -19,7 +19,7 @@ say() { printf '♡ %s\n' "$*"; }
 ipc() { "$RIG" ipc "$@" >/dev/null 2>&1 || true; }
 act() { "$RIG" niri action "$@" >/dev/null 2>&1 || true; }
 screen() { "$RIG" niri -j focused-output 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["name"])'; }
-home() { cat "/run/user/$(id -u)/angelos-demo/state/home"; }
+home() { cat "/run/user/$(id -u)/paradise-demo/state/home"; }
 
 # a fresh stand for every shot (nothing left over from the one before)
 stand() { # theme palette
@@ -39,7 +39,7 @@ alive() { ipc liveWall on; sleep 3; }
 
 # a setting of the stand (settings.json is watched, so the shell picks it up at once)
 cfg() { # group key json-value
-  python3 - "$(home)/.config/angelos/settings.json" "$1" "$2" "$3" <<'PY'
+  python3 - "$(home)/.config/paradise/settings.json" "$1" "$2" "$3" <<'PY'
 import json, sys
 p, g, k, v = sys.argv[1:]
 d = json.load(open(p)); d.setdefault(g, {})[k] = json.loads(v)
@@ -48,9 +48,9 @@ PY
   sleep 1.2
 }
 
-# the release wallpapers the installer ships (Pictures/AngelOS/<release>/<file>)
+# the release wallpapers the installer ships (Pictures/ParadiseOS/<release>/<file>)
 wall() { # release file
-  local p; p="$(home)/Pictures/AngelOS/$1/$2"
+  local p; p="$(home)/Pictures/ParadiseOS/$1/$2"
   ipc wallpaper "$p"; sleep 4
 }
 
@@ -70,7 +70,7 @@ widgets_on() { # the desktop widgets of the README's desktop
   for w in "$@"; do ipc widget "$w" "$s"; done
 }
 
-terminal() { # a kitty with angelOS's fastfetch, floating in the lower right (the widgets stay in sight)
+terminal() { # a kitty with ParadiseOS's fastfetch, floating in the lower right (the widgets stay in sight)
   "$RIG" run kitty -o update_check_interval=0 --title angel -e fish -c 'fastfetch; read -P ""'
   sleep 4
   act toggle-window-floating; act set-window-width 1120; act set-window-height 520
@@ -106,10 +106,10 @@ shot_macos_dark() { # release 2, «Numb» at night (the eclipse)
 shot_updates() { # Settings → Updates, on a clone of this repository inside the stand's home
   stand pixel dark; wall 03-principality wall-1-night.png
   # a clone with the official origin, so the page counts it as the real thing and shows no path of yours
-  git clone -q --shared "$ROOT" "$(home)/AngelOS-Dotfiles" 2>/dev/null || true
-  git -C "$(home)/AngelOS-Dotfiles" remote set-url origin https://github.com/MixaDoDs/AngelOS-Dotfiles.git
-  git -C "$(home)/AngelOS-Dotfiles" branch -q -M main
-  cfg updates repo '"~/AngelOS-Dotfiles"'; sleep 2
+  git clone -q --shared "$ROOT" "$(home)/ParadiseOS-Dotfiles" 2>/dev/null || true
+  git -C "$(home)/ParadiseOS-Dotfiles" remote set-url origin https://github.com/youangelll/ParadiseOS-Dotfiles.git
+  git -C "$(home)/ParadiseOS-Dotfiles" branch -q -M main
+  cfg updates repo '"~/ParadiseOS-Dotfiles"'; sleep 2
   ipc settings updates; sleep 8
   "$RIG" shot "$SHOTS/updates.png"; ipc settings updates
 }
@@ -124,9 +124,9 @@ shot_sddm_login() {
   local fake; fake="$(mktemp -d)"
   printf 'root:x:0:0::/root:/bin/bash\nangel:x:%s:%s:angel:/home/angel:/bin/bash\n' "$(id -u)" "$(id -g)" >"$fake/passwd"
   printf '[Last]\nUser=angel\nSession=niri.desktop\n' >"$fake/state.conf"
-  # angelOS's own login theme where it is installed (scripts/sddm-theme.py), else the legacy one
+  # ParadiseOS's own login theme where it is installed (scripts/sddm-theme.py), else the legacy one
   local theme="$ROOT/sddm/themes/pixel-cyberpunk"
-  [[ -f /usr/share/sddm/themes/angelos/Main.qml ]] && theme=/usr/share/sddm/themes/angelos
+  [[ -f /usr/share/sddm/themes/paradise/Main.qml ]] && theme=/usr/share/sddm/themes/paradise
   "$RIG" run bwrap --dev-bind / / --ro-bind "$fake/passwd" /etc/passwd --tmpfs /var/lib/sddm \
     --ro-bind "$fake/state.conf" /var/lib/sddm/state.conf \
     sddm-greeter-qt6 --test-mode --theme "$theme"
@@ -134,7 +134,7 @@ shot_sddm_login() {
   "$RIG" shot "$SHOTS/sddm-login.png"
   act close-window; rm -rf "$fake"
 }
-# the first run's minute (`angelos intro`): recorded whole, the README gets one frame from near
+# the first run's minute (`paradise intro`): recorded whole, the README gets one frame from near
 # its end — the ophanim rising, and no more than that
 shot_intro() {
   stand pixel dark; wall 03-principality wall-1-night.png

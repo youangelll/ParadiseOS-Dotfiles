@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Installs angelOS from the ISO onto an empty virtual disk and boots the result — all without a window
-# (DP-1 never sees it). The tree's angelos-install-disk is pushed into the live first, so a change to it
+# Installs ParadiseOS from the ISO onto an empty virtual disk and boots the result — all without a window
+# (DP-1 never sees it). The tree's paradise-install-disk is pushed into the live first, so a change to it
 # needs no new ISO. Then the disk alone is booted, the test user logs in (QMP keys) and the first desktop is
 # photographed through a guest agent the test puts on the disk (test-only; screendump can't see virgl).
 #
-#   iso/test-install.sh ~/Work/AngelOS/export/iso/angelos-*.iso   → ~/Work/AngelOS/vm/runs/install-<MMDD-HHMM>/
+#   iso/test-install.sh ~/Work/ParadiseOS/export/iso/paradise-*.iso   → ~/Work/ParadiseOS/vm/runs/install-<MMDD-HHMM>/
 #   (progress.txt, install.log, esp.txt, login-*.png, boot-journal.txt, user-journal.txt; disk.qcow2 deleted unless KEEP_DISK=1)
 set -Eeuo pipefail
 
 ISO="${1:?usage: iso/test-install.sh <iso>}"
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-D="${OUT_DIR:-$HOME/Work/AngelOS/vm/runs/install-$(date +%m%d-%H%M)}"
+D="${OUT_DIR:-$HOME/Work/ParadiseOS/vm/runs/install-$(date +%m%d-%H%M)}"
 mkdir -p "$D"
 cp /usr/share/edk2/x64/OVMF_VARS.4m.fd "$D/vars.fd"
 qemu-img create -q -f qcow2 "$D/disk.qcow2" 40G
@@ -33,16 +33,16 @@ vm -cdrom "$ISO" -boot d -device virtio-vga-gl,xres=1920,yres=1080 -display egl-
   -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
 for ((i = 0; i < 60; i++)); do g true 2>/dev/null && break; sleep 5; done
 g true || { echo "✕ the live's guest agent never answered"; exit 1; }
-S="$HERE/profile/airootfs/usr/local/bin/angelos-install-disk"
-if [[ "$(g 'test -x /usr/local/bin/angelos-install-disk && sha256sum </usr/local/bin/angelos-install-disk' 2>/dev/null)" == "$(sha256sum <"$S")" ]]; then
-  echo "the image's own angelos-install-disk"
+S="$HERE/profile/airootfs/usr/local/bin/paradise-install-disk"
+if [[ "$(g 'test -x /usr/local/bin/paradise-install-disk && sha256sum </usr/local/bin/paradise-install-disk' 2>/dev/null)" == "$(sha256sum <"$S")" ]]; then
+  echo "the image's own paradise-install-disk"
 else
-  echo "angelos-install-disk from the tree (the image has another or none)"
-  g "echo $(base64 -w0 "$S") | base64 -d >/usr/local/bin/angelos-install-disk && chmod 755 /usr/local/bin/angelos-install-disk"
+  echo "paradise-install-disk from the tree (the image has another or none)"
+  g "echo $(base64 -w0 "$S") | base64 -d >/usr/local/bin/paradise-install-disk && chmod 755 /usr/local/bin/paradise-install-disk"
 fi
-g "angelos-install-disk list" >"$D/list.json"
+g "paradise-install-disk list" >"$D/list.json"
 g "setsid sh -c 'echo angel-test | INSTALL_DISK=/dev/vda INSTALL_CONFIRM=/dev/vda INSTALL_USER=tester \
-   INSTALL_TZ=Europe/Moscow INSTALL_LOCALE=ru_RU.UTF-8 angelos-install-disk >/tmp/progress 2>/tmp/err; echo \$? >/tmp/rc' \
+   INSTALL_TZ=Europe/Moscow INSTALL_LOCALE=ru_RU.UTF-8 paradise-install-disk >/tmp/progress 2>/tmp/err; echo \$? >/tmp/rc' \
    </dev/null >/dev/null 2>&1 &"
 start=$SECONDS last=""
 while ((SECONDS - start < 3600)); do
@@ -53,7 +53,7 @@ while ((SECONDS - start < 3600)); do
   [[ -n $rc ]] && break
 done
 g "cat /tmp/progress" >"$D/progress.txt" || true
-g "cat /var/log/angelos-install.log" >"$D/install.log" || true
+g "cat /var/log/paradise-install.log" >"$D/install.log" || true
 g "cat /tmp/err" >"$D/err.txt" || true
 g "mkdir -p /tmp/esp && mount -o ro /dev/vda1 /tmp/esp && find /tmp/esp; umount /tmp/esp" >"$D/esp.txt" 2>&1 || true
 # test-only: the guest agent onto the installed system, so its desktop can be photographed (virgl)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The GitHub check (.github/workflows/angelos.yml) run here, the way GitHub runs it:
+# The GitHub check (.github/workflows/paradise.yml) run here, the way GitHub runs it:
 # the job's container image as root, the tree as a fresh commit owned by another
 # user, CI_CPUS CPUs (all by default), `bash -e` per step, the first failing step ends the job. The steps
 # before actions/checkout set the machine up (packages) and are baked into a cached
@@ -26,7 +26,7 @@ set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 TREE="$(cd -- "${1:-$ROOT}" && pwd -P)"
-WORKFLOW="$TREE/.github/workflows/angelos.yml"
+WORKFLOW="$TREE/.github/workflows/paradise.yml"
 say() { printf '[ci] %s\n' "$*"; }
 die() { printf '[ci] FAIL %s\n' "$*" >&2; exit 1; }
 
@@ -39,7 +39,7 @@ fi
 "$ENGINE" info >/dev/null 2>&1 || die "$ENGINE doesn't answer (is the daemon running, is $(id -un) allowed to use it?)"
 
 W="$(mktemp -d)"
-CONTAINER="angelos-ci-$$"
+CONTAINER="paradise-ci-$$"
 cleanup() { "$ENGINE" rm -f "$CONTAINER" >/dev/null 2>&1 || true; rm -rf -- "$W"; }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
@@ -55,7 +55,7 @@ except ImportError:
     sys.exit("python-yaml is needed to read the workflow")
 wf, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 doc = yaml.safe_load(wf.read_text())
-WS = "/__w/AngelOS-Dotfiles/AngelOS-Dotfiles"
+WS = "/__w/ParadiseOS-Dotfiles/ParadiseOS-Dotfiles"
 known = {"name", "run", "shell", "env", "working-directory", "uses", "with"}
 
 def expand(text, where):
@@ -127,7 +127,7 @@ if [[ -n "$HISTORY" && -d "$HISTORY/objects" ]]; then
   ENGINE_FLAGS+=(-v "$HISTORY:/ci-history:ro" -e UPDATE_OLD_REPO=/ci-history)
 fi
 
-WS=/__w/AngelOS-Dotfiles/AngelOS-Dotfiles
+WS=/__w/ParadiseOS-Dotfiles/ParadiseOS-Dotfiles
 MAX_AGE_H="${CI_IMAGE_MAX_AGE:-168}"
 start=$SECONDS
 njobs=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$W/jobs.json")
@@ -136,7 +136,7 @@ for ((j = 0; j < njobs; j++)); do
 
   # ── the package image: FROM the job's image + the setup steps ──────────────
   key=$(cat <(printf '%s\n' "$IMAGE") "$W/$JOB-setup.sh" | sha256sum | cut -c1-12)
-  TAG="angelos-ci:$JOB-$key"
+  TAG="paradise-ci:$JOB-$key"
   created=$("$ENGINE" image inspect -f '{{.Created}}' "$TAG" 2>/dev/null || true)
   age_h=999999
   [[ -n "$created" ]] && age_h=$(( ($(date +%s) - $(date -d "$created" +%s)) / 3600 ))
@@ -144,7 +144,7 @@ for ((j = 0; j < njobs; j++)); do
     say "job $JOB: building the package image $TAG from $IMAGE (setup steps, pacman -Syu)…"
     mkdir -p "$W/ctx"
     cp "$W/$JOB-setup.sh" "$W/ctx/setup.sh"
-    printf 'FROM %s\nLABEL angelos-ci=1\n' "$IMAGE" >"$W/ctx/Containerfile"
+    printf 'FROM %s\nLABEL paradise-ci=1\n' "$IMAGE" >"$W/ctx/Containerfile"
     # the mirrors that work from here (the image's default ones may be slow or blocked
     # on this network); the packages are the same Arch packages either way
     mirrors="${CI_MIRRORLIST:-/etc/pacman.d/mirrorlist}"
@@ -152,15 +152,15 @@ for ((j = 0; j < njobs; j++)); do
       grep '^Server' "$mirrors" >"$W/ctx/mirrorlist"
       printf 'COPY mirrorlist /etc/pacman.d/mirrorlist\n' >>"$W/ctx/Containerfile"
     fi
-    printf 'COPY setup.sh /tmp/angelos-ci-setup.sh\nRUN bash -e /tmp/angelos-ci-setup.sh && rm -f /tmp/angelos-ci-setup.sh && rm -rf /var/cache/pacman/pkg/*\n' >>"$W/ctx/Containerfile"
+    printf 'COPY setup.sh /tmp/paradise-ci-setup.sh\nRUN bash -e /tmp/paradise-ci-setup.sh && rm -f /tmp/paradise-ci-setup.sh && rm -rf /var/cache/pacman/pkg/*\n' >>"$W/ctx/Containerfile"
     if ! "$ENGINE" build --network "${CI_NETWORK:-host}" --pull --force-rm -q -t "$TAG" -f "$W/ctx/Containerfile" "$W/ctx" >"$W/build.log" 2>&1; then
       tail -40 "$W/build.log" >&2
       die "job $JOB: the setup steps failed — a wrong package in the workflow fails on GitHub too, a mirror/network error doesn't (try again, or CI_MIRRORLIST=…)"
     fi
     # older package images of this job (other setup steps) are no longer needed
-    "$ENGINE" images --format '{{.Repository}}:{{.Tag}}' angelos-ci 2>/dev/null | grep "^angelos-ci:$JOB-" | grep -vx "$TAG" \
+    "$ENGINE" images --format '{{.Repository}}:{{.Tag}}' paradise-ci 2>/dev/null | grep "^paradise-ci:$JOB-" | grep -vx "$TAG" \
       | xargs -r "$ENGINE" rmi -f >/dev/null 2>&1 || true
-    "$ENGINE" image prune -f --filter label=angelos-ci=1 >/dev/null 2>&1 || true
+    "$ENGINE" image prune -f --filter label=paradise-ci=1 >/dev/null 2>&1 || true
   else
     say "job $JOB: package image $TAG (${age_h} h old)"
   fi

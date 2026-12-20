@@ -1,4 +1,4 @@
-# The live image's packages, before install.sh adds angelOS's own (packages/*.txt). Replaces releng's
+# The live image's packages, before install.sh adds ParadiseOS's own (packages/*.txt). Replaces releng's
 # rescue set: the installed system is a copy of this image, so only what a desktop and the installer need.
 
 # boot (mkarchiso needs mkinitcpio-archiso and syslinux; systemd-boot comes with systemd)
@@ -33,7 +33,7 @@ wireless-regdb
 bluez
 bluez-utils
 
-# the live desktop: just enough angelOS to run the installer. The installed system gets the whole
+# the live desktop: just enough ParadiseOS to run the installer. The installed system gets the whole
 # packages/*.txt from install.sh over the network (05.11: install over the network, the image ≤ 2 GiB)
 niri
 quickshell

@@ -1,11 +1,11 @@
-// angelOS fastfetch style: stream
-// Written by angelOS (Settings → System → fastfetch). Pick "own" there and this file
-// is yours again (the one you had first is config.before-angelos.jsonc).
+// ParadiseOS fastfetch style: stream
+// Written by ParadiseOS (Settings → System → fastfetch). Pick "own" there and this file
+// is yours again (the one you had first is config.before-paradise.jsonc).
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
     "type": "file-raw",
-    "source": "@HOME@/.config/fastfetch/angelos-logo.txt",
+    "source": "@HOME@/.config/fastfetch/paradise-logo.txt",
     "width": 44,
     "height": 15,
     "padding": {
@@ -83,37 +83,37 @@
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 0"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 0"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 1"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 1"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 2"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 2"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 3"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 3"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 4"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 4"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 5"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{tier} {price} {#} {name}' --lang ru --nth 5"
     },
     {
       "type": "command",
       "key": " ",
-      "text": "python3 @HOME@/.config/quickshell/angelos/scripts/gear.py --fmt '{#1;38;2;235;184;130}♡ донатов на сетап: {total}{#}' --lang ru --total --zero"
+      "text": "python3 @HOME@/.config/quickshell/paradise/scripts/gear.py --fmt '{#1;38;2;235;184;130}♡ донатов на сетап: {total}{#}' --lang ru --total --zero"
     }
   ]
 }

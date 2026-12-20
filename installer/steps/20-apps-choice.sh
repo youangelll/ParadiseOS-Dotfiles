@@ -1,13 +1,13 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── The author's apps (full profile) ─────────────────────────────────────────
 
-# The catalog .config/quickshell/angelos/data/apps-catalog.json (the setup wizard's too): what the
+# The catalog .config/quickshell/paradise/data/apps-catalog.json (the setup wizard's too): what the
 # author has, in groups. scripts/apps-install.py installs the picked ones (pacman, the AUR through
 # paru, Flathub) and remembers the pick, so Settings → Updates later brings the apps the author
 # adds to the groups taken here (nothing is ever removed).
-APPS_PY="$ROOT/.config/quickshell/angelos/scripts/apps-install.py"
+APPS_PY="$ROOT/.config/quickshell/paradise/scripts/apps-install.py"
 declare -A APP_EN=() APP_RU=() APP_HINT_EN=() APP_HINT_RU=()
 APP_GROUPS=()   # id|default|English|Russian|app,ids
 load_apps() {
@@ -45,8 +45,8 @@ choose_apps() {
     [[ "$def" == 1 ]] && pre+="${#labels[@]} "
   done
   tui_section "$(_ "The author's apps" 'Программы автора')" \
-    "$(_ "Everything angelOS's author has, in groups. Ticked = as the author has it; untick what you don't want. Updates later bring what the author adds to the groups you take." \
-         'Всё, что стоит у автора angelOS, по группам. Отмечено — как у автора; сними лишнее. Потом обновления доставят то, что автор добавит в выбранные группы.')"
+    "$(_ "Everything ParadiseOS's author has, in groups. Ticked = as the author has it; untick what you don't want. Updates later bring what the author adds to the groups you take." \
+         'Всё, что стоит у автора ParadiseOS, по группам. Отмечено — как у автора; сними лишнее. Потом обновления доставят то, что автор добавит в выбранные группы.')"
   picked="$(ui_choose_many "$(_ 'Groups' 'Группы')" "$pre" "${labels[@]}")"
   for n in $picked; do g_ids+=("${APP_GROUPS[n-1]}"); done
   APPS_ASKED=1

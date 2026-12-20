@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── The gaming edition ───────────────────────────────────────────────────────
 
@@ -9,7 +9,7 @@
 install_gaming() {
   [[ "$INSTALL_GAMING" == 1 && "$SKIP_PACKAGES" != 1 ]] || return 0
   command -v pacman >/dev/null 2>&1 || return 0
-  local -a run=(env HOME="$HOME_DIR" ANGELOS_LANG="$UI" bash "$ROOT/.config/quickshell/angelos/scripts/game-setup.sh")
+  local -a run=(env HOME="$HOME_DIR" PARADISE_LANG="$UI" bash "$ROOT/.config/quickshell/paradise/scripts/game-setup.sh")
   # without a terminal nobody answers pacman: game-setup.sh adds --noconfirm when stdin isn't one
   if ((INTERACTIVE)); then "${run[@]}"; else "${run[@]}" </dev/null; fi ||
     warn "$(_ 'The gaming edition did not finish: later, Settings → Maintenance → Games' \

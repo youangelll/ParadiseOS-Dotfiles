@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── Packages ─────────────────────────────────────────────────────────────────
 
@@ -19,7 +19,7 @@ available_only() {
 # names on stdin → minus what the user removed as extras (Settings → Programs → Extras writes
 # $STATE_DIR/removed-packages.txt): an update never brings those back
 not_removed() {
-  local list="${STATE_DIR:-${XDG_STATE_HOME:-$HOME_DIR/.local/state}/angelos}/removed-packages.txt"
+  local list="${STATE_DIR:-${XDG_STATE_HOME:-$HOME_DIR/.local/state}/paradise}/removed-packages.txt"
   if [[ -s "$list" ]]; then
     grep -vxF -f <(grep -Ev '^[[:space:]]*(#|$)' "$list") || true
   else
@@ -38,12 +38,12 @@ nvim_will_be_ours() {
 # LocalSend were "not in your repositories", without [multilib] Steam. Before the package list:
 # available_only asks the repositories as they will be.
 cachyos_repos() {
-  local script="$ROOT/.config/quickshell/angelos/scripts/cachyos-repos.sh"
+  local script="$ROOT/.config/quickshell/paradise/scripts/cachyos-repos.sh"
   [[ "$CACHYOS_REPOS" == 1 && "$DISTRO_ID" == arch && "$(uname -m)" == x86_64 ]] || return 0
   bash "$script" --check && return 0
   say "$(_ "Adding the author's repositories: [cachyos] (below Arch's: only what Arch lacks) and [multilib] — so every app installs with pacman" \
            'Подключаю репозитории автора: [cachyos] (ниже арчевых: только то, чего нет в Arch) и [multilib] — чтобы все программы ставились через pacman')"
-  sudo ANGELOS_LANG="$UI" bash "$script" ||
+  sudo PARADISE_LANG="$UI" bash "$script" ||
     warn "$(_ "The CachyOS repositories were not added (scripts/cachyos-repos.sh): Helium, qView, LocalSend and Steam may be skipped" \
               'Репозитории CachyOS не подключились (scripts/cachyos-repos.sh): Helium, qView, LocalSend и Steam могут не поставиться')"
 }
@@ -55,8 +55,8 @@ PACKAGES=()
 wanted_packages() {
   local list="$ROOT/packages/pacman.txt" packages=()
   mapfile -t packages < <(grep -Ev '^[[:space:]]*(#|$)' "$list")
-  if [[ "$DESKTOP_SHELL" == angelos && -f "$ROOT/packages/angelos.txt" ]]; then
-    mapfile -t -O "${#packages[@]}" packages < <(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/packages/angelos.txt")
+  if [[ "$DESKTOP_SHELL" == paradise && -f "$ROOT/packages/paradise.txt" ]]; then
+    mapfile -t -O "${#packages[@]}" packages < <(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/packages/paradise.txt")
   fi
   if [[ "$INSTALL_SDDM" == 1 ]]; then
     mapfile -t -O "${#packages[@]}" packages < <(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/packages/sddm.txt")
@@ -102,7 +102,7 @@ pacman_install() {
   # upgrade comes on top): the apps, voice input and the like are the wizard's, one by one later
   local mb
   mb="$(pacman -Sp --needed --print-format '%s' "${packages[@]}" 2>/dev/null | awk '{s+=$1} END {printf "%d", s/1048576}')"
-  [[ "${mb:-0}" -gt 0 ]] && say "$(_ "angelOS's packages: about $mb MB to download" "Пакеты angelOS: скачается около $mb МБ")"
+  [[ "${mb:-0}" -gt 0 ]] && say "$(_ "ParadiseOS's packages: about $mb MB to download" "Пакеты ParadiseOS: скачается около $mb МБ")"
   # -Syu, not -S: Arch does not support partial upgrades, and with a stale
   # package database a plain -S fails with 404s halfway through.
   say "$(_ 'Updating the system and installing packages (pacman -Syu)…' \
@@ -126,40 +126,40 @@ pacman_install() {
       warn "$(_ "Not installed: ${PKG_FAILED[*]}  →  sudo pacman -S ${PKG_FAILED[*]}  (it says why)" \
                 "Не поставились: ${PKG_FAILED[*]}  →  sudo pacman -S ${PKG_FAILED[*]}  (он скажет почему)")"
   fi
-  # angelOS Meta tap reads the keyboards via evdev (issue #6); the group applies after re-login
-  [[ "$DESKTOP_SHELL" == angelos ]] && ! grep -qw input <<<"$(id -nG "$(id -un)")" && sudo usermod -aG input "$(id -un)" || true
+  # ParadiseOS Meta tap reads the keyboards via evdev (issue #6); the group applies after re-login
+  [[ "$DESKTOP_SHELL" == paradise ]] && ! grep -qw input <<<"$(id -nG "$(id -un)")" && sudo usermod -aG input "$(id -un)" || true
   # the same group may make a virtual mouse (mouse-coalesce in games): /dev/uinput is root's alone
   # unless a rule says so (Steam brings one; without Steam nothing did)
-  # Bluetooth comes with angelOS (bluez) but a fresh system leaves its service off: the bar's
+  # Bluetooth comes with ParadiseOS (bluez) but a fresh system leaves its service off: the bar's
   # button said «the service is off»
-  if [[ "$DESKTOP_SHELL" == angelos ]] && compgen -G '/sys/class/bluetooth/*' >/dev/null &&
+  if [[ "$DESKTOP_SHELL" == paradise ]] && compgen -G '/sys/class/bluetooth/*' >/dev/null &&
      ! systemctl is-enabled bluetooth.service >/dev/null 2>&1; then
     sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
   fi
-  local rule=/etc/udev/rules.d/70-angelos-uinput.rules
-  if [[ "$DESKTOP_SHELL" == angelos && ! -f "$rule" ]]; then
-    printf '# angelOS: the input group makes virtual input devices (mouse-coalesce)\nKERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"\n' |
+  local rule=/etc/udev/rules.d/70-paradise-uinput.rules
+  if [[ "$DESKTOP_SHELL" == paradise && ! -f "$rule" ]]; then
+    printf '# ParadiseOS: the input group makes virtual input devices (mouse-coalesce)\nKERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"\n' |
       sudo tee "$rule" >/dev/null && sudo udevadm control --reload 2>/dev/null && sudo udevadm trigger --name-match=uinput 2>/dev/null || true
   fi
 }
 
-# angelOS is tested on Quickshell 0.3.2: an older one (a stale mirror, a pinned package)
+# ParadiseOS is tested on Quickshell 0.3.2: an older one (a stale mirror, a pinned package)
 # runs without its crash fixes, older than 0.3.0 not at all. The shell's own
 # scripts/qs-version.sh decides, the shell asks it too (Settings → System).
 QS_STATE=""
 quickshell_check() {
-  [[ "$DESKTOP_SHELL" == angelos ]] || return 0
-  local script="$ROOT/.config/quickshell/angelos/scripts/qs-version.sh" state found want
+  [[ "$DESKTOP_SHELL" == paradise ]] || return 0
+  local script="$ROOT/.config/quickshell/paradise/scripts/qs-version.sh" state found want
   [[ -f "$script" ]] || return 0
   read -r state found want < <(sh "$script" 2>/dev/null || true) || true
   QS_STATE="$state"
   case "$state" in
-    old) warn "$(_ "Quickshell $found is older than $want: angelOS runs, but without its crash fixes — update the quickshell package" \
-                   "Quickshell $found старее $want: angelOS запустится, но без исправлений падений — обнови пакет quickshell")" ;;
-    too-old) warn "$(_ "Quickshell $found is too old for angelOS (needs $want): update the quickshell package, then log in again" \
-                       "Quickshell $found слишком старый для angelOS (нужен $want): обнови пакет quickshell и перезайди")" ;;
-    missing) warn "$(_ 'Quickshell is not installed: angelOS needs the quickshell package' \
-                       'Quickshell не установлен: angelOS нужен пакет quickshell')" ;;
+    old) warn "$(_ "Quickshell $found is older than $want: ParadiseOS runs, but without its crash fixes — update the quickshell package" \
+                   "Quickshell $found старее $want: ParadiseOS запустится, но без исправлений падений — обнови пакет quickshell")" ;;
+    too-old) warn "$(_ "Quickshell $found is too old for ParadiseOS (needs $want): update the quickshell package, then log in again" \
+                       "Quickshell $found слишком старый для ParadiseOS (нужен $want): обнови пакет quickshell и перезайди")" ;;
+    missing) warn "$(_ 'Quickshell is not installed: ParadiseOS needs the quickshell package' \
+                       'Quickshell не установлен: ParadiseOS нужен пакет quickshell')" ;;
   esac
   return 0
 }

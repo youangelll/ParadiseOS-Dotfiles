@@ -15,14 +15,14 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 # the sandboxed runtime check lets timers fire for 2.5 s after loading; these fixtures have none
-os.environ.setdefault("ANGELOS_CHECK_SETTLE_MS", "300")
-WORKER = ROOT / ".config/quickshell/angelos/scripts/plugin-studio.py"
+os.environ.setdefault("PARADISE_CHECK_SETTLE_MS", "300")
+WORKER = ROOT / ".config/quickshell/paradise/scripts/plugin-studio.py"
 spec = importlib.util.spec_from_file_location("studio", WORKER)
 studio = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(studio)
 
 PLAN = {
-    "summary": "A small counter that follows the angelOS theme.",
+    "summary": "A small counter that follows the ParadiseOS theme.",
     "questions": [],
     "spec": {
         "id": "studio-test-counter", "name": "Counter", "description": "A test widget",
@@ -89,7 +89,7 @@ BUNDLE = {
 
 class StudioTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix="angelos-studio-test-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="paradise-studio-test-")
         self.addCleanup(self.tmp.cleanup)
         self.home = Path(self.tmp.name)
         self.calls = []

@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── Keyboard layouts ─────────────────────────────────────────────────────────
 

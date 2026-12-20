@@ -1,17 +1,17 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── Interactive questions ────────────────────────────────────────────────────
 
-# the setup wizard asks the rest on the first login (angelOS, full profile): the look, the game,
+# the setup wizard asks the rest on the first login (ParadiseOS, full profile): the look, the game,
 # the keyboard layouts, the apps (and the browser), voice input — so this run doesn't
 wizard_next() {
-  [[ "${DESKTOP_SHELL:-angelos}" == angelos && "$MODE" == full ]]
+  [[ "${DESKTOP_SHELL:-paradise}" == paradise && "$MODE" == full ]]
 }
 
 # Asked here: only what the system needs before the first login (the rest is the setup wizard's).
 # The profile (DOTFILES_MODE=tech) and plain niri (DESKTOP_SHELL=none) are for those who know
-# them: set from outside, never asked — whoever runs this came for angelOS
+# them: set from outside, never asked — whoever runs this came for ParadiseOS
 ask_profile() {
   ((INTERACTIVE)) || return 0
   if wizard_next; then
@@ -37,12 +37,12 @@ ask_profile() {
     dm="$(basename "$(readlink /etc/systemd/system/display-manager.service 2>/dev/null)" .service 2>/dev/null)"
     if [[ -n "$dm" && "$dm" != sddm ]]; then
       # GDM, plasmalogin and the others list the niri session already: keeping them is the default
-      ui_confirm "$(_ "The angelOS login screen (SDDM) instead of your $dm? ($dm is turned off; niri is in its list either way)" \
-                      "Экран входа angelOS (SDDM) вместо твоего $dm? ($dm выключится; niri в его списке есть и так)")" n \
+      ui_confirm "$(_ "The ParadiseOS login screen (SDDM) instead of your $dm? ($dm is turned off; niri is in its list either way)" \
+                      "Экран входа ParadiseOS (SDDM) вместо твоего $dm? ($dm выключится; niri в его списке есть и так)")" n \
         && INSTALL_SDDM=1 || INSTALL_SDDM=0
     else
-      ui_confirm "$(_ 'The angelOS login screen (pixel, with your wallpaper)?' \
-                      'Экран входа angelOS (пиксельный, с твоими обоями)?')" "$( ((INSTALL_SDDM)) && echo y || echo n)" \
+      ui_confirm "$(_ 'The ParadiseOS login screen (pixel, with your wallpaper)?' \
+                      'Экран входа ParadiseOS (пиксельный, с твоими обоями)?')" "$( ((INSTALL_SDDM)) && echo y || echo n)" \
         && INSTALL_SDDM=1 || INSTALL_SDDM=0
     fi
     # shellcheck disable=SC2034  # the DM question in sddm_enable is answered here
@@ -89,7 +89,7 @@ choose_main_screen() {
   local lines=() names=() labels=() cur="" def=1 i answer
   cur="$(python3 -c 'import json,sys
 try: print((json.load(open(sys.argv[1])).get("system") or {}).get("primaryScreen") or "")
-except Exception: print("")' "$HOME_DIR/.config/angelos/settings.json" 2>/dev/null)"
+except Exception: print("")' "$HOME_DIR/.config/paradise/settings.json" 2>/dev/null)"
   mapfile -t lines < <(niri msg --json outputs 2>/dev/null | python3 -c 'import json, sys
 try: d = json.load(sys.stdin)
 except Exception: d = {}
@@ -132,8 +132,8 @@ review() {
     wanted_packages
     n="$(printf '%s\n' "${PACKAGES[@]}" | xargs -r pacman -T 2>/dev/null | wc -l || true)"
     mb="$(pacman -Sp --needed --print-format '%s' "${PACKAGES[@]}" 2>/dev/null | awk '{s+=$1} END {printf "%d", s/1048576}' || true)"
-    lines+=("$(_ "• the system is updated (pacman -Syu) and $n packages of angelOS come${mb:+ (~$mb MB)}" \
-                 "• система обновится (pacman -Syu) и встанут $n пакетов angelOS${mb:+ (~$mb МБ)}")")
+    lines+=("$(_ "• the system is updated (pacman -Syu) and $n packages of ParadiseOS come${mb:+ (~$mb MB)}" \
+                 "• система обновится (pacman -Syu) и встанут $n пакетов ParadiseOS${mb:+ (~$mb МБ)}")")
   fi
   [[ "$MODE" == full ]] && for id in "${WALLPAPER_LIST[@]}"; do
     IFS='|' read -r id count size en ru <<<"$id"
@@ -145,25 +145,25 @@ review() {
                  "• Arch: репозитории автора [cachyos] (ниже арчевых) и [multilib], с ключом подписи CachyOS")")
   if [[ "$INSTALL_SDDM" == 1 ]]; then
     dm="$(basename "$(readlink /etc/systemd/system/display-manager.service 2>/dev/null)" .service 2>/dev/null)"
-    lines+=("$(_ "• the angelOS login screen (SDDM)${dm:+, $dm is turned off}" "• экран входа angelOS (SDDM)${dm:+, $dm выключится}")")
+    lines+=("$(_ "• the ParadiseOS login screen (SDDM)${dm:+, $dm is turned off}" "• экран входа ParadiseOS (SDDM)${dm:+, $dm выключится}")")
   fi
   [[ "$FISH_DEFAULT" == 1 ]] && [[ "$(getent passwd "$(id -un)" | cut -d: -f7)" != */fish ]] &&
     lines+=("$(_ '• fish becomes your login shell' '• fish станет оболочкой входа')")
-  [[ "$DESKTOP_SHELL" == angelos ]] &&
+  [[ "$DESKTOP_SHELL" == paradise ]] &&
     lines+=("$(_ '• you join the input group (the Meta key, the mouse in games) and a udev rule reads the charge of wireless mice' \
                  '• ты войдёшь в группу input (клавиша Meta, мышь в играх), правило udev читает заряд беспроводных мышей')")
-  [[ "$DESKTOP_SHELL" == angelos && "$DISCORD_SHIELD" == 1 ]] &&
+  [[ "$DESKTOP_SHELL" == paradise && "$DISCORD_SHIELD" == 1 ]] &&
     lines+=("$(_ '• WirePlumber: with a mixer (RØDECaster and the like) Discord streams its mixes, not each program' \
                  '• WirePlumber: с пультом (RØDECaster и похожие) Discord стримит его миксы, а не каждую программу')")
   if [[ "$INSTALL_GAMING" == 1 && "$SKIP_PACKAGES" != 1 ]]; then
     local g
     while IFS= read -r g; do
       [[ -n "$g" ]] && lines+=("• $(_ 'games' 'игры'): $g")
-    done < <(bash "$ROOT/.config/quickshell/angelos/scripts/game-setup.sh" --plan 2>/dev/null || true)
+    done < <(bash "$ROOT/.config/quickshell/paradise/scripts/game-setup.sh" --plan 2>/dev/null || true)
   fi
   [[ "${ANGEL_NIRI:-1}" == 1 ]] &&
-    lines+=("$(_ "• angel-niri, angelOS's own niri, is downloaded (~10 MB) and starts from the next login; the niri package stays" \
-                 "• скачается angel-niri, свой niri angelOS (~10 МБ), и запустится со следующего входа; niri из пакета остаётся")")
+    lines+=("$(_ "• angel-niri, ParadiseOS's own niri, is downloaded (~10 MB) and starts from the next login; the niri package stays" \
+                 "• скачается angel-niri, свой niri ParadiseOS (~10 МБ), и запустится со следующего входа; niri из пакета остаётся")")
   lines+=("$(_ "• your configs that differ are kept or backed up (*.bak.$STAMP); a log: ${INSTALL_LOG/#$HOME_DIR/\~}" \
                "• твои отличающиеся конфиги остаются или уходят в копию (*.bak.$STAMP); журнал: ${INSTALL_LOG/#$HOME_DIR/\~}")")
   lines+=("$(_ '• about 10–30 minutes, mostly the download; the admin password is asked once' \
@@ -172,7 +172,7 @@ review() {
   answer="$(ui_choose "$(_ 'Start?' 'Начинаем?')" 1 "$(_ "Start $G_HEART" "Начать $G_HEART")" \
               "$(_ 'Change the answers' 'Изменить ответы')" "$(_ 'Quit — nothing changed' 'Выйти — ничего не изменено')")"
   case "$answer" in
-    2) ANGELOS_SELF_UPDATED=1 exec bash "$ROOT/install.sh" "${ARGS[@]}" ;;
+    2) PARADISE_SELF_UPDATED=1 exec bash "$ROOT/install.sh" "${ARGS[@]}" ;;
     3) say "$(_ 'Nothing changed. See you ♡' 'Ничего не изменено. До встречи ♡')"; exit 0 ;;
   esac
 }

@@ -1,0 +1,7 @@
+[Unit]
+Description=ParadiseOS: Vencord back into the system's Discord after its update
+ConditionPathExists=/usr/local/libexec/paradise-vencord
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/paradise-vencord patch

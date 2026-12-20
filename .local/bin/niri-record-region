@@ -17,13 +17,13 @@ SELECTOR="${HOME}/.local/bin/niri-screenshot-region"
 # --pause: pause a running one, or go on with a paused one (the Halo)
 STOP_ONLY=0; [[ "${1:-}" == --stop ]] && STOP_ONLY=1
 PAUSE=0; [[ "${1:-}" == --pause ]] && PAUSE=1
-# angelOS Settings → System → Screenshots and recording (settings.json "capture"):
+# ParadiseOS Settings → System → Screenshots and recording (settings.json "capture"):
 # folder, frame rate, sound, codec — one line each
 mapfile -t CAP < <(python3 - <<'PY' 2>/dev/null
 import json, os
 base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 try:
-    c = json.load(open(os.path.join(base, "angelos/settings.json"))).get("capture") or {}
+    c = json.load(open(os.path.join(base, "paradise/settings.json"))).get("capture") or {}
 except Exception:
     c = {}
 print(os.path.expanduser(c.get("recordDir") or "~/Videos"))
@@ -103,13 +103,13 @@ stop_overlay() {
   pkill -f '/niri-record-overlay ' 2>/dev/null || true
 }
 
-# angelOS re-reads the pid file (services/Capture: the Halo's record capsule); recSaved puts the
+# ParadiseOS re-reads the pid file (services/Capture: the Halo's record capsule); recSaved puts the
 # finished file on the Halo's shelf
 tell_shell() {
-  (qs -c angelos ipc call angelos recChanged >/dev/null 2>&1 &) || true
+  (qs -c paradise ipc call paradise recChanged >/dev/null 2>&1 &) || true
 }
 tell_saved() {
-  (qs -c angelos ipc call angelos recSaved "$1" >/dev/null 2>&1 &) || true
+  (qs -c paradise ipc call paradise recSaved "$1" >/dev/null 2>&1 &) || true
 }
 
 running() { [[ -f "$PIDFILE" ]] && kill -0 "$(<"$PIDFILE")" 2>/dev/null; }

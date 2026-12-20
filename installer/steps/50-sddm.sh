@@ -1,9 +1,9 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── SDDM login screen ────────────────────────────────────────────────────────
 
-SDDM_THEME=angelos
+SDDM_THEME=paradise
 SDDM_STATUS=skipped
 # Test hook for scripts/check.sh: put the system files under this directory
 # instead of /, without sudo and without touching systemd.
@@ -68,10 +68,10 @@ sddm_enable() {
 
 install_sddm() {
   [[ "$INSTALL_SDDM" == 1 ]] || { say "$(_ 'SDDM skipped' 'SDDM пропущен')"; return 0; }
-  local py="$ROOT/.config/quickshell/angelos/scripts/sddm-theme.py"
-  local src="$ROOT/.config/quickshell/angelos/extras/sddm/angelos"
+  local py="$ROOT/.config/quickshell/paradise/scripts/sddm-theme.py"
+  local src="$ROOT/.config/quickshell/paradise/extras/sddm/paradise"
   local themes="$SYSROOT/usr/share/sddm/themes"
-  local dst="$themes/angelos"
+  local dst="$themes/paradise"
 
   if [[ -z "$SYSROOT" ]] && ! command -v sddm >/dev/null 2>&1; then
     warn "$(_ 'SDDM is not installed (SKIP_PACKAGES=1?); login screen not configured' \
@@ -79,11 +79,11 @@ install_sddm() {
     return 0
   fi
   if [[ ! -f "$src/Main.qml" ]]; then
-    warn "$(_ 'No angelOS login screen in the repository; not configured' \
-             'Экрана входа angelOS нет в репозитории; не настроен')"
+    warn "$(_ 'No ParadiseOS login screen in the repository; not configured' \
+             'Экрана входа ParadiseOS нет в репозитории; не настроен')"
     return 0
   fi
-  say "$(_ 'Installing the angelOS login screen…' 'Установка экрана входа angelOS…')"
+  say "$(_ 'Installing the ParadiseOS login screen…' 'Установка экрана входа ParadiseOS…')"
 
   # What is already installed and current is left as the user has it (look, colours, walls);
   # a different theme they picked, or nothing yet, gets the author's screen.
@@ -99,9 +99,9 @@ install_sddm() {
   local built
   built="$(mktemp -d)" || return 1
   TMP_DIRS+=("$built")
-  if ! python3 "$py" build "${args[@]}" --out "$built/angelos" >/dev/null 2>&1; then
-    warn "$(_ 'The angelOS login screen did not build (scripts/sddm-theme.py build); not configured' \
-             'Экран входа angelOS не собрался (scripts/sddm-theme.py build); не настроен')"
+  if ! python3 "$py" build "${args[@]}" --out "$built/paradise" >/dev/null 2>&1; then
+    warn "$(_ 'The ParadiseOS login screen did not build (scripts/sddm-theme.py build); not configured' \
+             'Экран входа ParadiseOS не собрался (scripts/sddm-theme.py build); не настроен')"
     return 0
   fi
 
@@ -112,10 +112,10 @@ install_sddm() {
   if ! as_root sh -c '
     # root script variables
     set -eu
-    sh -c "$1" sh "$2" "$3" "$4" "$5" "$6" </dev/null' sh "$root_script" "$built/angelos" \
-      "$themes/angelos" "$SYSROOT/etc/sddm.conf.d/zz-angelos.conf" "$(id -u)" "$SYSROOT"; then
-    warn "$(_ 'The angelOS login screen could not be installed (see above)' \
-             'Экран входа angelOS не поставился (см. выше)')"
+    sh -c "$1" sh "$2" "$3" "$4" "$5" "$6" </dev/null' sh "$root_script" "$built/paradise" \
+      "$themes/paradise" "$SYSROOT/etc/sddm.conf.d/zz-paradise.conf" "$(id -u)" "$SYSROOT"; then
+    warn "$(_ 'The ParadiseOS login screen could not be installed (see above)' \
+             'Экран входа ParadiseOS не поставился (см. выше)')"
     return 0
   fi
   rm -rf -- "$built"

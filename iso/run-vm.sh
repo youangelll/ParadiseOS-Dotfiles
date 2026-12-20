@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Boots an angelOS ISO in QEMU (UEFI) with no window at all — egl-headless, so DP-1 never sees it.
+# Boots an ParadiseOS ISO in QEMU (UEFI) with no window at all — egl-headless, so DP-1 never sees it.
 # Pictures and logs come through the QEMU guest agent (a virtio port, no network, no sshd in the image):
 # a grim screenshot every STEP seconds until SECS, then the shell's journal, then power off.
 #
-#   iso/run-vm.sh ~/Work/AngelOS/export/iso/angelos-*.iso      → ~/Work/AngelOS/vm/runs/iso-<MMDD-HHMM>/
+#   iso/run-vm.sh ~/Work/ParadiseOS/export/iso/paradise-*.iso      → ~/Work/ParadiseOS/vm/runs/iso-<MMDD-HHMM>/
 #   SECS=300 STEP=10 iso/run-vm.sh <iso>
 set -Eeuo pipefail
 
 ISO="${1:?usage: iso/run-vm.sh <iso>}"
 SECS="${SECS:-180}" STEP="${STEP:-20}"
-D="${OUT_DIR:-$HOME/Work/AngelOS/vm/runs/iso-$(date +%m%d-%H%M)}"
+D="${OUT_DIR:-$HOME/Work/ParadiseOS/vm/runs/iso-$(date +%m%d-%H%M)}"
 mkdir -p "$D"
 cp /usr/share/edk2/x64/OVMF_VARS.4m.fd "$D/vars.fd"
 

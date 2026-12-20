@@ -10,7 +10,7 @@
 set -Eeuo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 REPO="$(cd -- "$HERE/.." && pwd -P)"
-D="$HOME/Work/AngelOS/vm/runs/dev"
+D="$HOME/Work/ParadiseOS/vm/runs/dev"
 g() { timeout 60 python3 -I "$HERE/qga.py" "$D/qga.sock" "$@"; }
 AS_ANGEL='runuser -u angel -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1'
 case "${1:-}" in
@@ -30,17 +30,17 @@ case "${1:-}" in
     g true && echo "up" ;;
   push)
     cd "$REPO"
-    mapfile -t files < <({ git diff --name-only "${BASE:-main}" -- .config/quickshell/angelos; git ls-files -o --exclude-standard -- .config/quickshell/angelos; } | sort -u)
+    mapfile -t files < <({ git diff --name-only "${BASE:-main}" -- .config/quickshell/paradise; git ls-files -o --exclude-standard -- .config/quickshell/paradise; } | sort -u)
     for f in "${files[@]}"; do
       [[ -f $f ]] || continue
       dst="/home/angel/${f}"
       g "mkdir -p '$(dirname "$dst")'" && g --push "$f" "$dst" && echo "→ $f"
     done
-    [[ -f $REPO/iso/profile/airootfs/usr/local/bin/angelos-install-disk ]] &&
-      g --push "$REPO/iso/profile/airootfs/usr/local/bin/angelos-install-disk" /usr/local/bin/angelos-install-disk && g "chmod 755 /usr/local/bin/angelos-install-disk"
-    g "chown -R angel:angel /home/angel/.config/quickshell; grep -q ANGELOS_INSTALLER /home/angel/.config/environment.d/50-angelos-live.conf || echo ANGELOS_INSTALLER=1 >>/home/angel/.config/environment.d/50-angelos-live.conf
-       runuser -u angel -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user set-environment ANGELOS_INSTALLER=1
-       runuser -u angel -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user restart angelos.service" && echo "shell restarted" ;;
+    [[ -f $REPO/iso/profile/airootfs/usr/local/bin/paradise-install-disk ]] &&
+      g --push "$REPO/iso/profile/airootfs/usr/local/bin/paradise-install-disk" /usr/local/bin/paradise-install-disk && g "chmod 755 /usr/local/bin/paradise-install-disk"
+    g "chown -R angel:angel /home/angel/.config/quickshell; grep -q PARADISE_INSTALLER /home/angel/.config/environment.d/50-paradise-live.conf || echo PARADISE_INSTALLER=1 >>/home/angel/.config/environment.d/50-paradise-live.conf
+       runuser -u angel -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user set-environment PARADISE_INSTALLER=1
+       runuser -u angel -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user restart paradise.service" && echo "shell restarted" ;;
   keys)
     shift
     python3 -I - "$D/qmp.sock" "$@" <<'PY'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the installer's pictures (installer/art/) from angelOS's own sprites — run by hand when
+"""Builds the installer's pictures (installer/art/) from ParadiseOS's own sprites — run by hand when
 a sprite changes (needs Pillow; the installer itself only reads the results).
 
   angel.gif, demon.gif          the wings flapping (the Y2K rigs: modules/y2k/sprites/*/rig.json)
@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-A = ROOT / ".config/quickshell/angelos"
+A = ROOT / ".config/quickshell/paradise"
 OUT = ROOT / "installer/art"
 ROWS = 16  # text rows of an .ans picture: 32 pixels high
 

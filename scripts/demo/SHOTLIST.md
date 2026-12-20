@@ -1,11 +1,11 @@
 # Демо README: список кадров
 
-Всё снимается в **стенде** (`scripts/demo/rig.sh`): headless labwc → вложенный niri → angelOS из этого
+Всё снимается в **стенде** (`scripts/demo/rig.sh`): headless labwc → вложенный niri → ParadiseOS из этого
 репозитория, поставленный `install.sh` в одноразовый HOME. На экранах ничего не появляется, а в кадр не
 попадает ничего личного: пользователь `angel`, свой D-Bus без активации сервисов хоста, свой `XDG_RUNTIME_DIR`
 (нет PipeWire — ни один звук не играет; нет `systemd --user` — живой сеанс ничего не замечает). Обои — релизные
-из `Pictures/AngelOS/` (стенд их получает от `install.sh`). Обои пака Hell и сам ад не снимаются;
-`angelos-hell.png` остаётся прежним и в README больше не показывается.
+из `Pictures/ParadiseOS/` (стенд их получает от `install.sh`). Обои пака Hell и сам ад не снимаются;
+`paradise-hell.png` остаётся прежним и в README больше не показывается.
 
 ```bash
 export LABWC=/path/to/labwc WLR_RANDR=/path/to/wlr-randr   # системные или локальная сборка (+ LABWC_LIB)
@@ -27,9 +27,9 @@ PNG — 1920×1080, GIF — 960 px (живые обои 720), 12 кадров/с
   скачано — продолжить?», ни новости о новых обоях.
 - `save.json`: все достижения уже получены, чтобы в кадр не всплывал тост «достижение получено» при первом
   клике по чему-нибудь.
-- `SetupIntro.qml` стенда: `angelos intro` играет сразу, без вопроса (в стенде некому его кликнуть).
+- `SetupIntro.qml` стенда: `paradise intro` играет сразу, без вопроса (в стенде некому его кликнуть).
 - `fastfetch_style.py` стенда: каждый конфиг, который пишет оболочка, проходит фильтр приватности
-  (`angel@angelos`, без board / disk / localip / gear), а пометка «написано angelOS» остаётся. Иначе оболочка
+  (`angel@paradise`, без board / disk / localip / gear), а пометка «написано ParadiseOS» остаётся. Иначе оболочка
   считает конфиг чужим, не рисует картинку, и fastfetch падает на логотип дистрибутива.
 - `PolkitDialog.qml` стенда: агент polkit не регистрируется (он бы отвечал за живой сеанс).
 
@@ -45,7 +45,7 @@ PNG — 1920×1080, GIF — 960 px (живые обои 720), 12 кадров/с
 | `report.png` | Pixel, тёмная | Uriel ночь | Настройки → О системе (сообщить о проблеме) | авто |
 | `intro.png` | Pixel, тёмная | Uriel ночь | один кадр минуты первого запуска: офаним поднимается снизу | авто пишет `intro.mp4` и кадры 46–60 с в `$DEMO_RAW`; выбрать один **руками**, не больше |
 | `sddm-login.png` | — | — | `sddm-greeter-qt6 --test-mode` в стенде, пользователь `angel` | авто |
-| `angelos-hell.png` | — | — | **не переснимается**, в README не показывается | — |
+| `paradise-hell.png` | — | — | **не переснимается**, в README не показывается | — |
 
 ## GIF (`docs/demo/`)
 
@@ -53,7 +53,7 @@ PNG — 1920×1080, GIF — 960 px (живые обои 720), 12 кадров/с
 |---|---|---|---|
 | `live-wall.gif` | Pixel | Uriel ночь, живые обои: звёзды, вода, `liveWall glint`, `liveWall rings` | авто |
 | `menu-styles.gif` | Pixel | меню стола в шести обликах (`desktop.menuStyle`: list radial y2k tiles wings harp; pentagram не снимается) | авто |
-| `pixel-desktop.gif` | Pixel | столы 1→2→3 (`angelos ws`), светлая ⇄ тёмная, вкусы `bubblegum → cyberangel → overdose` | авто |
+| `pixel-desktop.gif` | Pixel | столы 1→2→3 (`paradise ws`), светлая ⇄ тёмная, вкусы `bubblegum → cyberangel → overdose` | авто |
 | `wallpaper.gif` | Pixel | пиксельный переход между обоями трёх релизов | авто |
 | `menu.gif` | Pixel | меню рабочего стола (`ipc desktopMenu`), «Вид ▸», добавление виджета | авто |
 | `launcher.gif` | Pixel | лаунчер: `kit` → kitty, `web niri`, `> uname -a` (`ipc launcherText`) | авто |
@@ -89,7 +89,7 @@ PNG — 1920×1080, GIF — 960 px (живые обои 720), 12 кадров/с
   твой экран).
 - `niri-cast-privacy on` всё равно включается в живом сеансе на время ручных кадров — на случай, если
   запись по ошибке возьмёт не тот вывод.
-- В стенде пользователь `angel`, `USER=angel`, имя в «Пуске» — `angel`; fastfetch показывает `angel@angelos`
+- В стенде пользователь `angel`, `USER=angel`, имя в «Пуске» — `angel`; fastfetch показывает `angel@paradise`
   (фильтр в `fastfetch_style.py` стенда: без платы, диска, IP и списка «гира»).
 - После съёмки: просмотреть каждый кадр (`scripts/demo/check-frames.sh` ищет в OCR кадров твой логин и имя машины, почту,
   `/home/`, `sk-`, `token`).

@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── Wallpaper packs ──────────────────────────────────────────────────────────
 
@@ -72,7 +72,7 @@ install_wallpaper_packs() {
   say "$(_ "Downloading wallpapers: ${folders[*]}…" "Скачиваю обои: ${folders[*]}…")"
   # on the disk of ~/Pictures, not in /tmp: a tmpfs of half the RAM has no room for all the packs
   mkdir -p -- "$HOME_DIR/.cache"
-  tmp="$(mktemp -d "$HOME_DIR/.cache/angelos-wallpapers.XXXXXX")"
+  tmp="$(mktemp -d "$HOME_DIR/.cache/paradise-wallpapers.XXXXXX")"
   if git clone --quiet --depth 1 --filter=blob:none --sparse -- "$WALLPAPERS_REPO" "$tmp/w" &&
      git -C "$tmp/w" sparse-checkout set -- "${folders[@]}"; then
     mkdir -p -- "$HOME_DIR/Pictures"

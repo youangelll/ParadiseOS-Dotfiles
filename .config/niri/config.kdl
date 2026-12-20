@@ -10,7 +10,7 @@ include "./cfg/rules.kdl"
 include "./cfg/privacy-block.kdl"
 include "./cfg/misc.kdl"
 
-include "angelos.kdl"
+include "paradise.kdl"
 
 include "./cfg/game-mode.kdl"
 

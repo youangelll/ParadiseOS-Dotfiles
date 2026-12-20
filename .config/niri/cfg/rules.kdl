@@ -17,10 +17,10 @@ window-rule {
     open-floating true
 }
 
-// Square window and popup geometry matches angelOS pixel decorations.
+// Square window and popup geometry matches ParadiseOS pixel decorations.
 window-rule {
     exclude app-id="^liquid-glass-test$"
-    exclude app-id="^org.quickshell$" title="^angelOS"
+    exclude app-id="^org.quickshell$" title="^ParadiseOS"
     opacity 1.0
     geometry-corner-radius 0
     clip-to-geometry true
@@ -81,7 +81,7 @@ window-rule {
 
     // (a named "privacy" workspace used to be declared here: niri keeps named
     // workspaces forever at the top of a monitor, the panel hid it and the
-    // desk numbers slipped — angelOS issue #17)
+    // desk numbers slipped — ParadiseOS issue #17)
     window-rule {
         match title="niri-cast-privacy"
         match app-id="dev.niri.cast-privacy"
@@ -89,11 +89,11 @@ window-rule {
         open-floating true
     }
 
-    // angelOS's privacy plates for OBS (modules/y2k/PrivacyCast): «Privacy ON» where a hidden
+    // ParadiseOS's privacy plates for OBS (modules/y2k/PrivacyCast): «Privacy ON» where a hidden
     // window is, for the viewers alone. Unseen on the screens (a window cast takes it as drawn),
     // floating, never taking the focus
     window-rule {
-        match app-id=r#"^org\.quickshell$"# title="^angelOS · Privacy для OBS$"
+        match app-id=r#"^org\.quickshell$"# title="^ParadiseOS · Privacy для OBS$"
         opacity 0.0
         open-focused false
         open-floating true
@@ -117,19 +117,19 @@ window-rule {
         default-column-width { proportion 1.0; }
     }
 
-    // ─── angelOS (managed by angelos switch.py) ───
+    // ─── ParadiseOS (managed by paradise switch.py) ───
     layer-rule {
-        match namespace="^angelos-wallpaper$"
+        match namespace="^paradise-wallpaper$"
         place-within-backdrop true
     }
     layer-rule {
-        match namespace="^angelos-"
+        match namespace="^paradise-"
         background-effect {
             xray false
         }
     }
     window-rule {
-        match app-id="^org.quickshell$" title="^angelOS"
+        match app-id="^org.quickshell$" title="^ParadiseOS"
         open-floating true
         geometry-corner-radius 0
         clip-to-geometry false
@@ -145,16 +145,16 @@ window-rule {
         default-column-width { proportion 0.85; }
         default-window-height { proportion 0.85; }
     }
-    // angelOS dev instances (ANGELOS_DEV=1): keep test windows off the stream monitor
+    // ParadiseOS dev instances (PARADISE_DEV=1): keep test windows off the stream monitor
     window-rule {
-        match app-id="^org.quickshell$" title=r#"^angelOS \[dev\]"#
+        match app-id="^org.quickshell$" title=r#"^ParadiseOS \[dev\]"#
         open-on-output "HDMI-A-1"
         open-focused false
         block-out-from "screencast"
     }
     // the mini island (scripts/island): a small browser in a corner
     window-rule {
-        match title="^angelOS · Остров"
+        match title="^ParadiseOS · Остров"
         open-floating true
         default-floating-position x=24 y=24 relative-to="bottom-right"
         geometry-corner-radius 16
@@ -163,7 +163,7 @@ window-rule {
         focus-ring { off; }
     }
     window-rule {
-        match title=r#"^angelOS · Остров \[dev\]"#
+        match title=r#"^ParadiseOS · Остров \[dev\]"#
         open-on-output "HDMI-A-1"
         open-focused false
     }
@@ -179,4 +179,4 @@ window-rule {
         border { off; }
         focus-ring { off; }
     }
-    // ─── /angelOS ───
+    // ─── /ParadiseOS ───

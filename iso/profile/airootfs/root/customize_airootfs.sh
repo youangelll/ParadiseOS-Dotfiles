@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mkarchiso runs this in the image's chroot (as root): angelOS is installed by its own install.sh,
+# mkarchiso runs this in the image's chroot (as root): ParadiseOS is installed by its own install.sh,
 # as the live user angel, exactly as on a user's machine. Nothing machine-specific may stay behind:
 # inside.sh fails the build when a keyring, SSH host keys or a machine-id are left in the image.
 # shortcut: customize_airootfs.sh is deprecated in archiso 92 (still supported), move to a pacman hook if it goes
@@ -17,26 +17,26 @@ passwd -d angel >/dev/null
 printf 'angel ALL=(ALL) NOPASSWD: ALL\n' >/etc/sudoers.d/00-live
 chmod 440 /etc/sudoers.d/00-live
 
-mkdir /home/angel/AngelOS-Dotfiles
-tar -xf /root/angelos-src.tar -C /home/angel/AngelOS-Dotfiles
-rm /root/angelos-src.tar
-git -c safe.directory='*' -C /home/angel/AngelOS-Dotfiles remote set-url origin https://github.com/MixaDoDs/AngelOS-Dotfiles.git
+mkdir /home/angel/ParadiseOS-Dotfiles
+tar -xf /root/paradise-src.tar -C /home/angel/ParadiseOS-Dotfiles
+rm /root/paradise-src.tar
+git -c safe.directory='*' -C /home/angel/ParadiseOS-Dotfiles remote set-url origin https://github.com/youangelll/ParadiseOS-Dotfiles.git
 chown -R angel:angel /home/angel
 
 # the live is the installer: install.sh lays out the shell only, its packages are packages.x86_64's short list;
 # the installed system gets the full install.sh (packages, CachyOS, apps, voice, wallpapers) over the network
-su - angel -c 'cd ~/AngelOS-Dotfiles && INTERACTIVE=0 NO_MUSIC=1 NO_ANIM=1 ANGELOS_SELF_UPDATE=0 \
+su - angel -c 'cd ~/ParadiseOS-Dotfiles && INTERACTIVE=0 NO_MUSIC=1 NO_ANIM=1 PARADISE_SELF_UPDATE=0 \
   SKIP_PACKAGES=1 FOLLOW_SYSTEM=0 INSTALL_SDDM=1 INSTALL_TOOLS=0 MINIMIZE_HOOK=0 \
   CACHYOS_REPOS=0 INSTALL_APPS=0 INSTALL_GAMING=0 GITHUB_LOGIN=0 \
-  INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 WALLPAPER_PACKS=none FISH_DEFAULT=0 INTRO_SOUNDS=0 ANGELOS_GAME=0 \
+  INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 WALLPAPER_PACKS=none FISH_DEFAULT=0 INTRO_SOUNDS=0 PARADISE_GAME=0 \
   ./install.sh </dev/null'
 # the live is the installer, not a first login: no first-run wizard or intro (they belong to the installed system).
 # FOLLOW_SYSTEM=0 above: that step installs packages/*.txt despite SKIP_PACKAGES (gcc, webengine, CJK — 1.5 GB).
 # setup skip still leaves the once-per-version intro (10 s after start): its sound bake took 2.9 GB, OOM on 4 GB
-su - angel -c '~/.local/bin/angelos setup skip'
+su - angel -c '~/.local/bin/paradise setup skip'
 install -d -o angel -g angel /home/angel/.config/environment.d
-printf 'ANGELOS_SETUP_INTRO=0\nANGELOS_INSTALLER=1\n' >/home/angel/.config/environment.d/50-angelos-live.conf
-chown angel:angel /home/angel/.config/environment.d/50-angelos-live.conf
+printf 'PARADISE_SETUP_INTRO=0\nPARADISE_INSTALLER=1\n' >/home/angel/.config/environment.d/50-paradise-live.conf
+chown angel:angel /home/angel/.config/environment.d/50-paradise-live.conf
 # install.sh only warns when pacman fails (a user's next update retries); an image without them is broken
 pacman -Q quickshell sddm niri >/dev/null
 [[ -x /home/angel/.local/bin/niri ]]   # angel-niri (scripts/angel-niri-install.sh links it there)

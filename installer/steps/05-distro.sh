@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── The distribution ─────────────────────────────────────────────────────────
 
@@ -33,9 +33,9 @@ check_distro() {
 check_distro
 
 # #163: a fresh install on CachyOS with COSMIC was reported to wipe the home folder; until that is
-# understood, refuse there before anything changes. Updates of an existing angelOS (a manifest) go on.
+# understood, refuse there before anything changes. Updates of an existing ParadiseOS (a manifest) go on.
 # shortcut: blocks every COSMIC system, lift once #163 is reproduced and fixed
-if [[ "${ANGELOS_ALLOW_COSMIC:-0}" != 1 && ! -e "${XDG_STATE_HOME:-$HOME_DIR/.local/state}/angelos/installed-files.sha256" ]] &&
+if [[ "${PARADISE_ALLOW_COSMIC:-0}" != 1 && ! -e "${XDG_STATE_HOME:-$HOME_DIR/.local/state}/paradise/installed-files.sha256" ]] &&
    { command -v cosmic-session >/dev/null 2>&1 || [[ "${XDG_CURRENT_DESKTOP:-}" == *COSMIC* ]]; }; then
   die "$(_ 'COSMIC is installed here: the installer does not run on it for now (an install there was reported to wipe the home folder, #163). Nothing was changed.' \
            'Здесь стоит COSMIC: установщик на нём пока не запускается (сообщили, что установка там стёрла домашнюю папку, #163). Ничего не изменено.')"

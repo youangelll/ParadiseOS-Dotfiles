@@ -1,5 +1,5 @@
 [general]
-import = ["~/.config/alacritty/themes/angelos.toml"]
+import = ["~/.config/alacritty/themes/paradise.toml"]
 working_directory = "None"
 live_config_reload = true
 

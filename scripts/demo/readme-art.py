@@ -2,7 +2,7 @@
 """The README's drawn pieces, pixel-crisp (drawn at 1x, scaled ×2 with nearest):
 
   docs/readme/install-note.png      a torn scrap of lined paper with the install commands
-  docs/readme/release-NN-name.png   every release's wallpapers, day over night, from Pictures/AngelOS
+  docs/readme/release-NN-name.png   every release's wallpapers, day over night, from Pictures/ParadiseOS
 
   scripts/demo/readme-art.py [--out docs/readme]
 """
@@ -76,8 +76,8 @@ def install_note(out, lang="en"):
     x0 = 8 + 48
     draw.text((x0, 8 + 22), t[0], font=hand, fill=PINK_DARK)
     y = 8 + 44
-    for line in ("git clone https://github.com/MixaDoDs/AngelOS-Dotfiles.git",
-                 "cd AngelOS-Dotfiles",
+    for line in ("git clone https://github.com/youangelll/ParadiseOS-Dotfiles.git",
+                 "cd ParadiseOS-Dotfiles",
                  "./install.sh"):
         draw.text((x0, y), line, font=mono, fill=INK)
         y += 18
@@ -150,7 +150,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     install_note(out, "en")
     install_note(out, "ru")
-    for folder in sorted((ROOT / "Pictures/AngelOS").iterdir()):
+    for folder in sorted((ROOT / "Pictures/ParadiseOS").iterdir()):
         if (folder / "release.json").exists():
             release_strip(folder, out)
 

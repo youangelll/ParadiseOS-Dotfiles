@@ -1,8 +1,8 @@
 
-# angelOS (appended to releng's profiledef.sh by inside.sh)
-iso_name="angelos"
-iso_label="ANGELOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="angelOS <https://github.com/MixaDoDs/AngelOS-Dotfiles>"
-iso_application="angelOS Live"
+# ParadiseOS (appended to releng's profiledef.sh by inside.sh)
+iso_name="paradise"
+iso_label="PARADISE_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
+iso_publisher="ParadiseOS <https://github.com/youangelll/ParadiseOS-Dotfiles>"
+iso_application="ParadiseOS Live"
 file_permissions+=(["/root/customize_airootfs.sh"]="0:0:755")
-file_permissions+=(["/usr/local/bin/angelos-install-disk"]="0:0:755")
+file_permissions+=(["/usr/local/bin/paradise-install-disk"]="0:0:755")

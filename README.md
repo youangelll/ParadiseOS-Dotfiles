@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/footage/header.svg" width="100%" alt="A VHS playback screen: PLAY, a blinking REC dot, the date 31.12.2002 and a running timecode; the word angelOS jumps in a red and blue glitch; RECOVERED MEDIA · 12 TAPES · CASE #0031-12">
+<img src="docs/readme/footage/header.svg" width="100%" alt="A VHS playback screen: PLAY, a blinking REC dot, the date 31.12.2002 and a running timecode; the word ParadiseOS jumps in a red and blue glitch; RECOVERED MEDIA · 12 TAPES · CASE #0031-12">
 
 **English** · [Русский](README.ru.md)
 
@@ -79,7 +79,7 @@ On a fresh Arch install, run `sudo pacman -S --needed git` first. Setup takes ab
 
 > [!WARNING]
 > **CachyOS with COSMIC: don't run `install.sh` for now.** There is a report that the install wiped the home folder.
-> While the cause is being investigated, the installer refuses to start where COSMIC is installed. [#163](https://github.com/MixaDoDs/AngelOS-Dotfiles/issues/163)
+> While the cause is being investigated, the installer refuses to start where COSMIC is installed. [#163](https://github.com/youangelll/ParadiseOS-Dotfiles/issues/163)
 
 <div align="center">
 <img src="docs/readme/install-note.png" width="560" alt="EVIDENCE: a torn scrap of lined paper: git clone the repository, cd into it, run install.sh. One command, it asks the rest.">
@@ -88,8 +88,8 @@ On a fresh Arch install, run `sudo pacman -S --needed git` first. Setup takes ab
 </div>
 
 ```bash
-git clone https://github.com/MixaDoDs/AngelOS-Dotfiles.git
-cd AngelOS-Dotfiles
+git clone https://github.com/youangelll/ParadiseOS-Dotfiles.git
+cd ParadiseOS-Dotfiles
 ./install.sh
 ```
 
@@ -115,20 +115,20 @@ wizard on the first login:
 | --- | --- |
 | Wallpapers | packs from [PixelStreetArt_Wallpapers](https://github.com/MixaDoDs/PixelStreetArt_Wallpapers), only the ticked folders |
 | Terminal | fish with its look as the login shell (`FISH_DEFAULT=0` keeps yours) |
-| Login screen | the angelOS SDDM theme (with GDM or Plasma's own, keeping it is the default) |
+| Login screen | the ParadiseOS SDDM theme (with GDM or Plasma's own, keeping it is the default) |
 | Main screen | with two screens or more, inside a running niri |
 | Programs | a system monitor, an archiver, file compare and small console tools |
 
 Then one screen says everything that will happen — packages and their size, the login screen, the shell, groups —
 with **Start**, **Change the answers** or **Quit**. Nothing is touched before it, and the admin password is asked
 once. Everything it replaces is backed up first (`name.bak.YYYYMMDD-HHMMSS`), then `niri validate` runs; the log is
-in `~/.local/state/angelos/`. Safe to run again. Without questions: `INTERACTIVE=0` with the answers as environment
-variables (`DOTFILES_MODE`, `ANGELOS_THEME`, `MAC_KEYS`, `KB_LAYOUTS`, `INSTALL_APPS` and the rest: `./install.sh --help`).
+in `~/.local/state/paradise/`. Safe to run again. Without questions: `INTERACTIVE=0` with the answers as environment
+variables (`DOTFILES_MODE`, `PARADISE_THEME`, `MAC_KEYS`, `KB_LAYOUTS`, `INSTALL_APPS` and the rest: `./install.sh --help`).
 How it is built: [installer/README.md](installer/README.md).
 
 After the first login, a setup wizard: language, where you are coming from (Windows, a Mac, another Linux, nothing), the
 game or just a desktop, the main screen, layouts, mouse, light or dark, a wallpaper, how much should move; then the tips.
-Settings → Account replays both. If the wizard hangs: `angelos setup skip` from a text console.
+Settings → Account replays both. If the wizard hangs: `paradise setup skip` from a text console.
 
 </details>
 
@@ -159,14 +159,14 @@ just not Zemfira. why? because.
 Settings → Appearance switches the look at any time; everything the look changed outside the shell (GTK, Qt, the
 cursor, niri's keys) comes back when you leave it.
 
-| | **Pixel** (angelOS) | **macOS** (Golden Gate) |
+| | **Pixel** (ParadiseOS) | **macOS** (Golden Gate) |
 | --- | --- | --- |
 | Panel | a Win98 taskbar: pixel-heart workspaces, window buttons, the **current lyric line** in the middle | a menu bar: the app's own menus, Control Center, Spotlight, the date |
 | Apps | Start menu + launcher | a **Dock** with magnification, minimized windows, Downloads and Trash |
 | Windows | pixel frames, 4 px corners, a thin accent outline | 16 px corners, shadows, traffic lights, **minimize to the Dock** |
 | Glass | — | **Liquid Glass**: niri's blur under the shell, a lens edge drawn by a shader |
 | Sounds | the Y2K pack | Mac-like system sounds (its own, CC0) |
-| Keys | angelOS's (`Mod`+`Space`, `Mod`+`Q`…) | optional **⌘ keys**: ⌘Q ⌘W ⌘M ⌘Space ⌘Tab, tiling on `Super`+`Alt` |
+| Keys | ParadiseOS's (`Mod`+`Space`, `Mod`+`Q`…) | optional **⌘ keys**: ⌘Q ⌘W ⌘M ⌘Space ⌘Tab, tiling on `Super`+`Alt` |
 | Font, cursor | pixel fonts, pixel cursors | Inter, the `macOS` cursor |
 
 Lyrics are synced, from [lrclib.net](https://lrclib.net) over MPRIS. Palettes: `bubblegum`, `overdose`, `cyber angel`,
@@ -198,7 +198,7 @@ has it started?\
 <img src="docs/readme/release-02-archangel.png" width="75%" alt="Release 02 Archangel: Dead, Life, Numb; day over night">
 <img src="docs/readme/release-03-uriel-beta.png" width="66%" alt="Release 03 Uriel (Beta): the edge of the world, in 16:9, 9:16 and 21:9; day over night">
 
-<sub>▶ <b>EVIDENCE 03-A</b> · contents of <code>~/Pictures/AngelOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), day over night</sub>
+<sub>▶ <b>EVIDENCE 03-A</b> · contents of <code>~/Pictures/ParadiseOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), day over night</sub>
 </div>
 
 ![The pixel mosaic transition between the wallpapers of the three releases](docs/demo/wallpaper.gif)
@@ -217,7 +217,7 @@ is); without one it gets the automatic look.
 
 Every release comes with its own wallpapers, drawn for it, in a day and a night version. The shell picks day or night
 by the theme and the shape by the monitor: 16:9, 21:9, or 9:16 when the screen is turned on its side. The installer puts
-them in `~/Pictures/AngelOS/`. `Mod`+`Shift`+`Return` opens the picker: one picture for every screen, one per monitor or
+them in `~/Pictures/ParadiseOS/`. `Mod`+`Shift`+`Return` opens the picker: one picture for every screen, one per monitor or
 one per workspace. Changing it plays a pixel mosaic with a dither, only when the picture changes.
 
 </details>
@@ -278,8 +278,8 @@ if you don't touch a window for a long time, a cobweb grows on it. i've got one 
 - **The bar:** six shapes (a taskbar, a top bar, an island, a dock, capsules, *windose*), any edge of the screen, the
   layout by dragging.
 - **Settings itself:** four faces (Windows 11, a macOS sidebar, a Win98 Control Panel, Properties tabs;
-  `angelos settingsView …`), search with synonyms and history.
-- **Alt+Tab:** three styles (angelOS, NGO, Y2K) or niri's own with live previews.
+  `paradise settingsView …`), search with synonyms and history.
+- **Alt+Tab:** three styles (ParadiseOS, NGO, Y2K) or niri's own with live previews.
 - **Switching workspaces:** thirteen animations — soft, dash, spring, snap, zoom, card, wipe, fade, dissolve, glitch,
   CRT, realm, instant; a `workspace_N.exe` popup and a row of hearts.
 - **The login screen** (SDDM): five looks, a live preview, the same wallpaper as the desktop. **The lock screen:** two —
@@ -333,10 +333,10 @@ workspace.
 
 ![The hotkey overlay](docs/demo/hotkeys.gif)
 
-**fish** with the pure prompt, fastfetch with the angelOS logo as the greeting, eza, fzf, done, autopair (on CachyOS this
+**fish** with the pure prompt, fastfetch with the ParadiseOS logo as the greeting, eza, fzf, done, autopair (on CachyOS this
 is `cachyos-fish-config`; on Arch the same comes from `packages/fish.txt` and fisher). **kitty**, **foot** and
 **Alacritty** wear the palette, so do **btop** and **fastfetch**. **Neovim** with [LazyVim](https://lazyvim.github.io)
-goes in only where `~/.config/nvim` is empty; an existing config is never touched. `n` opens it; `angelos …` is on the `PATH`.
+goes in only where `~/.config/nvim` is empty; an existing config is never touched. `n` opens it; `paradise …` is on the `PATH`.
 
 | tool in `~/.local/bin` | what it does |
 | --- | --- |
@@ -375,9 +375,9 @@ the macOS look. the dock's at the bottom, icons swell under the mouse. minimise 
 <br>
 
 The whole desktop as macOS 27 *Golden Gate*, drawn from screenshots and Apple's guidelines, not from memory, and without a
-single file of Apple's. Pick it in the installer, in the wizard (*"Coming from a Mac?"*), in Settings → Appearance, or with `angelos settingsSkin goldengate`.
+single file of Apple's. Pick it in the installer, in the wizard (*"Coming from a Mac?"*), in Settings → Appearance, or with `paradise settingsSkin goldengate`.
 
-- **The menu bar.** 24 pt on top of every screen. On the left the angelOS emblem (About, Settings, Force Quit, Sleep,
+- **The menu bar.** 24 pt on top of every screen. On the left the ParadiseOS emblem (About, Settings, Force Quit, Sleep,
   Restart, Shut Down, Lock, Log Out), the app's name in bold and **its own menus**: Qt over dbusmenu, GTK 3 through
   `appmenu-gtk-module`, GtkApplication actions, and for the rest a standard set built from the app's own shortcuts.
   Nothing in the menus is dead. On the right: sound, layout, Wi-Fi and Bluetooth, the tray, Spotlight, **Control
@@ -386,22 +386,22 @@ single file of Apple's. Pick it in the installer, in the wizard (*"Coming from a
   A dot under running apps, a right-click menu with windows and `.desktop` actions, **magnification** like on a Mac,
   auto-hide. Icons from [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme) (GPL-3.0, pinned release,
   sha256-checked).
-- **Minimize.** niri can't minimize; angelOS can: the window goes to a hidden workspace and **its snapshot lands on the
-  right of the Dock**. The yellow light, *Window → Minimize*, `⌘M`, or `angelos macMinimize`; back with a click on the
+- **Minimize.** niri can't minimize; ParadiseOS can: the window goes to a hidden workspace and **its snapshot lands on the
+  right of the Dock**. The yellow light, *Window → Minimize*, `⌘M`, or `paradise macMinimize`; back with a click on the
   snapshot, the icon, Alt+Tab or the overview.
 - **Spotlight** (`⌘Space`): apps, files, actions, the clipboard. **Control Center** in the macOS layout. The date
   opens the **Notification Center**.
 - **Liquid Glass**: niri 26.04's blur and saturation under the glass, a tint from clear to tinted, and a lens edge
-  drawn by [`shaders/liquid_glass.frag`](.config/quickshell/angelos/shaders/liquid_glass.frag). *Reduce
+  drawn by [`shaders/liquid_glass.frag`](.config/quickshell/paradise/shaders/liquid_glass.frag). *Reduce
   transparency* makes it solid.
 - **Sounds** synthesised by `scripts/mac-sounds.py`, CC0; files with the same names in
-  `~/.local/share/angelos/sounds/macos/` replace them.
+  `~/.local/share/paradise/sounds/macos/` replace them.
 
 ![The Dock: a right-click menu, minimizing a window and bringing it back](docs/demo/macos-dock.gif)
 
 ![Spotlight and Control Center](docs/demo/macos-spotlight.gif)
 
-**Not Apple's:** an angelOS emblem instead of the apple, **Inter** (SIL OFL) instead of SF Pro, Lucide icons, MacTahoe
+**Not Apple's:** an ParadiseOS emblem instead of the apple, **Inter** (SIL OFL) instead of SF Pro, Lucide icons, MacTahoe
 (GPL-3.0), the `macOS` cursor from [ful1e5/apple_cursor](https://github.com/ful1e5/apple_cursor) (GPL-3.0),
 synthesised sounds, drawn wallpapers. MacTahoe, Inter and the cursor are downloaded the first time the look is turned
 on, under their own licenses.
@@ -434,12 +434,12 @@ listen. how do you see me? fine, tell me later.
 > your windows, browser or chats. The lock screen, the power menu, volume, notifications and polkit always work,
 > whatever is going on. Everything that flashes, shakes or gets loud has a *calm* switch.
 >
-> - **Out at once, any time:** `angelos game off`, or **`Mod`+`Ctrl`+`Shift`+`Esc`**. What stays is plain dotfiles:
->   she is gone. `angelos game on` brings it back. The installer and
+> - **Out at once, any time:** `paradise game off`, or **`Mod`+`Ctrl`+`Shift`+`Esc`**. What stays is plain dotfiles:
+>   she is gone. `paradise game on` brings it back. The installer and
 >   the wizard ask first.
-> - **Motion:** `angelos motion full|calm|off`. *Calm*: no flashes, no shaking, no sudden loud sounds. *Off*: no
+> - **Motion:** `paradise motion full|calm|off`. *Calm*: no flashes, no shaking, no sudden loud sounds. *Off*: no
 >   animations at all.
-> - **Progress** lives in `~/.config/angelos/save.json`. Updates never touch it.
+> - **Progress** lives in `~/.config/paradise/save.json`. Updates never touch it.
 
 <details>
 <summary>✉ <b>inventory, tape 8</b> · the game</summary>
@@ -474,14 +474,14 @@ get the cat. it's funny and doesn't ask shit about uni.
 <br>
 
 A plugin is a folder with a `manifest.json`: right-click items, bar and desktop widgets, launcher providers, a settings
-page, a background service. The guide is [`docs/PLUGINS.md`](.config/quickshell/angelos/docs/PLUGINS.md).
+page, a background service. The guide is [`docs/PLUGINS.md`](.config/quickshell/paradise/docs/PLUGINS.md).
 
 **Community Plugins:** a catalog in *Settings → Plugins* (and `plugins …` in the launcher): the approved entries of the
-[angelOS community registry](https://github.com/futureUnd1ground/angelos-community-registry) next to what is installed:
+[ParadiseOS community registry](https://github.com/futureUnd1ground/paradise-community-registry) next to what is installed:
 install, update, **roll back**. Updates are checked once a day; before each one the installed copy becomes a snapshot,
 and a plugin that does not load goes back to it by itself. With *Developer mode* on, **Plugin Studio** asks what the
 plugin should do, writes themed QML with your own OpenAI or Anthropic key, shows the files and checks them before you
-install ([guide](.config/quickshell/angelos/docs/PLUGIN_STUDIO.md)).
+install ([guide](.config/quickshell/paradise/docs/PLUGIN_STUDIO.md)).
 
 | Built in | What it does |
 | --- | --- |
@@ -522,19 +522,19 @@ listen, what year is it now? ***looks at the clock on the panel*** yes, i can se
 
 *Settings → Updates* checks the repository everything was installed from and, on a click, runs `git pull` and the
 installer without packages. Before that, every file the installer may write is copied to
-`~/.local/state/angelos/backups/<date>-update/`. An update counts only when the installer, the niri wiring and
-`niri validate` all pass; otherwise the page offers the restore. A running angelOS asks whether to restart now or
+`~/.local/state/paradise/backups/<date>-update/`. An update counts only when the installer, the niri wiring and
+`niri validate` all pass; otherwise the page offers the restore. A running ParadiseOS asks whether to restart now or
 later; windows stay open. From a terminal: `git pull && ./install.sh`.
 
 A config you never changed follows the author; one you changed gets the author's changes merged in, and where both
 changed the same lines, yours stay (the old file next to it as `*.bak.<date>`); shortcuts merge key by key. Files
-angelOS generates stay yours, the new versions parked in `~/.local/state/angelos/kept-updates/`. Your own lines go in
+ParadiseOS generates stay yours, the new versions parked in `~/.local/state/paradise/kept-updates/`. Your own lines go in
 `~/.config/fish/user.fish` and `~/.config/niri/cfg/user.kdl`, read last, never touched. Apps the author added to your
 groups are only *offered*; it never installs or removes anything by itself.
 
-<img src="docs/screenshots/report.png" width="100%" alt="Still: Settings → About, this computer, the angelOS version, report a problem">
+<img src="docs/screenshots/report.png" width="100%" alt="Still: Settings → About, this computer, the ParadiseOS version, report a problem">
 
-*Settings → About → Report a problem* (or `angelos report`) packs one archive: versions (angelOS, Quickshell, Qt,
+*Settings → About → Report a problem* (or `paradise report`) packs one archive: versions (ParadiseOS, Quickshell, Qt,
 niri, kernel, GPU), the service state and restarts, the log, the last crash reports, the niri config check, plugins
 and settings, with the personal bits taken out (the home path and user name become `~` and `<user>`; launcher history,
 workspace names and free texts are left out). **Nothing is sent anywhere.** A watchdog restarts the shell if it stops
@@ -603,13 +603,13 @@ don't play the last tape. i haven't seen it either.\
 let me tell you about the keys instead.
 
 ```text
-.config/quickshell/angelos/  angelOS: the shell, both looks, plugins, templates, docs
+.config/quickshell/paradise/  ParadiseOS: the shell, both looks, plugins, templates, docs
 .config/niri/                niri: config, key profiles (common / pixel / macos), rules, animations
 .config/                     fish, kitty, foot, Alacritty, GTK, btop, fastfetch, Neovim, Voxtype
 .local/bin/                  helper tools
 .local/share/                the pixora icon theme and pixel fonts
-Pictures/AngelOS/            every release's wallpapers, with their scene hints
-packages/                    pacman.txt, angelos.txt, sddm.txt, tools.txt, fish.txt, nvim.txt (the apps: data/apps-catalog.json)
+Pictures/ParadiseOS/            every release's wallpapers, with their scene hints
+packages/                    pacman.txt, paradise.txt, sddm.txt, tools.txt, fish.txt, nvim.txt (the apps: data/apps-catalog.json)
 installer/tui.sh             the installer's face: gum menus, pixel frames, hearts, the stream chat
 install.sh                   the installer: asks everything, backs up, Arch Linux / CachyOS only
 scripts/check.sh             the repository check, with end-to-end installer tests
@@ -628,10 +628,10 @@ MIT, all of it: the dotfiles, the shell, the wallpapers. See [`LICENSE`](LICENSE
 others keep their own licenses, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md), and so does how release 5 «2002»'s
 wallpapers were made: with an image model, from the author's prompts, cleaned up by hand. The repository holds no credentials, API
 keys, tokens, browser profiles, cookies, history, caches, keyrings or app state, and `scripts/check.sh` fails if one
-ever gets in. Your angelOS settings (`~/.config/angelos`) stay yours.
+ever gets in. Your ParadiseOS settings (`~/.config/paradise`) stay yours.
 
 `scripts/check.sh` runs the whole check locally (the same one GitHub runs, in an `archlinux` container through
-`scripts/ci-local.sh`). Issues and pull requests are welcome; `angelos report` is a good first attachment.
+`scripts/ci-local.sh`). Issues and pull requests are welcome; `paradise report` is a good first attachment.
 
 </details>
 
@@ -664,7 +664,7 @@ ever gets in. Your angelOS settings (`~/.config/angelos`) stay yours.
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> / <kbd>3</kbd> | Screenshot the screen / the window |
 | <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>←→↑↓</kbd> | Focus another monitor (+<kbd>Ctrl</kbd>: move the column there) |
 | <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Monitors off |
-| <kbd>Alt</kbd>+<kbd>Tab</kbd> | angelOS's window switcher |
+| <kbd>Alt</kbd>+<kbd>Tab</kbd> | ParadiseOS's window switcher |
 | <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>=</kbd> / <kbd>-</kbd> / <kbd>0</kbd> | Lens: zoom in / out / close |
 | <kbd>Mod</kbd>+<kbd>Esc</kbd> | Release a fullscreen app's keyboard grab |
 | <kbd>Mod</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> | **Out of the game at once** |
@@ -673,7 +673,7 @@ ever gets in. Your angelOS settings (`~/.config/angelos`) stay yours.
 To copy text from the screen, open capture with <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, choose **Text**,
 select the words, and press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
-Media and volume keys go to `angelos …` (a small OSD shows the level) and keep working on the lock screen.
+Media and volume keys go to `paradise …` (a small OSD shows the level) and keep working on the lock screen.
 
 </details>
 
@@ -724,7 +724,7 @@ turns them on or off. Without them the macOS look keeps the pixel keys.
 | <kbd>⌃</kbd><kbd>←</kbd> / <kbd>⌃</kbd><kbd>→</kbd> | Workspace left / right |
 | <kbd>⌃</kbd><kbd>↑</kbd>, <kbd>F3</kbd> | Mission Control (overview) |
 | <kbd>⌃</kbd><kbd>F2</kbd> | The menu bar from the keyboard |
-| <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Space</kbd> | angelOS's launcher |
+| <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Space</kbd> | ParadiseOS's launcher |
 | <kbd>⌘</kbd><kbd>⌥</kbd> + <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> / arrows, <kbd>1</kbd>…<kbd>9</kbd>, <kbd>R</kbd>, <kbd>C</kbd>, <kbd>F</kbd> | Tiling: the pixel keys, one <kbd>Alt</kbd> further |
 | <kbd>⌘</kbd><kbd>⌥</kbd><kbd>W</kbd> | Toggle tabs in the column |
 
@@ -739,10 +739,10 @@ Inside apps, their own shortcuts stay theirs (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd
 | --- | --- |
 | Boots to a text console | `sudo systemctl enable --force sddm && sudo systemctl set-default graphical.target` |
 | `display-manager.service already exists` | disable the other one (`gdm`, `lightdm`, `ly@tty2`, `greetd`), then enable SDDM |
-| Plain SDDM instead of the angelOS theme | `grep -r Current= /etc/sddm.conf /etc/sddm.conf.d/`; install `qt6-declarative` |
-| Missing wallpaper | set a wallpaper in angelOS and check `/usr/share/sddm/themes/angelos/walls/` |
+| Plain SDDM instead of the ParadiseOS theme | `grep -r Current= /etc/sddm.conf /etc/sddm.conf.d/`; install `qt6-declarative` |
+| Missing wallpaper | set a wallpaper in ParadiseOS and check `/usr/share/sddm/themes/paradise/walls/` |
 
-Preview the theme without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/angelos`.
+Preview the theme without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/paradise`.
 
 </details>
 

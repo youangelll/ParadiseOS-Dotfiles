@@ -1,16 +1,16 @@
 name: Bug report / Сообщить об ошибке
-description: Something in angelOS or the dotfiles broke / Что-то сломалось в angelOS или конфигах
+description: Something in ParadiseOS or the dotfiles broke / Что-то сломалось в ParadiseOS или конфигах
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for the report ♡ The fastest way to a fix is the report archive:
-        run `angelos report` in a terminal (or Settings → System → Report a problem)
+        run `paradise report` in a terminal (or Settings → System → Report a problem)
         and drop the `.tar.gz` into the field below. It has versions, the shell log and
         crash reports; your home path and user name are replaced.
 
-        Спасибо ♡ Быстрее всего поможет архив: `angelos report` в терминале
+        Спасибо ♡ Быстрее всего поможет архив: `paradise report` в терминале
         (или Настройки → System → Сообщить о проблеме) — перетащите `.tar.gz` в поле ниже.
   - type: textarea
     id: what
@@ -30,14 +30,14 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: angelos report
-      description: Attach the archive from `angelos report` (drag the file here) / Прикрепите архив из `angelos report`
+      label: paradise report
+      description: Attach the archive from `paradise report` (drag the file here) / Прикрепите архив из `paradise report`
   - type: dropdown
     id: shell
     attributes:
       label: Desktop shell / Оболочка
       options:
-        - angelOS
+        - ParadiseOS
         - none / без оболочки
   - type: input
     id: gpu

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Settings → Updates the way a user meets it: angelOS installed from an older commit of
+# Settings → Updates the way a user meets it: ParadiseOS installed from an older commit of
 # this repository, and that install's own (old) update script bringing it to this
 # working tree — the old script, the new installer. A throw-away $HOME, a local origin
 # holding the old commit with this tree on top, stand-ins for qs, systemctl and the like
@@ -17,7 +17,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-OFFICIAL="https://github.com/MixaDoDs/AngelOS-Dotfiles"
+OFFICIAL="https://github.com/youangelll/ParadiseOS-Dotfiles"
 # commit | the install it stands for
 PINNED=(
   "ab3a21cd42ed6641dc9ed64538d911579884d1b1|2026-09-30, the first Settings → Updates, the repository's old name"
@@ -56,7 +56,7 @@ mkdir -p "$TREE"
 
 # the shell's files, as installed from a tree: same bytes (placeholders aside)
 same_shell() { # TREE_DIR HOME
-  python3 - "$1/.config/quickshell/angelos" "$2/.config/quickshell/angelos" <<'PY'
+  python3 - "$1/.config/quickshell/paradise" "$2/.config/quickshell/paradise" <<'PY'
 import os, sys
 src, dst = sys.argv[1], sys.argv[2]
 bad = []
@@ -104,8 +104,8 @@ one() { # SHA[:alarm] LABEL
   NEW="$(git -C "$SRC" rev-parse HEAD)"
   "${G[@]}" clone -q --bare "$SRC" "$D/origin.git"
   # the user's clone, still on the old commit; before 2026-09-30 evening it had the old name
-  REPO="$H/AngelOS-Dotfiles"
-  git -C "$SRC" cat-file -e "$sha:.config/quickshell/angelos/scripts/update-txn.py" 2>/dev/null || REPO="$H/PixelStreetArt_Dotfiles_Niri"
+  REPO="$H/ParadiseOS-Dotfiles"
+  git -C "$SRC" cat-file -e "$sha:.config/quickshell/paradise/scripts/update-txn.py" 2>/dev/null || REPO="$H/PixelStreetArt_Dotfiles_Niri"
   "${G[@]}" clone -q "$D/origin.git" "$REPO"
   "${G[@]}" -C "$REPO" reset -q --hard "$sha"
 
@@ -114,15 +114,15 @@ one() { # SHA[:alarm] LABEL
   local DISTRO=() FORCE=()
   ((alarm)) && DISTRO=(DOTFILES_OS_RELEASE="$W/os-alarm") && FORCE=(DOTFILES_FORCE_DISTRO=1)
   if ! "${ENVS[@]}" "${DISTRO[@]}" "${FORCE[@]}" SKIP_PACKAGES=1 INSTALL_VOXTYPE=0 \
-       DOWNLOAD_VOXTYPE_MODEL=0 ENABLE_SERVICES=0 INSTALL_WALLPAPERS=0 INTRO_SOUNDS=0 INSTALL_SDDM=0 DESKTOP_SHELL=angelos \
-       ANGELOS_SELF_UPDATE=0 bash "$REPO/install.sh" </dev/null >"$D/install.log" 2>&1; then
+       DOWNLOAD_VOXTYPE_MODEL=0 ENABLE_SERVICES=0 INSTALL_WALLPAPERS=0 INTRO_SOUNDS=0 INSTALL_SDDM=0 DESKTOP_SHELL=paradise \
+       PARADISE_SELF_UPDATE=0 bash "$REPO/install.sh" </dev/null >"$D/install.log" 2>&1; then
     fail "$short: the old install itself"; show "$D/install.log"; return 0
   fi
-  printf '{"setup":{"complete":true},"mine":1}\n' >"$H/.config/angelos/settings.json"
+  printf '{"setup":{"complete":true},"mine":1}\n' >"$H/.config/paradise/settings.json"
   echo '// my own binds' >>"$H/.config/niri/cfg/keybinds.kdl"      # the user's change, kept by every update
 
   # the old install's own updater: what its Settings → Updates button runs
-  local OLD_SCRIPT="$H/.config/quickshell/angelos/scripts/dotfiles-update.sh"
+  local OLD_SCRIPT="$H/.config/quickshell/paradise/scripts/dotfiles-update.sh"
   "${ENVS[@]}" "${DISTRO[@]}" bash "$OLD_SCRIPT" --check "$REPO" >"$D/check.out" 2>&1 || true
   check "$short: its check sees the new commit" grep -q '^BEHIND 1$' "$D/check.out"
   local protocol=0                            # UPDATED/FAILED lines came on 2026-10-01
@@ -137,14 +137,14 @@ one() { # SHA[:alarm] LABEL
   check "$short: the clone is on the new commit" test "$(git -C "$REPO" rev-parse HEAD)" = "$NEW"
   check "$short: the installed shell is this tree's" same_shell "$TREE" "$H"
   check "$short: the user's binds kept" grep -q 'my own binds' "$H/.config/niri/cfg/keybinds.kdl"
-  check "$short: settings.json untouched" grep -qx '{"setup":{"complete":true},"mine":1}' "$H/.config/angelos/settings.json"
+  check "$short: settings.json untouched" grep -qx '{"setup":{"complete":true},"mine":1}' "$H/.config/paradise/settings.json"
 
   # and the next update goes through the new script
-  (cd "$SRC" && echo '// v3' >>.config/quickshell/angelos/services/Updates.qml && "${G[@]}" commit -qam v3 && "${G[@]}" push -q "$D/origin.git" HEAD:main)
+  (cd "$SRC" && echo '// v3' >>.config/quickshell/paradise/services/Updates.qml && "${G[@]}" commit -qam v3 && "${G[@]}" push -q "$D/origin.git" HEAD:main)
   rc=0
   "${ENVS[@]}" "${DISTRO[@]}" bash "$OLD_SCRIPT" "$REPO" >"$D/update2.out" 2>&1 || rc=$?
   check "$short: the new script updates once more (UPDATED, the change installed)" \
-    bash -c "[[ $rc == 0 ]] && tail -n 1 '$D/update2.out' | grep -q '^UPDATED $NEW ' && grep -q '// v3' '$H/.config/quickshell/angelos/services/Updates.qml'"
+    bash -c "[[ $rc == 0 ]] && tail -n 1 '$D/update2.out' | grep -q '^UPDATED $NEW ' && grep -q '// v3' '$H/.config/quickshell/paradise/services/Updates.qml'"
   ((rc == 0)) || show "$D/update2.out"
 }
 

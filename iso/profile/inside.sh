@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs inside the build container (iso/build.sh): Arch's releng profile + angelOS's overlay → mkarchiso.
+# Runs inside the build container (iso/build.sh): Arch's releng profile + ParadiseOS's overlay → mkarchiso.
 set -Eeuo pipefail
 
 [[ -s /stage/mirrorlist ]] && cp /stage/mirrorlist /etc/pacman.d/mirrorlist
@@ -10,7 +10,7 @@ rm -rf /work/*
 cp -r /usr/share/archiso/configs/releng "$P"
 cp /etc/pacman.d/mirrorlist "$P/airootfs/etc/pacman.d/mirrorlist"
 
-# releng's live is root on tty1 with the install guide; ours is the angel user's angelOS session
+# releng's live is root on tty1 with the install guide; ours is the angel user's ParadiseOS session
 rm -f "$P/airootfs/etc/systemd/system/getty@tty1.service.d/autologin.conf" \
       "$P/airootfs/root/.zlogin" "$P/airootfs/root/.automated_script.sh" \
       "$P/airootfs/etc/motd"
@@ -30,7 +30,7 @@ cp /stage/profile/packages.x86_64 "$P/packages.x86_64"   # ours replaces releng'
 # the live only runs the installer (the installed system is built afresh by install.sh): no docs, en/ru only
 sed -i '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/man/* usr/share/info/* usr/share/help/* usr/share/gtk-doc/*\nNoExtract = usr/share/locale/* !usr/share/locale/ru/* !usr/share/locale/en*' "$P/pacman.conf"
 # a tarball: mkarchiso copies airootfs with --no-preserve=mode, the scripts would lose their x bit
-tar -C /stage/src -cf "$P/airootfs/root/angelos-src.tar" .
+tar -C /stage/src -cf "$P/airootfs/root/paradise-src.tar" .
 cat /stage/profile/profiledef.override >>"$P/profiledef.sh"   # name, label, permissions
 
 mkarchiso -v -w /work/w -o /work/out "$P"

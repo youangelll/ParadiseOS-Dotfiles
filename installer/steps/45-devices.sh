@@ -1,20 +1,20 @@
 # shellcheck shell=bash
-# angelOS installer — sourced by install.sh in name order (see installer/README.md)
+# ParadiseOS installer — sourced by install.sh in name order (see installer/README.md)
 
 # ── The devices' charge ──────────────────────────────────────────────────────
 
 # The bar's ampoules ask a wireless mouse's dongle how much is left, over hidraw — root's alone
 # on a fresh system, so the charge never showed. extras/hid-access is a udev rule and the helper
-# it asks: only the makers angelOS can ask, of their devices only the configuration interface
+# it asks: only the makers ParadiseOS can ask, of their devices only the configuration interface
 # that carries no input or output report (the dongle's keyboard and mouse interfaces stay
 # root's: nothing typed or moved can be read through the rule), and only to the user sitting at
 # this computer (logind's ACL, uaccess) — never MODE=0666 and never a group. Headsets need
 # nothing here: the headsetcontrol package brings its own rules.
-HID_ACCESS="$ROOT/.config/quickshell/angelos/extras/hid-access/install.sh"
+HID_ACCESS="$ROOT/.config/quickshell/paradise/extras/hid-access/install.sh"
 # missing | old | ok, "" when this checkout has no such thing or it is switched off
 hid_access_state() {
-  [[ "$DESKTOP_SHELL" == angelos && -f "$HID_ACCESS" ]] || return 0
-  ANGELOS_SYSROOT="$SYSROOT" sh "$HID_ACCESS" --status 2>/dev/null || true
+  [[ "$DESKTOP_SHELL" == paradise && -f "$HID_ACCESS" ]] || return 0
+  PARADISE_SYSROOT="$SYSROOT" sh "$HID_ACCESS" --status 2>/dev/null || true
 }
 device_access() {
   [[ "$DEVICE_ACCESS" == 1 ]] || return 0
@@ -22,7 +22,7 @@ device_access() {
   state="$(hid_access_state)"
   [[ -n "$state" && "$state" != ok ]] || return 0
   if [[ -n "$SYSROOT" ]]; then
-    ANGELOS_SYSROOT="$SYSROOT" sh "$HID_ACCESS" >/dev/null
+    PARADISE_SYSROOT="$SYSROOT" sh "$HID_ACCESS" >/dev/null
   elif ((EUID == 0)); then
     sh "$HID_ACCESS" >/dev/null
   elif command -v sudo >/dev/null 2>&1 && { [[ -t 0 ]] || sudo -n true 2>/dev/null; }; then

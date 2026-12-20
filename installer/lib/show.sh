@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# angelOS installer — the show: pictures, the angel flapping, music and sounds (sourced by install.sh).
+# ParadiseOS installer — the show: pictures, the angel flapping, music and sounds (sourced by install.sh).
 #
 # Pictures go straight to the terminal (/dev/tty), never into a log: chafa when it is there
 # (kitty graphics in kitty/ghostty/wezterm, sixel in foot/konsole, coloured blocks elsewhere), else
@@ -11,7 +11,7 @@
 #   NO_TUI=1     no pictures either (plain text)
 
 ART="$ROOT/installer/art"
-SND="$ROOT/.config/quickshell/angelos/data/sounds"
+SND="$ROOT/.config/quickshell/paradise/data/sounds"
 SHOW=0 CHAFA=0 PLAYER=() MUSIC_PID=""
 
 show_init() {
@@ -19,7 +19,7 @@ show_init() {
   ((INTERACTIVE && TTY_OUT)) && [[ "${NO_TUI:-0}" != 1 && "${TERM:-dumb}" != dumb ]] && [[ -w /dev/tty ]] || return 0
   SHOW=1
   command -v chafa >/dev/null 2>&1 && CHAFA=1
-  [[ "${NO_MUSIC:-0}" == 1 || -d "$HOME_DIR/.config/quickshell/angelos/owner" || -n "${SSH_CONNECTION:-}" ]] && return 0
+  [[ "${NO_MUSIC:-0}" == 1 || -d "$HOME_DIR/.config/quickshell/paradise/owner" || -n "${SSH_CONNECTION:-}" ]] && return 0
   if command -v pw-play >/dev/null 2>&1 && timeout 2 pw-cli info 0 >/dev/null 2>&1; then
     PLAYER=(pw-play --volume 0.35)
   elif command -v paplay >/dev/null 2>&1 && timeout 2 pactl info >/dev/null 2>&1; then
@@ -110,7 +110,7 @@ typed() {
   printf '\n'
 }
 
-# while the packages download: what angelOS can do, as the billboards of an old Windows setup
+# while the packages download: what ParadiseOS can do, as the billboards of an old Windows setup
 billboard() {
   ((SHOW && CHAFA)) || return 0
   local -a gifs

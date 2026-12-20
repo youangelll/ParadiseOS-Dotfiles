@@ -14,14 +14,14 @@ screens themselves stay live.
   niri-cast-privacy status           JSON {"on", "apps": [{"id", "name", "on"}], "open": [{"id", "name"}], "shown": [id]}
                                      open: the apps of the windows open now that are not in the list
 
-The list is ~/.config/angelos/privacy.json — angelOS's Settings → Streaming → Stream mode → Privacy on stream
+The list is ~/.config/paradise/privacy.json — ParadiseOS's Settings → Streaming → Stream mode → Privacy on stream
 edits the same file; without one it is Telegram, Freshgram, Bitwarden, Helium and Discord. An
 app is a window's app-id, matched whole (`niri msg windows`). The mode itself is niri's
 cfg/privacy-block.kdl (config.kdl includes it): a window rule with block-out-from "screencast",
 so a new window of a listed app is black from its first frame. Changing the list while the
 mode is on rewrites the rule at once. A rule niri refuses is put back as it was.
 Says nothing on the screen (no notifications: the owner's wish); a failure goes to stderr
-and the exit code. ANGELOS_TEST=1: no niri (tests/privacy).
+and the exit code. PARADISE_TEST=1: no niri (tests/privacy).
 """
 from __future__ import annotations
 
@@ -37,14 +37,14 @@ HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
 NIRI = CONFIG / "niri"
 RULES = NIRI / "cfg/privacy-block.kdl"
-LIST = CONFIG / "angelos/privacy.json"
+LIST = CONFIG / "paradise/privacy.json"
 # the apps shown for now (`show`): this session only
-RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "angelos"
+RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "paradise"
 SHOWN = RUNTIME / "privacy-shown.json"
 DATA_DIRS = [Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")] + [
     Path(d) for d in (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":") if d]
-TEST = os.environ.get("ANGELOS_TEST") == "1"
-RU = (os.environ.get("ANGELOS_LANG") or os.environ.get("LANG") or "en")[:2].lower() == "ru"
+TEST = os.environ.get("PARADISE_TEST") == "1"
+RU = (os.environ.get("PARADISE_LANG") or os.environ.get("LANG") or "en")[:2].lower() == "ru"
 ON_MARK = "// privacy block-out on"
 OFF_MARK = "// privacy block-out off"
 DEFAULT = (
@@ -153,7 +153,7 @@ def is_on() -> bool:
 def rule(on: bool, apps: list[dict]) -> str:
     if not on:
         return OFF_MARK + " (Mod+Shift+X)\n"
-    lines = [ON_MARK + " (Mod+Shift+X) — written by niri-cast-privacy from angelos/privacy.json"]
+    lines = [ON_MARK + " (Mod+Shift+X) — written by niri-cast-privacy from paradise/privacy.json"]
     out = set(shown())
     hidden = [a for a in apps if a["on"] and a["id"] not in out]
     if out & {a["id"] for a in apps if a["on"]}:
@@ -167,7 +167,7 @@ def rule(on: bool, apps: list[dict]) -> str:
         # The screenshot overlay can contain hidden windows because grim uses a screenshot.
         # Keep both capture pickers off the stream while there are hidden apps.
         lines.append("layer-rule {")
-        lines.append('    match namespace="^angelos-(circle-search|window-crop-picker)$"')
+        lines.append('    match namespace="^paradise-(circle-search|window-crop-picker)$"')
         lines.append('    block-out-from "screencast"')
         lines.append("}")
     return "\n".join(lines) + "\n"

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/footage/header.ru.svg" width="100%" alt="Экран воспроизведения VHS: PLAY, мигающая точка REC, дата 31.12.2002 и бегущий таймкод; слово angelOS дёргается красно-синим глитчем; НАЙДЕННЫЕ ЗАПИСИ · 12 КАССЕТ · ДЕЛО №0031-12">
+<img src="docs/readme/footage/header.ru.svg" width="100%" alt="Экран воспроизведения VHS: PLAY, мигающая точка REC, дата 31.12.2002 и бегущий таймкод; слово ParadiseOS дёргается красно-синим глитчем; НАЙДЕННЫЕ ЗАПИСИ · 12 КАССЕТ · ДЕЛО №0031-12">
 
 [English](README.md) · **Русский**
 
@@ -79,7 +79,7 @@
 
 > [!WARNING]
 > **CachyOS с COSMIC: пока не запускайте `install.sh`.** Есть сообщение, что там установка стёрла домашнюю папку.
-> Пока причина выясняется, установщик не запускается при наличии COSMIC. [#163](https://github.com/MixaDoDs/AngelOS-Dotfiles/issues/163)
+> Пока причина выясняется, установщик не запускается при наличии COSMIC. [#163](https://github.com/youangelll/ParadiseOS-Dotfiles/issues/163)
 
 <div align="center">
 <img src="docs/readme/install-note.ru.png" width="560" alt="ВЕЩДОК: оторванный клочок тетрадного листа в линейку: git clone репозитория, cd в папку, ./install.sh. Одна команда, остальное оно спросит само.">
@@ -88,8 +88,8 @@
 </div>
 
 ```bash
-git clone https://github.com/MixaDoDs/AngelOS-Dotfiles.git
-cd AngelOS-Dotfiles
+git clone https://github.com/youangelll/ParadiseOS-Dotfiles.git
+cd ParadiseOS-Dotfiles
 ./install.sh
 ```
 
@@ -116,20 +116,20 @@ cd AngelOS-Dotfiles
 | --- | --- |
 | Обои | паки из [PixelStreetArt_Wallpapers](https://github.com/MixaDoDs/PixelStreetArt_Wallpapers), только отмеченные папки |
 | Терминал | fish с его видом как оболочка входа (`FISH_DEFAULT=0` оставит текущую) |
-| Экран входа | тема angelOS для SDDM (при GDM или экране входа Plasma по умолчанию — оставить их) |
+| Экран входа | тема ParadiseOS для SDDM (при GDM или экране входа Plasma по умолчанию — оставить их) |
 | Главный экран | при двух экранах и больше, внутри запущенного niri |
 | Программы | монитор системы, архиватор, сравнение файлов и консольные мелочи |
 
 Потом один экран показывает всё, что будет сделано, — пакеты и их размер, экран входа, оболочку, группы — с кнопками
 **Начать**, **Изменить ответы** и **Выйти**. До него ничего не меняется, пароль администратора спрашивается один раз.
 Всё, что заменяется, сначала копируется (`имя.bak.ГГГГММДД-ЧЧММСС`), потом `niri validate`; журнал — в
-`~/.local/state/angelos/`. Запускать повторно безопасно. Без вопросов: `INTERACTIVE=0` и ответы в переменных
-окружения (`DOTFILES_MODE`, `ANGELOS_THEME`, `MAC_KEYS`, `KB_LAYOUTS`, `INSTALL_APPS` и остальные: `./install.sh --help`).
+`~/.local/state/paradise/`. Запускать повторно безопасно. Без вопросов: `INTERACTIVE=0` и ответы в переменных
+окружения (`DOTFILES_MODE`, `PARADISE_THEME`, `MAC_KEYS`, `KB_LAYOUTS`, `INSTALL_APPS` и остальные: `./install.sh --help`).
 Как он устроен: [installer/README.md](installer/README.md).
 
 После первого входа — мастер настройки: язык, откуда пришёл (Windows, Mac, другой Linux, ниоткуда), игра или просто
 стол, главный экран, раскладки, мышь, светлая или тёмная, обои, сколько всего должно двигаться; потом обучение.
-Повторить можно в Настройки → Аккаунт. Если мастер застрял: `angelos setup skip` из текстовой консоли.
+Повторить можно в Настройки → Аккаунт. Если мастер застрял: `paradise setup skip` из текстовой консоли.
 
 </details>
 
@@ -160,14 +160,14 @@ cd AngelOS-Dotfiles
 Настройки → Оформление переключают облик в любой момент; всё, что облик менял вне оболочки (GTK, Qt, курсор,
 клавиши niri), возвращается при выходе из него.
 
-| | **Pixel** (angelOS) | **macOS** (Golden Gate) |
+| | **Pixel** (ParadiseOS) | **macOS** (Golden Gate) |
 | --- | --- | --- |
 | Панель | таскбар Win98: столы-сердечки, кнопки окон, **строка лирики** посередине | строка меню: меню самого приложения, Пункт управления, Spotlight, дата |
 | Программы | «Пуск» + лаунчер | **Dock** с увеличением, свёрнутые окна, «Загрузки» и «Корзина» |
 | Окна | пиксельные рамки, углы 4 px, тонкая акцентная обводка | углы 16 px, тени, светофоры, **сворачивание в Dock** |
 | Стекло | — | **Liquid Glass**: блюр niri под оболочкой, край-линза, нарисованный шейдером |
 | Звуки | пак Y2K | системные звуки в духе Mac (свои, CC0) |
-| Клавиши | клавиши angelOS (`Mod`+`Space`, `Mod`+`Q`…) | по желанию **⌘-клавиши**: ⌘Q ⌘W ⌘M ⌘Space ⌘Tab, тайлинг на `Super`+`Alt` |
+| Клавиши | клавиши ParadiseOS (`Mod`+`Space`, `Mod`+`Q`…) | по желанию **⌘-клавиши**: ⌘Q ⌘W ⌘M ⌘Space ⌘Tab, тайлинг на `Super`+`Alt` |
 | Шрифт, курсор | пиксельные шрифты и курсоры | Inter, курсор `macOS` |
 
 Лирика синхронная, с [lrclib.net](https://lrclib.net) через MPRIS. Палитры: `bubblegum`, `overdose`, `cyber angel`,
@@ -199,7 +199,7 @@ Gruvbox, Rosé Pine, Catppuccin или цвета, вытянутые из об�
 <img src="docs/readme/release-02-archangel.png" width="75%" alt="Релиз 02 Archangel: Dead, Life, Numb; день над ночью">
 <img src="docs/readme/release-03-uriel-beta.png" width="66%" alt="Релиз 03 Uriel (Beta): край мира в 16:9, 9:16 и 21:9; день над ночью">
 
-<sub>▶ <b>ВЕЩДОК 03-А</b> · содержимое <code>~/Pictures/AngelOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), день над ночью</sub>
+<sub>▶ <b>ВЕЩДОК 03-А</b> · содержимое <code>~/Pictures/ParadiseOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), день над ночью</sub>
 </div>
 
 ![Пиксельная мозаика при смене обоев трёх релизов](docs/demo/wallpaper.gif)
@@ -218,7 +218,7 @@ Gruvbox, Rosé Pine, Catppuccin или цвета, вытянутые из об�
 
 С каждым релизом идут свои обои, нарисованные для него, в дневной и ночной версии. Оболочка берёт день или ночь
 под тему и форму под монитор: 16:9, 21:9 или 9:16, если экран стоит боком. Установщик кладёт их в
-`~/Pictures/AngelOS/`. `Mod`+`Shift`+`Return` — выбор: одна картинка на все экраны, своя на монитор или на стол.
+`~/Pictures/ParadiseOS/`. `Mod`+`Shift`+`Return` — выбор: одна картинка на все экраны, своя на монитор или на стол.
 Смена играет пиксельную мозаику с дизером, только когда меняется картинка.
 
 </details>
@@ -279,8 +279,8 @@ Gruvbox, Rosé Pine, Catppuccin или цвета, вытянутые из об�
 - **Панель:** шесть форм (таскбар, верхняя, остров, док, капсулы, *windose*), любой край экрана, раскладка
   перетаскиванием.
 - **Сами Настройки:** четыре лица (Windows 11, боковая панель macOS, Панель управления Win98, вкладки «Свойства»;
-  `angelos settingsView …`), поиск с синонимами и историей.
-- **Alt+Tab:** три стиля (angelOS, NGO, Y2K) или родной niri с живыми превью.
+  `paradise settingsView …`), поиск с синонимами и историей.
+- **Alt+Tab:** три стиля (ParadiseOS, NGO, Y2K) или родной niri с живыми превью.
 - **Переключение столов:** тринадцать анимаций — soft, dash, spring, snap, zoom, card, wipe, fade, dissolve, glitch,
   CRT, realm, instant; попап `workspace_N.exe` и полоска сердечек.
 - **Экран входа** (SDDM): пять обликов, живой предпросмотр, те же обои, что на столе. **Экран блокировки:** два —
@@ -334,10 +334,10 @@ niri: окна — колонки на бесконечной горизонта
 
 ![Подсказка горячих клавиш](docs/demo/hotkeys.gif)
 
-**fish** с промтом pure, fastfetch с логотипом angelOS вместо приветствия, eza, fzf, done, autopair (на CachyOS это
+**fish** с промтом pure, fastfetch с логотипом ParadiseOS вместо приветствия, eza, fzf, done, autopair (на CachyOS это
 `cachyos-fish-config`; на Arch то же ставится из `packages/fish.txt` и fisher). **kitty**, **foot** и **Alacritty** в
 палитре, **btop** и **fastfetch** тоже. **Neovim** с [LazyVim](https://lazyvim.github.io) встаёт только туда, где
-`~/.config/nvim` пуст; существующий конфиг не трогается никогда. `n` открывает его; `angelos …` лежит в `PATH`.
+`~/.config/nvim` пуст; существующий конфиг не трогается никогда. `n` открывает его; `paradise …` лежит в `PATH`.
 
 | утилита в `~/.local/bin` | что делает |
 | --- | --- |
@@ -376,9 +376,9 @@ niri: окна — колонки на бесконечной горизонта
 <br>
 
 Весь стол как macOS 27 *Golden Gate*, по скриншотам и гайдлайнам Apple, не по памяти, и без единого файла Apple.
-Выбирается в установщике, в мастере (*«Пришёл с Mac?»*), в Настройки → Оформление или `angelos settingsSkin goldengate`.
+Выбирается в установщике, в мастере (*«Пришёл с Mac?»*), в Настройки → Оформление или `paradise settingsSkin goldengate`.
 
-- **Строка меню.** 24 pt сверху каждого экрана. Слева эмблема angelOS (Об этом компьютере, Настройки, Завершить
+- **Строка меню.** 24 pt сверху каждого экрана. Слева эмблема ParadiseOS (Об этом компьютере, Настройки, Завершить
   принудительно, Сон, Перезагрузка, Выключение, Блокировка, Выход), имя программы жирным и **её собственные меню**:
   Qt через dbusmenu, GTK 3 через `appmenu-gtk-module`, действия GtkApplication, для остальных — стандартный набор
   из их же шорткатов. Мёртвых пунктов нет. Справа: звук, раскладка, Wi-Fi и Bluetooth, трей, Spotlight, **Пункт
@@ -387,22 +387,22 @@ niri: окна — колонки на бесконечной горизонта
   Точка под запущенными, меню по правой кнопке с окнами и действиями `.desktop`, **увеличение** как на Mac,
   автоскрытие. Иконки [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme) (GPL-3.0, закреплённый релиз,
   проверка sha256).
-- **Сворачивание.** niri не умеет сворачивать — angelOS умеет: окно уходит на скрытый стол, **снимок ложится справа в
-  Dock**. Жёлтый светофор, *Окно → Свернуть*, `⌘M` или `angelos macMinimize`; назад — кликом по снимку, по иконке,
+- **Сворачивание.** niri не умеет сворачивать — ParadiseOS умеет: окно уходит на скрытый стол, **снимок ложится справа в
+  Dock**. Жёлтый светофор, *Окно → Свернуть*, `⌘M` или `paradise macMinimize`; назад — кликом по снимку, по иконке,
   в Alt+Tab или в обзоре.
 - **Spotlight** (`⌘Space`): программы, файлы, действия, буфер. **Пункт управления** в раскладке macOS. Дата
   открывает **Центр уведомлений**.
 - **Liquid Glass**: блюр и насыщенность niri 26.04 под стеклом, тон от прозрачного до цветного и край-линза,
-  нарисованный [`shaders/liquid_glass.frag`](.config/quickshell/angelos/shaders/liquid_glass.frag). *Уменьшить
+  нарисованный [`shaders/liquid_glass.frag`](.config/quickshell/paradise/shaders/liquid_glass.frag). *Уменьшить
   прозрачность* делает его сплошным.
 - **Звуки** синтезированы `scripts/mac-sounds.py`, CC0; файлы с теми же именами в
-  `~/.local/share/angelos/sounds/macos/` их заменяют.
+  `~/.local/share/paradise/sounds/macos/` их заменяют.
 
 ![Dock: меню по правой кнопке, сворачивание окна и возврат](docs/demo/macos-dock.gif)
 
 ![Spotlight и Пункт управления](docs/demo/macos-spotlight.gif)
 
-**Не от Apple:** эмблема angelOS вместо яблока, **Inter** (SIL OFL) вместо SF Pro, иконки Lucide, MacTahoe
+**Не от Apple:** эмблема ParadiseOS вместо яблока, **Inter** (SIL OFL) вместо SF Pro, иконки Lucide, MacTahoe
 (GPL-3.0), курсор `macOS` из [ful1e5/apple_cursor](https://github.com/ful1e5/apple_cursor) (GPL-3.0),
 синтезированные звуки, нарисованные обои. MacTahoe, Inter и курсор скачиваются при первом включении облика, под
 своими лицензиями.
@@ -435,12 +435,12 @@ niri: окна — колонки на бесконечной горизонта
 > браузер и переписки. Экран блокировки, меню питания, громкость, уведомления и polkit работают всегда, что бы ни
 > происходило. У всего, что вспыхивает, трясётся и становится громким, есть переключатель *спокойно*.
 >
-> - **Выход сразу, в любой момент:** `angelos game off` или **`Mod`+`Ctrl`+`Shift`+`Esc`**. Остаются обычные
->   дотфайлы: её нет. `angelos game on` возвращает всё. Установщик и
+> - **Выход сразу, в любой момент:** `paradise game off` или **`Mod`+`Ctrl`+`Shift`+`Esc`**. Остаются обычные
+>   дотфайлы: её нет. `paradise game on` возвращает всё. Установщик и
 >   мастер спрашивают заранее.
-> - **Движение:** `angelos motion full|calm|off`. *Calm* — без вспышек, тряски и резких громких звуков. *Off* — без
+> - **Движение:** `paradise motion full|calm|off`. *Calm* — без вспышек, тряски и резких громких звуков. *Off* — без
 >   анимаций вообще.
-> - **Прогресс** живёт в `~/.config/angelos/save.json`. Обновления его не трогают.
+> - **Прогресс** живёт в `~/.config/paradise/save.json`. Обновления его не трогают.
 
 <details>
 <summary>✉ <b>опись к кассете 8</b> · игра</summary>
@@ -475,14 +475,14 @@ NGO-стримом с чатом, который отвечает. В режим
 <br>
 
 Плагин — папка с `manifest.json`: пункты в меню правой кнопки, виджеты на панель и стол, провайдеры лаунчера,
-страница настроек, фоновый сервис. Гайд — [`docs/PLUGINS.md`](.config/quickshell/angelos/docs/PLUGINS.md).
+страница настроек, фоновый сервис. Гайд — [`docs/PLUGINS.md`](.config/quickshell/paradise/docs/PLUGINS.md).
 
 **Плагины сообщества:** каталог в *Настройки → Плагины* (и `plugins …` в лаунчере) — одобренные записи
-[реестра сообщества angelOS](https://github.com/futureUnd1ground/angelos-community-registry) рядом с тем, что стоит:
+[реестра сообщества ParadiseOS](https://github.com/futureUnd1ground/paradise-community-registry) рядом с тем, что стоит:
 установить, обновить, **откатить**. Обновления проверяются раз в день; перед каждым установленная копия становится
 снимком, а плагин, который не загрузился, сам к нему возвращается. С *режимом разработчика* **Plugin Studio**
 спрашивает, что должен делать плагин, пишет QML в теме с вашим ключом OpenAI или Anthropic, показывает файлы и
-проверяет их до установки ([гайд](.config/quickshell/angelos/docs/PLUGIN_STUDIO.md)).
+проверяет их до установки ([гайд](.config/quickshell/paradise/docs/PLUGIN_STUDIO.md)).
 
 | Встроенные | Что делает |
 | --- | --- |
@@ -523,19 +523,19 @@ NGO-стримом с чатом, который отвечает. В режим
 
 *Настройки → Обновления* проверяет репозиторий, из которого всё было установлено, и по клику делает `git pull` и
 прогоняет установщик без пакетов. Перед этим каждый файл, который установщик может записать, копируется в
-`~/.local/state/angelos/backups/<дата>-update/`. Обновление засчитывается, только если прошли установщик, проводка
-niri и `niri validate`; иначе страница предлагает возврат. Запущенный angelOS спрашивает, перезапуститься сейчас или
+`~/.local/state/paradise/backups/<дата>-update/`. Обновление засчитывается, только если прошли установщик, проводка
+niri и `niri validate`; иначе страница предлагает возврат. Запущенный ParadiseOS спрашивает, перезапуститься сейчас или
 позже; окна остаются. Из терминала: `git pull && ./install.sh`.
 
 Нетронутый конфиг идёт за автором; изменённый получает правки автора слиянием, а где оба меняли одни строки,
 остаются ваши (старый файл рядом как `*.bak.<дата>`); шорткаты сливаются клавиша за клавишей. Файлы, которые
-генерирует angelOS, остаются вашими, новые версии ждут в `~/.local/state/angelos/kept-updates/`. Свои строки — в
+генерирует ParadiseOS, остаются вашими, новые версии ждут в `~/.local/state/paradise/kept-updates/`. Свои строки — в
 `~/.config/fish/user.fish` и `~/.config/niri/cfg/user.kdl`, читаются последними, не трогаются никогда. Программы,
 которые автор добавил в ваши группы, только *предлагаются*; само ничего не ставит и не удаляет.
 
-<img src="docs/screenshots/report.png" width="100%" alt="Кадр: Настройки → О системе, этот компьютер, версия angelOS, сообщить о проблеме">
+<img src="docs/screenshots/report.png" width="100%" alt="Кадр: Настройки → О системе, этот компьютер, версия ParadiseOS, сообщить о проблеме">
 
-*Настройки → О системе → Сообщить о проблеме* (или `angelos report`) собирает один архив: версии (angelOS,
+*Настройки → О системе → Сообщить о проблеме* (или `paradise report`) собирает один архив: версии (ParadiseOS,
 Quickshell, Qt, niri, ядро, GPU), состояние сервиса и перезапуски, лог, последние крэш-репорты, проверку конфига
 niri, плагины и настройки, без личного (путь дома и имя пользователя становятся `~` и `<user>`; история лаунчера,
 имена столов и свободные тексты не попадают). **Никуда ничего не отправляется.** Сторожок перезапускает оболочку,
@@ -604,13 +604,13 @@ niri, плагины и настройки, без личного (путь до
 давай я тебе лучше про клавиши.
 
 ```text
-.config/quickshell/angelos/  angelOS: оболочка, оба облика, плагины, шаблоны, документация
+.config/quickshell/paradise/  ParadiseOS: оболочка, оба облика, плагины, шаблоны, документация
 .config/niri/                niri: конфиг, профили клавиш (common / pixel / macos), правила, анимации
 .config/                     fish, kitty, foot, Alacritty, GTK, btop, fastfetch, Neovim, Voxtype
 .local/bin/                  утилиты
 .local/share/                тема иконок pixora и пиксельные шрифты
-Pictures/AngelOS/            обои каждого релиза с подсказками сцен
-packages/                    pacman.txt, angelos.txt, sddm.txt, tools.txt, fish.txt, nvim.txt (программы: data/apps-catalog.json)
+Pictures/ParadiseOS/            обои каждого релиза с подсказками сцен
+packages/                    pacman.txt, paradise.txt, sddm.txt, tools.txt, fish.txt, nvim.txt (программы: data/apps-catalog.json)
 installer/tui.sh             лицо установщика: меню gum, пиксельные рамки, сердечки, чат стрима
 install.sh                   установщик: спрашивает всё, бэкапит, только Arch Linux / CachyOS
 scripts/check.sh             проверка репозитория со сквозными тестами установщика
@@ -629,10 +629,10 @@ MIT, всё целиком: дотфайлы, оболочка, обои — с�
 лицензиями, список в [`THIRD-PARTY.md`](THIRD-PARTY.md); там же — как сделаны обои релиза 5 «2002»: нейросетью по
 промтам автора, потом вычищены вручную. В репозитории нет учётных данных, API-ключей, токенов,
 профилей браузера, cookies, истории, кэшей, связок ключей и состояния программ, а `scripts/check.sh` падает, если
-что-то такое проскочит. Ваши настройки angelOS (`~/.config/angelos`) — ваши.
+что-то такое проскочит. Ваши настройки ParadiseOS (`~/.config/paradise`) — ваши.
 
 `scripts/check.sh` гоняет всю проверку локально (ту же, что GitHub, в контейнере `archlinux` через
-`scripts/ci-local.sh`). Issues и pull requests приветствуются; `angelos report` — хорошее первое вложение.
+`scripts/ci-local.sh`). Issues и pull requests приветствуются; `paradise report` — хорошее первое вложение.
 
 </details>
 
@@ -665,7 +665,7 @@ MIT, всё целиком: дотфайлы, оболочка, обои — с�
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> / <kbd>3</kbd> | Скриншот экрана / окна |
 | <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>←→↑↓</kbd> | Фокус на другой монитор (+<kbd>Ctrl</kbd>: перенести туда колонку) |
 | <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Выключить мониторы |
-| <kbd>Alt</kbd>+<kbd>Tab</kbd> | Переключатель окон angelOS |
+| <kbd>Alt</kbd>+<kbd>Tab</kbd> | Переключатель окон ParadiseOS |
 | <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>=</kbd> / <kbd>-</kbd> / <kbd>0</kbd> | Лупа: ближе / дальше / закрыть |
 | <kbd>Mod</kbd>+<kbd>Esc</kbd> | Отпустить захват клавиатуры полноэкранной программой |
 | <kbd>Mod</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> | **Выйти из игры сразу** |
@@ -674,7 +674,7 @@ MIT, всё целиком: дотфайлы, оболочка, обои — с�
 Чтобы скопировать текст с экрана, открой захват через <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>,
 выбери **Текст**, выдели слова и нажми <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
-Медиа-клавиши и громкость идут в `angelos …` (маленький OSD показывает уровень) и работают на экране блокировки.
+Медиа-клавиши и громкость идут в `paradise …` (маленький OSD показывает уровень) и работают на экране блокировки.
 
 </details>
 
@@ -725,7 +725,7 @@ MIT, всё целиком: дотфайлы, оболочка, обои — с�
 | <kbd>⌃</kbd><kbd>←</kbd> / <kbd>⌃</kbd><kbd>→</kbd> | Стол слева / справа |
 | <kbd>⌃</kbd><kbd>↑</kbd>, <kbd>F3</kbd> | Mission Control (обзор) |
 | <kbd>⌃</kbd><kbd>F2</kbd> | Строка меню с клавиатуры |
-| <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Space</kbd> | Лаунчер angelOS |
+| <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Space</kbd> | Лаунчер ParadiseOS |
 | <kbd>⌘</kbd><kbd>⌥</kbd> + <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> / стрелки, <kbd>1</kbd>…<kbd>9</kbd>, <kbd>R</kbd>, <kbd>C</kbd>, <kbd>F</kbd> | Тайлинг: пиксельные клавиши на один <kbd>Alt</kbd> дальше |
 | <kbd>⌘</kbd><kbd>⌥</kbd><kbd>W</kbd> | Колонка вкладками |
 
@@ -740,10 +740,10 @@ MIT, всё целиком: дотфайлы, оболочка, обои — с�
 | --- | --- |
 | Загружается в текстовую консоль | `sudo systemctl enable --force sddm && sudo systemctl set-default graphical.target` |
 | `display-manager.service already exists` | отключить другой (`gdm`, `lightdm`, `ly@tty2`, `greetd`), потом включить SDDM |
-| Обычный SDDM вместо темы angelOS | `grep -r Current= /etc/sddm.conf /etc/sddm.conf.d/`; поставить `qt6-declarative` |
-| Нет обоев | выбрать обои в angelOS и проверить `/usr/share/sddm/themes/angelos/walls/` |
+| Обычный SDDM вместо темы ParadiseOS | `grep -r Current= /etc/sddm.conf /etc/sddm.conf.d/`; поставить `qt6-declarative` |
+| Нет обоев | выбрать обои в ParadiseOS и проверить `/usr/share/sddm/themes/paradise/walls/` |
 
-Посмотреть тему, не выходя из сессии: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/angelos`.
+Посмотреть тему, не выходя из сессии: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/paradise`.
 
 </details>
 

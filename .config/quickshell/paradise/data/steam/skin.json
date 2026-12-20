@@ -1,0 +1,23 @@
+{
+  "name": "ParadiseOS",
+  "description": "Steam in ParadiseOS's colours: heaven, hell and every circle, every palette — it follows the desktop on the fly. Written by ParadiseOS (scripts/steam-theme.py); edits here are overwritten.",
+  "author": "ParadiseOS",
+  "version": "1.0.0",
+  "tags": [
+    "ParadiseOS",
+    "pixel",
+    "dark",
+    "light"
+  ],
+  "Steam-WebKit": "webkit.css",
+  "Patches": [
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": [
+        "colors.css",
+        "paradise.css"
+      ],
+      "TargetJs": "paradise.js"
+    }
+  ]
+}

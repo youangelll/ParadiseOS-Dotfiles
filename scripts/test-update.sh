@@ -14,7 +14,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-SHELL_SRC="$ROOT/.config/quickshell/angelos"
+SHELL_SRC="$ROOT/.config/quickshell/paradise"
 W="$(mktemp -d)"
 if [[ -n "${KEEP_TEST_DIR:-}" ]]; then trap 'echo "[update] scratch kept: $W"' EXIT; else trap 'rm -rf -- "$W"' EXIT; fi
 failures=0
@@ -105,23 +105,23 @@ V1="$(git -C "$SRC" rev-parse HEAD)"
 "${G[@]}" clone -q --bare "$SRC" "$W/origin.git"
 
 H="$W/home"                     # always this path: installed files hold it (@HOME@)
-REPO="$H/AngelOS-Dotfiles"
+REPO="$H/ParadiseOS-Dotfiles"
 ENVS=(env -i HOME="$H" PATH="$STUBS:$PATH" LANG=C USER=test UPDATE_UID=1000)
 "${ENVS[@]}" git clone -q "$W/origin.git" "$REPO"
 if ! "${ENVS[@]}" SKIP_PACKAGES=1 INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 ENABLE_SERVICES=0 INSTALL_WALLPAPERS=0 INTRO_SOUNDS=0 \
-     INSTALL_SDDM=0 DESKTOP_SHELL=angelos ANGELOS_SELF_UPDATE=0 bash "$REPO/install.sh" </dev/null >"$W/install.log" 2>&1; then
+     INSTALL_SDDM=0 DESKTOP_SHELL=paradise PARADISE_SELF_UPDATE=0 bash "$REPO/install.sh" </dev/null >"$W/install.log" 2>&1; then
   sed 's/^/    /' "$W/install.log" >&2
   fail "first install of the fixture"
   exit 1
 fi
-printf '{"setup":{"complete":true},"mine":1}\n' >"$H/.config/angelos/settings.json"
+printf '{"setup":{"complete":true},"mine":1}\n' >"$H/.config/paradise/settings.json"
 cp -a "$H" "$W/home.tpl"
 cp -a "$W/origin.git" "$W/origin.tpl"
 
-STATE="$H/.local/state/angelos"
-SCRIPT="$H/.config/quickshell/angelos/scripts/dotfiles-update.sh"
-QML_FILE=".config/quickshell/angelos/services/Updates.qml"
-NEW_FILE=".config/quickshell/angelos/tests/update-fixture.txt"
+STATE="$H/.local/state/paradise"
+SCRIPT="$H/.config/quickshell/paradise/scripts/dotfiles-update.sh"
+QML_FILE=".config/quickshell/paradise/services/Updates.qml"
+NEW_FILE=".config/quickshell/paradise/tests/update-fixture.txt"
 LAYOUT=".config/niri/cfg/layout.kdl"
 
 new_case() {
@@ -155,14 +155,14 @@ fingerprint() {
 import hashlib, os, sys
 home = sys.argv[1]
 # not installed files: the snapshots, the repository, caches (gsettings in the theme hooks)
-skip = {os.path.join(home, ".local/state/angelos/backups"), os.path.join(home, "AngelOS-Dotfiles"), os.path.join(home, ".cache")}
+skip = {os.path.join(home, ".local/state/paradise/backups"), os.path.join(home, "ParadiseOS-Dotfiles"), os.path.join(home, ".cache")}
 for base, dirs, files in os.walk(home):
     # GTK 4's pictures by content (gtk-live.py version_gtk4): a few older looks are kept on
     # purpose for apps still running in them, so a restore leaves the newer one there too
     # Strata's icons (folder-tint.py) too: rebuilt whole from the theme by its hook, a cache
     dirs[:] = sorted(d for d in dirs if os.path.join(base, d) not in skip
-                     and not (d.startswith("v-") and base.endswith((".config/gtk-4.0/assets", ".config/gtk-4.0/angelos-assets")))
-                     and not (d == "strata-icons" and base.endswith(".local/share/angelos")))
+                     and not (d.startswith("v-") and base.endswith((".config/gtk-4.0/assets", ".config/gtk-4.0/paradise-assets")))
+                     and not (d == "strata-icons" and base.endswith(".local/share/paradise")))
     for f in sorted(files):
         p = os.path.join(base, f)
         if f in ("update-last", "stub-calls"):
@@ -249,7 +249,7 @@ check "success: key profile merged — the user's keys kept, v2's new and change
            [[ ! -e '$STATE/kept-updates/$PIXEL' ]]"
 check "success: the manifest keeps v2's own checksum of the profile (the next update merges again)" \
   bash -c "grep -q \"\$(sed 's#@HOME@#$H#g' '$REPO/$PIXEL' | sha256sum | cut -d' ' -f1)  $PIXEL\" '$STATE/installed-files.sha256'"
-check "success: settings.json untouched" grep -qx '{"setup":{"complete":true},"mine":1}' "$H/.config/angelos/settings.json"
+check "success: settings.json untouched" grep -qx '{"setup":{"complete":true},"mine":1}' "$H/.config/paradise/settings.json"
 check "success: snapshot recorded as ok" test "$(meta "$BACKUP" status)" = ok
 "${ENVS[@]}" bash "$SCRIPT" --last >"$W/last" 2>&1 || true
 check "success: --last reports it" grep -q "^LAST ok done $BACKUP $V1 $V2" "$W/last"
@@ -289,10 +289,10 @@ check "restore: that file keeps the user's change" grep -q 'mine, after the upda
 check "restore: shell code back to v1, the created file removed" \
   bash -c "! grep -q '// v2' '$H/$QML_FILE' && [[ ! -e '$H/$NEW_FILE' ]]"
 check "restore: the installer's *.bak.$STAMP backups of this attempt removed" \
-  test -z "$(find "$H" \( -path "$H/AngelOS-Dotfiles" -o -path "$STATE/backups" \) -prune -o -name "*.bak.$STAMP" -print)"
+  test -z "$(find "$H" \( -path "$H/ParadiseOS-Dotfiles" -o -path "$STATE/backups" \) -prune -o -name "*.bak.$STAMP" -print)"
 fingerprint >"$W/after"
 check "restore: everything else is exactly as before the update (manifest keeps only the conflict's entry)" \
-  only_changed "$W/before" "$W/after" "$LAYOUT" .local/state/angelos/installed-files.sha256
+  only_changed "$W/before" "$W/after" "$LAYOUT" .local/state/paradise/installed-files.sha256
 want="$(sed -n "s|^\([0-9a-f]*\)  $LAYOUT\$|\1|p" "$BACKUP/manifest.after")"
 check "restore: manifest entry of the conflict is the update's, so the next update keeps the user's file" \
   grep -qx "$want  $LAYOUT" "$STATE/installed-files.sha256"
@@ -436,7 +436,7 @@ mv "$W/origin.away" "$W/origin.git"
 }
 case_system_fails() {
 
-# ── 7b. the system update stops the update before angelOS changes ────────────
+# ── 7b. the system update stops the update before ParadiseOS changes ────────────
 new_case system-fails
 v2_edits
 publish v2
@@ -499,7 +499,7 @@ new_case no-system
 v2_edits
 publish v2
 update SYSTEM_UPGRADE=0
-check "SYSTEM_UPGRADE=0: angelOS updates, pacman never runs" \
+check "SYSTEM_UPGRADE=0: ParadiseOS updates, pacman never runs" \
   bash -c "[[ $RC == 0 ]] && ! grep -q '^SYSTEM ' '$W/$CASE.out' && ! grep -q 'pacman -Syu' '$H/stub-calls' 2>/dev/null"
 }
 case_install_dies() {
@@ -532,7 +532,7 @@ case_integration_fails() {
 new_case integration-fails
 v2_edits
 printf 'import sys\nprint("switch.py: the test breaks the wiring", file=sys.stderr)\nsys.exit(1)\n' \
-  >"$W/work/.config/quickshell/angelos/scripts/switch.py"
+  >"$W/work/.config/quickshell/paradise/scripts/switch.py"
 publish "v2 whose switch.py fails"
 fingerprint >"$W/before"
 update
@@ -594,8 +594,8 @@ case_removed() {
 
 # ── 11. issue #118: files the new version no longer has don't stay behind ───
 new_case removed
-SH_A=".config/quickshell/angelos/tests/removed-a.qml" SH_B=".config/quickshell/angelos/tests/removed-b.qml"
-CF_C=".config/removed-fixture/c.conf" CF_D=".config/removed-fixture/d.conf" OWN=".config/quickshell/angelos/tests/my-own.qml"
+SH_A=".config/quickshell/paradise/tests/removed-a.qml" SH_B=".config/quickshell/paradise/tests/removed-b.qml"
+CF_C=".config/removed-fixture/c.conf" CF_D=".config/removed-fixture/d.conf" OWN=".config/quickshell/paradise/tests/my-own.qml"
 mkdir -p "$W/work/${SH_A%/*}" "$W/work/${CF_C%/*}"
 for f in "$SH_A" "$SH_B" "$CF_C" "$CF_D"; do echo "v2 $f" >"$W/work/$f"; done
 publish v2

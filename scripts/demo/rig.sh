@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The demo stand: a clean angelOS in a nested niri — nothing of yours gets into the frame.
-# A throw-away home made by ./install.sh (SKIP_PACKAGES=1), the user "angel" on the host "angelos",
+# The demo stand: a clean ParadiseOS in a nested niri — nothing of yours gets into the frame.
+# A throw-away home made by ./install.sh (SKIP_PACKAGES=1), the user "angel" on the host "paradise",
 # generated wallpapers (scripts/demo/wallpaper.py), a private D-Bus (no service activation from the
 # host), its own XDG_RUNTIME_DIR (no PipeWire: no sound plays; no systemd --user: nothing of the live
 # session starts or stops), and the stand's shell never registers a polkit agent.
@@ -9,8 +9,8 @@
 # opens the nested niri as a window of your session instead, for the few shots that need a real
 # pointer (move it to the test screen; it records only itself).
 #
-#   scripts/demo/rig.sh start pixel|macos [dark|light]   build the home, start niri and angelOS
-#   scripts/demo/rig.sh ipc FUNCTION [ARGS…]             angelOS's IPC in the stand
+#   scripts/demo/rig.sh start pixel|macos [dark|light]   build the home, start niri and ParadiseOS
+#   scripts/demo/rig.sh ipc FUNCTION [ARGS…]             ParadiseOS's IPC in the stand
 #   scripts/demo/rig.sh niri ARGS…                       `niri msg` in the stand
 #   scripts/demo/rig.sh run COMMAND…                     a program inside the nested niri
 #   scripts/demo/rig.sh shot FILE.png                    a screenshot of the stand (grim)
@@ -21,7 +21,7 @@
 #   DEMO_SIZE=1920x1080  DEMO_LANG=en|ru  DEMO_VISIBLE=1
 set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
-RUN="/run/user/$(id -u)/angelos-demo"
+RUN="/run/user/$(id -u)/paradise-demo"
 STATE="$RUN/state"
 LABWC="${LABWC:-labwc}" WLR_RANDR="${WLR_RANDR:-wlr-randr}" LABWC_LIB="${LABWC_LIB:-}"
 SIZE="${DEMO_SIZE:-1920x1080}"
@@ -29,7 +29,7 @@ SIZE="${DEMO_SIZE:-1920x1080}"
 die() { printf 'rig: %s\n' "$*" >&2; exit 1; }
 home() { cat "$STATE/home" 2>/dev/null || die "not started"; }
 
-# quickshell: the system one, else the local copy angelOS installs into ~/.local/opt
+# quickshell: the system one, else the local copy ParadiseOS installs into ~/.local/opt
 qs_env() {
   QS="$(command -v quickshell || true)" QS_LIB="" QS_QML=""
   local real="${REAL_HOME:-$HOME}"
@@ -44,7 +44,7 @@ qs_env() {
 stand_env() {
   local h; h="$(home)"
   export REAL_HOME="${REAL_HOME:-$HOME}"
-  export HOME="$h" USER=angel LOGNAME=angel HOSTNAME=angelos XDG_RUNTIME_DIR="$RUN"
+  export HOME="$h" USER=angel LOGNAME=angel HOSTNAME=paradise XDG_RUNTIME_DIR="$RUN"
   export XDG_CONFIG_HOME="$h/.config" XDG_CACHE_HOME="$h/.cache" XDG_DATA_HOME="$h/.local/share" XDG_STATE_HOME="$h/.local/state"
   DBUS_SESSION_BUS_ADDRESS="$(cat "$STATE/bus")"; export DBUS_SESSION_BUS_ADDRESS
   WAYLAND_DISPLAY="$(cat "$STATE/wayland")"; NIRI_SOCKET="$(cat "$STATE/niri")"; export WAYLAND_DISPLAY NIRI_SOCKET
@@ -58,25 +58,25 @@ seed_home() { # home theme palette
   local h="$1" theme="$2" palette="$3"
   env -i HOME="$h" PATH="$PATH" LANG=en_US.UTF-8 SKIP_PACKAGES=1 INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 \
     ENABLE_SERVICES=0 WALLPAPER_PACKS=none INSTALL_SDDM=0 GITHUB_LOGIN=0 FISH_DEFAULT=0 \
-    ANGELOS_THEME="$theme" MAC_KEYS=1 ANGELOS_GAME=1 KB_LAYOUTS=us,ru \
+    PARADISE_THEME="$theme" MAC_KEYS=1 PARADISE_GAME=1 KB_LAYOUTS=us,ru \
     "$ROOT/install.sh" </dev/null >"$STATE/install.log" 2>&1 || { tail -20 "$STATE/install.log" >&2; die "install failed"; }
   # no systemd --user for the stand's shell, nothing autostarted by niri (the stand starts it)
-  printf 'off\n' >"$h/.config/angelos/service"
-  printf '// demo stand: angelOS is started by scripts/demo/rig.sh\n' >"$h/.config/niri/cfg/autostart.kdl"
+  printf 'off\n' >"$h/.config/paradise/service"
+  printf '// demo stand: ParadiseOS is started by scripts/demo/rig.sh\n' >"$h/.config/niri/cfg/autostart.kdl"
   # the stand's shell never registers a polkit agent (it would answer for your real session)
-  sed -i 's/^        active: true$/        active: Quickshell.env("ANGELOS_DEMO") !== "1"/' \
-    "$h/.config/quickshell/angelos/modules/polkit/PolkitDialog.qml"
-  grep -q 'ANGELOS_DEMO' "$h/.config/quickshell/angelos/modules/polkit/PolkitDialog.qml" ||
+  sed -i 's/^        active: true$/        active: Quickshell.env("PARADISE_DEMO") !== "1"/' \
+    "$h/.config/quickshell/paradise/modules/polkit/PolkitDialog.qml"
+  grep -q 'PARADISE_DEMO' "$h/.config/quickshell/paradise/modules/polkit/PolkitDialog.qml" ||
     die "could not switch off the stand's polkit agent (modules/polkit/PolkitDialog.qml changed?)"
-  # Settings → About says «angelos», not the machine's hostname (/etc/hostname is the right
+  # Settings → About says «paradise», not the machine's hostname (/etc/hostname is the right
   # source for everyone else)
   # (the script sits in a JS template literal: no `${…}` in it)
   sed -i 's#host=$(cat /etc/hostname 2>/dev/null || uname -n)#host=$([ -n "$HOSTNAME" ] \&\& echo "$HOSTNAME" || cat /etc/hostname 2>/dev/null || uname -n)#' \
-    "$h/.config/quickshell/angelos/services/SystemInfo.qml"
-  grep -q 'host=$(\[ -n "$HOSTNAME" \]' "$h/.config/quickshell/angelos/services/SystemInfo.qml" ||
+    "$h/.config/quickshell/paradise/services/SystemInfo.qml"
+  grep -q 'host=$(\[ -n "$HOSTNAME" \]' "$h/.config/quickshell/paradise/services/SystemInfo.qml" ||
     die "could not hide the hostname in the stand (services/SystemInfo.qml changed?)"
-  # `angelos intro` in the stand plays at once: nothing can click its «continue?» question
-  python3 - "$h/.config/quickshell/angelos/modules/settings/SetupIntro.qml" <<'PY'
+  # `paradise intro` in the stand plays at once: nothing can click its «continue?» question
+  python3 - "$h/.config/quickshell/paradise/modules/settings/SetupIntro.qml" <<'PY'
 import sys
 p = sys.argv[1]
 s = open(p).read()
@@ -84,14 +84,14 @@ old = 'askIn = 0;\n            phase = "ask";\n            askFade.restart();\n 
 if old in s:
     open(p, "w").write(s.replace(old, "go();\n            return;", 1))
 PY
-  # fastfetch in the frame: angelOS's own style (the shell writes it through
+  # fastfetch in the frame: ParadiseOS's own style (the shell writes it through
   # scripts/fastfetch_style.py a moment after it starts, and again on every theme change), with
-  # nothing about your machine that is yours — angel@angelos, no board, no local IP, no disk, no
+  # nothing about your machine that is yours — angel@paradise, no board, no local IP, no disk, no
   # gear list (scripts/gear.py: your keyboard, mouse and mic). The filter sits inside the stand's
   # copy of the style script, so every config it writes goes through it and the «written by
-  # angelOS» mark stays (a config without the mark counts as the user's own and is left alone,
+  # ParadiseOS» mark stays (a config without the mark counts as the user's own and is left alone,
   # and fastfetch then falls back to the distro's logo).
-  python3 - "$h/.config/quickshell/angelos/scripts/fastfetch_style.py" "$h/.config/fastfetch/config.jsonc" <<'PY'
+  python3 - "$h/.config/quickshell/paradise/scripts/fastfetch_style.py" "$h/.config/fastfetch/config.jsonc" <<'PY'
 import json, re, sys
 script, conf = sys.argv[1], sys.argv[2]
 FILTER = '''
@@ -112,7 +112,7 @@ def _demo_filter(text):
         if kind == "custom" and re.search("супер|super", json.dumps(m, ensure_ascii=False), re.I):
             continue                                    # the gear's header, without the gear
         if isinstance(m, dict):
-            m = json.loads(json.dumps(m).replace("{user-name}", "angel").replace("{host-name}", "angelos"))
+            m = json.loads(json.dumps(m).replace("{user-name}", "angel").replace("{host-name}", "paradise"))
         keep.append(m)
     d["modules"] = keep
     return "\\n".join(head) + "\\n" + json.dumps(d, ensure_ascii=False, indent=2) + "\\n"
@@ -137,17 +137,17 @@ PY
   # the stand's own wallpapers and the usual folders; the shipped pictures stay out of the frame
   mkdir -p "$h/Pictures" "$h/Desktop" "$h/Documents" "$h/Downloads" "$h/Music" "$h/Videos"
   rm -rf "$h/Pictures/wallpapers" "$h/Pictures/Pixel"
-  python3 "$ROOT/scripts/demo/wallpaper.py" "$h/Pictures/angelos-demo-light.png" --size "$SIZE"
-  python3 "$ROOT/scripts/demo/wallpaper.py" "$h/Pictures/angelos-demo-dark.png" --dark --size "$SIZE"
+  python3 "$ROOT/scripts/demo/wallpaper.py" "$h/Pictures/paradise-demo-light.png" --size "$SIZE"
+  python3 "$ROOT/scripts/demo/wallpaper.py" "$h/Pictures/paradise-demo-dark.png" --dark --size "$SIZE"
   # Golden Gate's downloads (MacTahoe for the Dock, Inter, the macOS cursor — public, GPL/OFL)
   # come from your own copies when you have them, instead of being fetched again
   if [[ "$theme" == macos ]]; then
     local real="${REAL_HOME:-$HOME_REAL}" d
-    for d in .local/share/angelos/icons/MacTahoe .local/share/fonts/angelos/inter .local/share/icons/macOS; do
+    for d in .local/share/paradise/icons/MacTahoe .local/share/fonts/paradise/inter .local/share/icons/macOS; do
       [[ -d "$real/$d" ]] && { mkdir -p "$h/$(dirname "$d")"; cp -r "$real/$d" "$h/$d"; }
     done
   fi
-  python3 - "$h/.config/angelos/settings.json" "$palette" "$h" <<'PY'
+  python3 - "$h/.config/paradise/settings.json" "$palette" "$h" <<'PY'
 import json, os, sys
 path, palette, home = sys.argv[1], sys.argv[2], sys.argv[3]
 d = json.load(open(path)) if os.path.exists(path) else {}
@@ -161,12 +161,12 @@ y["seenTips"] = ["wallpaper", "fonts", "sound", "cursor", "appearance", "widgets
                  "taskbar", "about", "helper"]
 d.setdefault("bar", {})["userName"] = "angel"
 a = d.setdefault("appearance", {}); a["mode"] = palette; a["language"] = os.environ.get("DEMO_LANG", "en")
-d.setdefault("wallpaper", {})["fallback"] = os.path.join(home, "Pictures", f"angelos-demo-{palette}.png")
+d.setdefault("wallpaper", {})["fallback"] = os.path.join(home, "Pictures", f"paradise-demo-{palette}.png")
 json.dump(d, open(path, "w"), ensure_ascii=False, indent=4)
 # the game's save: every achievement already earned, so no «achievement earned» toast pops into
 # a picture when the stand clicks something for the first time (the save fills the rest itself)
 import time
-ach = json.load(open(os.path.join(home, ".config/quickshell/angelos/story/achievements.json")))
+ach = json.load(open(os.path.join(home, ".config/quickshell/paradise/story/achievements.json")))
 ach = ach if isinstance(ach, list) else ach.get("achievements", ach)
 now = int(time.time() * 1000) - 60000
 save = os.path.join(os.path.dirname(path), "save.json")
@@ -182,7 +182,7 @@ start() {
   [[ -e "$STATE/home" ]] && die "already running (rig.sh stop)"
   live="${WAYLAND_DISPLAY:-}"; [[ -n "$live" && "$live" != /* ]] && live="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$live"
   mkdir -p "$STATE"; chmod 700 "$RUN"
-  h="$(mktemp -d "${TMPDIR:-/tmp}/angelos-demo-home.XXXXXX")"
+  h="$(mktemp -d "${TMPDIR:-/tmp}/paradise-demo-home.XXXXXX")"
   echo "$h" >"$STATE/home"
   HOME_REAL="$HOME" HOME="$h" seed_home "$h" "$theme" "$palette"
   cat >"$STATE/bus.conf" <<EOF
@@ -227,14 +227,14 @@ EOF
   qs_env
   (
     stand_env
-    export ANGELOS_DEMO=1 QT_QPA_PLATFORMTHEME=qt6ct QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+    export PARADISE_DEMO=1 QT_QPA_PLATFORMTHEME=qt6ct QT_WAYLAND_DISABLE_WINDOWDECORATION=1
     [[ -n "$QS_LIB" ]] && export LD_LIBRARY_PATH="$QS_LIB" QML_IMPORT_PATH="$QS_QML"
-    setsid "$QS" -p "$HOME/.config/quickshell/angelos/shell.qml" -n >"$STATE/qs.log" 2>&1 </dev/null &
+    setsid "$QS" -p "$HOME/.config/quickshell/paradise/shell.qml" -n >"$STATE/qs.log" 2>&1 </dev/null &
     echo $! >"$STATE/qs.pid"
   )
   sleep 8
   # the pixel look gets the demo sky; Golden Gate draws its own wallpaper
-  [[ "$theme" == pixel ]] && { ipc wallpaper "$h/Pictures/angelos-demo-$palette.png" >/dev/null 2>&1 || true; }
+  [[ "$theme" == pixel ]] && { ipc wallpaper "$h/Pictures/paradise-demo-$palette.png" >/dev/null 2>&1 || true; }
   sleep 2
   echo "stand up: theme=$theme palette=$palette home=$h niri=$(cat "$STATE/niri")"
 }
@@ -242,7 +242,7 @@ EOF
 ipc() {
   qs_env; stand_env
   [[ -n "$QS_LIB" ]] && export LD_LIBRARY_PATH="$QS_LIB"
-  timeout 10 "$QS" ipc --pid "$(cat "$STATE/qs.pid")" call angelos "$@"
+  timeout 10 "$QS" ipc --pid "$(cat "$STATE/qs.pid")" call paradise "$@"
 }
 
 stop() {
@@ -250,12 +250,12 @@ stop() {
   h="$(cat "$STATE/home" 2>/dev/null || true)"
   [[ -f "$STATE/qs.pid" ]] && kill "$(cat "$STATE/qs.pid")" 2>/dev/null || true
   # only what runs from the stand's own home or with its bus: never anything of the live session
-  if [[ -n "$h" && "$h" == */angelos-demo-home.* ]]; then
+  if [[ -n "$h" && "$h" == */paradise-demo-home.* ]]; then
     pkill -f -- "$h/" 2>/dev/null || true
   fi
   pkill -f -- "--config-file $STATE/bus.conf" 2>/dev/null || true
   sleep 1
-  [[ -n "$h" && "$h" == */angelos-demo-home.* ]] && rm -rf -- "$h"
+  [[ -n "$h" && "$h" == */paradise-demo-home.* ]] && rm -rf -- "$h"
   rm -rf -- "$STATE"
   echo "stand down"
 }

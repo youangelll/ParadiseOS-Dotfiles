@@ -139,7 +139,7 @@ check_plugin_studio() {
 # with 77, its exit 77 means it can't run here (no gi / dbus): skipped
 py_test() {
   local rc=0
-  python3 "$ROOT/.config/quickshell/angelos/tests/$2" >"$WORK/$1.log" 2>&1 || rc=$?
+  python3 "$ROOT/.config/quickshell/paradise/tests/$2" >"$WORK/$1.log" 2>&1 || rc=$?
   if ((rc == 0)); then
     pass "$3"
   elif ((rc == 77)) && [[ "${4:-}" == 77 ]]; then
@@ -150,7 +150,7 @@ py_test() {
 }
 
 check_author_tools() {
-  if bash "$ROOT/.config/quickshell/angelos/tests/author/run.sh" >"$WORK/author.log" 2>&1; then
+  if bash "$ROOT/.config/quickshell/paradise/tests/author/run.sh" >"$WORK/author.log" 2>&1; then
     pass "author's tools: only for an account GitHub lets in (stand-in gh)"
   else
     sed 's/^/    /' "$WORK/author.log"
@@ -158,7 +158,7 @@ check_author_tools() {
   fi
 
   # the author's tools never ship (E): the chapter editor and owner/ live in the private repo
-  if [[ -e "$ROOT/.config/quickshell/angelos/novel/editor" || -e "$ROOT/.config/quickshell/angelos/owner" ]] ||
+  if [[ -e "$ROOT/.config/quickshell/paradise/novel/editor" || -e "$ROOT/.config/quickshell/paradise/owner" ]] ||
      search 'novel/editor/nov-editor\.py' -g '!scripts/check.sh' >/dev/null 2>&1; then
     fail "the author's tools (novel/editor, owner/) are in the public tree"
   else
@@ -173,8 +173,8 @@ check_shellcheck() {
     { sed '/^for _f in "\$ROOT"\/installer/,/^unset _f/d' "$ROOT/install.sh"
       sed '/^# shellcheck shell=bash/d' "$ROOT"/installer/lib/*.sh "$ROOT"/installer/steps/*.sh; } >"$WORK/installer-whole.sh"
     if shellcheck -S warning "$WORK/installer-whole.sh" "$ROOT/scripts/check.sh" "$ROOT/scripts/test-update.sh" "$ROOT/scripts/test-update-old.sh" "$ROOT/scripts/ci-local.sh" \
-         "$ROOT/.config/quickshell/angelos/scripts/dotfiles-update.sh" "$ROOT/.config/quickshell/angelos/tests/updates/run.sh" &&
-       shellcheck -s sh -S warning "$ROOT/.config/quickshell/angelos/bin/angelos" "$ROOT/.config/quickshell/angelos/scripts/author-tools.sh"; then
+         "$ROOT/.config/quickshell/paradise/scripts/dotfiles-update.sh" "$ROOT/.config/quickshell/paradise/tests/updates/run.sh" &&
+       shellcheck -s sh -S warning "$ROOT/.config/quickshell/paradise/bin/paradise" "$ROOT/.config/quickshell/paradise/scripts/author-tools.sh"; then
       pass "shellcheck"
     else
       fail "shellcheck"
@@ -191,7 +191,7 @@ check_files() {
     install.sh .install installer/lib/core.sh installer/lib/tui.sh installer/lib/show.sh installer/art/angel-0.ans \
     .config/niri/config.kdl .config/niri/cfg/keybinds.kdl .config/niri/cfg/keybinds-common.kdl \
     .config/niri/cfg/keybinds-pixel.kdl .config/niri/cfg/keybinds-macos.kdl .config/fish/config.fish \
-    packages/fish.txt packages/nvim.txt .config/quickshell/angelos/data/apps-catalog.json \
+    packages/fish.txt packages/nvim.txt .config/quickshell/paradise/data/apps-catalog.json \
     .config/niri/config-plain.kdl .config/niri/cfg/autostart-plain.kdl .config/niri/cfg/keybinds-plain.kdl \
     .config/niri/monitor.kdl .config/niri/cfg/input.kdl .config/niri/cfg/rules.kdl \
     .config/voxtype/config.toml \
@@ -203,18 +203,18 @@ check_files() {
     .config/systemd/user/niri-game-mode.service .config/systemd/user/voxtype.service \
     .config/systemd/user/voxtype-indicator.service \
     packages/pacman.txt packages/sddm.txt \
-    .config/quickshell/angelos/scripts/sddm-theme.py \
-    .config/quickshell/angelos/extras/sddm/angelos/metadata.desktop \
-    .config/quickshell/angelos/extras/sddm/angelos/Main.qml \
-    .config/quickshell/angelos/data/fonts/Jacquard12Hell-Regular.ttf \
-    LICENSE THIRD-PARTY.md LICENSES/OFL-1.1.txt .config/quickshell/angelos/docs/ICON-CREDITS.md; do
+    .config/quickshell/paradise/scripts/sddm-theme.py \
+    .config/quickshell/paradise/extras/sddm/paradise/metadata.desktop \
+    .config/quickshell/paradise/extras/sddm/paradise/Main.qml \
+    .config/quickshell/paradise/data/fonts/Jacquard12Hell-Regular.ttf \
+    LICENSE THIRD-PARTY.md LICENSES/OFL-1.1.txt .config/quickshell/paradise/docs/ICON-CREDITS.md; do
     check_file "$file"
   done
 
-  # the theme key profiles are angelOS's templates, and keybinds.kdl picks one of them
+  # the theme key profiles are ParadiseOS's templates, and keybinds.kdl picks one of them
   for prof in common pixel macos; do
-    if cmp -s "$ROOT/.config/niri/cfg/keybinds-$prof.kdl" "$ROOT/.config/quickshell/angelos/templates/keybinds/keybinds-$prof.kdl"; then
-      pass "niri keys: keybinds-$prof.kdl is angelOS's template"
+    if cmp -s "$ROOT/.config/niri/cfg/keybinds-$prof.kdl" "$ROOT/.config/quickshell/paradise/templates/keybinds/keybinds-$prof.kdl"; then
+      pass "niri keys: keybinds-$prof.kdl is ParadiseOS's template"
     else
       fail "niri keys: keybinds-$prof.kdl differs from templates/keybinds (copy the template)"
     fi
@@ -234,15 +234,15 @@ check_files() {
     fail "Noctalia is back in the repository (a config, a theme file or the package)"
   fi
 
-  theme_dir="$ROOT/.config/quickshell/angelos/extras/sddm/angelos"
-  current=angelos
+  theme_dir="$ROOT/.config/quickshell/paradise/extras/sddm/paradise"
+  current=paradise
   main_script="$(sed -n 's/^MainScript=//p' "$theme_dir/metadata.desktop")"
-  if [[ "$current" == angelos && -n "$main_script" && -f "$theme_dir/$main_script" ]]; then
-    pass "SDDM: angelOS theme MainScript exists"
+  if [[ "$current" == paradise && -n "$main_script" && -f "$theme_dir/$main_script" ]]; then
+    pass "SDDM: ParadiseOS theme MainScript exists"
   else
-    fail "SDDM: angelOS theme MainScript ($main_script) missing"
+    fail "SDDM: ParadiseOS theme MainScript ($main_script) missing"
   fi
-  if [[ -f "$ROOT/.config/quickshell/angelos/data/fonts/Jacquard12Hell-Regular.ttf" ]]; then
+  if [[ -f "$ROOT/.config/quickshell/paradise/data/fonts/Jacquard12Hell-Regular.ttf" ]]; then
     pass "SDDM: theme font source is bundled"
   else
     fail "SDDM: theme font is missing"
@@ -307,7 +307,7 @@ install_case() {
   local home="$WORK/$name"
   mkdir -p "$home"
   env -i HOME="$home" PATH="$WORK/stubs:$PATH" LANG=C \
-      SKIP_PACKAGES=1 INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 ANGELOS_SELF_UPDATE=0 \
+      SKIP_PACKAGES=1 INSTALL_VOXTYPE=0 DOWNLOAD_VOXTYPE_MODEL=0 PARADISE_SELF_UPDATE=0 \
       ENABLE_SERVICES=0 INSTALL_WALLPAPERS=0 INSTALL_SDDM=0 INTRO_SOUNDS=0 "$@" \
       "$ROOT/install.sh" >"$WORK/$name.log" 2>&1 </dev/null
 }
@@ -321,24 +321,24 @@ input=".config/niri/cfg/input.kdl"
 inst_default() {
   if install_case default; then
     pass "installer: default run"
-    if [[ -L "$WORK/default/.local/bin/angelos" &&
-          -f "$WORK/default/.config/quickshell/angelos/shell.qml" &&
-          ! -e "$WORK/default/.config/angelos/owner" ]] &&
-       grep -qx angelos "$WORK/default/.config/angelos/active"; then
-      pass "installer: angelOS is the default, fresh installs have no owner marker"
+    if [[ -L "$WORK/default/.local/bin/paradise" &&
+          -f "$WORK/default/.config/quickshell/paradise/shell.qml" &&
+          ! -e "$WORK/default/.config/paradise/owner" ]] &&
+       grep -qx paradise "$WORK/default/.config/paradise/active"; then
+      pass "installer: ParadiseOS is the default, fresh installs have no owner marker"
     else
-      fail "installer: angelOS default/owner marker"
+      fail "installer: ParadiseOS default/owner marker"
     fi
     expect_line default "$input" '^[[:space:]]*layout "us,ru"$'                  "installer: default layouts us,ru"
     expect_line default "$input" '^[[:space:]]*options "grp:alt_shift_toggle"$'  "installer: default switch Alt+Shift"
     # what the installer asked ("with the game?", the layouts) the first-run wizard won't ask again;
     # the default run asked nothing, so it wrote nothing
-    if install_case nogame ANGELOS_GAME=0 KB_LAYOUTS=us,de &&
+    if install_case nogame PARADISE_GAME=0 KB_LAYOUTS=us,de &&
        python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); s = d["setup"]; sys.exit(0 if d["game"]["enabled"] is False and s["gameAsked"] is True and s["keyboardAsked"] is True else 1)' \
-         "$WORK/nogame/.config/angelos/settings.json" 2>/dev/null && [[ ! -e "$WORK/default/.config/angelos/settings.json" ]]; then
-      pass "installer: ANGELOS_GAME=0 and KB_LAYOUTS are kept, the wizard won't ask them again"
+         "$WORK/nogame/.config/paradise/settings.json" 2>/dev/null && [[ ! -e "$WORK/default/.config/paradise/settings.json" ]]; then
+      pass "installer: PARADISE_GAME=0 and KB_LAYOUTS are kept, the wizard won't ask them again"
     else
-      fail "installer: ANGELOS_GAME=0 and KB_LAYOUTS are kept, the wizard won't ask them again"
+      fail "installer: PARADISE_GAME=0 and KB_LAYOUTS are kept, the wizard won't ask them again"
     fi
     if grep -rEq '@(HOME|KB_LAYOUT|KB_OPTIONS|KB_VARIANT|VOXTYPE_LANG)@' \
          "$WORK/default/.config" "$WORK/default/.local/bin" 2>/dev/null; then
@@ -352,11 +352,11 @@ inst_default() {
     fi
     # the windows' own minimize buttons, for everyone (#56): the hook built and wired once
     if command -v cc >/dev/null 2>&1; then
-      if [[ -f "$WORK/default/.local/lib/angelos/lib/libangelos-minimize.so" &&
-            -f "$WORK/default/.config/systemd/user/angelos.service.d/50-minimize-hook.conf" ]] &&
-         grep -qF 'LD_PRELOAD "'"$WORK/default"'/.local/lib/angelos/$LIB/libangelos-minimize.so"' "$WORK/default/.config/niri/cfg/angelos-minimize.kdl" 2>/dev/null &&
-         [[ "$(grep -cxF 'include "./cfg/angelos-minimize.kdl"' "$WORK/default/.config/niri/config.kdl")" == 1 ]] &&
-         awk '/angelos-minimize\.kdl/{m=NR} /cfg\/user\.kdl/{u=NR} END{exit !(m && u && m < u)}' "$WORK/default/.config/niri/config.kdl"; then
+      if [[ -f "$WORK/default/.local/lib/paradise/lib/libparadise-minimize.so" &&
+            -f "$WORK/default/.config/systemd/user/paradise.service.d/50-minimize-hook.conf" ]] &&
+         grep -qF 'LD_PRELOAD "'"$WORK/default"'/.local/lib/paradise/$LIB/libparadise-minimize.so"' "$WORK/default/.config/niri/cfg/paradise-minimize.kdl" 2>/dev/null &&
+         [[ "$(grep -cxF 'include "./cfg/paradise-minimize.kdl"' "$WORK/default/.config/niri/config.kdl")" == 1 ]] &&
+         awk '/paradise-minimize\.kdl/{m=NR} /cfg\/user\.kdl/{u=NR} END{exit !(m && u && m < u)}' "$WORK/default/.config/niri/config.kdl"; then
         pass "installer: the minimize hook is built and wired (before the user's own user.kdl)"
       else
         fail "installer: the minimize hook is built and wired (before the user's own user.kdl)"
@@ -365,8 +365,8 @@ inst_default() {
       skip "installer: the minimize hook (no C compiler)"
     fi
     # Updating the owner's installation must not disable publishing.
-    printf 'remote=fixture\n' > "$WORK/default/.config/angelos/owner"
-    printf '{"setup":{"complete":true}}\n' > "$WORK/default/.config/angelos/settings.json"
+    printf 'remote=fixture\n' > "$WORK/default/.config/paradise/owner"
+    printf '{"setup":{"complete":true}}\n' > "$WORK/default/.config/paradise/settings.json"
     # Second run must change nothing except what the user owns.
     if install_case default && grep -q 'Files: 0 installed' "$WORK/default.log"; then
       pass "installer: re-run is idempotent"
@@ -374,7 +374,7 @@ inst_default() {
       fail "installer: re-run is idempotent"
     fi
     # fish's snippet and the LazyVim config come with a fresh install…
-    if [[ -f "$WORK/default/.config/fish/conf.d/angelos-tools.fish" &&
+    if [[ -f "$WORK/default/.config/fish/conf.d/paradise-tools.fish" &&
           -f "$WORK/default/.config/nvim/lua/config/lazy.lua" ]]; then
       pass "installer: fish snippet and the Neovim config installed"
     else
@@ -389,34 +389,34 @@ inst_default() {
     else
       fail "installer: an existing ~/.config/nvim stays the user's own"
     fi
-    if grep -qx 'remote=fixture' "$WORK/default/.config/angelos/owner" &&
-       grep -qx '{"setup":{"complete":true}}' "$WORK/default/.config/angelos/settings.json"; then
-      pass "installer: existing angelOS settings and owner marker survive an update"
+    if grep -qx 'remote=fixture' "$WORK/default/.config/paradise/owner" &&
+       grep -qx '{"setup":{"complete":true}}' "$WORK/default/.config/paradise/settings.json"; then
+      pass "installer: existing ParadiseOS settings and owner marker survive an update"
     else
-      fail "installer: existing angelOS settings and owner marker survive an update"
+      fail "installer: existing ParadiseOS settings and owner marker survive an update"
     fi
-    # An update keeps what the user (or angelOS's settings) changed, and still
+    # An update keeps what the user (or ParadiseOS's settings) changed, and still
     # brings new versions of the files nobody touched (issue #23).
     d="$WORK/default"
     echo '// my own binds' >>"$d/.config/niri/cfg/keybinds.kdl"
     printf '[Default Applications]\nx-scheme-handler/http=firefox.desktop\n' >"$d/.config/mimeapps.list"
     ff=".config/fastfetch/config.jsonc"
     echo '{ "old": true }' >"$d/$ff"
-    manifest="$d/.local/state/angelos/installed-files.sha256"
+    manifest="$d/.local/state/paradise/installed-files.sha256"
     sed -i "s|^[0-9a-f]*  $ff\$|$(sha256sum "$d/$ff" | cut -d' ' -f1)  $ff|" "$manifest"
     # the author's change and the user's in one file (config.fish): the base the installer kept
     # is made to lack the author's last lines, the user changed a line of it and added one
-    fish=".config/fish/config.fish" bases="$d/.local/state/angelos/key-profile-bases"
+    fish=".config/fish/config.fish" bases="$d/.local/state/paradise/key-profile-bases"
     head -n -2 "$ROOT/$fish" >"$bases/$fish"
     sed -i "s|^[0-9a-f]*  $fish\$|$(sha256sum "$bases/$fish" | cut -d' ' -f1)  $fish|" "$manifest"
     { sed 's/^alias n nvim$/alias n micro/' "$bases/$fish"; echo '# my own line'; } >"$d/$fish"
-    # a file angelOS generates (the palette's kitty colours): the user's stays, the new one is parked
-    kt=".config/kitty/themes/angelos.conf"
+    # a file ParadiseOS generates (the palette's kitty colours): the user's stays, the new one is parked
+    kt=".config/kitty/themes/paradise.conf"
     echo '# my colours' >>"$d/$kt"
     install_case default || fail "installer: update run with changed configs"
     if grep -q '// my own binds' "$d/.config/niri/cfg/keybinds.kdl" &&
        grep -q 'firefox.desktop' "$d/.config/mimeapps.list" &&
-       grep -q '# my colours' "$d/$kt" && [[ -f "$d/.local/state/angelos/kept-updates/$kt" ]]; then
+       grep -q '# my colours' "$d/$kt" && [[ -f "$d/.local/state/paradise/kept-updates/$kt" ]]; then
       pass "installer: an update keeps changed configs (generated ones parked)"
     else
       fail "installer: an update keeps changed configs (generated ones parked)"
@@ -470,47 +470,47 @@ inst_layouts() {
 
 inst_macos() {
   # the theme step: Golden Gate (macOS) in settings.json and the Mac key profile in front
-  if install_case macos ANGELOS_THEME=macos; then
+  if install_case macos PARADISE_THEME=macos; then
     if python3 -c 'import json, sys; u = json.load(open(sys.argv[1]))["settingsUi"]; sys.exit(0 if u["skin"] == "goldengate" and u["skinChosen"] is True else 1)' \
-         "$WORK/macos/.config/angelos/settings.json" 2>/dev/null; then
-      pass "installer: ANGELOS_THEME=macos picks Golden Gate (the wizard won't ask again)"
+         "$WORK/macos/.config/paradise/settings.json" 2>/dev/null; then
+      pass "installer: PARADISE_THEME=macos picks Golden Gate (the wizard won't ask again)"
     else
-      fail "installer: ANGELOS_THEME=macos picks Golden Gate"
+      fail "installer: PARADISE_THEME=macos picks Golden Gate"
     fi
-    expect_line macos .config/niri/cfg/keybinds.kdl '^include "keybinds-macos\.kdl"$' "installer: ANGELOS_THEME=macos puts the Mac keys in front"
+    expect_line macos .config/niri/cfg/keybinds.kdl '^include "keybinds-macos\.kdl"$' "installer: PARADISE_THEME=macos puts the Mac keys in front"
     if command -v niri >/dev/null 2>&1; then
       niri validate -c "$WORK/macos/.config/niri/config.kdl" >/dev/null 2>&1 &&
         pass "installer: the Mac key profile validates" || fail "installer: the Mac key profile validates"
     fi
-    if install_case macos ANGELOS_THEME=macos && grep -q 'Files: 0 installed' "$WORK/macos.log" &&
-       [[ ! -d "$WORK/macos/.local/state/angelos/kept-updates/.config/niri/cfg" ]]; then
+    if install_case macos PARADISE_THEME=macos && grep -q 'Files: 0 installed' "$WORK/macos.log" &&
+       [[ ! -d "$WORK/macos/.local/state/paradise/kept-updates/.config/niri/cfg" ]]; then
       pass "installer: the theme's key profile is the installer's own (re-run changes nothing)"
     else
-      fail "installer: re-run after ANGELOS_THEME=macos"
+      fail "installer: re-run after PARADISE_THEME=macos"
     fi
   else
-    fail "installer: ANGELOS_THEME=macos"; sed 's/^/    /' "$WORK/macos.log"
+    fail "installer: PARADISE_THEME=macos"; sed 's/^/    /' "$WORK/macos.log"
   fi
 }
 
 inst_mackeys0() {
   # Golden Gate without the Mac keys: the look, the pixel key profile
-  if install_case mackeys0 ANGELOS_THEME=macos MAC_KEYS=0 &&
+  if install_case mackeys0 PARADISE_THEME=macos MAC_KEYS=0 &&
      python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); sys.exit(0 if d["settingsUi"]["skin"] == "goldengate" and d["mac"]["keys"] is False else 1)' \
-       "$WORK/mackeys0/.config/angelos/settings.json" 2>/dev/null; then
+       "$WORK/mackeys0/.config/paradise/settings.json" 2>/dev/null; then
     expect_line mackeys0 .config/niri/cfg/keybinds.kdl '^include "keybinds-pixel\.kdl"$' "installer: MAC_KEYS=0 keeps the pixel keys with Golden Gate"
   else
-    fail "installer: ANGELOS_THEME=macos MAC_KEYS=0"
+    fail "installer: PARADISE_THEME=macos MAC_KEYS=0"
   fi
 }
 
 inst_pixel() {
-  if install_case pixel ANGELOS_THEME=pixel &&
+  if install_case pixel PARADISE_THEME=pixel &&
      python3 -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))["settingsUi"]["skin"] == "classic" else 1)' \
-       "$WORK/pixel/.config/angelos/settings.json" 2>/dev/null; then
-    expect_line pixel .config/niri/cfg/keybinds.kdl '^include "keybinds-pixel\.kdl"$' "installer: ANGELOS_THEME=pixel keeps the pixel keys"
+       "$WORK/pixel/.config/paradise/settings.json" 2>/dev/null; then
+    expect_line pixel .config/niri/cfg/keybinds.kdl '^include "keybinds-pixel\.kdl"$' "installer: PARADISE_THEME=pixel keeps the pixel keys"
   else
-    fail "installer: ANGELOS_THEME=pixel"
+    fail "installer: PARADISE_THEME=pixel"
   fi
 }
 
@@ -518,16 +518,16 @@ inst_hid() {
   # the devices' charge: the udev rule and its helper land in a fake system root; a config-only
   # run (SKIP_PACKAGES=1, as Settings → Updates) leaves the system alone unless asked
   local hidroot="$WORK/hid-root" rule helper
-  rule="$hidroot/etc/udev/rules.d/70-angelos-peripherals.rules"
-  helper="$hidroot/usr/local/libexec/angelos-hid-feature-only"
-  if [[ ! -f "$ROOT/.config/quickshell/angelos/extras/hid-access/install.sh" ]]; then
+  rule="$hidroot/etc/udev/rules.d/70-paradise-peripherals.rules"
+  helper="$hidroot/usr/local/libexec/paradise-hid-feature-only"
+  if [[ ! -f "$ROOT/.config/quickshell/paradise/extras/hid-access/install.sh" ]]; then
     skip "installer: the devices' charge (no extras/hid-access in this tree)"
     return 0
   fi
   if install_case hid DEVICE_ACCESS=1 SYSROOT="$hidroot" && [[ -x "$helper" ]] &&
-     cmp -s "$rule" "$ROOT/.config/quickshell/angelos/extras/hid-access/70-angelos-peripherals.rules" &&
+     cmp -s "$rule" "$ROOT/.config/quickshell/paradise/extras/hid-access/70-paradise-peripherals.rules" &&
      ! grep -Eq 'MODE|GROUP|OWNER' < <(grep -Ev '^[[:space:]]*(#|$)' "$rule") &&
-     ! grep -q . < <(grep -Ev '^[[:space:]]*(#|$)' "$rule" | grep -v 'PROGRAM==.*angelos-hid-feature-only'); then
+     ! grep -q . < <(grep -Ev '^[[:space:]]*(#|$)' "$rule" | grep -v 'PROGRAM==.*paradise-hid-feature-only'); then
     pass "installer: DEVICE_ACCESS=1 installs the udev rule for the devices' charge — the helper's yes and uaccess only"
   else
     fail "installer: DEVICE_ACCESS=1"; sed 's/^/    /' "$WORK/hid.log" | tail -20
@@ -572,7 +572,7 @@ inst_single() {
 inst_tech() {
   if install_case tech DOTFILES_MODE=tech; then
     if [[ ! -e "$WORK/tech/.local/share" && ! -e "$WORK/tech/.config/quickshell" && ! -e "$WORK/tech/Pictures" ]] &&
-       ! grep -q 'angelos\.kdl' "$WORK/tech/.config/niri/config.kdl"; then
+       ! grep -q 'paradise\.kdl' "$WORK/tech/.config/niri/config.kdl"; then
       pass "installer: tech profile is minimal"
     else
       fail "installer: tech profile is minimal"
@@ -585,7 +585,7 @@ inst_tech() {
 # The installer brings its own clone up to date first (install.sh self_update): its block in a
 # stand-in installer that only says its version, between throw-away repositories. A clone behind
 # its remote starts over as the new version; one with edits or commits of its own, a run by
-# Settings → Updates, ANGELOS_SELF_UPDATE=0 and a remote that can't be reached install what is there.
+# Settings → Updates, PARADISE_SELF_UPDATE=0 and a remote that can't be reached install what is there.
 check_self_update() {
   local w="$WORK/selfupdate" c out g=(git -c user.name=check -c user.email=check@localhost -c init.defaultBranch=main)
   mkdir -p "$w/src"
@@ -611,10 +611,10 @@ check_self_update() {
   else
     fail "self-update: a clone behind its remote is fast-forwarded and starts over as the new version"; sed 's/^/    /' <<<"$out"
   fi
-  if run_su off ANGELOS_SELF_UPDATE=0 && grep -q 'VERSION-1' <<<"$out" && run_su settings DOTFILES_STAMP=20260101-000000 && grep -q 'VERSION-1' <<<"$out"; then
-    pass "self-update: off with ANGELOS_SELF_UPDATE=0 and in an update run by Settings"
+  if run_su off PARADISE_SELF_UPDATE=0 && grep -q 'VERSION-1' <<<"$out" && run_su settings DOTFILES_STAMP=20260101-000000 && grep -q 'VERSION-1' <<<"$out"; then
+    pass "self-update: off with PARADISE_SELF_UPDATE=0 and in an update run by Settings"
   else
-    fail "self-update: off with ANGELOS_SELF_UPDATE=0 and in an update run by Settings"; sed 's/^/    /' <<<"$out"
+    fail "self-update: off with PARADISE_SELF_UPDATE=0 and in an update run by Settings"; sed 's/^/    /' <<<"$out"
   fi
   if run_su dirty && grep -q 'VERSION-1' <<<"$out" && grep -q 'WARNING.*edits of its own' <<<"$out" && [[ -f "$w/dirty/notes.txt" ]] &&
      run_su ahead && grep -q 'VERSION-1' <<<"$out" && [[ -f "$w/ahead/mine.txt" ]]; then
@@ -629,14 +629,14 @@ check_self_update() {
   fi
 }
 
-# No desktop shell: niri's plain variants land under the usual names (no angelOS wiring, fuzzel
-# and the like on the keys), angelOS itself is not installed. The old NOCTALIA=0 means the same.
+# No desktop shell: niri's plain variants land under the usual names (no ParadiseOS wiring, fuzzel
+# and the like on the keys), ParadiseOS itself is not installed. The old NOCTALIA=0 means the same.
 inst_noshell() {
   local c n
   for c in "noshell DESKTOP_SHELL=none" "noshell-legacy NOCTALIA=0"; do
     n="${c%% *}"
-    if install_case "$n" "${c#* }" && [[ ! -e "$WORK/$n/.config/quickshell/angelos" && ! -e "$WORK/$n/.config/noctalia" ]] &&
-       ! grep -q 'angelos' "$WORK/$n/.config/niri/config.kdl" "$WORK/$n/.config/niri/cfg/autostart.kdl" &&
+    if install_case "$n" "${c#* }" && [[ ! -e "$WORK/$n/.config/quickshell/paradise" && ! -e "$WORK/$n/.config/noctalia" ]] &&
+       ! grep -q 'paradise' "$WORK/$n/.config/niri/config.kdl" "$WORK/$n/.config/niri/cfg/autostart.kdl" &&
        grep -q 'spawn "fuzzel"' "$WORK/$n/.config/niri/cfg/keybinds.kdl" &&
        [[ -z "$(ls "$WORK/$n/.config/niri/"*-plain.kdl "$WORK/$n/.config/niri/cfg/"*-plain.kdl 2>/dev/null)" ]]; then
       pass "installer: ${c#* } is plain niri, no desktop shell"
@@ -669,53 +669,53 @@ inst_sddm() {
   printf '[Theme]\nCurrent=pixel-cyberpunk\n' >"$sysroot/etc/sddm.conf.d/zz-pixelstreetart.conf.bak.20261009-153911"
   printf 'old theme\n' >"$sysroot/usr/share/sddm/themes/pixel-cyberpunk/Main.qml"
   if install_case sddm INSTALL_SDDM=1 SYSROOT="$sysroot"; then
-    if [[ -f "$sysroot/usr/share/sddm/themes/angelos/Main.qml" ]] &&
-       grep -qx 'Current=angelos' "$sysroot/etc/sddm.conf.d/zz-angelos.conf" &&
+    if [[ -f "$sysroot/usr/share/sddm/themes/paradise/Main.qml" ]] &&
+       grep -qx 'Current=paradise' "$sysroot/etc/sddm.conf.d/zz-paradise.conf" &&
        ! grep -q '^Current=' "$sysroot/etc/sddm.conf.d/zz-pixelstreetart.conf" &&
        compgen -G "$sysroot/usr/share/sddm/themes/.pixel-cyberpunk.bak.*" >/dev/null; then
-      pass "installer: angelOS replaces the old SDDM theme and drop-in (backup kept)"
+      pass "installer: ParadiseOS replaces the old SDDM theme and drop-in (backup kept)"
     else
-      fail "installer: angelOS replaces the old SDDM theme and drop-in (backup kept)"
+      fail "installer: ParadiseOS replaces the old SDDM theme and drop-in (backup kept)"
     fi
     if grep -Eq '^# .*Current=breeze' "$sysroot/etc/sddm.conf" && grep -q '^Current=keep-me' "$sysroot/etc/sddm.conf" &&
-       compgen -G "$sysroot/etc/angelos-sddm-backups/sddm.conf.*" >/dev/null; then
+       compgen -G "$sysroot/etc/paradise-sddm-backups/sddm.conf.*" >/dev/null; then
       pass "installer: theme pinned in /etc/sddm.conf is unpinned (other sections untouched, backup kept)"
     else
       fail "installer: theme pinned in /etc/sddm.conf is unpinned"
     fi
     # SDDM reads every file of sddm.conf.d, *.bak.* too: no line there may name another theme
-    if ! grep -vqx 'Current=angelos' < <(grep -rhE '^[[:space:]]*Current[[:space:]]*=' "$sysroot/etc/sddm.conf.d") &&
-       [[ -f "$sysroot/etc/angelos-sddm-backups/zz-pixelstreetart.conf.bak.20261009-153911" ]]; then
+    if ! grep -vqx 'Current=paradise' < <(grep -rhE '^[[:space:]]*Current[[:space:]]*=' "$sysroot/etc/sddm.conf.d") &&
+       [[ -f "$sysroot/etc/paradise-sddm-backups/zz-pixelstreetart.conf.bak.20261009-153911" ]]; then
       pass "installer: no file in sddm.conf.d names another theme (old backups moved out)"
     else
       fail "installer: no file in sddm.conf.d names another theme (old backups moved out)"
       grep -rn 'Current' "$sysroot/etc/sddm.conf.d" | sed 's/^/    /'
     fi
-    if [[ -z "$(find "$sysroot/usr/share/sddm/themes/angelos" \! -perm -o=r)" ]]; then
+    if [[ -z "$(find "$sysroot/usr/share/sddm/themes/paradise" \! -perm -o=r)" ]]; then
       pass "installer: SDDM theme is readable by the sddm user"
     else
       fail "installer: SDDM theme is readable by the sddm user"
     fi
-    mkdir -p "$sysroot/usr/share/sddm/themes/angelos/walls"
-    printf 'look=heaven\n' >"$sysroot/usr/share/sddm/themes/angelos/walls/theme.conf.user"
-    printf 'personal wallpaper\n' >"$sysroot/usr/share/sddm/themes/angelos/walls/wide.jpg"
+    mkdir -p "$sysroot/usr/share/sddm/themes/paradise/walls"
+    printf 'look=heaven\n' >"$sysroot/usr/share/sddm/themes/paradise/walls/theme.conf.user"
+    printf 'personal wallpaper\n' >"$sysroot/usr/share/sddm/themes/paradise/walls/wide.jpg"
     if install_case sddm INSTALL_SDDM=1 SYSROOT="$sysroot" &&
-       grep -qx 'look=heaven' "$sysroot/usr/share/sddm/themes/angelos/walls/theme.conf.user" &&
-       grep -qx 'personal wallpaper' "$sysroot/usr/share/sddm/themes/angelos/walls/wide.jpg"; then
+       grep -qx 'look=heaven' "$sysroot/usr/share/sddm/themes/paradise/walls/theme.conf.user" &&
+       grep -qx 'personal wallpaper' "$sysroot/usr/share/sddm/themes/paradise/walls/wide.jpg"; then
       pass "installer: reinstall keeps the user's SDDM look and wallpaper"
     else
       fail "installer: reinstall keeps the user's SDDM look and wallpaper"
     fi
-    local py="$ROOT/.config/quickshell/angelos/scripts/sddm-theme.py"
+    local py="$ROOT/.config/quickshell/paradise/scripts/sddm-theme.py"
     local new="$WORK/sddm-new-look"
     if python3 "$py" build --out "$new" --look hell >/dev/null; then
       printf 'new wallpaper\n' >"$new/walls/wide.jpg"
       local root_script
       root_script="$(python3 -c 'import importlib.util as u, sys; s=u.spec_from_file_location("theme",sys.argv[1]); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.ROOT_SCRIPT)' "$py")"
-      if sh -c "$root_script" sh "$new" "$sysroot/usr/share/sddm/themes/angelos" \
-         "$sysroot/etc/sddm.conf.d/zz-angelos.conf" "$(id -u)" "$sysroot" replace >/dev/null &&
-         grep -qx 'look=hell' "$sysroot/usr/share/sddm/themes/angelos/walls/theme.conf.user" &&
-         grep -qx 'new wallpaper' "$sysroot/usr/share/sddm/themes/angelos/walls/wide.jpg"; then
+      if sh -c "$root_script" sh "$new" "$sysroot/usr/share/sddm/themes/paradise" \
+         "$sysroot/etc/sddm.conf.d/zz-paradise.conf" "$(id -u)" "$sysroot" replace >/dev/null &&
+         grep -qx 'look=hell' "$sysroot/usr/share/sddm/themes/paradise/walls/theme.conf.user" &&
+         grep -qx 'new wallpaper' "$sysroot/usr/share/sddm/themes/paradise/walls/wide.jpg"; then
         pass "SDDM: Settings reinstall applies a newly chosen look and wallpaper"
       else
         fail "SDDM: Settings reinstall applies a newly chosen look and wallpaper"
@@ -732,15 +732,15 @@ inst_bad() {
   # Bad input must be refused, not written into the config.
   i=0
   for bad in "KB_LAYOUTS=us zz9" "KB_TOGGLE=nonsense" "DOTFILES_MODE=nope" "NOCTALIA=1" "DESKTOP_SHELL=noctalia" "GITHUB_LOGIN=2" \
-             "ANGELOS_THEME=windows" "FISH_DEFAULT=2" "INSTALL_APPS=yes" "MAC_KEYS=2"; do
+             "PARADISE_THEME=windows" "FISH_DEFAULT=2" "INSTALL_APPS=yes" "MAC_KEYS=2"; do
     i=$((i + 1))
     if install_case "bad$i" "$bad"; then fail "installer rejects: $bad"; else pass "installer rejects: $bad"; fi
   done
 }
 
-# A niri config that was there before angelOS (CachyOS's: cfg/keybinds.kdl with Noctalia's
-# keys, outputs in cfg/display.kdl) is replaced, backed up — kept, it left every angelOS key
-# unplugged. An angelOS config the user edited stays theirs.
+# A niri config that was there before ParadiseOS (CachyOS's: cfg/keybinds.kdl with Noctalia's
+# keys, outputs in cfg/display.kdl) is replaced, backed up — kept, it left every ParadiseOS key
+# unplugged. An ParadiseOS config the user edited stays theirs.
 inst_foreignniri() {
   local h="$WORK/foreignniri" k=.config/niri/cfg/keybinds.kdl
   mkdir -p "$h/.config/niri/cfg"
@@ -748,17 +748,17 @@ inst_foreignniri() {
   printf 'binds {\n    Mod+Return { spawn "alacritty"; }\n}\n' >"$h/$k"
   printf 'output "DP-1" {\n    scale 1\n}\n' >"$h/.config/niri/cfg/display.kdl"
   if install_case foreignniri && grep -q 'include "keybinds-common.kdl"' "$h/$k" &&
-     grep -q 'include "angelos.kdl"' "$h/.config/niri/config.kdl" &&
+     grep -q 'include "paradise.kdl"' "$h/.config/niri/config.kdl" &&
      ls "$h/$k".bak.* >/dev/null 2>&1 && grep -q 'output "DP-1"' "$h/.config/niri/monitor.kdl"; then
-    pass "installer: a niri config from before angelOS is replaced (backed up), its outputs kept"
+    pass "installer: a niri config from before ParadiseOS is replaced (backed up), its outputs kept"
   else
-    fail "installer: a niri config from before angelOS is replaced (backed up), its outputs kept"; return
+    fail "installer: a niri config from before ParadiseOS is replaced (backed up), its outputs kept"; return
   fi
   printf '// mine\n' >>"$h/.config/niri/config.kdl"
   if install_case foreignniri && grep -qx '// mine' < <(tail -1 "$h/.config/niri/config.kdl"); then
-    pass "installer: the user's edit of angelOS's niri config stays"
+    pass "installer: the user's edit of ParadiseOS's niri config stays"
   else
-    fail "installer: the user's edit of angelOS's niri config stays"
+    fail "installer: the user's edit of ParadiseOS's niri config stays"
   fi
 }
 
@@ -812,7 +812,7 @@ inst_distro_alarm() {
   # configs only (SKIP_PACKAGES=1, the way Settings → Updates runs it) installs no packages: a system
   # set up with DOTFILES_FORCE_DISTRO=1 (Arch Linux ARM, issue #36) must be able to update
   if install_case distro-alarm DOTFILES_OS_RELEASE="$WORK/os-alarm" && grep -q 'SKIP_PACKAGES=1 installs no packages' "$WORK/distro-alarm.log" &&
-     [[ -f "$WORK/distro-alarm/.config/quickshell/angelos/shell.qml" ]]; then
+     [[ -f "$WORK/distro-alarm/.config/quickshell/paradise/shell.qml" ]]; then
     pass "installer: configs only (SKIP_PACKAGES=1) on Arch Linux ARM goes on with a warning"
   else
     fail "installer: configs only on Arch Linux ARM"; sed 's/^/    /' "$WORK/distro-alarm.log"
@@ -840,7 +840,7 @@ check_updates() {
   fi
 }
 check_updates_ui() {
-  local rc=0 shell="$ROOT/.config/quickshell/angelos"
+  local rc=0 shell="$ROOT/.config/quickshell/paradise"
   bash "$shell/tests/updates/run.sh" "$shell" >"$WORK/update-ui.log" 2>&1 || rc=$?
   if ((rc == 0)); then
     pass "updates: the Settings → Updates UI handles failure, restore and success"
@@ -853,7 +853,7 @@ check_updates_ui() {
 # the settings search against its table (tests/search/table.json): every query finds what it
 # must among its first results, fast
 check_search() {
-  local rc=0 shell="$ROOT/.config/quickshell/angelos"
+  local rc=0 shell="$ROOT/.config/quickshell/paradise"
   bash "$shell/tests/search/run.sh" "$shell" >"$WORK/search.log" 2>&1 || rc=$?
   if ((rc == 0)); then
     pass "$(sed -n 's/^  ✓ //p' "$WORK/search.log" | tail -1)"
@@ -866,7 +866,7 @@ check_search() {
 # passwords and spelling inside the shell, offscreen (tests/vault/run.sh): the services against
 # stand-in managers and a stand-in clipboard, a text area underlining with made-up dictionaries
 check_vault_ui() {
-  local rc=0 shell="$ROOT/.config/quickshell/angelos"
+  local rc=0 shell="$ROOT/.config/quickshell/paradise"
   bash "$shell/tests/vault/run.sh" "$shell" >"$WORK/vault-ui.log" 2>&1 || rc=$?
   if ((rc == 0)); then
     pass "$(sed -n 's/^  ✓ //p' "$WORK/vault-ui.log" | tail -1)"
@@ -879,7 +879,7 @@ check_vault_ui() {
 # Win+V pastes into the window the history was opened over, offscreen (tests/clipboard/run.sh):
 # the Clipboard service against a stand-in wl-copy and wtype (issue #61)
 check_clipboard_ui() {
-  local rc=0 shell="$ROOT/.config/quickshell/angelos"
+  local rc=0 shell="$ROOT/.config/quickshell/paradise"
   bash "$shell/tests/clipboard/run.sh" "$shell" >"$WORK/clipboard-ui.log" 2>&1 || rc=$?
   if ((rc == 0)); then
     pass "$(sed -n 's/^  ✓ //p' "$WORK/clipboard-ui.log" | tail -1)"
@@ -902,7 +902,7 @@ check_updates_old() {
 }
 # the offscreen UI self-test, alongside the rest (CHECK_UI=1, as in CI)
 check_ui() {
-  if bash "$ROOT/.config/quickshell/angelos/scripts/test-ui.sh" "$ROOT/.config/quickshell/angelos" >"$WORK/ui.log" 2>&1; then
+  if bash "$ROOT/.config/quickshell/paradise/scripts/test-ui.sh" "$ROOT/.config/quickshell/paradise" >"$WORK/ui.log" 2>&1; then
     grep -E '⚠|the first time —' "$WORK/ui.log" || true
     pass "UI self-test: $(grep -c '✓' "$WORK/ui.log") checks (scripts/test-ui.sh)"
   else
@@ -939,7 +939,7 @@ check_hygiene() {
     grep -RInE '^[[:space:]]*Environment=WAYLAND_DISPLAY=wayland-[0-9]+' \
       "$ROOT/.config/systemd" 2>/dev/null || true
     grep -RInE '"(screen|connectorName)"[[:space:]]*:' \
-      "$ROOT/.config/angelos" "$ROOT/.config/kwinoutputconfig.json" 2>/dev/null || true
+      "$ROOT/.config/paradise" "$ROOT/.config/kwinoutputconfig.json" 2>/dev/null || true
   } >"$WORK/machine"
   if [[ -s "$WORK/machine" ]]; then
     cat "$WORK/machine"
@@ -956,7 +956,7 @@ check_hygiene() {
   fi
 
   # Inline comments in a package list would be passed to pacman verbatim.
-  for list in pacman.txt sddm.txt angelos.txt tools.txt fish.txt nvim.txt; do
+  for list in pacman.txt sddm.txt paradise.txt tools.txt fish.txt nvim.txt; do
     if grep -q '[[:space:]#]' < <(grep -Ev '^[[:space:]]*(#|$)' "$ROOT/packages/$list"); then
       fail "packages/$list: package lines must contain only the name"
     else
@@ -1001,8 +1001,8 @@ timed goldengate py_test goldengate goldengate/test_goldengate.py "Golden Gate: 
 # the Golden Gate Dock's icons: MacTahoe put together from its release, nothing executed, no link out
 timed mac-icons py_test macicons goldengate/test_mac_icons.py "Golden Gate Dock icons: MacTahoe built from its archive, links kept inside, only ours removed"
 timed browsers py_test browsers browsers/test_browser_theme.py "browser themes: profile edits, undo, gentle restart (stand-in browsers)"
-# the way out of the first-run wizard: `angelos setup skip` works with no shell answering
-timed setup py_test setup setup/test_cli.py "setup wizard: \`angelos setup skip\` gets out, with or without a running shell"
+# the way out of the first-run wizard: `paradise setup skip` works with no shell answering
+timed setup py_test setup setup/test_cli.py "setup wizard: \`paradise setup skip\` gets out, with or without a running shell"
 timed setup-browser py_test setup-browser setup/test_browser.py "setup wizard: the picked browser becomes the default (not a link-only app), Freshgram from its GitHub release only with a matching checksum"
 # the settings tree: every group on one page, no setting lost since the rebuild, every direct link
 timed settings-tree py_test tree settings/test_tree.py "settings tree: every group once, no setting lost, every direct link leads somewhere"

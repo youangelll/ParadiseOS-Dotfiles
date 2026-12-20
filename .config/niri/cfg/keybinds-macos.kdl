@@ -5,14 +5,14 @@ binds {
     // Профиль биндов темы Golden Gate (macOS): Super = ⌘. Маковские сочетания — в разделе
     // «как на Mac» в конце; тайлинг niri и рабочие столы — на Super+Alt (+Ctrl — перенести
     // туда, +Shift — назад / высота); Super+Alt+= / − / 0 — лупа. Общие для обеих тем клавиши —
-    // в keybinds-common.kdl. Активный профиль выбирает angelOS (scripts/keyprofile.py).
+    // в keybinds-common.kdl. Активный профиль выбирает ParadiseOS (scripts/keyprofile.py).
 
     // ─── Applications ───
     Mod+T                               hotkey-overlay-title="Open Terminal: kitty" { spawn "kitty" "--single-instance"; }
-    Mod+B                               repeat=false hotkey-overlay-title="Open Browser" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos browser"; }
+    Mod+B                               repeat=false hotkey-overlay-title="Open Browser" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise browser"; }
 
-    // ─── angelOS ───
-    Mod+Alt+Space                       repeat=false allow-inhibiting=false hotkey-overlay-title="angelOS: программы (лаунчер; ⌘Пробел — Spotlight)" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos open launcher"; }
+    // ─── ParadiseOS ───
+    Mod+Alt+Space                       repeat=false allow-inhibiting=false hotkey-overlay-title="ParadiseOS: программы (лаунчер; ⌘Пробел — Spotlight)" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise open launcher"; }
 
     // Please set the text editor of your choice.
     // Mod+Shift+E                               hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }
@@ -59,18 +59,18 @@ binds {
 
     // ─── Workspace Switching ───
     // the desktops are second here: ⌃← / ⌃→ and ⌃↑ (Mission Control) are the Mac keys
-    Mod+WheelScrollDown                 cooldown-ms=150 hotkey-overlay-title="Стол ниже" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws wheel-down"; }
-    Mod+WheelScrollUp                   cooldown-ms=150 hotkey-overlay-title="Стол выше" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws wheel-up"; }
+    Mod+WheelScrollDown                 cooldown-ms=150 hotkey-overlay-title="Стол ниже" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws wheel-down"; }
+    Mod+WheelScrollUp                   cooldown-ms=150 hotkey-overlay-title="Стол выше" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws wheel-up"; }
 
-    Mod+Alt+1                           hotkey-overlay-title="Стол 1" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 1"; }
-    Mod+Alt+2                           hotkey-overlay-title="Стол 2" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 2"; }
-    Mod+Alt+3                           hotkey-overlay-title="Стол 3" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 3"; }
-    Mod+Alt+4                           hotkey-overlay-title="Стол 4" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 4"; }
-    Mod+Alt+5                           hotkey-overlay-title="Стол 5" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 5"; }
-    Mod+Alt+6                           hotkey-overlay-title="Стол 6" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 6"; }
-    Mod+Alt+7                           hotkey-overlay-title="Стол 7" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 7"; }
-    Mod+Alt+8                           hotkey-overlay-title="Стол 8" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 8"; }
-    Mod+Alt+9                           hotkey-overlay-title="Стол 9" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws 9"; }
+    Mod+Alt+1                           hotkey-overlay-title="Стол 1" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 1"; }
+    Mod+Alt+2                           hotkey-overlay-title="Стол 2" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 2"; }
+    Mod+Alt+3                           hotkey-overlay-title="Стол 3" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 3"; }
+    Mod+Alt+4                           hotkey-overlay-title="Стол 4" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 4"; }
+    Mod+Alt+5                           hotkey-overlay-title="Стол 5" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 5"; }
+    Mod+Alt+6                           hotkey-overlay-title="Стол 6" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 6"; }
+    Mod+Alt+7                           hotkey-overlay-title="Стол 7" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 7"; }
+    Mod+Alt+8                           hotkey-overlay-title="Стол 8" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 8"; }
+    Mod+Alt+9                           hotkey-overlay-title="Стол 9" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws 9"; }
 
     Mod+Alt+Ctrl+1                      hotkey-overlay-title="Колонку на стол 1" { move-column-to-workspace 1; }
     Mod+Alt+Ctrl+2                      hotkey-overlay-title="Колонку на стол 2" { move-column-to-workspace 2; }
@@ -83,7 +83,7 @@ binds {
     Mod+Alt+Ctrl+9                      hotkey-overlay-title="Колонку на стол 9" { move-column-to-workspace 9; }
 
     Mod+Alt+Tab                         repeat=false hotkey-overlay-title="Обзор (niri overview)" { toggle-overview; }
-    Mod+Alt+O                           hotkey-overlay-title="Previous workspace" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws prev"; }
+    Mod+Alt+O                           hotkey-overlay-title="Previous workspace" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws prev"; }
 
     // ─── Layout Controls ───
     Mod+Alt+Ctrl+F                      hotkey-overlay-title="Растянуть колонку на свободное место" { expand-column-to-available-width; }
@@ -103,32 +103,32 @@ binds {
     Mod+Alt+M                           hotkey-overlay-title="Развернуть окно до краёв" { maximize-window-to-edges; }
 
     // ─── Screenshots (Win+Shift+S style) ───
-    Mod+Alt+I                           repeat=false hotkey-overlay-title="angelOS: мини-браузер — спрятать / вернуть" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos islandToggle"; }
-    Mod+Z                               repeat=false hotkey-overlay-title="Лупа у курсора" { spawn "angelos" "ipc" "call" "angelos" "lens" "toggle"; }
+    Mod+Alt+I                           repeat=false hotkey-overlay-title="ParadiseOS: мини-браузер — спрятать / вернуть" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise islandToggle"; }
+    Mod+Z                               repeat=false hotkey-overlay-title="Лупа у курсора" { spawn "paradise" "ipc" "call" "paradise" "lens" "toggle"; }
 
     // Use this when a fullscreen app blocks your keybinds.
     // It disables any active keyboard shortcut inhibitor, restoring control.
 
     // ─── как на Mac (⌘ = Super) ───
-    Mod+Q                               repeat=false hotkey-overlay-title="Mac: завершить программу" { spawn-sh "angelos ipc call angelos macQuit"; }
+    Mod+Q                               repeat=false hotkey-overlay-title="Mac: завершить программу" { spawn-sh "paradise ipc call paradise macQuit"; }
     Mod+W                               hotkey-overlay-title="Mac: закрыть окно" { close-window; }
-    Mod+M                               repeat=false hotkey-overlay-title="Mac: свернуть окно в Dock" { spawn-sh "angelos ipc call angelos macMinimize"; }
-    Mod+H                               repeat=false hotkey-overlay-title="Mac: скрыть программу" { spawn-sh "angelos ipc call angelos macHide"; }
-    Mod+Tab                             repeat=false hotkey-overlay-title="Mac: переключатель программ" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos alttab apps"; }
-    Mod+Shift+Tab                       repeat=false hotkey-overlay-title="Mac: переключатель программ, назад" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos alttab appsback"; }
-    Mod+Grave                           hotkey-overlay-title="Mac: следующее окно этой программы" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos alttab appwin"; }
-    Mod+Shift+Grave                     hotkey-overlay-title="Mac: предыдущее окно этой программы" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos alttab appwinback"; }
-    Mod+Space                           repeat=false allow-inhibiting=false hotkey-overlay-title="Mac: Spotlight" { spawn-sh "angelos ipc call angelos startMenu ''"; }
-    Mod+Comma                           repeat=false allow-inhibiting=false hotkey-overlay-title="Mac: Системные настройки angelOS" { spawn-sh "angelos ipc call angelos settings ''"; }
+    Mod+M                               repeat=false hotkey-overlay-title="Mac: свернуть окно в Dock" { spawn-sh "paradise ipc call paradise macMinimize"; }
+    Mod+H                               repeat=false hotkey-overlay-title="Mac: скрыть программу" { spawn-sh "paradise ipc call paradise macHide"; }
+    Mod+Tab                             repeat=false hotkey-overlay-title="Mac: переключатель программ" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise alttab apps"; }
+    Mod+Shift+Tab                       repeat=false hotkey-overlay-title="Mac: переключатель программ, назад" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise alttab appsback"; }
+    Mod+Grave                           hotkey-overlay-title="Mac: следующее окно этой программы" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise alttab appwin"; }
+    Mod+Shift+Grave                     hotkey-overlay-title="Mac: предыдущее окно этой программы" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise alttab appwinback"; }
+    Mod+Space                           repeat=false allow-inhibiting=false hotkey-overlay-title="Mac: Spotlight" { spawn-sh "paradise ipc call paradise startMenu ''"; }
+    Mod+Comma                           repeat=false allow-inhibiting=false hotkey-overlay-title="Mac: Системные настройки ParadiseOS" { spawn-sh "paradise ipc call paradise settings ''"; }
     Mod+Ctrl+F                          hotkey-overlay-title="Mac: полноэкранный режим" { fullscreen-window; }
-    Mod+Shift+3                         repeat=false hotkey-overlay-title="Mac: снимок экрана" { spawn "@HOME@/.config/quickshell/angelos/scripts/mac-screenshot.sh" "screen"; }
-    Mod+Shift+4                         repeat=false hotkey-overlay-title="Mac: снимок области" { spawn "@HOME@/.config/quickshell/angelos/scripts/mac-screenshot.sh" "region"; }
-    Mod+Shift+5                         repeat=false hotkey-overlay-title="Mac: меню снимков экрана" { spawn-sh "angelos ipc call angelos macShotMenu"; }
-    Ctrl+Left                           hotkey-overlay-title="Mac: рабочий стол слева" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws up"; }
-    Ctrl+Right                          hotkey-overlay-title="Mac: рабочий стол справа" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos ws down"; }
-    Ctrl+Up                             repeat=false hotkey-overlay-title="Mac: Mission Control" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos open mission"; }
-    F3                                  repeat=false hotkey-overlay-title="Mac: Mission Control" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos open mission"; }
-    Mod+Ctrl+Q                          repeat=false hotkey-overlay-title="Mac: заблокировать экран" { spawn-sh "angelos ipc call angelos lock"; }
-    Mod+Alt+Escape                      repeat=false hotkey-overlay-title="Mac: завершить принудительно" { spawn-sh "angelos ipc call angelos macMenu 0"; }
-    Ctrl+F2                             repeat=false hotkey-overlay-title="Mac: строка меню с клавиатуры" { spawn-sh "angelos ipc call angelos macMenu -1"; }
+    Mod+Shift+3                         repeat=false hotkey-overlay-title="Mac: снимок экрана" { spawn "@HOME@/.config/quickshell/paradise/scripts/mac-screenshot.sh" "screen"; }
+    Mod+Shift+4                         repeat=false hotkey-overlay-title="Mac: снимок области" { spawn "@HOME@/.config/quickshell/paradise/scripts/mac-screenshot.sh" "region"; }
+    Mod+Shift+5                         repeat=false hotkey-overlay-title="Mac: меню снимков экрана" { spawn-sh "paradise ipc call paradise macShotMenu"; }
+    Ctrl+Left                           hotkey-overlay-title="Mac: рабочий стол слева" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws up"; }
+    Ctrl+Right                          hotkey-overlay-title="Mac: рабочий стол справа" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise ws down"; }
+    Ctrl+Up                             repeat=false hotkey-overlay-title="Mac: Mission Control" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise open mission"; }
+    F3                                  repeat=false hotkey-overlay-title="Mac: Mission Control" { spawn-sh "exec ~/.config/quickshell/paradise/bin/paradise open mission"; }
+    Mod+Ctrl+Q                          repeat=false hotkey-overlay-title="Mac: заблокировать экран" { spawn-sh "paradise ipc call paradise lock"; }
+    Mod+Alt+Escape                      repeat=false hotkey-overlay-title="Mac: завершить принудительно" { spawn-sh "paradise ipc call paradise macMenu 0"; }
+    Ctrl+F2                             repeat=false hotkey-overlay-title="Mac: строка меню с клавиатуры" { spawn-sh "paradise ipc call paradise macMenu -1"; }
 }
