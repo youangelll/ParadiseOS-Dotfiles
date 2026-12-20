@@ -11,7 +11,7 @@ Everything in this repository not listed here is © 2026 MixaDoDs under the MIT 
 | Cozette, CozetteVector | `.local/share/fonts/pixel/` | MIT (below) | [Cozette](https://github.com/slavfox/Cozette) by Ines |
 | Caveat | `.config/quickshell/paradise/data/fonts/` | SIL OFL 1.1 | [googlefonts/caveat](https://github.com/googlefonts/caveat) |
 | Jacquard 12, Jacquard 24 | `.config/quickshell/paradise/data/fonts/` | SIL OFL 1.1 | [Soft Type Jacquard](https://github.com/scfried/soft-type-jacquard) |
-| Jacquard 12 Hell (Jacquard 12 + Cyrillic) | `.config/quickshell/paradise/data/fonts/` | SIL OFL 1.1 (a modified version) | ours on top of Jacquard 12 |
+| Jacquard 12 Underworld (Jacquard 12 + Cyrillic) | `.config/quickshell/paradise/data/fonts/` | SIL OFL 1.1 (a modified version) | ours on top of Jacquard 12 |
 | Departure Mono | `.config/quickshell/paradise/data/fonts/` | SIL OFL 1.1 | [Departure Mono](https://departuremono.com) by Helena Zhang |
 | Pixora icon theme (`pixora`, `pixora-dark`) | `.local/share/icons/` | CC BY 4.0 | [tsora1603/pixora-icons](https://github.com/tsora1603/pixora-icons) by tsora1603 (based on Tux on Pixels by maxtron95, CC0; inspired by DeltaPixel). Included as obtained. Changes: at run time ParadiseOS recolours copies of its folder icons (body #E3C896 and shade #AB947A → the chosen colour; `scripts/folder-tint.py`) into `~/.local/share/icons/paradise-folders-*`, a theme that inherits Pixora; the files here stay unchanged. [License](https://creativecommons.org/licenses/by/4.0/) |
 | App icons of the setup wizard | `.config/quickshell/paradise/data/app-icons/` | the apps' own; Simple Icons: CC0 | 16×16 pixel versions (`scripts/app-icons.py`) of each app's icon from Flathub's appstream or of [Simple Icons](https://simpleicons.org) (CC0) for the tools without one. The logos are trademarks of their owners, used only to show which app is meant. |
@@ -50,7 +50,7 @@ Replace or remove them before relying on the repository being free to redistribu
   `Pictures/wallpapers/wallhaven-vg8mo8.jpg` — downloaded from wallhaven.cc; the artists and licenses are not recorded.
 - `.config/quickshell/paradise/plugins/osu-mini/sfx/{hit,miss,perfect,break}.wav` — no source or generator recorded.
 
-Not third-party: the angel's and the demon's sprites (`modules/y2k/sprites/`) are the author's;
+Not third-party: the guardian's and the demoness's sprites (`modules/y2k/sprites/`) are the author's;
 all other sounds of ParadiseOS are synthesised by `scripts/y2k-sounds.py`; the GIFs and screenshots in
 `docs/` are recordings of ParadiseOS in a clean demo stand (`scripts/demo/`), on a wallpaper drawn by
 `scripts/demo/wallpaper.py`. NEEDY GIRL OVERDOSE and Undertale are only referenced

@@ -13,12 +13,12 @@ import "../../y2k/AngelSpriteMini.js" as AngelMini
 import "../../y2k/DemonSpriteMini.js" as DemonMini
 import qs.modules.settings.kit
 
-// Y2K bits: the helper angel, glitter, the sound pack and the CD-ROM loading screen.
+// Y2K bits: the helper guardian, glitter, the sound pack and the CD-ROM loading screen.
 CatPage {
     id: page
-    heading: Angel.demon ? I18n.t("Демоница ⛧", "The demon ⛧") : I18n.t("Ангел ✧", "The angel ✧")
-    // in hell the angel's own things step aside: the page is about the demon (Angel.demon)
-    subtitle: Angel.demon ? I18n.t("Немного 2000-х: демоница в углу экрана, блёстки, звуки и загрузка как у игры с диска.", "A bit of the 2000s: the demon in the corner, glitter, sounds and a loading screen like a game on a disc.") : I18n.t("Немного 2000-х: ангелочек-помощник, блёстки, звуки и загрузка как у игры с диска.", "A bit of the 2000s: a helper angel, glitter, sounds and a loading screen like a game on a disc.")
+    heading: Guardian.demoness ? I18n.t("Демоница ⛧", "The demoness ⛧") : I18n.t("Ангел ✧", "The guardian ✧")
+    // in underworld the guardian's own things step aside: the page is about the demoness (Guardian.demoness)
+    subtitle: Guardian.demoness ? I18n.t("Немного 2000-х: демоница в углу экрана, блёстки, звуки и загрузка как у игры с диска.", "A bit of the 2000s: the demoness in the corner, glitter, sounds and a loading screen like a game on a disc.") : I18n.t("Немного 2000-х: ангелочек-помощник, блёстки, звуки и загрузка как у игры с диска.", "A bit of the 2000s: a helper guardian, glitter, sounds and a loading screen like a game on a disc.")
     readonly property var screenNames: Quickshell.screens.map(s => s.name)
     function toggleIn(list, name, on) {
         const l = (list || []).filter(n => n !== name);
@@ -72,7 +72,7 @@ CatPage {
         title: I18n.t("Что меняется в эфире", "What changes while live")
         icon: "camera"
         CatToggle {
-            label: I18n.t("Ангел уходит с экрана", "The angel leaves the screen")
+            label: I18n.t("Ангел уходит с экрана", "The guardian leaves the screen")
             hint: I18n.t("на другой экран, а если его нет — прячется", "To another screen, or hides if there is none")
             checked: Config.stream.hideAngel
             onToggled: c => Config.stream.hideAngel = c
@@ -91,7 +91,7 @@ CatPage {
         }
         CatToggle {
             label: I18n.t("Без эффектов", "No effects")
-            hint: Angel.hellShown ? I18n.t("ни блёсток, ни загрузочного экрана, ни лучей и трещин на экранах в эфире", "No sparkles, loading screen, rays or cracks on streamed screens") : I18n.t("ни блёсток, ни загрузочного экрана, ни лучей на экранах в эфире", "No sparkles, loading screen or rays on streamed screens")
+            hint: Guardian.hellShown ? I18n.t("ни блёсток, ни загрузочного экрана, ни лучей и трещин на экранах в эфире", "No sparkles, loading screen, rays or cracks on streamed screens") : I18n.t("ни блёсток, ни загрузочного экрана, ни лучей на экранах в эфире", "No sparkles, loading screen or rays on streamed screens")
             checked: Config.stream.effects
             onToggled: c => Config.stream.effects = c
         }
@@ -317,15 +317,15 @@ CatPage {
             }
         }
     }
-    // the angel on stream: on the streamed screen's taskbar, talking with the mic
+    // the guardian on stream: on the streamed screen's taskbar, talking with the mic
     CatGroup {
-        name: "stream-angel"
-        title: I18n.t("Ангел на стриме", "The angel on stream")
+        name: "stream-guardian"
+        title: I18n.t("Ангел на стриме", "The guardian on stream")
         advanced: true
         icon: "chat"
         CatToggle {
             label: I18n.t("Показывать на стриме", "Show her on stream")
-            hint: I18n.t("во время эфира ангелочек переходит на экран эфира, сидит на панели и говорит твоим микрофоном", "While you're live the angel moves to the streamed screen, sits on the bar and talks with your microphone")
+            hint: I18n.t("во время эфира ангелочек переходит на экран эфира, сидит на панели и говорит твоим микрофоном", "While you're live the guardian moves to the streamed screen, sits on the bar and talks with your microphone")
             checked: !!Config.stream.streamer
             onToggled: c => Config.stream.streamer = c
         }
@@ -361,7 +361,7 @@ CatPage {
         }
     }
     CatGroup {
-        name: "stream-angel-voice"
+        name: "stream-guardian-voice"
         title: I18n.t("Голос", "Voice")
         icon: "mic"
         CatChoice {
@@ -420,13 +420,13 @@ CatPage {
         }
     }
     CatGroup {
-        name: "stream-angel-obs"
+        name: "stream-guardian-obs"
         title: I18n.t("Экран и OBS", "Screen and OBS")
         icon: "camera"
         CatChoice {
             present: page.screenNames.length > 1
             label: I18n.t("Экран", "Screen")
-            hint: I18n.t("На каком мониторе стоит ангел, если в эфире их несколько.", "Which monitor the angel stands on when several are streamed.")
+            hint: I18n.t("На каком мониторе стоит ангел, если в эфире их несколько.", "Which monitor the guardian stands on when several are streamed.")
             combo: true
             model: [{
                     "label": I18n.t("Первый в эфире", "The first streamed one"),
@@ -464,17 +464,17 @@ CatPage {
     component LookCard: PxButton {
         id: card
         required property var modelData
-        property string who: "angel"
-        // the angel's: the look she wears (a locked pick waits — services/Heaven)
-        readonly property string current: who === "demon" ? Config.y2k.demonLook || "glitch" : Heaven.lookOk(Config.y2k.angelLook) ? Config.y2k.angelLook || "glitch" : "glitch"
-        readonly property bool locked: who !== "demon" && !Heaven.lookOk(modelData.value)
+        property string who: "guardian"
+        // the guardian's: the look she wears (a locked pick waits — services/Heaven)
+        readonly property string current: who === "demoness" ? Config.y2k.demonLook || "glitch" : Heaven.lookOk(Config.y2k.angelLook) ? Config.y2k.angelLook || "glitch" : "glitch"
+        readonly property bool locked: who !== "demoness" && !Heaven.lookOk(modelData.value)
         // (P5 slants the card: its corners eat into the words)
         width: Math.max(Theme.u * 64, lookLabel.implicitWidth + Theme.u * (card.p5 ? 20 : 8))
         height: Theme.u * 78
         checked: current === modelData.value
         enabled: !locked
         onClicked: {
-            if (who === "demon")
+            if (who === "demoness")
                 Config.y2k.demonLook = modelData.value;
             else
                 Config.y2k.angelLook = modelData.value;
@@ -497,16 +497,16 @@ CatPage {
                 visible: card.modelData.value === "adult" || card.modelData.value === "mini"
                 anchors.centerIn: parent
                 readonly property bool mini: card.modelData.value === "mini"
-                bitmap: mini ? (card.who === "demon" ? DemonMini.up : AngelMini.up) : (card.who === "demon" ? DemonArt.up : AngelArt.up)
+                bitmap: mini ? (card.who === "demoness" ? DemonMini.up : AngelMini.up) : (card.who === "demoness" ? DemonArt.up : AngelArt.up)
                 pixel: mini ? Math.max(1, Theme.u) : Math.max(1, Math.round(Theme.u * 0.75))
-                ink: card.who === "demon" ? "#1a0a14" : (Theme.dark ? Theme.toneFor("text", parent) : Theme.toneFor("edge", parent))
-                body: card.who === "demon" ? "#f7d9e3" : "#ffd9c7"
-                fill: card.who === "demon" ? "#ff3b6b" : Theme.accent
+                ink: card.who === "demoness" ? "#1a0a14" : (Theme.dark ? Theme.toneFor("text", parent) : Theme.toneFor("edge", parent))
+                body: card.who === "demoness" ? "#f7d9e3" : "#ffd9c7"
+                fill: card.who === "demoness" ? "#ff3b6b" : Theme.accent
                 fill2: "#3a1a46"
                 fill3: Theme.dark ? "#ffe07a" : "#f5c542"
-                light: card.who === "demon" ? "#7a1e46" : "#ffffff"
+                light: card.who === "demoness" ? "#7a1e46" : "#ffffff"
                 bad: "#d8203a"
-                palette: mini ? ({}) : card.who === "demon" ? DemonArt.palette : Object.assign({}, AngelArt.palette, {
+                palette: mini ? ({}) : card.who === "demoness" ? DemonArt.palette : Object.assign({}, AngelArt.palette, {
                     "o": Theme.hex(Theme.accent)
                 })
             }
@@ -616,14 +616,14 @@ CatPage {
             }
         }
     }
-    // the angel with the music — shown on the Music and rhythm page (tree.json "rhythm")
+    // the guardian with the music — shown on the Music and rhythm page (tree.json "rhythm")
     CatGroup {
         name: "nod"
-        title: I18n.t("Ангел", "The angel")
+        title: I18n.t("Ангел", "The guardian")
         icon: "heart"
-        present: !Angel.demon
+        present: !Guardian.demoness
         CatToggle {
-            present: !Angel.demon
+            present: !Guardian.demoness
             label: I18n.t("Кивает в такт музыке", "Nods to the music")
             hint: I18n.t("пока играет музыка, кивает на каждый удар баса", "While music plays she nods on every kick of the bass")
             checked: Config.y2k.nod !== false
@@ -631,15 +631,15 @@ CatPage {
         }
     }
     CatGroup {
-        name: "demon-corner"
+        name: "demoness-corner"
         title: I18n.t("В углу экрана", "In the corner of the screen")
-        icon: Angel.demon ? "fire" : "heart"
+        icon: Guardian.demoness ? "fire" : "heart"
         // with the game off (the setup wizard's "Just the desktop", `paradise game off`) nobody is
         // in the corner whatever this says: the toggle shows that, and switching her on brings
         // the game back — it used to stay on and show nothing
         CatToggle {
             label: I18n.t("Показывать", "Show her")
-            hint: !Story.enabled ? I18n.t("игра выключена («Ангелочек» → «Игра»), поэтому её нет; включишь — вернётся и игра", "The game is off (Angel → The game), so she isn't there; switch her on and the game comes back too") : Angel.demon ? I18n.t("сидит в правом нижнем углу, язвит, болтает и пакостит; клик по ней — меню", "Sits in the bottom-right corner, teases, chats and plays pranks; click her for a menu") : I18n.t("живёт в правом нижнем углу, подсказывает и радуется вместе с тобой; клик по ней — меню", "Lives in the bottom-right corner, gives tips and cheers you on; click her for a menu")
+            hint: !Story.enabled ? I18n.t("игра выключена («Ангелочек» → «Игра»), поэтому её нет; включишь — вернётся и игра", "The game is off (Guardian → The game), so she isn't there; switch her on and the game comes back too") : Guardian.demoness ? I18n.t("сидит в правом нижнем углу, язвит, болтает и пакостит; клик по ней — меню", "Sits in the bottom-right corner, teases, chats and plays pranks; click her for a menu") : I18n.t("живёт в правом нижнем углу, подсказывает и радуется вместе с тобой; клик по ней — меню", "Lives in the bottom-right corner, gives tips and cheers you on; click her for a menu")
             checked: Config.y2k.helper && Story.enabled
             onToggled: c => {
                 if (c && !Story.enabled)
@@ -678,7 +678,7 @@ CatPage {
             onMoved: v => Config.y2k.helperScale = Math.round(v) / 100
         }
         CatChoice {
-            label: Angel.demon ? I18n.t("Болтает сама", "Talks on her own") : I18n.t("Советы сами по себе", "Tips on her own")
+            label: Guardian.demoness ? I18n.t("Болтает сама", "Talks on her own") : I18n.t("Советы сами по себе", "Tips on her own")
             model: [
                 {
                     "label": I18n.t("Нет", "Off"),
@@ -697,7 +697,7 @@ CatPage {
             onActivated: v => Config.y2k.helperTips = v
         }
         CatLink {
-            present: !Angel.demon
+            present: !Guardian.demoness
             label: I18n.t("Кивает в такт музыке", "Nods to the music")
             hint: I18n.t("в «Музыке и ритме»", "In Music and rhythm")
             page: "rhythm"
@@ -721,15 +721,15 @@ CatPage {
                 Flow {
                     width: parent.width
                     spacing: Theme.u * 3
-                    // she comes by herself too; this calls her now (and sends the demon off)
+                    // she comes by herself too; this calls her now (and sends the demoness off)
                     PxButton {
-                        visible: !Angel.demon
+                        visible: !Guardian.demoness
                         icon: "heart"
-                        enabled: !Angel.transition
-                        text: I18n.t("Позвать ангела", "Call the angel")
+                        enabled: !Guardian.transition
+                        text: I18n.t("Позвать ангела", "Call the guardian")
                         onClicked: {
-                            const r = Angel.summon();
-                            summonNote.text = r === "hidden" ? I18n.t("стрим-режим прячет её с экранов в эфире — выбери экран не в эфире или выключи «Ангелочек уходит с экрана»", "Stream mode keeps her off the streamed screens: pick another screen or switch off “The angel leaves the screen”") : "";
+                            const r = Guardian.summon();
+                            summonNote.text = r === "hidden" ? I18n.t("стрим-режим прячет её с экранов в эфире — выбери экран не в эфире или выключи «Ангелочек уходит с экрана»", "Stream mode keeps her off the streamed screens: pick another screen or switch off “The guardian leaves the screen”") : "";
                         }
                     }
                     PxButton {
@@ -737,8 +737,8 @@ CatPage {
                         icon: "star"
                         text: I18n.t("Скажи что-нибудь", "Say something")
                         onClicked: {
-                            Angel.hiddenUntil = 0;
-                            Angel.tip();
+                            Guardian.hiddenUntil = 0;
+                            Guardian.tip();
                         }
                     }
                     PxButton {
@@ -746,8 +746,8 @@ CatPage {
                         icon: "sparkle"
                         text: I18n.t("Пошути", "Tell a joke")
                         onClicked: {
-                            Angel.hiddenUntil = 0;
-                            Angel.joke();
+                            Guardian.hiddenUntil = 0;
+                            Guardian.joke();
                         }
                     }
                 }
@@ -773,11 +773,11 @@ CatPage {
         icon: "palette"
         CatNote {
             dim: true
-            text: Angel.demon ? I18n.t("Нынешняя неоновая демоница без сна или чертёнок 20×21.", "Today's sleepless neon demon or a 20×21 imp.") : Angel.hellShown ? I18n.t("Нынешние глитч-девочки (ангел с треснувшим нимбом и неоновая демоница), ангел-чиби или самые первые малышки 20×21. Ангел и демоница выбираются отдельно.", "Today's glitch girls (the cracked-halo angel and the neon demon), the chibi angel or the very first 20×21 minis. The angel and the demon are picked apart.") : I18n.t("Нынешняя глитч-девочка (ангел с треснувшим нимбом), прошлая чиби или самая первая малышка 20×21.", "Today's glitch girl (the cracked-halo angel), the earlier chibi or the very first 20×21 mini.")
+            text: Guardian.demoness ? I18n.t("Нынешняя неоновая демоница без сна или чертёнок 20×21.", "Today's sleepless neon demoness or a 20×21 imp.") : Guardian.hellShown ? I18n.t("Нынешние глитч-девочки (ангел с треснувшим нимбом и неоновая демоница), ангел-чиби или самые первые малышки 20×21. Ангел и демоница выбираются отдельно.", "Today's glitch girls (the cracked-halo guardian and the neon demoness), the chibi guardian or the very first 20×21 minis. The guardian and the demoness are picked apart.") : I18n.t("Нынешняя глитч-девочка (ангел с треснувшим нимбом), прошлая чиби или самая первая малышка 20×21.", "Today's glitch girl (the cracked-halo guardian), the earlier chibi or the very first 20×21 mini.")
         }
         CatCustom {
-            present: !Angel.demon
-            label: I18n.t("Ангел", "Angel")
+            present: !Guardian.demoness
+            label: I18n.t("Ангел", "Guardian")
             // the looks still locked (services/Heaven) and what opens each
             hint: ["mini", "chibi"].filter(l => !Heaven.lookOk(l)).map(l => Heaven.label(Heaven.lookItem(l)) + " — " + Heaven.lockHint(Heaven.lookItem(l))).join("; ")
             CatBox {
@@ -800,16 +800,16 @@ CatPage {
                             }
                         ]
                         LookCard {
-                            who: "angel"
+                            who: "guardian"
                         }
                     }
                 }
             }
         }
-        // hell's own rows below show only while the demon rules (Angel.hellShown)
+        // underworld's own rows below show only while the demoness rules (Guardian.hellShown)
         CatCustom {
-            present: Angel.hellShown
-            label: I18n.t("Демоница", "Demon")
+            present: Guardian.hellShown
+            label: I18n.t("Демоница", "Demoness")
             CatBox {
                 Flow {
                     width: parent.width
@@ -826,7 +826,7 @@ CatPage {
                             }
                         ]
                         LookCard {
-                            who: "demon"
+                            who: "demoness"
                         }
                     }
                 }
@@ -834,27 +834,27 @@ CatPage {
         }
     }
     CatGroup {
-        name: "angel-or-demon"
-        title: Angel.hellShown ? I18n.t("Рай и ад", "Heaven and hell") : I18n.t("Ангел и портал", "Angel and the portal")
-        icon: Angel.hellShown ? "fire" : "heart"
+        name: "guardian-or-demoness"
+        title: Guardian.hellShown ? I18n.t("Рай и ад", "Heaven and underworld") : I18n.t("Ангел и портал", "Guardian and the portal")
+        icon: Guardian.hellShown ? "fire" : "heart"
         CatCustom {
             label: I18n.t("Кто живёт в углу", "Who lives in the corner")
-            hint: Angel.demon ? I18n.t("Демоница. Путь наверх лежит вниз, через круги: её меню → «Спросить…» → «Искать выход», не чаще раза в 10 минут. Сейчас: круг ", "The demon. The way up lies down, through the circles: her menu → “Ask…” → “Seek the way out”, once per 10 minutes at most. Now: circle ") + Theme.roman(Story.circleN(Story.circle)) + " · " + Story.circleName(Story.circle) : I18n.t("Ангелочек. Схвати её мышкой и скинь вниз — провалится в ад, и придёт демоница: тёмные обои, пошлые шутки и пакости, которые показывают фишки ParadiseOS.", "Angel. Grab her with the mouse and throw her down: she drops into hell and the demon comes — dark wallpaper, cheeky jokes and pranks that show off ParadiseOS features.")
+            hint: Guardian.demoness ? I18n.t("Демоница. Путь наверх лежит вниз, через круги: её меню → «Спросить…» → «Искать выход», не чаще раза в 10 минут. Сейчас: круг ", "The demoness. The way up lies down, through the circles: her menu → “Ask…” → “Seek the way out”, once per 10 minutes at most. Now: circle ") + Theme.roman(Story.circleN(Story.circle)) + " · " + Story.circleName(Story.circle) : I18n.t("Ангелочек. Схвати её мышкой и скинь вниз — провалится в ад, и придёт демоница: тёмные обои, пошлые шутки и пакости, которые показывают фишки ParadiseOS.", "Guardian. Grab her with the mouse and throw her down: she drops into underworld and the demoness comes — dark wallpaper, cheeky jokes and pranks that show off ParadiseOS features.")
             CatBox {
                 PxIcon {
-                    name: Angel.demon ? "fire" : "heart"
+                    name: Guardian.demoness ? "fire" : "heart"
                     pixel: Theme.u * 2
                 }
             }
         }
         CatButton {
             label: I18n.t("Портал", "Portal")
-            hint: Angel.portalOpen ? I18n.t("открыт: в ад и обратно — когда захочешь, без мольб и бросков (ещё — в её меню и `paradise helper portal`); адские настройки — в аду", "Open: to hell and back whenever you like, no begging and no throwing (also in her menu and `paradise helper portal`); hell's settings are in hell") : I18n.t("откроется, когда ангел трижды вернётся из ада. Возвращений: ", "Opens once the angel has come back from hell three times. Comebacks: ") + Math.min(Angel.returns, Angel.returnsNeeded) + "/" + Angel.returnsNeeded
-            enabled: Angel.portalOpen && !Angel.transition
-            icon: Angel.portalOpen ? "sparkle" : "lock"
-            accent: Angel.portalOpen
-            text: !Angel.portalOpen ? I18n.t("Закрыт", "Closed") : Angel.demon ? I18n.t("В рай", "To heaven") : I18n.t("В ад", "To hell")
-            onClicked: Angel.portal()
+            hint: Guardian.portalOpen ? I18n.t("открыт: в ад и обратно — когда захочешь, без мольб и бросков (ещё — в её меню и `paradise helper portal`); адские настройки — в аду", "Open: to underworld and back whenever you like, no begging and no throwing (also in her menu and `paradise helper portal`); underworld's settings are in underworld") : I18n.t("откроется, когда ангел трижды вернётся из ада. Возвращений: ", "Opens once the guardian has come back from underworld three times. Comebacks: ") + Math.min(Guardian.returns, Guardian.returnsNeeded) + "/" + Guardian.returnsNeeded
+            enabled: Guardian.portalOpen && !Guardian.transition
+            icon: Guardian.portalOpen ? "sparkle" : "lock"
+            accent: Guardian.portalOpen
+            text: !Guardian.portalOpen ? I18n.t("Закрыт", "Closed") : Guardian.demoness ? I18n.t("В рай", "To heaven") : I18n.t("В ад", "To underworld")
+            onClicked: Guardian.portal()
         }
     }
     CatGroup {
@@ -883,13 +883,13 @@ CatPage {
         }
         CatToggle {
             label: I18n.t("Тряска экрана", "Screen shake")
-            hint: Angel.hellShown ? I18n.t("когда ангел и демоница меняются, экран трясётся и бьётся стекло; с демоницей ещё сыплются 8-битные камни", "When the angel and the demon swap the screen shakes and the glass breaks; with the demon 8-bit rocks tumble down too") : I18n.t("когда ангел уходит через портал или возвращается, экран трясётся и бьётся стекло", "When the angel leaves through the portal or comes back the screen shakes and the glass breaks")
+            hint: Guardian.hellShown ? I18n.t("когда ангел и демоница меняются, экран трясётся и бьётся стекло; с демоницей ещё сыплются 8-битные камни", "When the guardian and the demoness swap the screen shakes and the glass breaks; with the demoness 8-bit rocks tumble down too") : I18n.t("когда ангел уходит через портал или возвращается, экран трясётся и бьётся стекло", "When the guardian leaves through the portal or comes back the screen shakes and the glass breaks")
             checked: Config.y2k.shake
             onToggled: c => Config.y2k.shake = c
         }
         CatToggle {
-            label: I18n.t("Лучи и хор ангела", "The angel's rays and choir")
-            hint: Heaven.lockHint("fx.rays") || I18n.t("когда она возвращается из ада: полторы секунды солнца справа (при запуске — только самый первый раз)", "When she comes back from hell: a second and a half of sunshine on the right (at start-up only the very first time)")
+            label: I18n.t("Лучи и хор ангела", "The guardian's rays and choir")
+            hint: Heaven.lockHint("fx.rays") || I18n.t("когда она возвращается из ада: полторы секунды солнца справа (при запуске — только самый первый раз)", "When she comes back from underworld: a second and a half of sunshine on the right (at start-up only the very first time)")
             enabled: Heaven.has("fx.rays")
             checked: Config.y2k.heavenFx && Heaven.has("fx.rays")
             onToggled: c => Config.y2k.heavenFx = c
@@ -901,22 +901,22 @@ CatPage {
         icon: "speaker"
         // the sounds and her voice are set in one place: System sounds
         CatLink {
-            label: Angel.hellShown ? I18n.t("Звуки ParadiseOS, голос ангела и демоницы", "ParadiseOS sounds, the angel's and the demon's voice") : I18n.t("Звуки ParadiseOS и голос ангела", "ParadiseOS sounds and the angel's voice")
+            label: Guardian.hellShown ? I18n.t("Звуки ParadiseOS, голос ангела и демоницы", "ParadiseOS sounds, the guardian's and the demoness's voice") : I18n.t("Звуки ParadiseOS и голос ангела", "ParadiseOS sounds and the guardian's voice")
             hint: I18n.t("включить, набор, громкость, каждый звук отдельно", "on or off, the pack, the volume, every sound on its own")
             page: "sfx"
         }
     }
-    // hell's versions of everything, a sub-page of its own (only while the demon is about)
+    // underworld's versions of everything, a sub-page of its own (only while the demoness is about)
     CatGroup {
-        name: "hell"
-        title: I18n.t("Ад", "Hell")
+        name: "underworld"
+        title: I18n.t("Ад", "Underworld")
         icon: "pentagram"
         advanced: true
-        present: Angel.hellShown
+        present: Guardian.hellShown
         CatChoice {
-            present: Angel.hellShown
-            label: I18n.t("ПКМ в аду", "Right-click menu in hell")
-            hint: DeskMenu.heavenly.includes(DeskMenu.chosen) ? I18n.t("пока правит демоница; вернётся ангел — снова твоё меню. Райское («" + DeskMenu.styleLabel(DeskMenu.chosen) + "») в ад не спускается: «как обычно» здесь — меню круга", "while the demon rules; the angel brings your own menu back. Heaven's own (“" + DeskMenu.styleLabel(DeskMenu.chosen) + "”) never comes down: “as usual” here is the circle's own") : I18n.t("пока правит демоница; вернётся ангел — снова твоё меню", "while the demon rules; the angel brings your own menu back")
+            present: Guardian.hellShown
+            label: I18n.t("ПКМ в аду", "Right-click menu in underworld")
+            hint: DeskMenu.heavenly.includes(DeskMenu.chosen) ? I18n.t("пока правит демоница; вернётся ангел — снова твоё меню. Райское («" + DeskMenu.styleLabel(DeskMenu.chosen) + "») в ад не спускается: «как обычно» здесь — меню круга", "while the demoness rules; the guardian brings your own menu back. Heaven's own (“" + DeskMenu.styleLabel(DeskMenu.chosen) + "”) never comes down: “as usual” here is the circle's own") : I18n.t("пока правит демоница; вернётся ангел — снова твоё меню", "while the demoness rules; the guardian brings your own menu back")
             combo: true
             // each circle's own (story/circles.json → dress), the pentagram, one circle's
             // look always, or the usual menus
@@ -954,9 +954,9 @@ CatPage {
             onActivated: v => Config.y2k.hellMenu = v
         }
         CatChoice {
-            present: Angel.hellShown
-            label: I18n.t("Настройки в аду", "Settings in hell")
-            hint: I18n.t("Вид окна настроек в аду: свой у каждого круга или старая книга.", "How Settings look in hell: one per circle, or an old book.")
+            present: Guardian.hellShown
+            label: I18n.t("Настройки в аду", "Settings in underworld")
+            hint: I18n.t("Вид окна настроек в аду: свой у каждого круга или старая книга.", "How Settings look in underworld: one per circle, or an old book.")
             combo: true
             model: [
                 {
@@ -980,17 +980,17 @@ CatPage {
             onActivated: v => Config.y2k.hellSettings = v
         }
         CatChoice {
-            present: Angel.hellShown
-            label: I18n.t("«Пуск» в аду", "Start in hell")
-            hint: I18n.t("«Пуск» в цветах круга. «Своё адское» — отдельное меню ада.", "Start in the circle's colours. Hell's own: a menu of its own.")
+            present: Guardian.hellShown
+            label: I18n.t("«Пуск» в аду", "Start in underworld")
+            hint: I18n.t("«Пуск» в цветах круга. «Своё адское» — отдельное меню ада.", "Start in the circle's colours. Underworld's own: a menu of its own.")
             model: [
                 {
-                    "label": I18n.t("Адская версия", "Hell version"),
+                    "label": I18n.t("Адская версия", "Underworld version"),
                     "value": "skin"
                 },
                 {
-                    "label": I18n.t("Своё адское", "Hell's own"),
-                    "value": "hell"
+                    "label": I18n.t("Своё адское", "Underworld's own"),
+                    "value": "underworld"
                 },
                 {
                     "label": I18n.t("Как обычно", "As usual"),
@@ -1001,16 +1001,16 @@ CatPage {
             onActivated: v => Config.y2k.hellStart = v
         }
         CatChoice {
-            present: Angel.hellShown
-            label: I18n.t("Alt+Tab в аду", "Alt+Tab in hell")
-            hint: I18n.t("«Своё адское» — окно " + I18n.exe("inferno") + ": выбранное окно над пентаграммой, столы — круги ада. «Адская версия» — твой стиль Alt+Tab в цветах круга", "“Hell's own” is an " + I18n.exe("inferno") + " window: the pick over a pentagram, desks are hell's circles. “Hell version” is your Alt+Tab style in the circle's colours")
+            present: Guardian.hellShown
+            label: I18n.t("Alt+Tab в аду", "Alt+Tab in underworld")
+            hint: I18n.t("«Своё адское» — окно " + I18n.exe("inferno") + ": выбранное окно над пентаграммой, столы — круги ада. «Адская версия» — твой стиль Alt+Tab в цветах круга", "“Underworld's own” is an " + I18n.exe("inferno") + " window: the pick over a pentagram, desks are underworld's circles. “Underworld version” is your Alt+Tab style in the circle's colours")
             model: [
                 {
-                    "label": I18n.t("Своё адское", "Hell's own"),
-                    "value": "hell"
+                    "label": I18n.t("Своё адское", "Underworld's own"),
+                    "value": "underworld"
                 },
                 {
-                    "label": I18n.t("Адская версия", "Hell version"),
+                    "label": I18n.t("Адская версия", "Underworld version"),
                     "value": "skin"
                 },
                 {
@@ -1028,30 +1028,30 @@ CatPage {
             }
         }
         CatToggle {
-            present: Angel.hellShown
-            label: I18n.t("Терминал в аду", "Terminal in hell")
+            present: Guardian.hellShown
+            label: I18n.t("Терминал в аду", "Terminal in underworld")
             hint: I18n.t("Терминалы в цветах круга: тёмный фон и костяной текст.", "Terminals in the circle's colours: a dark background and bone text.")
             checked: Config.y2k.hellTerminal
             onToggled: c => Config.y2k.hellTerminal = c
         }
         CatToggle {
-            present: Angel.hellShown
-            label: I18n.t("Приложения в аду", "Apps in hell")
-            hint: I18n.t("Программы целиком в адских цветах, а не только заголовки.", "Apps wholly in hell's colours, not just their title bars.")
+            present: Guardian.hellShown
+            label: I18n.t("Приложения в аду", "Apps in underworld")
+            hint: I18n.t("Программы целиком в адских цветах, а не только заголовки.", "Apps wholly in underworld's colours, not just their title bars.")
             checked: Config.y2k.hellApps
             onToggled: c => Config.y2k.hellApps = c
         }
         CatToggle {
-            present: Angel.hellShown
-            label: I18n.t("Панель в аду", "Bar in hell")
-            hint: I18n.t("У каждого вида панели адская версия. Док остаётся обычным.", "Every bar style has a hell version. The dock stays as it is.")
+            present: Guardian.hellShown
+            label: I18n.t("Панель в аду", "Bar in underworld")
+            hint: I18n.t("У каждого вида панели адская версия. Док остаётся обычным.", "Every bar style has a underworld version. The dock stays as it is.")
             checked: Config.y2k.hellBar
             onToggled: c => Config.y2k.hellBar = c
         }
         CatToggle {
-            present: Angel.hellShown
-            label: I18n.t("Лирика в аду", "Lyrics in hell")
-            hint: I18n.t("Строка на панели — адской готикой в цвете круга, без анимаций.", "The bar's line in hell's blackletter, in the circle's colour, no animation.")
+            present: Guardian.hellShown
+            label: I18n.t("Лирика в аду", "Lyrics in underworld")
+            hint: I18n.t("Строка на панели — адской готикой в цвете круга, без анимаций.", "The bar's line in underworld's blackletter, in the circle's colour, no animation.")
             checked: Config.y2k.hellLyrics
             onToggled: c => Config.y2k.hellLyrics = c
             CatButton {
@@ -1066,9 +1066,9 @@ CatPage {
             }
         }
         CatButton {
-            present: Angel.hellShown
-            label: I18n.t("Колесо Ада", "Wheel of Hell")
-            hint: I18n.t("Виджет на стол, только в аду: раз в 20 минут крутишь колесо.", "A desktop widget, hell only: a spin every 20 minutes.")
+            present: Guardian.hellShown
+            label: I18n.t("Колесо Ада", "Wheel of Underworld")
+            hint: I18n.t("Виджет на стол, только в аду: раз в 20 минут крутишь колесо.", "A desktop widget, underworld only: a spin every 20 minutes.")
             compact: true
             icon: "pentagram"
             text: DesktopWidgets.widgets.some(w => w.type === "hellwheel") ? I18n.t("Уже на столе", "On the desk") : I18n.t("Поставить на стол", "Put it on the desk")
@@ -1076,16 +1076,16 @@ CatPage {
             onClicked: DesktopWidgets.add("hellwheel", Shell.primaryName)
         }
         CatToggle {
-            present: Angel.hellShown
-            label: I18n.t("Виджеты в аду", "Widgets in hell")
-            hint: I18n.t("Виджеты в аду сгорают и встают адскими. Плагины без своей версии перекрашиваются.", "In hell widgets burn and rise anew. Plugins without a hell look are re-inked.")
+            present: Guardian.hellShown
+            label: I18n.t("Виджеты в аду", "Widgets in underworld")
+            hint: I18n.t("Виджеты в аду сгорают и встают адскими. Плагины без своей версии перекрашиваются.", "In underworld widgets burn and rise anew. Plugins without a underworld look are re-inked.")
             checked: Config.y2k.hellWidgets
             onToggled: c => Config.y2k.hellWidgets = c
         }
         CatChoice {
-            present: Angel.hellShown
-            label: I18n.t("Какой ад на обоях", "Which hell on the wallpaper")
-            hint: I18n.t("Какие обои показывать, пока правит демоница.", "Which wallpaper shows while the demon rules.")
+            present: Guardian.hellShown
+            label: I18n.t("Какой ад на обоях", "Which underworld on the wallpaper")
+            hint: I18n.t("Какие обои показывать, пока правит демоница.", "Which wallpaper shows while the demoness rules.")
             model: [
                 {
                     "label": I18n.t("Картины", "Paintings"),
@@ -1100,7 +1100,7 @@ CatPage {
             onActivated: v => Config.y2k.hellStyle = v
         }
         CatChoice {
-            present: Angel.hellShown
+            present: Guardian.hellShown
             label: I18n.t("Трещины на экране", "Screen cracks")
             hint: I18n.t("Чем ближе мышь к трещинам, тем прозрачнее стекло; клики проходят сквозь.", "The nearer the pointer, the clearer the glass; clicks go through.")
             model: [
@@ -1122,7 +1122,7 @@ CatPage {
         }
         CatChoice {
             id: breakRow
-            present: Angel.hellShown && Config.y2k.cracks !== "off"
+            present: Guardian.hellShown && Config.y2k.cracks !== "off"
             // D4: the punch and what spreads from it, drawn as on the desktop
             preview: "Breakage"
             label: I18n.t("Что она ломает", "What she breaks")
@@ -1204,7 +1204,7 @@ CatPage {
         advanced: true
         icon: "document"
         CatToggle {
-            label: I18n.t("Истории ангела", "The angel's stories")
+            label: I18n.t("Истории ангела", "The guardian's stories")
             hint: I18n.t("главы из папки ", "Chapters from ") + Novel.dir + I18n.t(": записки на обоях после сна, вопросы с вариантами ответа («?» над ней — нажми), её записки про тебя", ": notes on the wallpaper after sleep, questions with answers to pick (a “?” over her — click), her notes about you")
             checked: Config.novel.enabled
             onToggled: c => Config.novel.enabled = c
@@ -1273,7 +1273,7 @@ CatPage {
         CatChoice {
             present: Config.novel.enabled
             label: I18n.t("Кто ты", "Who you are")
-            hint: I18n.t("как ангел к тебе обращается (хотел / хотела). Она всё равно однажды спросит сама", "How the angel addresses you. She still asks one day herself")
+            hint: I18n.t("как ангел к тебе обращается (хотел / хотела). Она всё равно однажды спросит сама", "How the guardian addresses you. She still asks one day herself")
             model: [
                 {
                     "label": I18n.t("Парень", "A guy"),

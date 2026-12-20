@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// The real phone (not the angel's phone of the story, modules/sidebar/Phone*): the «Телефон» window
+// The real phone (not the guardian's phone of the story, modules/sidebar/Phone*): the «Телефон» window
 // (modules/phonelink/PhoneLinkWindow), like Windows' «Связь с телефоном». scripts/phone.py talks to
 // kdeconnectd (notifications with replies and buttons, SMS, a call coming in, battery, «find
 // my phone») and, once wireless debugging is paired, to adb + scrcpy (the screen, an app as a

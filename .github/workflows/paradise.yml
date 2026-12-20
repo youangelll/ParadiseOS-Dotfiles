@@ -49,7 +49,7 @@ jobs:
       # qt6-declarative also brings Qt 6 qmlformat (/usr/lib/qt6/bin), which Plugin
       # Studio's checks need; shellcheck and ripgrep make check.sh run in full.
       # diffutils: the image has no diff/cmp, which the installer and the update
-      # tests use. qt6-multimedia: the harp menu (and the angel's voice) import
+      # tests use. qt6-multimedia: the harp menu (and the guardian's voice) import
       # QtMultimedia, as on a real install (packages/paradise.txt). python-gobject: the Golden Gate
       # menu bar's helper talks D-Bus through it (packages/pacman.txt), and its test needs it.
       # python-cairo: Settings → Capture draws its frame previews with it (packages/pacman.txt).

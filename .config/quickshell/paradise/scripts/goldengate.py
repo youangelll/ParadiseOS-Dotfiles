@@ -12,7 +12,7 @@ every render: templates.json entry "golden-gate"; on while the palette says skin
   goldengate.py off              off now, whatever the palette says (desktop10-icons.py)
 
 What was set before is kept once in ~/.local/state/paradise/goldengate-before.json and put back
-when the skin goes (or the demon takes over: hell has its own look). A font or icon theme that
+when the skin goes (or the demoness takes over: underworld has its own look). A font or icon theme that
 is not installed is not set; neither is a GTK module that is not there.
 """
 import configparser

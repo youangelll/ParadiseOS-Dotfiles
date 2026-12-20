@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // NGO-style window: bevelled frame, gradient title bar, pixel buttons.
-// `hell` (Theme.realm, desktop widgets): the circle's dark frame, a blackletter title, and
+// `underworld` (Theme.realm, desktop widgets): the circle's dark frame, a blackletter title, and
 // on its edges what the circle did to them (HellEdge: burnt, rimed, rusted…), still — now
 // and then one slow thing happens there (HellAmbient).
 Item {
@@ -10,17 +10,17 @@ Item {
     Accessible.role: Accessible.Pane
     Accessible.name: title
 
-    property bool hell: false
+    property bool underworld: false
     // the settings skins (Config.settingsUi.skin): "" / classic, windose (a candy NGO window:
     // pink rim, ink outline, white buttons) or stream (a broadcast panel with a LIVE pill)
     property string skin: Config.settingsUi.skin === "windose" ? "windose" : ""
-    readonly property bool windose: skin === "windose" && !hell
-    readonly property bool streamSkin: skin === "stream" && !hell
+    readonly property bool windose: skin === "windose" && !underworld
+    readonly property bool streamSkin: skin === "stream" && !underworld
     readonly property string settingsSkin: windose ? "windose" : streamSkin ? "stream" : "classic"
     // the window by day: the title a solid plate, a rule of the outline's colour under it
-    readonly property bool zine: Theme.zine && !hell && !windose && !streamSkin
-    property bool flamesLive: true         // (kept for plugins: hell's rim is still now, HellAmbient moves it)
-    property bool trim: true               // hell's rim (a copy drawn over its twin leaves it to it)
+    readonly property bool zine: Theme.zine && !underworld && !windose && !streamSkin
+    property bool flamesLive: true         // (kept for plugins: underworld's rim is still now, HellAmbient moves it)
+    property bool trim: true               // underworld's rim (a copy drawn over its twin leaves it to it)
 
     property string title: ""
     property string icon: "heart"
@@ -36,7 +36,7 @@ Item {
     property bool shadow: Config.appearance.shadows
     property color bodyColor: translucent ? Theme.panel : Theme.face
     property int bodyPadding: Theme.pad
-    readonly property int titleHeight: hell ? Theme.hellPx(Theme.fs) + Theme.u * 3 : compact ? Theme.sizeBody + Theme.u * 5 : Theme.sizeTitle + Theme.u * 5
+    readonly property int titleHeight: underworld ? Theme.hellPx(Theme.fs) + Theme.u * 3 : compact ? Theme.sizeBody + Theme.u * 5 : Theme.sizeTitle + Theme.u * 5
     readonly property int chrome: frame.inset + Theme.u
     property alias titleBar: bar
     property alias titleMouse: titleMouse
@@ -52,13 +52,13 @@ Item {
         id: frame
         anchors.fill: parent
         cornerStep: root.cornerStep
-        hell: root.hell
-        color: root.windose ? Theme.windosePaper : root.streamSkin ? Theme.streamBg : root.hell && root.bodyColor.a > 0 ? Theme.hellPanel : root.bodyColor
-        edgeColor: root.windose ? Theme.windoseLine : root.hell ? Theme.hellEdge : Theme.edge
-        hiColor: root.windose ? Theme.mix(Theme.windosePaper, Theme.text, 0.15) : root.hell ? Theme.hellHi : Theme.hi
-        loColor: root.windose ? Theme.windoseLine : root.hell ? Theme.hellLo : Theme.lo
+        underworld: root.underworld
+        color: root.windose ? Theme.windosePaper : root.streamSkin ? Theme.streamBg : root.underworld && root.bodyColor.a > 0 ? Theme.hellPanel : root.bodyColor
+        edgeColor: root.windose ? Theme.windoseLine : root.underworld ? Theme.hellEdge : Theme.edge
+        hiColor: root.windose ? Theme.mix(Theme.windosePaper, Theme.text, 0.15) : root.underworld ? Theme.hellHi : Theme.hi
+        loColor: root.windose ? Theme.windoseLine : root.underworld ? Theme.hellLo : Theme.lo
         shadow: root.shadow
-        shadowColor: root.hell ? Qt.alpha(Theme.shadow, Theme.shadowAlpha) : Theme.popShadow
+        shadowColor: root.underworld ? Qt.alpha(Theme.shadow, Theme.shadowAlpha) : Theme.popShadow
     }
 
     Rectangle {
@@ -67,7 +67,7 @@ Item {
         y: frame.inset + Theme.u
         width: root.width - 2 * x
         height: root.titleHeight
-        color: root.windose ? Theme.windoseRose : root.streamSkin ? Theme.streamPanel : root.hell ? (root.active ? Theme.mix(Theme.hellFaceAlt, Theme.hellRim, 0.25) : Theme.hellFace) : root.active ? (root.zine ? Theme.title1 : Theme.menuHeader) : Theme.faceAlt
+        color: root.windose ? Theme.windoseRose : root.streamSkin ? Theme.streamPanel : root.underworld ? (root.active ? Theme.mix(Theme.hellFaceAlt, Theme.hellRim, 0.25) : Theme.hellFace) : root.active ? (root.zine ? Theme.title1 : Theme.menuHeader) : Theme.faceAlt
         // Windose: the candy gradient from pink to lilac
         gradient: root.windose ? candy : null
         Gradient {
@@ -99,12 +99,12 @@ Item {
             PxIcon {
                 name: root.icon
                 anchors.verticalCenter: parent.verticalCenter
-                ink: root.hell ? Theme.hellEdge : root.windose ? Theme.windoseInk : Theme.edge
-                fill: root.hell ? Theme.hellTextDim : root.windose ? Theme.windoseSticker : "#ffffff"
-                light: root.hell ? Theme.hellText : root.windose ? Theme.windoseLavender : Theme.accent3
-                fill2: root.hell ? Theme.hellRim : root.windose ? Theme.windoseRose : "#ffffff"
-                body: root.hell ? Theme.hellFace : root.windose ? Theme.windoseSticker : "#ffffff"
-                bad: root.hell ? Theme.hellAccent : Theme.danger
+                ink: root.underworld ? Theme.hellEdge : root.windose ? Theme.windoseInk : Theme.edge
+                fill: root.underworld ? Theme.hellTextDim : root.windose ? Theme.windoseSticker : "#ffffff"
+                light: root.underworld ? Theme.hellText : root.windose ? Theme.windoseLavender : Theme.accent3
+                fill2: root.underworld ? Theme.hellRim : root.windose ? Theme.windoseRose : "#ffffff"
+                body: root.underworld ? Theme.hellFace : root.windose ? Theme.windoseSticker : "#ffffff"
+                bad: root.underworld ? Theme.hellAccent : Theme.danger
             }
             // stream: the red LIVE pill before the title
             Rectangle {
@@ -126,11 +126,11 @@ Item {
             PxText {
                 text: root.title
                 kind: root.compact ? "body" : "title"
-                readonly property bool gothic: root.hell && Theme.latin(root.title)
+                readonly property bool gothic: root.underworld && Theme.latin(root.title)
                 font.family: gothic ? Theme.fontHell : root.compact ? Theme.fontBody : Theme.fontTitle
                 font.pixelSize: gothic ? Theme.hellPx(Theme.fs) : root.compact ? Theme.sizeBody : Theme.sizeTitle
                 font.bold: root.windose
-                color: root.windose ? Theme.text : root.streamSkin ? Theme.streamText : root.hell ? Theme.hellText : root.zine && root.active ? Theme.titleText : Theme.text
+                color: root.windose ? Theme.text : root.streamSkin ? Theme.streamText : root.underworld ? Theme.hellText : root.zine && root.active ? Theme.titleText : Theme.text
                 style: Text.Normal
                 styleColor: Qt.alpha(Theme.edge, 0.55)
                 anchors.verticalCenter: parent.verticalCenter
@@ -194,16 +194,16 @@ Item {
                     PxBox {
                         anchors.fill: parent
                         sunken: tbMouse.pressed
-                        hell: root.hell
-                        edgeColor: root.windose ? Theme.windoseLine : root.hell ? Theme.hellEdge : Theme.edge
-                        color: tbMouse.containsMouse && tb.modelData.id === "close" ? (root.hell ? Theme.hellBlood : Theme.danger) : root.windose ? Theme.windoseSticker : root.streamSkin ? Theme.streamBg : root.hell ? Theme.hellFace : Theme.face
+                        underworld: root.underworld
+                        edgeColor: root.windose ? Theme.windoseLine : root.underworld ? Theme.hellEdge : Theme.edge
+                        color: tbMouse.containsMouse && tb.modelData.id === "close" ? (root.underworld ? Theme.hellBlood : Theme.danger) : root.windose ? Theme.windoseSticker : root.streamSkin ? Theme.streamBg : root.underworld ? Theme.hellFace : Theme.face
                     }
                     PxIcon {
                         anchors.centerIn: parent
                         anchors.horizontalCenterOffset: tbMouse.pressed ? Theme.u : 0
                         name: tb.modelData.icon
                         pixel: Math.max(1, Math.floor(Theme.u * (root.compact ? 0.5 : 1)))
-                        ink: tbMouse.containsMouse && tb.modelData.id === "close" ? "#ffffff" : root.windose ? Theme.windoseInk : root.streamSkin ? Theme.streamText : root.hell ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge)
+                        ink: tbMouse.containsMouse && tb.modelData.id === "close" ? "#ffffff" : root.windose ? Theme.windoseInk : root.streamSkin ? Theme.streamText : root.underworld ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge)
                     }
                     MouseArea {
                         id: tbMouse
@@ -256,9 +256,9 @@ Item {
         z: 2
     }
 
-    // ---- hell's rim: over the frame and the title, no input ----
+    // ---- underworld's rim: over the frame and the title, no input ----
     HellEdge {
-        visible: root.hell && root.trim
+        visible: root.underworld && root.trim
         anchors.fill: parent
         z: 3
         seed: (root.title.length * 7 + root.title.charCodeAt(0)) || 1

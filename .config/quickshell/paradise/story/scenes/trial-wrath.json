@@ -5,7 +5,7 @@
     "en": "Trial: Wrath"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -27,7 +27,7 @@
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Из воды кто-то держит тебя за ногу. Ударишь — отпустит. Наверное.",
@@ -41,7 +41,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Рука разжалась сама. Иди дальше, вниз.",
@@ -60,7 +60,7 @@
             "wrath": "+1"
           },
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Ударил{g:|а|(а)}. Вода стала гуще.",
@@ -76,7 +76,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Вода сомкнулась. Ты стоишь на месте.",

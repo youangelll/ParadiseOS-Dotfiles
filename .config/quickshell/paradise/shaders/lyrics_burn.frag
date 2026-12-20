@@ -1,5 +1,5 @@
 #version 440
-// Hell's lyrics on the bar (BarLyrics while the demon rules, Y2K → Lyrics in hell). The
+// Underworld's lyrics on the bar (BarLyrics while the demoness rules, Y2K → Lyrics in underworld). The
 // text comes in white from its layer and leaves in fire's colours: yellow at the top,
 // ember in the middle, blood at its feet.
 //   mode 0, the new line: it burns up out of the flames — a ragged front climbs from

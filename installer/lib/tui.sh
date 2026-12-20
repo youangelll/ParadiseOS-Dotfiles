@@ -109,14 +109,14 @@ tui_boot() {
   ((INTERACTIVE)) || return 0
   local frames=('▖' '▘' '▝' '▗') i msg
   ((CONSOLE)) && frames=('|' '/' '-' '\\')
-  # a hard disk spins up, as a PC of 2000 did; then Lain's opening words, and the angel
+  # a hard disk spins up, as a PC of 2000 did; then Lain's opening words, and the guardian
   ((COLOR)) && printf '\033[2J\033[H'
   sfx pc2k/startup
   if ((SHOW)); then
     printf '%s' "$(fg "$P_DIM")"
     typed "Present day. Present time."
     off
-    anim angel 2
+    anim guardian 2
   fi
   msg="$(_ 'connecting to the stream' 'подключаюсь к стриму')"
   if [[ "${NO_ANIM:-0}" != 1 ]]; then

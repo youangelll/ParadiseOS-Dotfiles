@@ -1,5 +1,5 @@
 #version 440
-// The dark between hell's circles (modules/y2k/CircleTransition): an ordered dither in whole
+// The dark between underworld's circles (modules/y2k/CircleTransition): an ordered dither in whole
 // art pixels — at `progress` 0 nothing, at 1 all of it the tint: the coming circle's colour
 // glowing faintly in the middle, sinking to `edge` (near black) at the corners.
 layout(location = 0) in vec2 qt_TexCoord0;

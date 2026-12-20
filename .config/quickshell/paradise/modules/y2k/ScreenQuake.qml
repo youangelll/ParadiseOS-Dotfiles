@@ -8,17 +8,17 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The angel ↔ demon swap shakes the screen (Angel.quake): `grim` freezes her
-// screen and the frozen frame jolts about for a moment. When the demon comes,
+// The guardian ↔ demoness swap shakes the screen (Guardian.quake): `grim` freezes her
+// screen and the frozen frame jolts about for a moment. When the demoness comes,
 // 8-bit rocks tumble down from the top and bounce off the floor (Sounds
-// "rocks") — the rocks are hers only. Then Angel goes on (Angel.quakeDone). The frame is grabbed by grim like
+// "rocks") — the rocks are hers only. Then Guardian goes on (Guardian.quakeDone). The frame is grabbed by grim like
 // SwitchFx does (ScreencopyView crashes Quickshell 0.3.1 on two monitors, 0.3.2 when one is made again).
 // Mapped only while it shakes, never takes input. Settings → Y2K → Screen shake.
 Scope {
     id: root
 
     property string screenName: ""
-    property string kind: "hell"             // hell: with the demon's rocks | heaven: the shake alone
+    property string kind: "underworld"             // underworld: with the demoness's rocks | heaven: the shake alone
     property string phase: "idle"            // idle | capture | shake
     property int serial: 0                   // cache-buster for the frame file
     property real t: 0                       // 0..1 through the shake
@@ -27,16 +27,16 @@ Scope {
     readonly property string shotPath: WorkspaceAnim.runtimeDir + "/quake-" + screenName.replace(/[^A-Za-z0-9_-]/g, "_") + ".ppm"
 
     Connections {
-        target: Angel
+        target: Guardian
         function onQuake(name, k) {
             root.start(name, k);
         }
     }
     function start(name, k) {
         if (phase !== "idle")
-            finish(true);                    // the new swap owns Angel's callback now
+            finish(true);                    // the new swap owns Guardian's callback now
         screenName = name;
-        kind = k || "hell";
+        kind = k || "underworld";
         t = 0;
         tick = 0;
         phase = "capture";
@@ -57,7 +57,7 @@ Scope {
             return;
         timeout.stop();
         phase = "shake";
-        if (kind === "hell")
+        if (kind === "underworld")
             Sounds.play("rocks");
         clock.restart();
     }
@@ -70,7 +70,7 @@ Scope {
         remove.command = ["rm", "-f", shotPath];
         remove.running = true;
         if (was !== "idle" && !quiet)
-            Angel.quakeDone();
+            Guardian.quakeDone();
     }
 
     Process {
@@ -156,10 +156,10 @@ Scope {
                 }
             }
 
-            // the demon's 8-bit rocks: fall from the top with gravity, bounce once off the floor
+            // the demoness's 8-bit rocks: fall from the top with gravity, bounce once off the floor
             Canvas {
                 id: rocks
-                visible: win.shaking && root.kind === "hell"
+                visible: win.shaking && root.kind === "underworld"
                 width: Math.ceil(win.width / win.px)
                 height: Math.ceil(win.height / win.px)
                 scale: win.px

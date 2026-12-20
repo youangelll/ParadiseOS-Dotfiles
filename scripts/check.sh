@@ -188,7 +188,7 @@ check_shellcheck() {
 
 check_files() {
   for file in \
-    install.sh .install installer/lib/core.sh installer/lib/tui.sh installer/lib/show.sh installer/art/angel-0.ans \
+    install.sh .install installer/lib/core.sh installer/lib/tui.sh installer/lib/show.sh installer/art/guardian-0.ans \
     .config/niri/config.kdl .config/niri/cfg/keybinds.kdl .config/niri/cfg/keybinds-common.kdl \
     .config/niri/cfg/keybinds-pixel.kdl .config/niri/cfg/keybinds-macos.kdl .config/fish/config.fish \
     packages/fish.txt packages/nvim.txt .config/quickshell/paradise/data/apps-catalog.json \
@@ -708,13 +708,13 @@ inst_sddm() {
     fi
     local py="$ROOT/.config/quickshell/paradise/scripts/sddm-theme.py"
     local new="$WORK/sddm-new-look"
-    if python3 "$py" build --out "$new" --look hell >/dev/null; then
+    if python3 "$py" build --out "$new" --look underworld >/dev/null; then
       printf 'new wallpaper\n' >"$new/walls/wide.jpg"
       local root_script
       root_script="$(python3 -c 'import importlib.util as u, sys; s=u.spec_from_file_location("theme",sys.argv[1]); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.ROOT_SCRIPT)' "$py")"
       if sh -c "$root_script" sh "$new" "$sysroot/usr/share/sddm/themes/paradise" \
          "$sysroot/etc/sddm.conf.d/zz-paradise.conf" "$(id -u)" "$sysroot" replace >/dev/null &&
-         grep -qx 'look=hell' "$sysroot/usr/share/sddm/themes/paradise/walls/theme.conf.user" &&
+         grep -qx 'look=underworld' "$sysroot/usr/share/sddm/themes/paradise/walls/theme.conf.user" &&
          grep -qx 'new wallpaper' "$sysroot/usr/share/sddm/themes/paradise/walls/wide.jpg"; then
         pass "SDDM: Settings reinstall applies a newly chosen look and wallpaper"
       else

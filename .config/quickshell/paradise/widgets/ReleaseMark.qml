@@ -7,7 +7,7 @@ import qs.services
 // Which big release this is, small and see-through on the wallpaper (Settings → Wallpaper →
 // Release name): «ParadiseOS 3» over its codename, from data/release.json (Updates.release),
 // so every new release names itself. It sits in a free corner: none a desktop widget covers
-// (`obstacles`: the widgets' faces) and not the angel's (modules/y2k/AngelHelper stands in a
+// (`obstacles`: the widgets' faces) and not the guardian's (modules/y2k/AngelHelper stands in a
 // bottom corner of her screen), off the bar's edge; Config.wallpaper.releaseMarkCorner
 // pins one. Not in Golden Gate, not before the first release.
 Item {
@@ -37,9 +37,9 @@ Item {
         return (BarLayout.vertical ? Theme.u * 36 : Math.max(Theme.barHeight, Theme.fit(22) + Theme.u * 4)) + gap;
     }
     function angelAt(c) {
-        if (!Angel.shown || Angel.screenName !== screenName || !c.startsWith("bottom"))
+        if (!Guardian.shown || Guardian.screenName !== screenName || !c.startsWith("bottom"))
             return false;
-        const left = Angel.streamer && Config.stream.streamerSide === "left";
+        const left = Guardian.streamer && Config.stream.streamerSide === "left";
         return c.endsWith("left") === left;
     }
     function rectAt(c) {

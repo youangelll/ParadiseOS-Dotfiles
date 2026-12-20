@@ -41,7 +41,7 @@ home() { A="$T/$1/home/.config/paradise"; mkdir -p "$A" "$T/$1/rt"; chmod 700 "$
 # shell NAME LANG — until WAIT_FOR (a shell test on $A) holds, 40 s at most
 shell() {
   local h="$T/$1" i
-  env -i PATH="$PATH" LANG="$2" HOME="$h/home" USER="${USER:-angel}" \
+  env -i PATH="$PATH" LANG="$2" HOME="$h/home" USER="${USER:-guardian}" \
     XDG_CONFIG_HOME="$h/home/.config" XDG_STATE_HOME="$h/home/.local/state" \
     XDG_CACHE_HOME="$h/home/.cache" XDG_DATA_HOME="$h/home/.local/share" XDG_RUNTIME_DIR="$h/rt" \
     QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \
@@ -83,7 +83,7 @@ WAIT_FOR='ls "$A"/settings.json.broken-* >/dev/null && [[ "$(accent "$A/settings
 
 python3 - "$A/save.json" <<'PY'
 import json, sys
-d = json.load(open(sys.argv[1])); d["hell"]["falls"] = 7; json.dump(d, open(sys.argv[1], "w"))
+d = json.load(open(sys.argv[1])); d["underworld"]["falls"] = 7; json.dump(d, open(sys.argv[1], "w"))
 PY
 rm -f "$A/save.json.last-good"
 WAIT_FOR='grep -q "\"falls\": 7" "$A/save.json.last-good"' shell s C.UTF-8

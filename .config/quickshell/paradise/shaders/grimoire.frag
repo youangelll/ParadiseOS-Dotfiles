@@ -1,5 +1,5 @@
 #version 440
-// Settings as a grimoire (Y2K → Settings in hell): the page is re-inked on parchment.
+// Settings as a grimoire (Y2K → Settings in underworld): the page is re-inked on parchment.
 // Whatever reads as "background" (dark in a dark theme, light in a light one) turns into
 // paper, text and lines into brown ink, saturated colours (the accent) into red ink.
 layout(location = 0) in vec2 qt_TexCoord0;

@@ -15,8 +15,8 @@ import qs.modules.serp  // serp-skin
 // iPhone-like grid, PSP XMB — the whole screen; Spotlight — a search pill centred in the
 // upper third. All of them animate
 // through `reveal` (0 → 1) and share the body interface: closeRequested, current,
-// reset(), setQuery(text), key(event). While the demon rules: each of them in a hell
-// version (re-inked, the circle's rim on its edges), or hell's own (StartHell).
+// reset(), setQuery(text), key(event). While the demoness rules: each of them in a underworld
+// version (re-inked, the circle's rim on its edges), or underworld's own (StartHell).
 Variants {
     model: Shell.screens
 
@@ -26,19 +26,19 @@ Variants {
         required property var modelData
         readonly property string screenName: modelData.name
         readonly property bool open: Shell.startScreen === screenName
-        // while the demon rules Start goes to hell (Y2K → Angel or demon → Start in hell):
-        // "skin" — your look in a hell version (re-inked, shaders/hell_ink.frag, the circle's rim),
-        // "hell" — hell's own menu (StartHell), "" — untouched
-        readonly property bool hellish: !Theme.desktop10 && Angel.demon && Config.y2k.hellStart === "hell"
-        readonly property bool hellSkin: !Theme.desktop10 && Angel.demon && Config.y2k.hellStart === "skin"
+        // while the demoness rules Start goes to underworld (Y2K → Guardian or demoness → Start in underworld):
+        // "skin" — your look in a underworld version (re-inked, shaders/hell_ink.frag, the circle's rim),
+        // "underworld" — underworld's own menu (StartHell), "" — untouched
+        readonly property bool hellish: !Theme.desktop10 && Guardian.demoness && Config.y2k.hellStart === "underworld"
+        readonly property bool hellSkin: !Theme.desktop10 && Guardian.demoness && Config.y2k.hellStart === "skin"
         // the Golden Gate skin: its own Spotlight (modules/mac/MacSpotlight)
-        readonly property string style: hellish ? "hell" : Serp.on ? "serp" : GoldenGate.on ? "mac" : StartPrefs.current  // serp-skin
+        readonly property string style: hellish ? "underworld" : Serp.on ? "serp" : GoldenGate.on ? "mac" : StartPrefs.current  // serp-skin
         readonly property bool full: style === "fullscreen" || style === "xmb"
         readonly property bool spot: style === "spotlight" || style === "mac" || style === "serp"  // serp-skin
         property bool shown: false
         property real reveal: 0
         // this look's deep settings (services/StartPrefs: Settings → Bar → Start → Fine-tune)
-        readonly property var prefs: StartPrefs.of(Theme.desktop10 && style === "tiles" ? "desktop10" : style === "hell" ? "classic" : style === "mac" || style === "serp" ? "spotlight" : style)  // serp-skin
+        readonly property var prefs: StartPrefs.of(Theme.desktop10 && style === "tiles" ? "desktop10" : style === "underworld" ? "classic" : style === "mac" || style === "serp" ? "spotlight" : style)  // serp-skin
 
         screen: modelData
         visible: shown
@@ -271,7 +271,7 @@ Variants {
                 // Fine-tune → Animation can make any of them fade, slide or zoom instead
                 readonly property string kind: win.prefs.animKind || "auto"
                 readonly property bool slides: kind === "slide" || (kind === "auto" && (win.style === "win11" || win.style === "tiles" || Config.bar.taskbarAlign === "center"))
-                readonly property bool zooms: kind === "zoom" || (kind === "auto" && (win.style === "classic" || win.style === "hell") && !slides)
+                readonly property bool zooms: kind === "zoom" || (kind === "auto" && (win.style === "classic" || win.style === "underworld") && !slides)
                 // Spotlight: a fifth down the screen, dropping in a little
                 y: win.full ? 0 : win.spot ? Math.round(win.height * 0.2) - (kind === "auto" || kind === "slide" ? (1 - win.reveal) * Theme.u * 10 : 0) : restY + (slides && !win.side ? (win.above ? 1 : -1) * (1 - win.reveal) * Theme.u * 24 : 0) - lane.y
                 opacity: win.full ? 1 : win.reveal
@@ -288,9 +288,9 @@ Variants {
                         "spotlight": spotComp,
                         "mac": macComp,
                         "serp": serpComp,  // serp-skin
-                        "hell": hellComp
+                        "underworld": hellComp
                     })[win.style] || classicComp
-                // hell's version of whatever look this is
+                // underworld's version of whatever look this is
                 layer.enabled: win.hellSkin && win.shown
                 layer.effect: ShaderEffect {
                     fragmentShader: Qt.resolvedUrl("../../shaders/hell_ink.frag.qsb")
@@ -326,7 +326,7 @@ Variants {
             parentWindow: win
             kind: "panel"
         }
-        // hell's version: the circle's rim on the menu's edges (still; HellAmbient may stir it)
+        // underworld's version: the circle's rim on the menu's edges (still; HellAmbient may stir it)
         HellEdge {
             visible: win.hellSkin && win.shown && !!body.item && !win.full
             x: body.x

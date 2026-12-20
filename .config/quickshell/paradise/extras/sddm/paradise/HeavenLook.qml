@@ -3,8 +3,8 @@ import QtQuick
 // ParadiseOS login, the "heaven" look: a sky of the hour (dawn pink, clear day, gold-pink
 // evening, a starry night), pixel clouds drifting in layers, the gold gate with the light of
 // the other side, and before it a plate on the clouds: the halo, the name, the password as
-// little stars. The angel dozes on a cloud by the gate. Other screens: the sky, the clock
-// and the angel asleep.
+// little stars. The guardian dozes on a cloud by the gate. Other screens: the sky, the clock
+// and the guardian asleep.
 Item {
     id: root
 
@@ -218,7 +218,7 @@ Item {
         }
     }
 
-    // the angel dozes on a cloud by the gate's right pillar (landscape; portrait has no room)
+    // the guardian dozes on a cloud by the gate's right pillar (landscape; portrait has no room)
     Item {
         visible: root.primary && !root.portrait && angelNap.ready
         x: Math.round(Math.min(root.width - width - root.u * 12, gate.x + gate.width + (root.width - gate.x - gate.width - width) * 0.35))
@@ -276,7 +276,7 @@ Item {
                 spacing: root.u * 3
                 Text {
                     id: markA
-                    text: "angel"
+                    text: "guardian"
                     color: "#ffffff"
                     style: Text.Outline
                     styleColor: root.goldDark
@@ -687,7 +687,7 @@ Item {
         }
     }
 
-    // ---- the other screens: the sky, the clock, the angel asleep on a cloud ----
+    // ---- the other screens: the sky, the clock, the guardian asleep on a cloud ----
     Column {
         id: camMain
         objectName: "camMain"
@@ -746,7 +746,7 @@ Item {
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: g.t("✦ ангел дремлет на облаке ✦", "✦ the angel naps on a cloud ✦")
+            text: g.t("✦ ангел дремлет на облаке ✦", "✦ the guardian naps on a cloud ✦")
             color: "#ffffff"
             style: Text.Outline
             styleColor: root.night ? "#2a2f6a" : "#8a5a14"

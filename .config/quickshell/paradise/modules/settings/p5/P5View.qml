@@ -17,7 +17,7 @@ import "P5Lines.js" as Lines
 // section, the tab, the line, the value), the rest black, paper and grey; at rest only the
 // picked line and the slow backdrop move, everything else plays on an action; she stands as a
 // dark silhouette behind the menu until something wakes her; a tab changes at once, only a
-// section plays the cut. Behind it all the rays turn and the angel
+// section plays the cut. Behind it all the rays turn and the guardian
 // (a sister of the circles in the dark theme) plays every move and talks (P5Doll). The settings come straight
 // from the catalog (modules/settings/catalog) through the settings tree (SettingsTree): the
 // same entries the other looks draw with the pixel widgets.
@@ -221,7 +221,7 @@ FocusScope {
         go(tabs[(i + delta + tabs.length) % tabs.length]);
     }
 
-    // ---- the card shows `shownPage`: it follows pageId, under the angel's wipe on a section change ----
+    // ---- the card shows `shownPage`: it follows pageId, under the guardian's wipe on a section change ----
     property string shownPage: ""
     property string shownCat: ""
     onPageIdChanged: follow()
@@ -242,7 +242,7 @@ FocusScope {
             // the window opens: she bursts in (no cut: the coming in plays instead, the same each time)
             shownCat = newCat;
             show(pageId);
-            angel.go(newCat, 1, false, v);
+            guardian.go(newCat, 1, false, v);
             if (newCat !== remarked)
                 remark(newCat, true);
             return;
@@ -271,30 +271,30 @@ FocusScope {
         snd("whoosh", 0.45);
     }
     // what she says on a section: its first visit (the game remembers which), all of them seen,
-    // the angel remembering a sister she saw in the dark, a hello when opened again
+    // the guardian remembering a sister she saw in the dark, a hello when opened again
     property string remarked: ""
     function remark(c, opening) {
         remarked = c;
-        const who = angel.who, en = I18n.english;
+        const who = guardian.who, en = I18n.english;
         const seenBefore = Achievements.active ? Array.from(Achievements.kindsSeen["settings.section"] || []) : sessionSeen;
         const fresh = !seenBefore.includes(c);
         if (fresh)
             sessionSeen = sessionSeen.concat([c]);
         Achievements.note("settings.section", c);
-        if (who !== "angel")
+        if (who !== "guardian")
             Achievements.note("settings.sister", who);
         const all = sections.filter(x => x.id !== "author").every(x => x.id === c || seenBefore.includes(x.id) || sessionSeen.includes(x.id));
         if (fresh && all)
-            return angel.speak(Lines.all(en));
+            return guardian.speak(Lines.all(en));
         if (fresh && !opening)
-            return angel.speak(Lines.first(who, c, en));
-        const sisters = Achievements.active ? Array.from(Achievements.kindsSeen["settings.sister"] || []) : angel.sistersSeen;
-        if (who === "angel" && sisters.length && Achievements.count("settings.told") < 3 && Math.random() < 0.3) {
+            return guardian.speak(Lines.first(who, c, en));
+        const sisters = Achievements.active ? Array.from(Achievements.kindsSeen["settings.sister"] || []) : guardian.sistersSeen;
+        if (who === "guardian" && sisters.length && Achievements.count("settings.told") < 3 && Math.random() < 0.3) {
             Achievements.note("settings.told");
-            return angel.speak(Lines.seen(sisters[Math.floor(Math.random() * sisters.length)], en));
+            return guardian.speak(Lines.seen(sisters[Math.floor(Math.random() * sisters.length)], en));
         }
         if (opening && Math.random() < 0.35)
-            angel.speak(Lines.react(who, "back", en));
+            guardian.speak(Lines.react(who, "back", en));
     }
     property var sessionSeen: []
     // the card and her shot change under the slash
@@ -306,7 +306,7 @@ FocusScope {
             if (!p)
                 return;
             root.pending = null;
-            angel.go(p.cat, p.dir, false, p.v);
+            guardian.go(p.cat, p.dir, false, p.v);
             if (p.cat !== root.remarked)
                 root.remark(p.cat, false);
         }
@@ -590,7 +590,7 @@ FocusScope {
         if (!byPointer)
             ensureVisible(r);
         const n = Math.max(1, rowsRep.count);
-        angel.lookY = (i - (n - 1) / 2) / n * 0.03;
+        guardian.lookY = (i - (n - 1) / 2) / n * 0.03;
     }
     // (picked by keys: the line opening its hint and preview is kept in sight as it grows)
     property bool selByPointer: false
@@ -711,7 +711,7 @@ FocusScope {
         const was = !!lastQuery;
         lastQuery = query;
         if (!!query !== was)
-            angel.go(query ? "search" : shownCat, query ? 1 : -1, false);
+            guardian.go(query ? "search" : shownCat, query ? 1 : -1, false);
         sel = -1;
         flick.contentY = 0;
         Qt.callLater(root.selectFirst);
@@ -922,23 +922,23 @@ FocusScope {
         star: root.pal.paper
         still: root.still
         slabWidth: root.mode === "wide" ? 0.55 : root.mode === "half" ? 0.4 : 0.6
-        // the light theme (the angel): P3 Reload's water, in greys; the dark one (the fallen): P5's rays
+        // the light theme (the guardian): P3 Reload's water, in greys; the dark one (the cast_down): P5's rays
         water: !Theme.dark
         deep: Theme.mix(root.pal.bg, "#000000", 0.3)
         shallow: Theme.mix(root.pal.bg, "#ffffff", 0.35)
         glint: root.pal.white
     }
     P5Doll {
-        id: angel
+        id: guardian
         opacity: root.dollIn ? 1 : 0
         transform: Translate {
             x: (1 - root.arrive) * root.width * 0.06
             y: (1 - root.arrive) * root.height * 0.3
         }
         anchors.fill: parent
-        // the angel in heaven's light; in the dark the sisters of the circles, one per section
+        // the guardian in heaven's light; in the dark the sisters of the circles, one per section
         // (the owner, 23.10: only them)
-        cast: Theme.dark ? ["limbo", "heresy", "fraud", "greed"] : ["angel"]
+        cast: Theme.dark ? ["limbo", "heresy", "fraud", "greed"] : ["guardian"]
         tabCounts: root.sections.reduce((o, s) => Object.assign(o, {
                 [s.id]: (s.pages || []).length
             }), {})
@@ -1723,7 +1723,7 @@ FocusScope {
     }
     function angel_flap(dir) {
         snd("value", 0.35);
-        angel.flap(dir);
+        guardian.flap(dir);
     }
 
     // a tab or a section swap: the card comes in from the right, the rows slide in after it
@@ -1847,7 +1847,7 @@ FocusScope {
             kind: "body"
             font.bold: true
             color: root.pal.grey
-            text: angel.who === "angel" ? I18n.t("Ангел", "Angel") : Lines.name(angel.who, I18n.english)
+            text: guardian.who === "guardian" ? I18n.t("Ангел", "Guardian") : Lines.name(guardian.who, I18n.english)
         }
         PxText {
             id: speechText
@@ -1885,9 +1885,9 @@ FocusScope {
         black: root.pal.black
         accent: root.pal.accent
         still: root.still
-        sprite: angel.sprite
-        eyes: angel.eyeSpots
-        eyeR: angel.eyeR
+        sprite: guardian.sprite
+        eyes: guardian.eyeSpots
+        eyeR: guardian.eyeR
         glow: root.pal.paper
     }
 

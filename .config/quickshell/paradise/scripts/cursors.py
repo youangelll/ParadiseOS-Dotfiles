@@ -9,14 +9,14 @@
 
 Themes are downloaded from pinned archives (SHA-256 checked) or built from the
 pixel-cursors assets (mikaeladev, GPL-3.0) recoloured with the ParadiseOS palette.
-The hell themes ("realm": "hell") are pixel-cursors too: their own palettes, some
+The underworld themes ("realm": "underworld") are pixel-cursors too: their own palettes, some
 shapes redrawn (a devil's tail, a pitchfork, claws, a skull) and two animated
-(embers rising, lava flowing). Each circle of hell has its own as well, described in
+(embers rising, lava flowing). Each circle of underworld has its own as well, described in
 story/circles.json → "cursor" (palette, shapes, fx: ParadiseOS-Circle-<Circle>), with two
 variations for the mood (Cursors.mood): "Tip" — the tip in the circle's accent — and
 "Alive" — its rare animation, played in the cursor's own frames so it shows over every
 app (an oil drop swelling and falling, a glint, eyes opening…). ParadiseOS puts the circle's
-on while the demon rules, or the one picked (Settings → Cursor → Hell). Every theme is
+on while the demoness rules, or the one picked (Settings → Cursor → Underworld). Every theme is
 built on first use. The pixel-cursors archive is cached.
 `apply` sets the theme for niri (Wayland + XWayland via xwayland-satellite),
 GTK 3/4 (settings.ini, gsettings, xsettingsd), plain X11 clients and Steam
@@ -89,37 +89,37 @@ CATALOG = [
      "about": "black-and-white pixel set with a skull", "license": "BSD-3-Clause (da0ab/Pixel-Linux-Cursor)",
      "url": "https://codeload.github.com/da0ab/Pixel-Linux-Cursor/tar.gz/fdef33f8c87bff22812048c6060d6f36a12f1aaa",
      "sha256": "6039f887cec4d32de0b5cea9b87a55c009a9e2975fde1e87211ee57b57dbe55a"},
-    # the angel cold towards the player for good (Story.angelStep, Cursors.heavenTheme): ParadiseOS
+    # the guardian cold towards the player for good (Story.angelStep, Cursors.heavenTheme): ParadiseOS
     # Pixel in ice, frost along its upper rim — put on instead of ParadiseOS's own, never listed
     {"id": "frost", "theme": "ParadiseOS-Frost", "name": "ParadiseOS Frost", "about": "ParadiseOS Pixel in ice, frost on the rim",
      "license": "GPL-3.0 (mikaeladev/pixel-cursors)", "build": "pixel", "hidden": True, "frostRim": "#d8ecff",
      "palette": {"primary": "#eef6ff", "secondary": "#a9cbe8", "border": "#2c4560"}},
-    # ---- hell: while the demon rules (pixel-cursors, GPL-3.0) ----
-    {"id": "hell", "theme": "ParadiseOS-Hell", "name": "ParadiseOS Hell", "realm": "hell",
+    # ---- underworld: while the demoness rules (pixel-cursors, GPL-3.0) ----
+    {"id": "underworld", "theme": "ParadiseOS-Underworld", "name": "ParadiseOS Underworld", "realm": "underworld",
      "about": "blood and obsidian; the arrow grew a devil's tail", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#ff4a3d", "secondary": "#8e1022", "border": "#14040a"},
      "shapes": {"default": "tail"}},
-    {"id": "hell-ember", "theme": "ParadiseOS-Hell-Ember", "name": "Hell Ember", "realm": "hell",
+    {"id": "underworld-ember", "theme": "ParadiseOS-Underworld-Ember", "name": "Underworld Ember", "realm": "underworld",
      "about": "smouldering: embers float up off the pointer", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#ffb02e", "secondary": "#d9431b", "border": "#1c0606"}, "fx": "embers"},
-    {"id": "hell-pitchfork", "theme": "ParadiseOS-Hell-Pitchfork", "name": "Hell Pitchfork", "realm": "hell",
+    {"id": "underworld-pitchfork", "theme": "ParadiseOS-Underworld-Pitchfork", "name": "Underworld Pitchfork", "realm": "underworld",
      "about": "the arrow is a pitchfork, the rest dark crimson", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#c9283c", "secondary": "#6a0d1c", "border": "#120306"},
      "shapes": {"default": "pitchfork"}},
-    {"id": "hell-claw", "theme": "ParadiseOS-Hell-Claw", "name": "Hell Claw", "realm": "hell",
-     "about": "the hands are the demon's claws", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
+    {"id": "underworld-claw", "theme": "ParadiseOS-Underworld-Claw", "name": "Underworld Claw", "realm": "underworld",
+     "about": "the hands are the demoness's claws", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#ff3b6b", "secondary": "#7a1e46", "border": "#1a0a14"},
      "shapes": {"hand-pointing": "claw", "hand-open": "claw-open", "hand-closed": "claw-closed"}},
-    {"id": "hell-bone", "theme": "ParadiseOS-Hell-Bone", "name": "Hell Bone", "realm": "hell",
+    {"id": "underworld-bone", "theme": "ParadiseOS-Underworld-Bone", "name": "Underworld Bone", "realm": "underworld",
      "about": "bone white; “forbidden” is a skull", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#efe6d0", "secondary": "#a89a7c", "border": "#1a1010"},
      "shapes": {"forbidden": "skull"}},
-    {"id": "hell-brimstone", "theme": "ParadiseOS-Hell-Brimstone", "name": "Hell Brimstone", "realm": "hell",
+    {"id": "underworld-brimstone", "theme": "ParadiseOS-Underworld-Brimstone", "name": "Underworld Brimstone", "realm": "underworld",
      "about": "lava flows through every pointer", "license": "GPL-3.0 (mikaeladev/pixel-cursors)",
      "build": "pixel", "palette": {"primary": "#ff8a1a", "secondary": "#b3142b", "border": "#0d0303"}, "fx": "lava"},
 ]
 
-# Redrawn hell shapes on the 12×12 pixel-cursors grid: # border, o primary,
+# Redrawn underworld shapes on the 12×12 pixel-cursors grid: # border, o primary,
 # + secondary (the theme's palette), w bone, r ember-yellow. (rows, hotspot)
 HELL_SHAPES = {
     "tail": ([
@@ -370,7 +370,7 @@ def hell_shape(name, palette, flop):
 
 
 def embers(img, frames=6):
-    """Hell Ember: sparks float up along the pointer's right side and fade,
+    """Underworld Ember: sparks float up along the pointer's right side and fade,
     yellow → orange → blood (the canvas grows right/down only: same hotspot)."""
     from PIL import Image
     x0, y0, x1, y1 = img.getbbox() or (0, 0, img.width, img.height)
@@ -393,7 +393,7 @@ def embers(img, frames=6):
 
 
 def lava(img, palette, frames=6):
-    """Hell Brimstone: the fill flows like lava, a bright band sliding down-right."""
+    """Underworld Brimstone: the fill flows like lava, a bright band sliding down-right."""
     primary, secondary = hex_rgb(palette["primary"]), hex_rgb(palette["secondary"])
     hot = [(255, 236, 140), (255, 210, 63), (255, 138, 26), (232, 64, 28), (179, 20, 43), (232, 64, 28)]
     cool = [(232, 64, 28), (179, 20, 43), (110, 10, 24), (70, 6, 14), (110, 10, 24), (179, 20, 43)]
@@ -525,7 +525,7 @@ def circle_entries():
         name = (c.get("name") or {}).get("en") or cid.capitalize()
         theme = "ParadiseOS-Circle-" + cid.capitalize()
         about = (spec.get("about") or {}).get("en", "")
-        base = {"id": "circle-" + cid, "theme": theme, "name": "Circle %s: %s" % (c.get("n", ""), name), "realm": "hell",
+        base = {"id": "circle-" + cid, "theme": theme, "name": "Circle %s: %s" % (c.get("n", ""), name), "realm": "underworld",
                 "circle": cid, "about": about, "license": "GPL-3.0 (mikaeladev/pixel-cursors)", "build": "pixel",
                 "palette": spec["palette"], "shapes": spec.get("shapes") or {}, "accent": tip_colour(spec, c, circles),
                 "fx": spec.get("fx") or "", "fxColour": spec.get("fxColour") or spec.get("accent") or "#ffffff", "still": spec.get("still", True)}

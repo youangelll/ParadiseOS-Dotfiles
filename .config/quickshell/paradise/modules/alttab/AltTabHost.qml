@@ -85,11 +85,11 @@ Scope {
                 }
             }
 
-            // while the demon rules (Y2K → Angel or demon → Alt+Tab in hell): "hell" — hell's
-            // own switcher (AltTabHell), "skin" — the chosen style re-inked in hell's palette
+            // while the demoness rules (Y2K → Guardian or demoness → Alt+Tab in underworld): "underworld" — underworld's
+            // own switcher (AltTabHell), "skin" — the chosen style re-inked in underworld's palette
             // (shaders/hell_ink.frag) with the circle's rim, "" — untouched
-            readonly property bool hellOwn: Angel.demon && Config.y2k.hellAltTab === "hell"
-            readonly property bool hellSkin: Angel.demon && Config.y2k.hellAltTab === "skin"
+            readonly property bool hellOwn: Guardian.demoness && Config.y2k.hellAltTab === "underworld"
+            readonly property bool hellSkin: Guardian.demoness && Config.y2k.hellAltTab === "skin"
             readonly property int skinPad: 0
             // Golden Gate's ⌘Tab panel is Liquid Glass: niri blurs under its rounded slab
             readonly property bool win10: Theme.desktop10 && AltTab.mode === "windows" && !hellOwn
@@ -153,7 +153,7 @@ Scope {
                     id: view
                     anchors.fill: parent
                     anchors.topMargin: win.skinPad
-                    sourceComponent: Serp.on && !win.hellOwn ? serpLook : AltTab.mode === "apps" ? mac : win.hellOwn ? hell : win.win10 ? win10 : AltTab.style === "ngo" ? ngo : AltTab.style === "y2k" ? y2k : paradise  // serp-skin
+                    sourceComponent: Serp.on && !win.hellOwn ? serpLook : AltTab.mode === "apps" ? mac : win.hellOwn ? underworld : win.win10 ? win10 : AltTab.style === "ngo" ? ngo : AltTab.style === "y2k" ? y2k : paradise  // serp-skin
                     layer.enabled: win.hellSkin
                     layer.effect: ShaderEffect {
                         property real keep: 0.35
@@ -165,7 +165,7 @@ Scope {
                         property color accent: Theme.hellAccent
                     }
                 }
-                // the hell version: the circle's rim on the switcher's edges
+                // the underworld version: the circle's rim on the switcher's edges
                 HellEdge {
                     visible: win.hellSkin
                     anchors.fill: view
@@ -191,7 +191,7 @@ Scope {
                 }
             }
             Component {
-                id: hell
+                id: underworld
                 AltTabHell {
                     host: win
                 }

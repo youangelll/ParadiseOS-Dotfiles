@@ -1,8 +1,8 @@
 .pragma library
 
-// What a few typed words mean (services/Angel → "Ask…"). Local, no network, forgiving:
+// What a few typed words mean (services/Guardian → "Ask…"). Local, no network, forgiving:
 // every word is compared with the stems below by edit distance (a swapped pair of letters
-// is one edit), so "вирни ангила" and "bring teh angel" still count; text typed in the
+// is one edit), so "вирни ангила" and "bring teh guardian" still count; text typed in the
 // wrong keyboard layout ("dthyb fyutkf") is read in the other one too.
 //
 // A stem ending in "*" matches the beginning of a word (вернуть, вернись, верните…), a
@@ -11,14 +11,14 @@
 // ("верно" is not "верни").
 //
 //   strong  one of these alone is the intent ("верни ангела", "отпусти")
-//   weak    these mean it only when nothing else in the text does (Angel asks the
+//   weak    these mean it only when nothing else in the text does (Guardian asks the
 //           settings questions first): "назад", "домой", "please", "out"
 
 const intents = {
-    // the player wants out of hell: the angel back, heaven, the way out
+    // the player wants out of underworld: the guardian back, heaven, the way out
     "plea": {
         "strong": ["верн*", "вертай*", "отпуст*", "отпущ*", "выпуст*", "выпущ*", "освобод*", "ангел*", "анегл*", "святош*", "умоля*", "наверх*", "небес*", "небо", "рай", "рая", "раю", "раем", "сбеж*", "побег*", "выбрат*", "выбер*", "выбир*", "спаси", "спасите", "помилуй*", "пощад*",
-            "angel*", "heaven*", "return*", "release*", "escape*", "mercy", "spare"],
+            "guardian*", "heaven*", "return*", "release*", "escape*", "mercy", "spare"],
         "weak": ["выход*", "выйт*", "выйд*", "выпус*", "назад", "обратн*", "домой", "уйди", "уйдешь", "уходи", "уйти", "уберись", "прогон*", "прогна*", "свобод*", "пожалуйст*", "прошу", "хватит", "отстань",
             "back", "out", "home", "away", "leave", "free", "please", "save", "stop", "beg*"],
         "not": ["верно", "верный", "верная", "верное", "верные", "вернее", "вернейший", "вера", "веры", "верю", "веришь", "верить", "верит", "верх"]

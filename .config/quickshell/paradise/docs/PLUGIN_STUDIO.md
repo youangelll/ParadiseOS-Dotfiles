@@ -71,7 +71,7 @@
 ### Рай и ад
 
 Каждый новый виджет рабочего стола мастер делает в двух измерениях: обычный
-и адский — для демоницы (`"realms": ["heaven", "hell"]`, вид по `Theme.hell`,
+и адский — для демоницы (`"realms": ["heaven", "underworld"]`, вид по `Theme.underworld`,
 см. [PLUGINS.md](PLUGINS.md#два-измерения-рай-и-ад)). Проверка требует оба и
 грузит виджет в раю и в аду. У старых своих плагинов, где ада нет, есть кнопка
 **«Адская версия»** в «Плагинах» (и **«Сделать адскую версию»** в мастере при
@@ -210,12 +210,12 @@ atomically and hot-reloads it through a fresh load path (QML caches
 components by URL). "Restore previous version" undoes it (and can redo).
 Files Studio cannot edit ride along untouched.
 
-**Heaven and hell**: every new desktop widget comes in both realms, the usual
-one and a hell look for the demon (`"realms": ["heaven", "hell"]`, drawn by
-`Theme.hell`); the check requires both and loads the widget in each. Your older
-plugins without hell get **Hell version** in Settings → Plugins (and **Make the
-hell version** while improving one): the AI adds only the hell look. Until then
-ParadiseOS re-inks such a widget with a shader in hell.
+**Heaven and underworld**: every new desktop widget comes in both realms, the usual
+one and a underworld look for the demoness (`"realms": ["heaven", "underworld"]`, drawn by
+`Theme.underworld`); the check requires both and loads the widget in each. Your older
+plugins without underworld get **Underworld version** in Settings → Plugins (and **Make the
+underworld version** while improving one): the AI adds only the underworld look. Until then
+ParadiseOS re-inks such a widget with a shader in underworld.
 
 **Pixel and macOS**: ParadiseOS has two themes, the original pixel one and macOS
 (Golden Gate), switched while it runs. Every new plugin draws both

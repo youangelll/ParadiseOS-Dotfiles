@@ -62,7 +62,7 @@ JSON
 # ago — otherwise the rounds differ by several MB either way on a busy machine
 runner=()
 command -v dbus-run-session >/dev/null && runner=(dbus-run-session --)
-env -i PATH="$PATH" LANG=C.UTF-8 HOME="$T/home" USER="${USER:-angel}" \
+env -i PATH="$PATH" LANG=C.UTF-8 HOME="$T/home" USER="${USER:-guardian}" \
   XDG_CONFIG_HOME="$T/home/.config" XDG_STATE_HOME="$T/home/.local/state" \
   XDG_CACHE_HOME="$T/home/.cache" XDG_DATA_HOME="$T/home/.local/share" XDG_RUNTIME_DIR="$T/rt" \
   QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \

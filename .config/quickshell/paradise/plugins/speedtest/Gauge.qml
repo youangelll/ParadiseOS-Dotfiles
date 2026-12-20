@@ -20,7 +20,7 @@ Canvas {
             easing.type: Easing.OutCubic
         }
     }
-    readonly property bool mac: Skin.mac && !Skin.hell
+    readonly property bool mac: Skin.mac && !Skin.underworld
     readonly property int b: Theme.u * 3        // block size (pixel look)
     property color on: Speed.phase === "upload" ? Theme.accent2 : Skin.accent
     property color off: mac ? Skin.sunken : Theme.dark ? Theme.hi : Theme.lo

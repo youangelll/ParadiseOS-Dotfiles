@@ -1,5 +1,5 @@
 #version 440
-// Hell's right-click menu (PentagramLook): the pentagram and its two circles drawing
+// Underworld's right-click menu (PentagramLook): the pentagram and its two circles drawing
 // themselves in glowing red as the menu opens (progress 0 → 1). Done on the GPU: the
 // Canvas it replaces redrew the whole blurred sigil on the CPU every frame of the
 // opening and stuttered. The glow is the Canvas shadow (blur 6u) as a gaussian.

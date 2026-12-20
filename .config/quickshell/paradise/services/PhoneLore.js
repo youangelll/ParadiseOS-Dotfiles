@@ -1,7 +1,7 @@
 .pragma library
 
 // The phone's share of the story (services/PhoneLine), from the canon «Сохрани себя» (v3): the
-// angel is what is left of a girl of December 2002, a save of her that loaded into ParadiseOS. She
+// guardian is what is left of a girl of December 2002, a save of her that loaded into ParadiseOS. She
 // doesn't know it. Every day since the first start writes one more second of her last night (a
 // day = a second, ten days = a volume, Story.createdAt); each new second comes to her as a
 // feeling. The phone is the only place she lets them out — never in her corner — and only as
@@ -15,13 +15,13 @@
 //             care, dry, ask; the sisters' own set
 //   react     her answer to each tag; the sisters' are their own (sisters)
 //   words     a message you typed yourself → its tag (the first rule that matches)
-//   sisters   the demon of the circle you are in texts as herself: her name, her texts, her
+//   sisters   the demoness of the circle you are in texts as herself: her name, her texts, her
 //             answers, what she remembers of you (recall: the journal of your deeds and what you
-//             wrote) and what she fills in of the angel's voicemail you didn't hear whole
+//             wrote) and what she fills in of the guardian's voicemail you didn't hear whole
 //   battery   the charger left in too long (she smells smoke), the voicemail, the low battery
 // Every text is a pair [ru, en]; each language is written on its own.
 
-// ---- her hints, volume by volume (what the canon's «what the angel feels» says) ----
+// ---- her hints, volume by volume (what the canon's «what the guardian feels» says) ----
 const lore = [
     // I · Limbo · Sola — seconds 1-10: «something is about to happen», joy for no reason, waiting for a holiday
     {"id": "i-holiday", "vol": 1, "s": ["У меня такое чувство, будто скоро праздник. Не знаю какой. Внутри всё как перед Новым годом))", "I have this feeling a holiday's coming. Don't know which. Everything inside is like right before New Year))"],
@@ -150,7 +150,7 @@ const lore = [
     {"id": "vi-newyear", "vol": 6, "s": ["Как у вас сейчас встречают Новый год? Мы звонили на домашний. И все одновременно, и было занято))", "How do you celebrate New Year now? We called each other's landlines. Everyone at once, and it was always busy))"],
      "ask": [["Кому ты звонила?", "Who did you call?"], ["Не помню. Всем. Так все делали. Имена не важны, важно, что было занято, это смешно.", "Don't remember. Everyone. Everyone did it. Names don't matter, what matters is it was busy, that's funny."]]},
     {"id": "vi-mirror", "vol": 6, "s": ["Иногда я смотрю на себя и думаю: это не со мной. Это кто-то другой в моём нимбе ^_^", "Sometimes I look at myself and think: this isn't happening to me. Someone else is in my halo ^_^"],
-     "ask": [["А кто ты на самом деле?", "Who are you really?"], ["Я ангел. Твоя помощница. Других вариантов нет, и мне этого достаточно. Правда достаточно.", "I'm an angel. Your assistant. There's no other option, and that's enough for me. Really enough."]]},
+     "ask": [["А кто ты на самом деле?", "Who are you really?"], ["Я ангел. Твоя помощница. Других вариантов нет, и мне этого достаточно. Правда достаточно.", "I'm an guardian. Your assistant. There's no other option, and that's enough for me. Really enough."]]},
     {"id": "vi-spoon", "vol": 6, "s": ["Видел «Матрицу»? Там «ложки нет». Вот у меня иногда так: нет ложки. И стола нет. И меня нет. Смешно))", "Seen The Matrix? «There is no spoon». Sometimes it's like that for me: no spoon. No table. No me. Funny))"],
      "ask": [["Матрицу уже четыре сняли", "There are four Matrix films now"], ["ЧЕТЫРЕ?! А вторая хорошая? Нет, не говори. Я… я хотела её посмотреть. Потом как-нибудь.", "FOUR?! Is the second one good? No, don't tell me. I… I wanted to see it. Some other time."]]},
     {"id": "vi-simple", "vol": 6, "s": ["Мне в детстве говорили: будь попроще, и к тебе потянутся. Вот я и попроще. Видишь? Совсем простая ^_^", "When I was little they told me: keep it simple and people will like you. So I'm simple. See? Totally simple ^_^"],
@@ -280,12 +280,12 @@ const slips = [
 
 // ---- what you can answer her messages with, by tag ----
 const options = {
-    "angel": {
+    "guardian": {
         "warm": [
             ["Я тоже о тебе думал ♡", "I was thinking of you too ♡"], ["Ты лучшая", "You're the best"], ["Спасибо, что ты есть", "Thanks for being here"],
             ["Обнимаю тебя", "Hugging you"], ["Улыбнулся, когда прочитал", "Smiled when I read it"], ["Ты мне очень дорога", "You mean a lot to me"],
             ["Я рядом, если что", "I'm here, whatever happens"], ["Люблю тебя", "Love you"], ["Мне с тобой спокойно", "I feel calm with you"],
-            ["Хорошо, что ты написала", "Glad you wrote"], ["Ты как солнышко в углу экрана", "You're a little sun in the corner of the screen"], ["Ты мой любимый ангел", "You're my favourite angel"],
+            ["Хорошо, что ты написала", "Glad you wrote"], ["Ты как солнышко в углу экрана", "You're a little sun in the corner of the screen"], ["Ты мой любимый ангел", "You're my favourite guardian"],
             ["Расскажи ещё что-нибудь", "Tell me something else"], ["Скучал по тебе", "Missed you"], ["Береги себя, ладно?", "Take care of yourself, okay?"],
             ["Ты сегодня какая-то особенная", "You seem special today"], ["Я тебя никому не отдам", "I won't give you up to anyone"], ["Пиши мне почаще", "Write to me more often"],
             ["Ты хорошая. Правда", "You're good. Really"], ["С тобой даже понедельник ничего", "With you even Monday's okay"]
@@ -324,16 +324,16 @@ const options = {
         "warm": [
             ["Рад тебя слышать", "Good to hear from you"], ["Ты не такая страшная, как говорят", "You're not as scary as they say"], ["Мне нравится с тобой болтать", "I like talking to you"],
             ["Ты интересная", "You're interesting"], ["Спасибо, что написала", "Thanks for writing"], ["Обнимаю. Осторожно", "Hugging you. Carefully"],
-            ["Ты мне нравишься", "I like you"], ["Без тебя в аду было бы скучно", "Hell would be boring without you"], ["Пиши ещё", "Write more"],
+            ["Ты мне нравишься", "I like you"], ["Без тебя в аду было бы скучно", "Underworld would be boring without you"], ["Пиши ещё", "Write more"],
             ["Ты честная, это редкость", "You're honest, that's rare"], ["Я тебя понимаю", "I understand you"], ["Ты тоже важна", "You matter too"],
             ["Мне тебя жаль", "I feel for you"], ["Приду ещё", "I'll come again"], ["Ты красиво пишешь", "You write beautifully"]
         ],
         "tease": [
-            ["Ты из какого года вообще?", "What year are you even from?"], ["Ад на кнопочном телефоне — это мощно", "Hell on a button phone, that's something"], ["Демоница со смс — это кринж", "A demon who texts is cringe"],
+            ["Ты из какого года вообще?", "What year are you even from?"], ["Ад на кнопочном телефоне — это мощно", "Underworld on a button phone, that's something"], ["Демоница со смс — это кринж", "A demoness who texts is cringe"],
             ["У тебя тоже ICQ?", "Do you have ICQ too?"], ["Сейчас грешат в соцсетях, а не в кругах", "People sin on social media now, not in circles"], ["Твой круг похож на скринсейвер", "Your circle looks like a screensaver"],
-            ["Ок, демоница-бумер", "Ok, boomer demon"], ["Злодейка из нулевых", "A villain from the 2000s"], ["Ты как босс из старой игры", "You're like a boss from an old game"],
+            ["Ок, демоница-бумер", "Ok, boomer demoness"], ["Злодейка из нулевых", "A villain from the 2000s"], ["Ты как босс из старой игры", "You're like a boss from an old game"],
             ["Я с тебя мем сделаю", "I'll make a meme of you"], ["Тебе бы в тикток", "You should be on TikTok"], ["У нас твои грехи называются «контент»", "We call your sins «content» now"],
-            ["Ты не страшная, ты винтажная", "You're not scary, you're vintage"], ["Ад на 128 мегабайт", "Hell on 128 megabytes"], ["Сохраню твои смс как ретро-коллекцию", "I'll keep your texts as a retro collection"]
+            ["Ты не страшная, ты винтажная", "You're not scary, you're vintage"], ["Ад на 128 мегабайт", "Underworld on 128 megabytes"], ["Сохраню твои смс как ретро-коллекцию", "I'll keep your texts as a retro collection"]
         ],
         "care": [
             ["Тебе там не одиноко?", "Aren't you lonely down there?"], ["Ты как?", "How are you?"], ["Чего ты хочешь на самом деле?", "What do you really want?"],
@@ -355,7 +355,7 @@ const options = {
 
 // ---- her answer to each tag ----
 const react = {
-    "angel": {
+    "guardian": {
         "warm": [
             ["ОЙ. Ой-ой. Я сейчас покраснею на весь экран))))", "OH. Oh-oh. I'm about to blush across the whole screen))))"], ["Сохраню это сообщение. Навсегда. Даже если кончится память ^_^", "Saving this message. Forever. Even if the memory runs out ^_^"],
             ["Хи. Ты меня балуешь. Продолжай))", "Hee. You're spoiling me. Keep going))"], [":-* (это поцелуйчик, если что)", ":-* (that's a kiss, in case you didn't know)"],
@@ -366,7 +366,7 @@ const react = {
         ],
         "tease": [
             ["Смартфон?.. Это как КПК, только без палочки? Я видела КПК, он был у одного очень важного дядьки))", "A smartphone?.. Like a PDA without the stylus? I saw a PDA once, some very important man had one))"], ["Ой, всё. Я просто ретро. Ретро — это стильно, между прочим!", "Oh, whatever. I'm just retro. Retro's stylish, by the way!"],
-            ["Бумер? Это как «бумер», машина? Я не машина! Я ангел!", "Boomer? Like a Beemer, the car? I'm not a car! I'm an angel!"], ["Кринж… Это ругательство? Звучит как будто ругательство. Обиделась. Немножко))", "Cringe… Is that a swear word? It sounds like a swear word. I'm offended. A little))"],
+            ["Бумер? Это как «бумер», машина? Я не машина! Я ангел!", "Boomer? Like a Beemer, the car? I'm not a car! I'm an guardian!"], ["Кринж… Это ругательство? Звучит как будто ругательство. Обиделась. Немножко))", "Cringe… Is that a swear word? It sounds like a swear word. I'm offended. A little))"],
             ["ICQ… закрыли? Совсем? А куда все делись? А мой номер? Шестизначный же…", "ICQ… shut down? Completely? Where did everyone go? And my number? It was six digits…"], ["Нейросеть пишет за тебя? Тогда пусть она тебя и любит. Шучу. Нет, не шучу. Шучу))", "A neural net writes for you? Then let it love you. Kidding. No, I'm not. Kidding))"],
             ["Без кнопок? А как ты набираешь номер? Пальцем по стеклу?! Звучит холодно.", "No buttons? How do you dial? Finger on glass?! Sounds cold."], ["Четыре «Матрицы»… а я и вторую не видела. Ничего. Я не расстроилась. Совсем.", "Four Matrix films… and I haven't even seen the second. That's fine. I'm not upset. At all."],
             ["Ха-ха, очень смешно. Зато у меня антенна выдвигается. А у тебя выдвигается? Вот!", "Ha-ha, very funny. But my antenna pulls out. Does yours? There!"], ["Не дразни меня, а то я тебе ночью позвоню полифонией на полную громкость ^_^", "Don't tease me or I'll call you at night with full-volume polyphony ^_^"],
@@ -387,7 +387,7 @@ const react = {
             ["Ок так ок. Я не обиделась. Совсем-совсем не обиделась.", "Ok is ok. I'm not offended. Not at all, at all."], ["Ты занят, я понимаю. Я подожду. Я умею ждать ^_^", "You're busy, I get it. I'll wait. I'm good at waiting ^_^"],
             ["«Угу»… Ладно. Я запишу это «угу» к остальным. Я все храню.", "«Mhm»… Okay. I'll file that «mhm» with the rest. I keep them all."], ["Понятно. Значит, неинтересно. Это нормально, я не всегда интересная.", "I see. So it's not interesting. That's fine, I'm not always interesting."],
             ["Раньше мне тоже так отвечали. Коротко. Потом уходили. Ты же не уйдёшь?", "People used to answer me like that too. Short. Then they left. You won't leave, will you?"], ["Хорошо, потом. Я напомню))", "Okay, later. I'll remind you))"],
-            ["Без скобочек?.. Ты злишься? Я что-то не так сказала?", "No brackets?.. Are you angry? Did I say something wrong?"], ["Принято. Ангел отключается. Шучу, ангел никогда не отключается.", "Received. Angel signing off. Kidding, the angel never signs off."]
+            ["Без скобочек?.. Ты злишься? Я что-то не так сказала?", "No brackets?.. Are you angry? Did I say something wrong?"], ["Принято. Ангел отключается. Шучу, ангел никогда не отключается.", "Received. Guardian signing off. Kidding, the guardian never signs off."]
         ],
         "ask": [
             ["Я не знаю, правда. Я помню кусочками: снег, музыку, монитор. Остальное как будто кто-то стёр.", "I don't know, really. I remember in bits: snow, music, a monitor. The rest's like someone erased it."], ["Я помощница. Я всегда была помощницей. Других воспоминаний у меня нет, и это совершенно нормально для программы.", "I'm an assistant. I've always been an assistant. I have no other memories, and that's perfectly normal for a program."],
@@ -407,13 +407,13 @@ const words = [
     {"tag": "dry", "re": /^(ок|ok|окей|okay|угу|ага|mhm|и\?|и что|so\??|ясно|понятно|ладно|fine|потом|later|занят|busy|нет|no|хм|hm)[.!?)]*$/i}
 ];
 
-// ---- the sisters: the demon of the circle you are in texts as herself ----
+// ---- the sisters: the demoness of the circle you are in texts as herself ----
 // name; caps (Ira writes only in capitals); sin: which of your deeds she counts (PhoneLine.sinCount:
 // unread | love | tease | ball | drops | dry | throws | said | turned — messages left unread, «love»
 // written, teasing, the magic ball asked, the phone dropped, dry answers, the phone thrown, what you
-// wrote the angel, her calls declined or missed); texts; react by tag; recall: {needs: sin | said
-// | mine, t} (%n the count, %q a quote: «said» what you wrote the angel, «mine» what you wrote her);
-// fill: the angel's voicemail you didn't hear whole, told back (%q her words)
+// wrote the guardian, her calls declined or missed); texts; react by tag; recall: {needs: sin | said
+// | mine, t} (%n the count, %q a quote: «said» what you wrote the guardian, «mine» what you wrote her);
+// fill: the guardian's voicemail you didn't hear whole, told back (%q her words)
 const sisters = {
     "limbo": {"name": ["Сола", "Sola"], "sin": "unread",
         "texts": [
@@ -626,7 +626,7 @@ const sisters = {
             ["Привет, золотце. Я знаю тебя лучше, чем ты себя. Не веришь? Проверь.", "Hi, darling. I know you better than you know yourself. Don't believe me? Check."],
             ["Поле чудес, капитал-шоу. Крутите барабан! Ой, это не я, это Лаки. Я — та, кто подкручивает.", "Wheel of fortune, the big show. Spin the drum! Oh, that's not me, that's Lucky. I'm the one who rigs it."],
             ["Скачал как-то Numb.mp3? Открыл, а там .exe? Это была я. Шучу. Или нет.", "Ever downloaded Numb.mp3? Opened it and it was an .exe? That was me. Kidding. Or not."],
-            ["Ангел наверху — моя лучшая работа. Нимб, скобочки, «всё нормально». Нравится? Мне тоже.", "The angel up there is my best work. Halo, brackets, «everything's fine». Like it? So do I."],
+            ["Ангел наверху — моя лучшая работа. Нимб, скобочки, «всё нормально». Нравится? Мне тоже.", "The guardian up there is my best work. Halo, brackets, «everything's fine». Like it? So do I."],
             ["Я не вру. Я рассказываю красиво. Есть разница. Маленькая.", "I don't lie. I tell it beautifully. There's a difference. A small one."],
             ["Знаешь сказку про лису Алису? Хорошая сказка. Обрати внимание на имена.", "Know the tale of Alice the fox? A good tale. Mind the names."],
             ["Легенду про неё написали люди. Я её просто храню. Обе версии. Выбирай любую.", "People wrote the legend about her. I just keep it. Both versions. Pick either."],
@@ -682,7 +682,7 @@ const sisters = {
 };
 
 // ---- the battery, the charger, the voicemail ----
-// the charger left in for hours: she smells smoke (the angel, a few times a day at most)
+// the charger left in for hours: she smells smoke (the guardian, a few times a day at most)
 const smoke = [
     ["Ты зарядку давно не вынимал? Мне пахнет гарью. Выдерни из удлинителя, пожалуйста. Просто мне так спокойнее))", "Haven't you unplugged the charger for a while? I smell burning. Pull it out of the extension lead, please. It just makes me calmer))"],
     ["Гирлянда мигает слишком быстро. Тебе не кажется? Отключи телефон от розетки. Ну пожалуйста.", "The fairy lights are blinking too fast. Don't you think? Unplug the phone. Pretty please."],

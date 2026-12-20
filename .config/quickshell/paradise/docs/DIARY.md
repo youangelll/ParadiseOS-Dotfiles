@@ -31,7 +31,7 @@
 
 **Доверие** — `save.json → player.trust` (с `watch.trust`, 10), нигде не показывается цифрой.
 Пересекая отметки `watch.chillAt` (6, 3, 0), она каждый раз остывает на шаг — та же шкала, что от
-бросков (`story/game.json → angel`: сдержанная, прохладная, холодная; холодная — навсегда). В условиях
+бросков (`story/game.json → guardian`: сдержанная, прохладная, холодная; холодная — навсегда). В условиях
 сцен, страниц и достижений: `trust`, `diaryCaught`. После первого раза в дневнике появляется её
 страница «Я знаю». Её слова — `story/diary.json → lines` (leave, back, caught, caughtAgain, steps).
 В аду, в лимбе и без игры она не смотрит. Позвать её («Позвать ангела») — она вернётся сразу и увидит,
@@ -63,7 +63,7 @@
   "text": {"ru": "Ты смотрел{g:|а|(а)} в окно, {name}...\n\nВторой абзац.", "en": "..."},
   "after": "week",
   "when": "hour >= 22",
-  "hand": "angel",
+  "hand": "guardian",
   "ink": "blue",
   "sketch": "moon",
   "secret": false,
@@ -76,7 +76,7 @@
 - Страница **написана**, когда получено `after` (id достижения) **и** выполняется `when` (условие как у
   достижений: `days hour weekday realm earned falls warmth …`, `got("id")`, `count("событие")`).
   Без обоих — написана сразу.
-- `hand`: `angel` | `demon`; `ink`: чёрные (по умолчанию) | `red` | `blue` | `gold`;
+- `hand`: `guardian` | `demoness`; `ink`: чёрные (по умолчанию) | `red` | `blue` | `gold`;
   `sketch`: пиксельный значок (`widgets/Icons.js`) или картинка предмета (`key`, `feather`, `seal`).
 - `secret: true` — пока не написана, её нет совсем (а не «вырвана»).
 - Новая страница, написанная у игрока, у которого уже есть ключ, приходит карточкой «Новая запись в
@@ -108,5 +108,5 @@
 - **Тест и сброс → Ангел и дневник**: «Уйти на 1 мин», «Вернуть сейчас», «Сбросить доверие и тайник».
 - Терминал: `paradise diary status`, `paradise diary away 1`, `paradise diary back`, `paradise diary trust reset`,
   `paradise ach note window.open - 6`, `paradise ach streak window.open 10`,
-  `paradise ach toast six-windows hell`, `paradise ach reset`, `paradise diary preview on`,
+  `paradise ach toast six-windows underworld`, `paradise ach reset`, `paradise diary preview on`,
   `paradise diary open found`, `paradise diary list`, `paradise diary read-reset`.

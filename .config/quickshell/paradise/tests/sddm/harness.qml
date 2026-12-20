@@ -34,7 +34,7 @@ ShellRoot {
 
     QtObject {
         id: sddm
-        property string hostName: "angel"
+        property string hostName: "guardian"
         property bool canPowerOff: true
         property bool canReboot: true
         property bool canSuspend: true
@@ -246,7 +246,7 @@ ShellRoot {
                 const camLogin = camTallTheme.item ? shell.find(camTallTheme.item, "login") || shell.find(camTallTheme.item, "center") : null;
                 shell.report("cam-no-login", !!camTallTheme.item && !(camLogin && camLogin.visible) && shell.find(camTallTheme.item, "camMain").visible, "");
                 if (stream)
-                    shell.report("cam-angel", !!camTallTheme.item && shell.find(camTallTheme.item, "angel") !== null && shell.find(camTallTheme.item, "angel").ready, "");
+                    shell.report("cam-guardian", !!camTallTheme.item && shell.find(camTallTheme.item, "guardian") !== null && shell.find(camTallTheme.item, "guardian").ready, "");
                 shell.shotOf(stage, "wide");
                 shell.shotOf(tallStage, "tall");
                 shell.shotOf(camTallStage, "cam-tall");
@@ -274,7 +274,7 @@ ShellRoot {
                 break;
             case 5:
                 if (pw) {
-                    pw.text = "angel";
+                    pw.text = "guardian";
                     pw.accepted();
                 }
                 sddm.loginSucceeded();

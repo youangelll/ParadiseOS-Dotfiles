@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spotify in ParadiseOS's colours, heaven and hell, over whatever Spicetify theme is set (entry
+"""Spotify in ParadiseOS's colours, heaven and underworld, over whatever Spicetify theme is set (entry
 "spotify" of templates/templates.json).
 
   spotify-theme.py build PALETTE.json   write the extension for the palette and register it
@@ -71,7 +71,7 @@ def extension(pal):
         r, g, b = to255(c)
         lines.append("--spice-%s:#%02x%02x%02x!important;--spice-rgb-%s:%d,%d,%d!important;" % (name, r, g, b, name, r, g, b))
     css = ":root{" + "".join(lines) + "}"
-    realm = "hell" if s["hell"] else "heaven, " + ("dark" if s["dark"] else "light")
+    realm = "underworld" if s["underworld"] else "heaven, " + ("dark" if s["dark"] else "light")
     return ("// paradise-colors.js — %s (%s). Rewritten on every palette change.\n"
             "(function paradiseColors() {\n"
             "  if (!document.head) { setTimeout(paradiseColors, 100); return; }\n"

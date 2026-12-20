@@ -13,9 +13,9 @@ Item {
 
     required property var phone
     readonly property int k: Theme.u
-    readonly property bool hell: phone.hell
-    readonly property color ink: hell ? Theme.hellText : Theme.text
-    readonly property color dimInk: hell ? Theme.hellTextDim : Theme.textDim
+    readonly property bool underworld: phone.underworld
+    readonly property color ink: underworld ? Theme.hellText : Theme.text
+    readonly property color dimInk: underworld ? Theme.hellTextDim : Theme.textDim
     // the tabs are built only while it lies on its side
     readonly property bool live: phone.turn > 0.5
 
@@ -97,7 +97,7 @@ Item {
                         required property var modelData
                         width: outs.width
                         compact: true
-                        hell: root.hell
+                        underworld: root.underworld
                         checked: !!Audio.sink && Audio.sink.id === modelData.id
                         icon: checked ? "check" : "speaker"
                         text: Audio.nodeName(modelData)
@@ -110,7 +110,7 @@ Item {
                     spacing: root.k * 2
                     PxButton {
                         compact: true
-                        hell: root.hell
+                        underworld: root.underworld
                         anchors.verticalCenter: parent.verticalCenter
                         icon: Audio.muted ? "speakerMute" : "speaker"
                         onClicked: Audio.toggleMute()
@@ -236,7 +236,7 @@ Item {
                         PxButton {
                             required property var modelData
                             compact: true
-                            hell: root.hell
+                            underworld: root.underworld
                             checked: Config.appearance.mode === modelData[0]
                             icon: modelData[2]
                             text: modelData[1]
@@ -245,7 +245,7 @@ Item {
                     }
                     PxButton {
                         compact: true
-                        hell: root.hell
+                        underworld: root.underworld
                         checked: Config.appearance.blur
                         icon: "sparkle"
                         text: I18n.t("Блюр", "Blur")
@@ -293,7 +293,7 @@ Item {
                 }
                 PxButton {
                     compact: true
-                    hell: root.hell
+                    underworld: root.underworld
                     icon: "gear"
                     text: I18n.t("Все настройки…", "All settings…")
                     onClicked: {

@@ -136,10 +136,10 @@ Scope {
                 {
                     const t = root.titles("git");
                     // a name typed: the entry leads, the manager still closed waits below it
-                    root.report("find", t.join("|") === "item:GitHub|unlock:Открыть Bitwarden (rbw)" && root.titles("")[0].startsWith("unlock:") && root.titles("example.org").some(x => x === "item:Почта") && root.titles("angel@").some(x => x === "item:GitHub") && root.titles("нет такого").filter(x => x.startsWith("item:")).length === 0, t.join(" | "));
+                    root.report("find", t.join("|") === "item:GitHub|unlock:Открыть Bitwarden (rbw)" && root.titles("")[0].startsWith("unlock:") && root.titles("example.org").some(x => x === "item:Почта") && root.titles("guardian@").some(x => x === "item:GitHub") && root.titles("нет такого").filter(x => x.startsWith("item:")).length === 0, t.join(" | "));
                     root.report("no-secrets", !/gh-secret|пароль-ё|wifi pass|123456/.test(JSON.stringify(Vault.items) + Vault.ipc("status") + Vault.ipc("find git")), Vault.ipc("find git"));
                     const row = Vault.rows("git").find(r => r.kind === "item");
-                    root.report("plain", row.subtitle === "angel@example.com" && !Vault.discreet, row.subtitle + " active=" + StreamMode.active + " up=" + StreamMode.obsUp + " rec=" + StreamMode.obsRec + " privacy=" + Privacy.on + " port=" + Config.stream.port);
+                    root.report("plain", row.subtitle === "guardian@example.com" && !Vault.discreet, row.subtitle + " active=" + StreamMode.active + " up=" + StreamMode.obsUp + " rec=" + StreamMode.obsRec + " privacy=" + Privacy.on + " port=" + Config.stream.port);
                     // nothing typed: the entry of the site in front comes first, before the manager still closed
                     Vault.context = "входящие — mail.example.org — helium";
                     const near = Vault.rows("");

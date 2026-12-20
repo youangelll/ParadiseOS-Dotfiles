@@ -8,10 +8,10 @@ JsonAdapter {
     property JsonObject appearance: JsonObject {
         property bool highContrast: false   // Accessibility → Contrast: stronger text and edges (config/Theme.qml)
         property string customAccent: "#c77dff"
-        property string motion: "full"      // how much moves: full | calm (no flashes, shaking, sudden loud sounds) | off (no animations: the shell, niri, hell) — config/Motion
+        property string motion: "full"      // how much moves: full | calm (no flashes, shaking, sudden loud sounds) | off (no animations: the shell, niri, underworld) — config/Motion
         property string iconStyle: "paradise" // the shell's icons: paradise (our own) | pixelarticons | hackernoon — widgets/IconSets.js (D3)
         property string folders: "theme"     // Pixora's folders (scripts/folder-tint.py): pixora (as drawn) | theme (the accent) | pink | lavender | mint | sky | gold
-        property string customAccentHell: ""  // unused since 2026-10-08: hell wears its circle's accent, not its wallpaper's
+        property string customAccentHell: ""  // unused since 2026-10-08: underworld wears its circle's accent, not its wallpaper's
         property string language: "ru"
         property string mode: "dark"        // light | dark | auto
         property string dayLook: "dusk"     // the interface by day (Theme.dayLooks): dusk | sage | lavender | olive | amber | glass | scheme
@@ -69,10 +69,10 @@ JsonAdapter {
         property string avatar: ""          // the user's picture in Start (a copy in ~/.local/share/paradise); "" = the system's (AccountsService, ~/.face)
         property bool avatarPixel: false    // the avatar drawn in big pixels, like the rest of ParadiseOS
         property string userName: ""        // the name under / next to it; "" = the login name
-        property string logoStyle: "classic" // wordmark: classic | angel | windose (NGO, pill O) | hell (gothic, drips) | chrome (Y2K)
+        property string logoStyle: "classic" // wordmark: classic | guardian | windose (NGO, pill O) | underworld (gothic, drips) | chrome (Y2K)
         property string logoEmblem: "heart" // emblem: heart (winged, halo) | pill | star | cd | kitty
         property bool logoFastfetch: true   // fastfetch draws the chosen emblem (~/.config/fastfetch/logo.txt)
-        // fastfetch's style (scripts/fastfetch_style.py, FastfetchLogo.styles): compact | angel |
+        // fastfetch's style (scripts/fastfetch_style.py, FastfetchLogo.styles): compact | guardian |
         // helper | receipt | stream | window | mini, or "own"
         // (the config is left to the user; then only logoFastfetch draws into logo.txt)
         property string fastfetchStyle: "compact"
@@ -109,7 +109,7 @@ JsonAdapter {
         property string transition: "mosaic-dither" // mosaic-dither | mosaic | dither | none (only when the picture changes)
         property var behindApps: [{"id": "spotify", "depth": ""}] // angel-niri: apps whose floating windows stand behind a layered scene's nearer things — [{id: app-id, depth: "" | "deep" | "behind:<layer id>"}] (services/SceneBehind)
         property int duration: 750
-        // the verdict transition's word: "auto" (DESCEND into hell, ASCEND out of it, else
+        // the verdict transition's word: "auto" (DESCEND into underworld, ASCEND out of it, else
         // DESCEND), "off" (a halo instead), or any text of one's own
         property string verdictTitle: "auto"
         property int maxBlock: 48
@@ -316,7 +316,7 @@ JsonAdapter {
         property string titleSuffix: "exe"  // every ParadiseOS window, widget and caption ends in .exe | .sh | .bin (I18n.exe)
         property string widgetStyle: "auto" // desktop widgets: auto (macOS cards with the Golden Gate skin, pixel windows otherwise) | pixel | mac (DesktopWidgets.macStyle)
         // the right-click menu on the wallpaper (services/DeskMenu, Settings → Right-click menu)
-        property string menuStyle: "list"   // list (the usual) | wings | harp (heaven's own; in hell the circle's own takes their place) | pentagram
+        property string menuStyle: "list"   // list (the usual) | wings | harp (heaven's own; in underworld the circle's own takes their place) | pentagram
         property var menuQuick: ["clipboard", "screenshot", "terminal", "nextWallpaper"] // the top row of signed icons (up to 6)
         property var menuItems: ["addWidget", "note", "wallpaperPick", "displaySettings", "personalize"] // the list under it, in order (up to 8); "sep" = a line
         property var menuCustom: []         // own entries [{id: "custom:<n>", label, icon, kind: app|command|path|url, target}]
@@ -324,7 +324,7 @@ JsonAdapter {
         property bool menuIcons: true       // icons in the list
         property bool menuLabels: true      // names under the ring's icons
         property bool menuAnim: true        // the ring flies out, the list pops
-        property bool menuToys: true        // hell's menu looks play: the wheel spins, the fork pokes… (circles/CircleToy)
+        property bool menuToys: true        // underworld's menu looks play: the wheel spins, the fork pokes… (circles/CircleToy)
     }
 
     property JsonObject voxtype: JsonObject {
@@ -390,7 +390,7 @@ JsonAdapter {
         property bool notifsText: false     // …with their text (else the app and who only; never on air)
         property bool logo: true            // the ParadiseOS logo above the clock
         property bool stream: false         // NGO stream overlay: LIVE badge, viewers, cute chat
-        property string streamTitle: ""      // "" = "angel is on a break" 
+        property string streamTitle: ""      // "" = "guardian is on a break" 
         property string style: "ngo"        // ngo (the NGO stream) | heaven (a game's login screen at heaven's gate)
         property string passwordOn: "main"  // main (Settings → Monitor → Main screen; keys typed on any screen reach it) | focus (where niri's focus is)
         property real size: 1.5             // the login window: ×1 … ×2, kept to whole screen pixels
@@ -398,11 +398,11 @@ JsonAdapter {
         property bool replay: true          // the stream shows a random video, blurred beyond reading…
         property int replayDelay: 30        // …after this many seconds locked
         property string replayDir: ""       // "" = ~/Videos
-        property bool streamCam: true       // NGO: the angel in a webcam window (sleeps, peeks, cries, cheers)
+        property bool streamCam: true       // NGO: the guardian in a webcam window (sleeps, peeks, cries, cheers)
         property bool streamMeters: true    // NGO: followers / stress / affection / darkness, from the real machine
         property bool streamAlerts: true    // NGO: polls in the chat, donations, raids, followers, milestones
         property bool highlights: true      // NGO: mistakes become clips, the unlock shows the stream's highlights
-        property bool heavenAngel: true     // heaven: the angel by the gate
+        property bool heavenAngel: true     // heaven: the guardian by the gate
         property bool wish: true            // heaven: the unlock is a prayer (gacha: 3★/4★/5★, pity)
         property bool dailyReward: true     // heaven: the daily login reward calendar
         property bool notices: true         // heaven: the notice board (updates, notifications, music…)
@@ -442,7 +442,7 @@ JsonAdapter {
 
     // the flip phone (services/PhoneLine; Settings → Taskbar → Sidebar)
     property JsonObject phone: JsonObject {
-        property bool calls: true           // the angel (or the demon) calls now and then, and texts
+        property bool calls: true           // the guardian (or the demoness) calls now and then, and texts
         property bool timerCalls: true      // a timer's end rings the phone too
         property bool keyTones: true        // the keys beep (quieter on stream)
         property string ringtone: ""        // the composer's tune for her calls; "" = hers (PhoneScripts.tunes)
@@ -460,7 +460,7 @@ JsonAdapter {
         property bool shotCopy: true        // copied to the clipboard as well
         property bool shotOpen: false       // opened in the image viewer after
         property bool shotPreview: true     // the overlay's saved shot waits in the screen's corner: a click edits it (services/ShotEdit)
-        property string shotPreviewAt: "auto" // where: "auto" (a place the angel and the widgets leave free) or a Place.js name
+        property string shotPreviewAt: "auto" // where: "auto" (a place the guardian and the widgets leave free) or a Place.js name
         property bool classic: false        // the screenshot key opens the old region selector, not the overlay
         property string recordDir: ""       // "" = ~/Videos
         property int recordFps: 60
@@ -505,7 +505,7 @@ JsonAdapter {
     }
 
     property JsonObject system: JsonObject {
-        property bool angelEar: true        // services/Bass hears through angel-ear; without the program, cava (Settings → Music and rhythm)
+        property bool angelEar: true        // services/Bass hears through guardian-ear; without the program, cava (Settings → Music and rhythm)
         property string terminal: "kitty"
         property bool convertRing: true     // Shift + right click on files in Strata: the conversion ring (services/Convert)
         property bool askpass: true         // the keyring's and GPG's password questions in ParadiseOS's own window (services/AskPass)
@@ -523,7 +523,7 @@ JsonAdapter {
         property bool strataDefaults: false // ParadiseOS items in Strata's menu + its theme applied once (services/StrataSetup)
         property string qsWarned: ""        // the outdated Quickshell version already warned about (services/QsVersion)
         property bool rebarWarned: false    // Resizable BAR off, already told; back to false once it is on (services/Care)
-        property string primaryScreen: ""   // the main screen (widgets, the angel, the lock…); "" = the widest
+        property string primaryScreen: ""   // the main screen (widgets, the guardian, the lock…); "" = the widest
         property bool primaryAsked: false   // asked once (MainScreenPrompt) where the main screen is, or it was picked already
         property var screenTune: ({})       // Monitor → Brightness and colour: {output: {brightness 0.3–1 (gamma), saturation −1…1 (NVIDIA vibrance)}} (services/ScreenTune)
         property bool focusBoost: true      // the focused window's processes a few nice steps up, back when the focus leaves (niri-game-mode)
@@ -537,10 +537,10 @@ JsonAdapter {
         property bool shake: true           // shake the mouse to find the pointer: it grows for a moment (macOS)
         property string shakeSensitivity: "normal" // low | normal | high — how hard a shake has to be
         property real shakeScale: 4         // how big it grows, × the cursor size
-        property string hell: "circle"      // the demon's cursor while she rules: circle (the circle's own, scripts/cursors.py) | a hell theme | "" = she leaves it alone
-        property string hellPick: "ParadiseOS-Hell" // the hell theme last picked by hand (Settings → Cursor → Hell → One theme)
-        property bool hellByCircle: false   // the old default "ParadiseOS-Hell" became "circle" once (services/Cursors)
-        property string beforeHell: ""      // never picked one: the cursor she replaced, put back by the angel
+        property string underworld: "circle"      // the demoness's cursor while she rules: circle (the circle's own, scripts/cursors.py) | a underworld theme | "" = she leaves it alone
+        property string hellPick: "ParadiseOS-Underworld" // the underworld theme last picked by hand (Settings → Cursor → Underworld → One theme)
+        property bool hellByCircle: false   // the old default "ParadiseOS-Underworld" became "circle" once (services/Cursors)
+        property string beforeHell: ""      // never picked one: the cursor she replaced, put back by the guardian
         property int beforeHellSize: 0
         property string beforeMac: ""       // the cursor the Golden Gate skin's arrow replaced (services/Cursors)
         property bool motion: true          // the living pointer (angel-niri cursor_fx), any theme
@@ -586,7 +586,7 @@ JsonAdapter {
         property int criticalAt: 5
         property string criticalAction: "suspend" // at criticalAt, after a minute's warning: suspend | hibernate | poweroff | nothing
         property bool plugSound: true       // the charger in / out: the USB in / out sounds (Golden Gate: its own "power")
-        property bool angel: true           // the angel (the demon) notices the battery: tired, sleepy, glad of the charger
+        property bool guardian: true           // the guardian (the demoness) notices the battery: tired, sleepy, glad of the charger
         property string eco: "auto"         // the eco mode (Motion "off" + no blur + niri's animations off, no cava spectrum, Settings not kept built): auto | on | off
         property int ecoAt: 30              // auto: on battery at or below this; 100 = whenever on battery
         property bool ecoWithSaver: true    // auto: also while the power profile is "power-saver"
@@ -615,7 +615,7 @@ JsonAdapter {
         property int max: 4                 // at most this many on the bar, the rest in the panel
         property string size: "normal"      // the ampoule's width: slim | normal | wide
         property bool rack: true            // the shelf they stand on
-        property string palette: "realm"    // the liquid: realm (the theme's accents; blood and fire in hell) | traffic | ice | mono | custom
+        property string palette: "realm"    // the liquid: realm (the theme's accents; blood and fire in underworld) | traffic | ice | mono | custom
         property var colors: ["#e5484d", "#f5c542", "#3fb68b"] // custom: empty, half, full
         property string paint: "height"     // height: the colours run up the glass and the charge cuts them | level: all of it in the level's colour
         property bool steps: true           // pixel steps, a colour an art-pixel row; false = blended
@@ -625,7 +625,7 @@ JsonAdapter {
         property int lowAt: 20
         property int veryLowAt: 10
         property bool fullAlert: false      // …and when one is charged
-        property bool angel: true           // the angel (the demon) notices a device running low
+        property bool guardian: true           // the guardian (the demoness) notices a device running low
         property bool upower: true          // source: UPower (Bluetooth, Logitech, gamepads)
         property bool vendor: true          // source: the makers' own HID reports (scripts/peripherals.py: LAMZU)
         property bool headset: true         // source: headsetcontrol, where installed (USB headsets)
@@ -659,10 +659,10 @@ JsonAdapter {
     }
 
     property JsonObject y2k: JsonObject {
-        property bool helper: true          // the pixel angel in a screen corner
+        property bool helper: true          // the pixel guardian in a screen corner
         property string helperScreen: ""   // "" = the main screen (Shell.primaryScreen), "focus" = where the focus is
         property string helperTips: "rare" // off | rare | often
-        property bool nod: true             // the angel nods to the music's beat (services/Bass)
+        property bool nod: true             // the guardian nods to the music's beat (services/Bass)
         property bool lookAt: true          // her eyes follow the pointer (angel-niri: Niri.pointer)
         property bool helperGreeted: false
         property bool sparkles: true        // sparkle trail over the bare desktop
@@ -670,10 +670,10 @@ JsonAdapter {
         property bool sounds: true
         property bool settingsMusic: true   // the P5 settings window's lounge loop (data/sounds/settings)
         property real soundVolume: 0.55
-        property real helperVolume: 0.6     // the angel's / demon's voice, pips and effects, on top of soundVolume
-        property var soundOff: ["click"]    // events kept quiet: startup notify error click shutdown angel
+        property real helperVolume: 0.6     // the guardian's / demoness's voice, pips and effects, on top of soundVolume
+        property var soundOff: ["click"]    // events kept quiet: startup notify error click shutdown guardian
         property var soundTweaks: ({})      // System sounds: {event: {on, vol (0–1.5), sound ("" | other event | "file:/path"), vary}}
-        property bool circleDuck: true      // programs slide to 0 while hell's circles change, then back to their faders (services/AppDuck)
+        property bool circleDuck: true      // programs slide to 0 while underworld's circles change, then back to their faders (services/AppDuck)
         property var clickButtons: ["left", "right"] // which mouse buttons make the click sound (left right middle)
         property bool clickRelease: false   // a softer tick when the button comes up
         property bool quietFullscreen: true // over a fullscreen window (games, films) only the volume and screenshot sounds
@@ -686,41 +686,41 @@ JsonAdapter {
         property bool cuteSounds: true      // little sounds on cute actions (Start, toggles, screenshots…)
         // guardian ↔ demoness (services/Story): who lives in the corner
         property string character: "guardian"  // guardian | demoness
-        property double demonSince: 0       // ms; the demon arrived
-        property var pleas: []              // ms of the lucky "come back, angel" pleas; 3 within 2 h bring her back
+        property double demonSince: 0       // ms; the demoness arrived
+        property var pleas: []              // ms of the lucky "come back, guardian" pleas; 3 within 2 h bring her back
         property double lastPlea: 0         // pleas count once per 10 minutes
-        property double wheelAt: 0          // the Wheel of Hell's last spin (one per 20 minutes)
-        property double cursedUntil: 0      // the wheel's cursed cursor: another hell cursor until then
-        property string cursedWas: ""       // the hell cursor it replaced
-        property var pranks: []             // the demon's pranks this round [{id, key, old, new, at, undone}]; each shows off a feature
-        property var seenTips: []           // settings pages whose first-visit tip the angel already told
+        property double wheelAt: 0          // the Wheel of Underworld's last spin (one per 20 minutes)
+        property double cursedUntil: 0      // the wheel's cursed cursor: another underworld cursor until then
+        property string cursedWas: ""       // the underworld cursor it replaced
+        property var pranks: []             // the demoness's pranks this round [{id, key, old, new, at, undone}]; each shows off a feature
+        property var seenTips: []           // settings pages whose first-visit tip the guardian already told
         property double nextPrank: 0        // ms; not before
-        property string cracks: "full"      // the demon's broken screen corner: full | weak | off
+        property string cracks: "full"      // the demoness's broken screen corner: full | weak | off
         property string breakage: "circle"  // what her fist breaks there: circle (the circle's own set, story/circles.json) | random | one kind (HellLook.breakageKinds)
         property bool breakageByCircle: false // the old default "glass" became "circle" once (services/Cracks)
-        property bool heavenFx: true        // sun rays and a choir when the angel comes back
+        property bool heavenFx: true        // sun rays and a choir when the guardian comes back
         property bool raysSeen: false       // the rays played when she first appeared; not again on every start
         property string textShake: "light"  // the helper's letters twitch now and then: off | light | strong
-        property string hellStyle: "pack"   // the demon's wallpaper: pack (pixel paintings, Hell pack) | drawn
-        property bool shake: true           // the angel ↔ demon swap shakes the screen (the demon brings 8-bit rocks)
-        property bool hellWallpaper: true   // (no longer read: the demon always brings hell's wallpaper, the angel gives yours back)
-        property int returns: 0             // times the angel came back from hell; 3 open the portal (Angel.portalOpen)
-        property string hellPicture: ""     // "" = generated pixel hell (scripts/hell-wallpaper.py)
-        property var angelSaved: null       // wallpaper + theme mode kept while the demon rules
+        property string hellStyle: "pack"   // the demoness's wallpaper: pack (pixel paintings, Underworld pack) | drawn
+        property bool shake: true           // the guardian ↔ demoness swap shakes the screen (the demoness brings 8-bit rocks)
+        property bool hellWallpaper: true   // (no longer read: the demoness always brings underworld's wallpaper, the guardian gives yours back)
+        property int returns: 0             // times the guardian came back from underworld; 3 open the portal (Guardian.portalOpen)
+        property string hellPicture: ""     // "" = generated pixel underworld (scripts/underworld-wallpaper.py)
+        property var angelSaved: null       // wallpaper + theme mode kept while the demoness rules
         property bool jokes: true           // she jokes now and then, not only tips
-        property string hellMenu: "circle" // the right-click menu while the demon rules: circle (the circle's own, story/circles.json → dress) | pentagram | a circle's look (HellLook.dressMenuIds) | radial | y2k | tiles | "" (the usual one; heaven's own looks are never hell's — the circle's own takes their place)
-        property string hellSettings: "circle" // Settings while the demon rules: circle (the circle's own) | grimoire (a book) | a circle's look (HellLook.dressSettingsIds) | "" (the usual window)
+        property string hellMenu: "circle" // the right-click menu while the demoness rules: circle (the circle's own, story/circles.json → dress) | pentagram | a circle's look (HellLook.dressMenuIds) | radial | y2k | tiles | "" (the usual one; heaven's own looks are never underworld's — the circle's own takes their place)
+        property string hellSettings: "circle" // Settings while the demoness rules: circle (the circle's own) | grimoire (a book) | a circle's look (HellLook.dressSettingsIds) | "" (the usual window)
         property bool hellDressByCircle: false // the old defaults pentagram / grimoire became "circle" once (services/DeskMenu)
-        property string hellStart: "skin"   // Start while the demon rules: skin (your look, hell version + a hell Start button) | hell (StartHell) | "" (untouched)
-        property bool hellWidgets: true     // desktop widgets burn over to their hell look while the demon rules
-        property string hellAltTab: "hell"  // Alt+Tab while the demon rules: hell (AltTabHell, hell's own) | skin (your style re-inked in the circle's colours) | "" (untouched)
-        property bool hellTerminal: true    // kitty / foot / Alacritty in the circle's colours while the demon rules (+ kitty: a scorched background; fish: her line and the circle's command colours)
-        property bool hellApps: true        // GTK and Qt apps in hell's colours while the demon rules (gtk-live.py, qt-theme.py)
-        property bool hellBar: true         // the bar while the demon rules: each style's hell version (HellBarFrame: the circle's stone at the edges, calm plates under the content; the dock stays as it is)
-        property bool hellLyrics: true      // the bar's lyrics while the demon rules: hell's blackletter in the circle's colour, no typewriter, no animation
-        property string angelSkin: ""       // the angel's colours from heaven's prayers: "" | moon | mint | gold (services/HeavenStars)
-        property string angelLook: "glitch" // glitch (cracked halo, pictures) | chibi (the first pictures) | mini (the first 20×21); kept as picked while the story shows her otherwise (Angel.angelLook)
-        property string demonLook: "glitch" // the same for the demon (glitch: the sleepless neon one)
+        property string hellStart: "skin"   // Start while the demoness rules: skin (your look, underworld version + a underworld Start button) | underworld (StartHell) | "" (untouched)
+        property bool hellWidgets: true     // desktop widgets burn over to their underworld look while the demoness rules
+        property string hellAltTab: "underworld"  // Alt+Tab while the demoness rules: underworld (AltTabHell, underworld's own) | skin (your style re-inked in the circle's colours) | "" (untouched)
+        property bool hellTerminal: true    // kitty / foot / Alacritty in the circle's colours while the demoness rules (+ kitty: a scorched background; fish: her line and the circle's command colours)
+        property bool hellApps: true        // GTK and Qt apps in underworld's colours while the demoness rules (gtk-live.py, qt-theme.py)
+        property bool hellBar: true         // the bar while the demoness rules: each style's underworld version (HellBarFrame: the circle's stone at the edges, calm plates under the content; the dock stays as it is)
+        property bool hellLyrics: true      // the bar's lyrics while the demoness rules: underworld's blackletter in the circle's colour, no typewriter, no animation
+        property string angelSkin: ""       // the guardian's colours from heaven's prayers: "" | moon | mint | gold (services/HeavenStars)
+        property string angelLook: "glitch" // glitch (cracked halo, pictures) | chibi (the first pictures) | mini (the first 20×21); kept as picked while the story shows her otherwise (Guardian.angelLook)
+        property string demonLook: "glitch" // the same for the demoness (glitch: the sleepless neon one)
         property real helperScale: 1.0      // 0.75–2.00: Ctrl + mouse wheel, 5 % a notch; rendered size capped to screen (Y2K → Helper → Size)
     }
 
@@ -731,15 +731,15 @@ JsonAdapter {
     }
 
     // Wellbeing (services/Wellbeing; Settings → Wellbeing), like GNOME's: how long you sit at the
-    // computer (~/.local/state/paradise/screen-time.json), a daily limit, and breaks the angel
-    // (the demon) reminds you of — the eyes, a stretch, water
+    // computer (~/.local/state/paradise/screen-time.json), a daily limit, and breaks the guardian
+    // (the demoness) reminds you of — the eyes, a stretch, water
     property JsonObject wellbeing: JsonObject {
         property bool track: true           // count the screen time (input within the last 2 minutes, unlocked)
         property bool apps: true            // …and per app (the focused window's app id)
         property int dailyLimit: 0          // minutes a day; 0 = no limit
-        property bool limitWarn: true       // at the limit: the angel says so (and again after "15 more minutes")
+        property bool limitWarn: true       // at the limit: the guardian says so (and again after "15 more minutes")
         property bool breaks: true          // the reminders at all
-        property string via: "angel"        // angel (a notification when she's not around) | notify
+        property string via: "guardian"        // guardian (a notification when she's not around) | notify
         property bool eyes: true            // look into the distance (20-20-20)
         property int eyesEvery: 20          // minutes of use
         property bool move: true            // get up and stretch
@@ -757,11 +757,11 @@ JsonAdapter {
     // the game: ParadiseOS is a story played over the real desktop (services/Story, story/).
     // The player's save is its own file (~/.config/paradise/save.json), not here.
     property JsonObject game: JsonObject {
-        property bool enabled: true         // false: plain dotfiles — no angel, demon, novel or hell (installer PARADISE_GAME=0, the setup wizard, `paradise game off`)
+        property bool enabled: true         // false: plain dotfiles — no guardian, demoness, novel or underworld (installer PARADISE_GAME=0, the setup wizard, `paradise game off`)
         property bool diaryTab: true        // the diary's bookmark on a screen edge (modules/diary/DiaryTab), once its key is had
         property string diaryEdge: "left"   // left | right | top | bottom — where the bookmark sits (dragged there)
         property real diaryOffset: 0.35     // its place along that edge, 0..1
-        property string diarySide: ""       // the Angel's diary opens from: "right" | "left" | "" (the author's pick, story/diary.json → side)
+        property string diarySide: ""       // the Guardian's diary opens from: "right" | "left" | "" (the author's pick, story/diary.json → side)
         property bool calm: false           // older settings: became appearance.motion "calm" (config/Motion migrates it once)
     }
 
@@ -777,7 +777,7 @@ JsonAdapter {
         property bool gpuClocks: true       // NVIDIA: the graphics clock kept up while a game runs (niri-game-mode → scripts/gpu-clocks-setup.sh's helper)
     }
 
-    // the novel (services/Novel, ~/ParadiseOs-Nov): chapters the angel plays out on the desktop
+    // the novel (services/Novel, ~/ParadiseOs-Nov): chapters the guardian plays out on the desktop
     property JsonObject novel: JsonObject {
         property bool enabled: true
         property string dir: "~/ParadiseOs-Nov"   // story/*.json and sprites/<who>/*.png (the author's editor: `paradise novel edit`)
@@ -812,11 +812,11 @@ JsonAdapter {
         property bool showTimers: true
         property bool showRec: true
         // at rest, the closed pill instead of the bare arc (Settings → Halo → «At rest»): a side
-        // each — clock | weather | screen (time today) | none — and the arc or the angel between
+        // each — clock | weather | screen (time today) | none — and the arc or the guardian between
         // them; both sides none and the arc = the thin arc alone, as it was
         property string idleLeft: "clock"
         property string idleRight: "weather"
-        property string idleMiddle: "cat"   // ring | cat (modules/halo/HaloCat.js: RunCat's cat runs with the processor, sleeps after a minute without input; the old "angel" = cat)
+        property string idleMiddle: "cat"   // ring | cat (modules/halo/HaloCat.js: RunCat's cat runs with the processor, sleeps after a minute without input; the old "guardian" = cat)
         property bool catBongo: true        // the cat taps a paw on its desk for each key pressed (services/KeyCast --taps: the side only)
         property int idleRotate: 0          // s; the right side turns through the others this often (0 = it stays)
         property int pauseKeep: 30          // s; paused music keeps the pill this long, then the pill rests and a ▶ bubble with its cover stays beside it (0 = at once)
@@ -884,13 +884,13 @@ JsonAdapter {
         property bool manual: false         // stream mode by hand (button, `paradise stream on`)
         property int port: 4455             // obs-websocket port (OBS → Tools → WebSocket Server Settings)
         property var screens: []            // the streamed screens; empty = every screen
-        property bool hideAngel: true       // the angel leaves the streamed screens (or hides)
+        property bool hideAngel: true       // the guardian leaves the streamed screens (or hides)
         property bool mute: true            // ParadiseOS sounds stay quiet
         property bool dnd: true             // Do not disturb while live
-        property bool effects: true         // no sparkles, loading screen or angel/demon effects on the streamed screens
+        property bool effects: true         // no sparkles, loading screen or guardian/demoness effects on the streamed screens
         property bool dndSet: false         // stream mode switched DND on (switched off again when the stream ends)
         property bool suppressed: false     // switched off by hand during this stream (kept through a shell restart)
-        property bool castHinted: false     // the angel told once that OBS can take her onto the stream (StreamMode.hintCast)
+        property bool castHinted: false     // the guardian told once that OBS can take her onto the stream (StreamMode.hintCast)
         // the chat on screen (services/StreamChat): a chat reader's session log, read only
         property string chatLog: ""         // the folder of its *.jsonl logs ("" = off)
         property bool chatHalo: true        // each message a moment on the Halo, the cat there cheering
@@ -901,12 +901,12 @@ JsonAdapter {
         property bool privacyPlates: true   // a «Privacy ON» plate over each hidden window, for the viewers alone (modules/y2k/PrivacyCast: OBS's window capture)
         property bool privacySet: false     // …and it was the stream that switched it on (off again when the stream ends)
         // what the viewers see over a hidden window, drawn by angel-niri (services/Privacy:
-        // set-privacy-look): plate | mosaic | cat | angel | image | black; the picture for image;
+        // set-privacy-look): plate | mosaic | cat | guardian | image | black; the picture for image;
         // apps with their own {appId: {look, image}}
         property string privacyLook: "plate"
         property string privacyImage: ""
         property var privacyApps: ({})
-        // the angel on stream (services/StreamAngel, modules/y2k/AngelHelper): she sits on the
+        // the guardian on stream (services/StreamAngel, modules/y2k/AngelHelper): she sits on the
         // streamed screen's taskbar (its bottom edge when the bar is elsewhere) and talks with the mic
         property bool streamer: false
         // turned off from her own menu ("Перестать быть стримером"): her menu offers it back
@@ -955,7 +955,7 @@ JsonAdapter {
         property string barEdge: "bottom"
         property bool taskbarAllDisplays: false // Taskbar → «Show taskbar on all displays»; off: only on the main screen (Shell.primaryScreen)
         // the windows' title bars (angel-niri): the caption buttons' look, their side, the corners
-        property string titleButtons: "win10" // win10 | win11 | angel
+        property string titleButtons: "win10" // win10 | win11 | guardian
         property string buttonsSide: "right"  // right | left
         property int corners: 0               // 0 (Windows 10) | 4 | 8 (Windows 11): the windows' corner radius, px
         // Personalization → Window animation (widgets/CurveEditor; templates/niri-desktop10.kdl): how

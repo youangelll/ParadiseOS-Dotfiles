@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The demo stand: a clean ParadiseOS in a nested niri — nothing of yours gets into the frame.
-# A throw-away home made by ./install.sh (SKIP_PACKAGES=1), the user "angel" on the host "paradise",
+# A throw-away home made by ./install.sh (SKIP_PACKAGES=1), the user "guardian" on the host "paradise",
 # generated wallpapers (scripts/demo/wallpaper.py), a private D-Bus (no service activation from the
 # host), its own XDG_RUNTIME_DIR (no PipeWire: no sound plays; no systemd --user: nothing of the live
 # session starts or stops), and the stand's shell never registers a polkit agent.
@@ -44,7 +44,7 @@ qs_env() {
 stand_env() {
   local h; h="$(home)"
   export REAL_HOME="${REAL_HOME:-$HOME}"
-  export HOME="$h" USER=angel LOGNAME=angel HOSTNAME=paradise XDG_RUNTIME_DIR="$RUN"
+  export HOME="$h" USER=guardian LOGNAME=guardian HOSTNAME=paradise XDG_RUNTIME_DIR="$RUN"
   export XDG_CONFIG_HOME="$h/.config" XDG_CACHE_HOME="$h/.cache" XDG_DATA_HOME="$h/.local/share" XDG_STATE_HOME="$h/.local/state"
   DBUS_SESSION_BUS_ADDRESS="$(cat "$STATE/bus")"; export DBUS_SESSION_BUS_ADDRESS
   WAYLAND_DISPLAY="$(cat "$STATE/wayland")"; NIRI_SOCKET="$(cat "$STATE/niri")"; export WAYLAND_DISPLAY NIRI_SOCKET
@@ -86,7 +86,7 @@ if old in s:
 PY
   # fastfetch in the frame: ParadiseOS's own style (the shell writes it through
   # scripts/fastfetch_style.py a moment after it starts, and again on every theme change), with
-  # nothing about your machine that is yours — angel@paradise, no board, no local IP, no disk, no
+  # nothing about your machine that is yours — guardian@paradise, no board, no local IP, no disk, no
   # gear list (scripts/gear.py: your keyboard, mouse and mic). The filter sits inside the stand's
   # copy of the style script, so every config it writes goes through it and the «written by
   # ParadiseOS» mark stays (a config without the mark counts as the user's own and is left alone,
@@ -112,7 +112,7 @@ def _demo_filter(text):
         if kind == "custom" and re.search("супер|super", json.dumps(m, ensure_ascii=False), re.I):
             continue                                    # the gear's header, without the gear
         if isinstance(m, dict):
-            m = json.loads(json.dumps(m).replace("{user-name}", "angel").replace("{host-name}", "paradise"))
+            m = json.loads(json.dumps(m).replace("{user-name}", "guardian").replace("{host-name}", "paradise"))
         keep.append(m)
     d["modules"] = keep
     return "\\n".join(head) + "\\n" + json.dumps(d, ensure_ascii=False, indent=2) + "\\n"
@@ -159,7 +159,7 @@ y["seenTips"] = ["wallpaper", "fonts", "sound", "cursor", "appearance", "widgets
                  "monitor", "shortcuts", "plugins", "updates", "lock", "capture", "lyrics", "deskmenu", "sfx",
                  "system", "keyboard", "windows", "studio", "notifications", "gamepad", "display", "theme",
                  "taskbar", "about", "helper"]
-d.setdefault("bar", {})["userName"] = "angel"
+d.setdefault("bar", {})["userName"] = "guardian"
 a = d.setdefault("appearance", {}); a["mode"] = palette; a["language"] = os.environ.get("DEMO_LANG", "en")
 d.setdefault("wallpaper", {})["fallback"] = os.path.join(home, "Pictures", f"paradise-demo-{palette}.png")
 json.dump(d, open(path, "w"), ensure_ascii=False, indent=4)
@@ -198,7 +198,7 @@ EOF
 <windowRules><windowRule identifier="*" serverDecoration="no"><action name="Maximize"/></windowRule></windowRules></labwc_config>
 EOF
   (
-    export HOME="$h" USER=angel LOGNAME=angel XDG_RUNTIME_DIR="$RUN" XDG_CONFIG_HOME="$h/.config"
+    export HOME="$h" USER=guardian LOGNAME=guardian XDG_RUNTIME_DIR="$RUN" XDG_CONFIG_HOME="$h/.config"
     export XDG_CACHE_HOME="$h/.cache" XDG_DATA_HOME="$h/.local/share" XDG_STATE_HOME="$h/.local/state"
     unset WAYLAND_DISPLAY NIRI_SOCKET DISPLAY SWAYSOCK LD_PRELOAD DBUS_SESSION_BUS_ADDRESS
     if [[ "${DEMO_VISIBLE:-0}" == 1 ]]; then

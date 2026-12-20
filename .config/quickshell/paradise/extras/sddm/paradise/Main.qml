@@ -7,7 +7,7 @@ import QtQuick.Window
 //   stream  the NGO stream that is "starting soon" (StreamLook.qml)
 //   heaven  a gate above the clouds, the sky of the hour (HeavenLook.qml)
 //   retro   ParadiseOS 98: the logon dialog of a Y2K desktop (RetroLook.qml)
-//   hell    a pentagram, embers and a contract to sign (HellLook.qml)
+//   underworld    a pentagram, embers and a contract to sign (HellLook.qml)
 //   quiet   just the wallpaper, a big clock and a slim field (QuietLook.qml)
 // Each look is a whole screen of its own; the login state they share is Greeter.qml.
 Rectangle {
@@ -25,7 +25,7 @@ Rectangle {
             "stream": "StreamLook.qml",
             "heaven": "HeavenLook.qml",
             "retro": "RetroLook.qml",
-            "hell": "HellLook.qml",
+            "underworld": "HellLook.qml",
             "quiet": "QuietLook.qml"
         })
     readonly property string look: looks[conf("look", "stream")] ? conf("look", "stream") : "stream"

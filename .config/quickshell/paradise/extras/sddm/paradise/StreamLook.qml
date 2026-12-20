@@ -312,7 +312,7 @@ Rectangle {
             height: Math.max(implicitHeight, root.u * 15)
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.Wrap
-            text: root.conf("streamTitle", "") || root.t("стрим начнётся, как только ангел войдёт ♡", "the stream starts once angel logs in ♡")
+            text: root.conf("streamTitle", "") || root.t("стрим начнётся, как только ангел войдёт ♡", "the stream starts once guardian logs in ♡")
             color: "#ffffff"
             style: Text.Outline
             styleColor: root.pal.edge
@@ -418,7 +418,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
-                text: "angel"
+                text: "guardian"
                 color: "#ffffff"
                 style: Text.Outline
                 styleColor: root.pal.edge
@@ -785,7 +785,7 @@ Rectangle {
     property alias chatModel: chatModel
     // the login screen's chat sits by the login; the second camera's has room
     readonly property int chatLines: portrait ? 11 : primary ? 7 : 14
-    readonly property var waitLines: [t("стрим скоро начнётся ♡", "stream starting soon ♡"), t("первый!", "first!"), t("жду-жду", "waiting~"), t("ангел, просыпайся", "angel, wake up"), t("чай готов ☕", "tea's ready ☕"), "OMG kawaii", "♡♡♡", t("пароль не подсматриваем 👀", "no peeking 👀"), t("сегодня что-то будет", "something's happening today"), t("всем привет!", "hi everyone!"), "internet angel ✧", t("ставлю будильник", "setting an alarm")]
+    readonly property var waitLines: [t("стрим скоро начнётся ♡", "stream starting soon ♡"), t("первый!", "first!"), t("жду-жду", "waiting~"), t("ангел, просыпайся", "guardian, wake up"), t("чай готов ☕", "tea's ready ☕"), "OMG kawaii", "♡♡♡", t("пароль не подсматриваем 👀", "no peeking 👀"), t("сегодня что-то будет", "something's happening today"), t("всем привет!", "hi everyone!"), "internet guardian ✧", t("ставлю будильник", "setting an alarm")]
     readonly property var nicks: ["first_fan", "lurker404", "ame_fan", "pixel_angel", "kangel_love", "p-chan", "hikiko", "sugar_rush", "moe_moe", "pill_cat"]
     // a line not among the last few
     function fresh(lines) {
@@ -810,14 +810,14 @@ Rectangle {
         while (chatModel.count > chatLines)
             chatModel.remove(0);
     }
-    readonly property var camLines: [t("тсс, ангел спит 💤", "shh, angel is asleep 💤"), t("второй кам лучший кам", "cam 2 best cam"), t("у неё крылья дёргаются", "her wings are twitching"), "zzz", t("какая милая", "so cute"), t("не будите!!", "don't wake her!!"), t("сколько она спит??", "how long has she been asleep??"), t("ASMR дыхания ангела", "angel breathing ASMR"), t("она приоткрыла глаз 👀", "she opened an eye 👀"), "♡♡♡", t("жду с самого утра", "been waiting since morning"), t("ангел, просыпайся", "angel, wake up")]
+    readonly property var camLines: [t("тсс, ангел спит 💤", "shh, guardian is asleep 💤"), t("второй кам лучший кам", "cam 2 best cam"), t("у неё крылья дёргаются", "her wings are twitching"), "zzz", t("какая милая", "so cute"), t("не будите!!", "don't wake her!!"), t("сколько она спит??", "how long has she been asleep??"), t("ASMR дыхания ангела", "guardian breathing ASMR"), t("она приоткрыла глаз 👀", "she opened an eye 👀"), "♡♡♡", t("жду с самого утра", "been waiting since morning"), t("ангел, просыпайся", "guardian, wake up")]
     // a chat that has been going for a while: the bot's line and a few viewers'
     // (a moment after start: the screen's role and theme.conf are known by then)
     Timer {
         interval: 150
         running: true
         onTriggered: {
-            root.say([root.primary ? root.t("стрим начнётся после входа", "the stream starts after login") : root.t("камера 2: ангел ещё спит", "cam 2: angel is still asleep")], true);
+            root.say([root.primary ? root.t("стрим начнётся после входа", "the stream starts after login") : root.t("камера 2: ангел ещё спит", "cam 2: guardian is still asleep")], true);
             for (let i = 0; i < (root.portrait || !root.primary ? 5 : 3); i++)
                 root.say(root.primary ? root.waitLines : root.camLines);
         }
@@ -851,7 +851,7 @@ Rectangle {
         }
     }
 
-    // ---- the other screens: the stream's second camera, the angel asleep ----
+    // ---- the other screens: the stream's second camera, the guardian asleep ----
     Item {
         id: cam
         objectName: "cam"
@@ -978,9 +978,9 @@ Rectangle {
                 title: root.exe(root.t("кам2", "cam2"))
                 icon: "monitor"
                 readonly property int spritePx: root.u * (root.portrait ? 2 : 1.5)
-                width: Math.min(root.portrait ? root.width - cam.m * 2 : root.width * 0.42, angel.implicitWidth + root.u * 40)
-                height: titleHeight + angel.implicitHeight + root.u * 42
-                // her room at night: a sky, a few stars twinkling, the angel asleep
+                width: Math.min(root.portrait ? root.width - cam.m * 2 : root.width * 0.42, guardian.implicitWidth + root.u * 40)
+                height: titleHeight + guardian.implicitHeight + root.u * 42
+                // her room at night: a sky, a few stars twinkling, the guardian asleep
                 Rectangle {
                     anchors.fill: parent
                     anchors.bottomMargin: root.u * 12
@@ -1013,8 +1013,8 @@ Rectangle {
                         }
                     }
                     AngelCam {
-                        id: angel
-                        objectName: "angel"
+                        id: guardian
+                        objectName: "guardian"
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: root.u * 4
@@ -1028,7 +1028,7 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     anchors.left: parent.left
                     anchors.bottomMargin: -root.u * 2
-                    text: angel.peek ? root.t("👀 …ещё пять минуточек", "👀 …five more minutes") : root.t("💤 ангел спит — стрим начнётся, когда она войдёт", "💤 angel is asleep — the stream starts when she logs in")
+                    text: guardian.peek ? root.t("👀 …ещё пять минуточек", "👀 …five more minutes") : root.t("💤 ангел спит — стрим начнётся, когда она войдёт", "💤 guardian is asleep — the stream starts when she logs in")
                     color: root.pal.textDim
                     font.family: root.bodyFont
                     font.pixelSize: root.bodyPx(13)

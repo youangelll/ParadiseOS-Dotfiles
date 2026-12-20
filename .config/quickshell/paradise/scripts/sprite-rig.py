@@ -8,14 +8,14 @@
                                         a first recipe for a new sheet, printed as JSON: the parts
                                         found by the sheet's layout, the art-pixel size from the
                                         body, the blink and talk patches fitted onto the face, the
-                                        pivots taken over from the like recipe (the neon demon's)
-  sprite-rig.py skins [--sprites DIR]   every circle's demon in one go: for each circle of
+                                        pivots taken over from the like recipe (the neon demoness's)
+  sprite-rig.py skins [--sprites DIR]   every circle's demoness in one go: for each circle of
                                         story/circles.json with a sheet in DIR/<circle>/
                                         (~/Pictures/paradise-sprites), its recipe.json there — made
                                         by `guess` the first time, then the one to tweak by hand —
-                                        and the parts into modules/y2k/sprites/demon-<circle>/
-  sprite-rig.py verify                  rebuild the neon demon from its recipe and compare it with
-                                        modules/y2k/sprites/demon-glitch/ pixel by pixel
+                                        and the parts into modules/y2k/sprites/demoness-<circle>/
+  sprite-rig.py verify                  rebuild the neon demoness from its recipe and compare it with
+                                        modules/y2k/sprites/demoness-glitch/ pixel by pixel
   sprite-rig.py cheeks                  write `cheeks` (where a petted one blushes) into every
                                         rig.json under modules/y2k/sprites/ from its eyes.png
 
@@ -562,7 +562,7 @@ def sheet_in(folder):
 
 
 def skins(sprites):
-    like = SPRITES / "demon-glitch/recipe.json"
+    like = SPRITES / "demoness-glitch/recipe.json"
     done = []
     for cid in circles():
         folder = sprites / cid
@@ -575,19 +575,19 @@ def skins(sprites):
         else:
             recipe = guess(sheet, like)
             json.dump(recipe, open(rfile, "w"), indent=1, ensure_ascii=False)
-        out = SPRITES / ("demon-" + cid)
+        out = SPRITES / ("demoness-" + cid)
         build(recipe, out)
         shutil.move(str(out / "rig-check.png"), str(folder / "rig-check.png"))
         json.dump(recipe, open(out / "recipe.json", "w"), indent=1, ensure_ascii=False)
         done.append(cid)
-        print("demon-%s ← %s (look: %s)" % (cid, sheet.name, folder / "rig-check.png"))
+        print("demoness-%s ← %s (look: %s)" % (cid, sheet.name, folder / "rig-check.png"))
     if not done:
         print("no sheets yet: put a PNG into %s/<circle>/" % sprites)
     return done
 
 
 def verify():
-    ref = SPRITES / "demon-glitch"
+    ref = SPRITES / "demoness-glitch"
     recipe = json.load(open(ref / "recipe.json"))
     if not expand(recipe["sheet"]).exists():
         print("the sheet isn't on this machine: " + recipe["sheet"])
@@ -618,7 +618,7 @@ def main():
         build(json.load(open(a[1])), a[2])
         return 0
     if cmd == "guess" and len(a) >= 2:
-        like = a[a.index("--like") + 1] if "--like" in a else SPRITES / "demon-glitch/recipe.json"
+        like = a[a.index("--like") + 1] if "--like" in a else SPRITES / "demoness-glitch/recipe.json"
         print(json.dumps(guess(a[1], like), indent=1, ensure_ascii=False))
         return 0
     if cmd == "skins":

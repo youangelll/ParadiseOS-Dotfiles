@@ -24,8 +24,8 @@ Singleton {
     readonly property bool directing: phase === "approach" || phase === "armed" || phase === "depart"
     readonly property bool playing: phase === "room"
     readonly property var screen: output ? Shell.screenByName(output) : null
-    readonly property bool eligible: Angel.present && !Angel.demon && !Angel.streamer && !Angel.transition
-                                     && !Shell.hiddenScreen(Angel.screenName) && !StreamMode.onStream(Angel.screenName)
+    readonly property bool eligible: Guardian.present && !Guardian.demoness && !Guardian.streamer && !Guardian.transition
+                                     && !Shell.hiddenScreen(Guardian.screenName) && !StreamMode.onStream(Guardian.screenName)
                                      && !Novel.line && !Novel.noteOpen
     readonly property bool available: !!screen && !StreamMode.onStream(output)
     readonly property bool safe: available && !Shell.locked && !Shell.setupLocked
@@ -34,7 +34,7 @@ Singleton {
             return "";
         const allowed = Shell.screens.filter(s => !StreamMode.onStream(s.name));
         return (allowed.find(s => s.name === savedOutput)
-            || allowed.find(s => s.name === Angel.screenName)
+            || allowed.find(s => s.name === Guardian.screenName)
             || allowed.find(s => s.name === Niri.focusedOutput)
             || allowed[0])?.name ?? "";
     }
@@ -66,14 +66,14 @@ Singleton {
     Timer {
         interval: 8000
         running: root.eligible && !root.invited && !root.introduced && !root.phase
-                 && !Angel.talking && !Angel.menuOpen && !Novel.wantsClick
+                 && !Guardian.talking && !Guardian.menuOpen && !Novel.wantsClick
         onTriggered: root.invite()
     }
 
     function invite(): bool {
         if (!eligible || phase || resumePending) return false;
         invited = true;
-        Angel.say(I18n.t("Привет. Ты свободен?", "Hey. Are you free?"), {
+        Guardian.say(I18n.t("Привет. Ты свободен?", "Hey. Are you free?"), {
             "label": I18n.t("Слушаю", "I'm listening"),
             "icon": "chat",
             "run": () => root.approach()
@@ -83,9 +83,9 @@ Singleton {
 
     function approach(): bool {
         if (!eligible || phase) return false;
-        Angel.hush();
-        Angel.perchedOn = -1;
-        output = Angel.screenName;
+        Guardian.hush();
+        Guardian.perchedOn = -1;
+        output = Guardian.screenName;
         phase = "approach";
         approachAnim.restart();
         return true;
@@ -96,7 +96,7 @@ Singleton {
         swipeX = displayX;
         swipeY = displayY;
         phase = "depart";
-        Angel.hush();
+        Guardian.hush();
         departAnim.restart();
         return true;
     }
@@ -107,21 +107,21 @@ Singleton {
         approachAnim.stop();
         departAnim.stop();
         phase = "";
-        if (clearDialogue) Angel.hush();
+        if (clearDialogue) Guardian.hush();
         output = "";
         zoom = 0;
         swipeX = swipeY = 0;
         resumePending = !!keepRoom;
     }
 
-    readonly property bool dialogueUsable: eligible && Angel.screenName === output
+    readonly property bool dialogueUsable: eligible && Guardian.screenName === output
     onDialogueUsableChanged: if (directing && !dialogueUsable) leave()
     onAvailableChanged: if (playing && !available) leave(true)
 
     Connections {
-        target: Angel
+        target: Guardian
         function onTalkingChanged() {
-            if (Angel.talking) return;
+            if (Guardian.talking) return;
             if (root.phase === "armed") root.leave();
         }
     }
@@ -132,7 +132,7 @@ Singleton {
         easing.type: Easing.InOutQuint
         onFinished: {
             root.phase = "armed";
-            Angel.say(root.introduced
+            Guardian.say(root.introduced
                 ? I18n.t("Хочешь вернуться? Смахни меня вправо. Продолжишь с того же места.",
                          "Ready to go back? Swipe me right to pick up where you left off.")
                 : I18n.t("Слушай… Если мы уже достаточно близки, думаю, ты готов это увидеть. Смахни меня вправо.",

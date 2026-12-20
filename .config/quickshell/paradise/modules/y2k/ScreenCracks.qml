@@ -6,7 +6,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The demon's broken glass on one screen (services/Cracks: where, what, how far). It lives in
+// The demoness's broken glass on one screen (services/Cracks: where, what, how far). It lives in
 // the wallpaper's surface (modules/background/Background), the one niri keeps in the backdrop:
 // under the windows, never sliding with a workspace switch, and taking no input — Start and
 // the desk under it stay clickable. The nearer the pointer (Pointer, reported by the desktop),

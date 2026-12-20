@@ -10,7 +10,7 @@ Row {
 
     property int maxWidth: Theme.u * 160
     property bool showTitle: true
-    // the hell bar (BarItem): its buttons and words in the circle's colours
+    // the underworld bar (BarItem): its buttons and words in the circle's colours
     property bool barInk: false
     readonly property var player: Lyrics.player
 

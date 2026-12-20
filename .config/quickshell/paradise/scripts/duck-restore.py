@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programs' volumes back as they were, if the shell went away while hell's circles had them
+"""Programs' volumes back as they were, if the shell went away while underworld's circles had them
 turned down (services/AppDuck).
 
   duck-restore.py [STATE]     STATE: ~/.local/state/paradise/duck.json

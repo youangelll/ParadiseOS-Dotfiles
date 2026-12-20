@@ -5,7 +5,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// Heaven Raid, the phone's second game (PhoneScreen → Games): a little angel flies on the
+// Heaven Raid, the phone's second game (PhoneScreen → Games): a little guardian flies on the
 // left and shoots hearts by herself; imps come from the right, faster as the score grows, and
 // every fifteenth kill brings their big boss. 2 8 (or the arrows) fly up and down, 5 starts and
 // pauses. Three lives. The best score is the save's (PhoneLine.stats.raid), 30 is an
@@ -230,6 +230,6 @@ Item {
         kind: "tiny"
         color: root.ink
         style: Text.Outline
-        styleColor: root.phone.hell ? Theme.hellBody : Theme.face
+        styleColor: root.phone.underworld ? Theme.hellBody : Theme.face
     }
 }

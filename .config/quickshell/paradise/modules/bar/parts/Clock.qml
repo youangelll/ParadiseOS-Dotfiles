@@ -23,7 +23,7 @@ Item {
         const t = I18n.time(clock.date, Config.bar.showSeconds).split(" ");
         return [t[0], t.slice(1).join(" ")];
     }
-    // the hell bar (BarItem): the circle's text colours; the calendar open is its state
+    // the underworld bar (BarItem): the circle's text colours; the calendar open is its state
     property bool barInk: false
     readonly property bool barOpen: pop.visible
     activeFocusOnTab: Theme.desktop10
@@ -89,7 +89,7 @@ Item {
             spacing: Theme.u
             PxText {
                 id: hours
-                // the hell bar keeps its one line
+                // the underworld bar keeps its one line
                 text: root.narrow ? root.narrowParts[0] : root.barInk ? I18n.time(clock.date, Config.bar.showSeconds) : root.timeParts[0]
                 kind: root.showDate ? "body" : "title"
                 color: root.barInk ? (root.barOpen ? Theme.hellAccent : Theme.hellText) : Theme.text

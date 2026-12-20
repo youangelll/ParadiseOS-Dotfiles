@@ -22,8 +22,8 @@ mkdir -p "$T/conf" "$T/rt" && chmod 700 "$T/rt"
 platform=(QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$T/rt}")
 [[ "${PARADISE_SDDM_TEST_OFFSCREEN:-}" == 1 || -z "${WAYLAND_DISPLAY:-}" ]] && platform=(QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR="$T/rt")
 fail=0
-# every look (PARADISE_SDDM_LOOKS="heaven hell" for some), each built as `paradise sddm install --look` builds it
-for look in ${PARADISE_SDDM_LOOKS:-stream heaven retro hell quiet}; do
+# every look (PARADISE_SDDM_LOOKS="heaven underworld" for some), each built as `paradise sddm install --look` builds it
+for look in ${PARADISE_SDDM_LOOKS:-stream heaven retro underworld quiet}; do
   echo " · $look"
   python3 "$DIR/scripts/sddm-theme.py" build --out "$T/theme" --palette "${PARADISE_SDDM_PALETTE:-ngo}" --look "$look" >/dev/null || { echo "  ✕ build failed"; fail=1; continue; }
   sed "s#@THEME@#$T/theme#" "$DIR/tests/sddm/harness.qml" >"$T/conf/shell.qml"

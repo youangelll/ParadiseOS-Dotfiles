@@ -50,8 +50,8 @@ Item {
     }
     PxButton {
         anchors.centerIn: parent
-        hell: Theme.hell
-        text: (Theme.hell ? I18n.t("Душ: ", "Souls: ") : I18n.t("Кликов: ", "Clicks: ")) + (root.plugin ? root.plugin.get("count", 0) : 0)
+        underworld: Theme.underworld
+        text: (Theme.underworld ? I18n.t("Душ: ", "Souls: ") : I18n.t("Кликов: ", "Clicks: ")) + (root.plugin ? root.plugin.get("count", 0) : 0)
         onClicked: if (root.plugin) root.plugin.set("count", root.plugin.get("count", 0) + 1)
     }
 }
@@ -77,7 +77,7 @@ BUNDLE = {
             "id": PLAN["spec"]["id"], "name": "Counter", "version": "1.0.0",
             "description": "A themed counter", "icon": "heart",
             "enabledByDefault": False, "desktopWidget": "DesktopWidget.qml",
-            "settings": "Settings.qml", "desktopTitle": "counter.exe", "realms": ["heaven", "hell"],
+            "settings": "Settings.qml", "desktopTitle": "counter.exe", "realms": ["heaven", "underworld"],
             "themes": ["pixel", "mac"],
         })},
         {"path": "DesktopWidget.qml", "content": DESKTOP},
@@ -202,17 +202,17 @@ class StudioTest(unittest.TestCase):
         self.assertIn("broken syntax", self.calls[-1][0].data.decode())
 
     def test_desktop_widget_needs_both_realms(self):
-        # no "realms": the shell would only re-ink it in hell — sent back to the model
+        # no "realms": the shell would only re-ink it in underworld — sent back to the model
         flat = copy.deepcopy(BUNDLE)
         m = json.loads(flat["files"][0]["content"]); m.pop("realms"); flat["files"][0]["content"] = json.dumps(m)
         draft = self.generate(flat)
         self.assertTrue(any("both realms" in e for e in draft["errors"]))
-        # "hell" declared, but nothing reads Theme.hell / Theme.realm
+        # "underworld" declared, but nothing reads Theme.underworld / Theme.realm
         fake = copy.deepcopy(BUNDLE)
-        fake["files"][1]["content"] = fake["files"][1]["content"].replace("hell: Theme.hell\n", "").replace("Theme.hell ? I18n.t(\"Душ: \", \"Souls: \") : ", "")
+        fake["files"][1]["content"] = fake["files"][1]["content"].replace("underworld: Theme.underworld\n", "").replace("Theme.underworld ? I18n.t(\"Душ: \", \"Souls: \") : ", "")
         self.reply = fake
         draft = self.request("generate")["session"]["draft"]
-        self.assertTrue(any("Theme.hell" in e for e in draft["errors"]))
+        self.assertTrue(any("Theme.underworld" in e for e in draft["errors"]))
         self.reply = BUNDLE
         self.assertEqual(self.request("generate")["session"]["draft"]["errors"], [])
 

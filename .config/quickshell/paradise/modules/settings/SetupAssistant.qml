@@ -454,10 +454,10 @@ Item {
     Component {
         id: artGame
         Item {
-            implicitWidth: Config.game.enabled === false ? gameIcon.width : angel.width
-            implicitHeight: Config.game.enabled === false ? gameIcon.height : angel.height
+            implicitWidth: Config.game.enabled === false ? gameIcon.width : guardian.width
+            implicitHeight: Config.game.enabled === false ? gameIcon.height : guardian.height
             PxIcon {
-                id: angel
+                id: guardian
                 visible: Config.game.enabled !== false
                 anchors.centerIn: parent
                 bitmap: AngelMini.up
@@ -1186,7 +1186,7 @@ Item {
             Choice {
                 width: parent.cardWidth
                 label: I18n.t("С игрой", "With the game")
-                hint: I18n.t("В углу живёт ангел, а что будет дальше, зависит от твоих выборов. За достижения открываются райские вещи (Крылья, Арфа, Glitter…). Выйти можно в любой момент: paradise game off или Mod+Ctrl+Shift+Escape.", "An angel lives in the corner, and what happens next depends on your choices. Achievements open heaven's things (Wings, Harp, Glitter…). Leave any time: paradise game off or Mod+Ctrl+Shift+Escape.")
+                hint: I18n.t("В углу живёт ангел, а что будет дальше, зависит от твоих выборов. За достижения открываются райские вещи (Крылья, Арфа, Glitter…). Выйти можно в любой момент: paradise game off или Mod+Ctrl+Shift+Escape.", "An guardian lives in the corner, and what happens next depends on your choices. Achievements open heaven's things (Wings, Harp, Glitter…). Leave any time: paradise game off or Mod+Ctrl+Shift+Escape.")
                 checked: Config.game.enabled !== false
                 onPicked: Story.setEnabled(true)
                 PxIcon {
@@ -1205,7 +1205,7 @@ Item {
             Choice {
                 width: parent.cardWidth
                 label: I18n.t("Без игры", "Without the game")
-                hint: I18n.t("Панель, окна и темы — без ангела, демоницы, новеллы и ада, а всё райское открыто сразу. Игру можно включить потом.", "The bar, windows and themes — no angel, demon, novel or hell, and all of heaven's things open at once. The game can be turned on later.")
+                hint: I18n.t("Панель, окна и темы — без ангела, демоницы, новеллы и ада, а всё райское открыто сразу. Игру можно включить потом.", "The bar, windows and themes — no guardian, demoness, novel or underworld, and all of heaven's things open at once. The game can be turned on later.")
                 checked: Config.game.enabled === false
                 onPicked: Story.setEnabled(false)
                 PxIcon {
@@ -2169,7 +2169,7 @@ Item {
         Choices {
             n: 3
             Repeater {
-                model: [["full", "sparkle", I18n.t("Полное", "Full"), I18n.t("всё как задумано: переходы, эффекты, ад во всей красе", "everything as designed: transitions, effects, hell in all its glory")], ["calm", "heart", I18n.t("Спокойное", "Calm"), I18n.t("без вспышек, тряски экрана и резких звуков", "no flashes, screen shaking or sudden loud sounds")], ["off", "pause", I18n.t("Выключено", "Off"), I18n.t("никаких анимаций — для слабых машин и тех, кого укачивает", "no animation at all — for slow machines and anyone motion makes queasy")]]
+                model: [["full", "sparkle", I18n.t("Полное", "Full"), I18n.t("всё как задумано: переходы, эффекты, ад во всей красе", "everything as designed: transitions, effects, underworld in all its glory")], ["calm", "heart", I18n.t("Спокойное", "Calm"), I18n.t("без вспышек, тряски экрана и резких звуков", "no flashes, screen shaking or sudden loud sounds")], ["off", "pause", I18n.t("Выключено", "Off"), I18n.t("никаких анимаций — для слабых машин и тех, кого укачивает", "no animation at all — for slow machines and anyone motion makes queasy")]]
                 Choice {
                     required property var modelData
                     width: parent.cardWidth

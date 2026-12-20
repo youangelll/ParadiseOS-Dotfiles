@@ -207,7 +207,7 @@ Scope {
                     report("replay", !!r && (r.showing || !hasVideo), r ? (hasVideo ? "showing " + r.showing + " opacity " + r.opacity.toFixed(2) : "no test video (ffmpeg missing)") : "no ReplayFeed");
                     root.shot("ngo-replay");
                     scope.wantFail = false;
-                    scope.demo("angel");
+                    scope.demo("guardian");
                 }], [560, () => root.shot("ngo-success")], [700, () => root.shot("ngo-gacha")], [10, () => scope.captureNow()], [400, () => {
                     report("capture", root.grab !== null && String(root.grab.url) !== "", root.grab ? String(root.grab.url) : "no grab");
                     lock.active = false;
@@ -225,7 +225,7 @@ Scope {
                     scope.fails = 0;
                     scope.status = "";
                     LockStream.days = 1;
-                    // a skin from the prayers on the angel by the gate
+                    // a skin from the prayers on the guardian by the gate
                     HeavenStars.owned = {
                         "skins": ["moon", "mint", "gold"],
                         "cards": {},
@@ -245,7 +245,7 @@ Scope {
                 }], [1200, () => {
                     root.shot("heaven-dark");
                     scope.wantFail = false;
-                    scope.demo("angel");
+                    scope.demo("guardian");
                 }], [900, () => root.shot("heaven-wish")], [700, () => root.shot("heaven-wish-2")], [900, () => root.shot("heaven-open")], [400, () => {
                     report("heaven-unlock", scope.successes === 2, "successes " + scope.successes);
                     Config.lock.style = "ngo";

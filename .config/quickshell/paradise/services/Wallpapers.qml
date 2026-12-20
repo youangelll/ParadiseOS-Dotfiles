@@ -8,23 +8,23 @@ import Quickshell.Io
 import qs.config
 
 // Resolves which wallpaper a screen shows (per workspace > per output > fallback).
-// Heaven and hell have wallpapers of their own (C2): heaven's is Config.wallpaper and is never
-// touched while the demon rules; hell's is the player's save (Story.player.hellWall) — the
-// circle's painting (services/Angel puts it up), or what the player picked in this circle,
-// gone with the next circle. Every setter here writes to the realm that is shown, and in hell
-// only hell's pictures are offered.
+// Heaven and underworld have wallpapers of their own (C2): heaven's is Config.wallpaper and is never
+// touched while the demoness rules; underworld's is the player's save (Story.player.hellWall) — the
+// circle's painting (services/Guardian puts it up), or what the player picked in this circle,
+// gone with the next circle. Every setter here writes to the realm that is shown, and in underworld
+// only underworld's pictures are offered.
 // One wallpaper may come in several files (day / night, 21:9, 32:9, 9:16 …): a pick stores any
 // of them, and every screen shows the one that fits the theme and its shape (pick).
 Singleton {
     id: root
 
-    property var images: []                  // heaven's pictures (Config.wallpaper.dir, not the Hell pack)
-    property var hellImages: []              // hell's: the Hell pack, its cache, the drawn hells
+    property var images: []                  // heaven's pictures (Config.wallpaper.dir, not the Underworld pack)
+    property var hellImages: []              // underworld's: the Underworld pack, its cache, the drawn hells
     property var scenes: ({})                // a layered scene's picture -> its folder (widgets/SceneWall)
     // Only the explicit video imports pair with a movie. A regular JPEG stays a JPEG.
     function videoOf(path) {
         const p = origin(path) || "";
-        return /\.(mp4|webm)\.angel\.jpg$/i.test(p) ? p.slice(0, -".angel.jpg".length) : "";
+        return /\.(mp4|webm)\.guardian\.jpg$/i.test(p) ? p.slice(0, -".guardian.jpg".length) : "";
     }
     function sceneOf(path) {
         return scenes[path] || "";
@@ -124,7 +124,7 @@ Singleton {
         });
         Config.wallpaper.perWall = all;
     }
-    readonly property bool hellOn: Angel.demon
+    readonly property bool hellOn: Guardian.demoness
     readonly property var hellWall: Story.player.hellWall || null
     // desk 0 became desk 1 (Niri.deskZeroTaken): a desk's own wallpaper goes along with it, as its
     // name does (services/WorkspaceAnim)
@@ -142,7 +142,7 @@ Singleton {
                 });
         }
     }
-    // what the screens show: hell's once it is painted (until then the last picture stays)
+    // what the screens show: underworld's once it is painted (until then the last picture stays)
     readonly property bool desktop10: Theme.desktop10 && !hellOn
     readonly property var heavenWall: desktop10 ? Config.desktop10Wall : Config.wallpaper
     readonly property var shown: hellOn && hellWall ? hellWall : heavenWall
@@ -180,9 +180,9 @@ Singleton {
         const path = decodeURIComponent(StandardPaths.writableLocation(StandardPaths.PicturesLocation).toString().slice(7)).replace(/\/$/, "");
         return path === Config.home || !path ? Config.home + "/.local/share/paradise/Pictures" : path;
     }
-    readonly property string hellPack: picturesDir + "/Hell"
-    readonly property string hellCache: Config.home + "/.local/share/paradise/hell-pack"
-    readonly property string hellDrawn: Config.home + "/.local/share/paradise/hell"
+    readonly property string hellPack: picturesDir + "/Underworld"
+    readonly property string hellCache: Config.home + "/.local/share/paradise/underworld-pack"
+    readonly property string hellDrawn: Config.home + "/.local/share/paradise/underworld"
     // the paintings are there (installed or fetched once), or only the drawn hells
     readonly property bool hellPackHere: hellImages.some(p => !p.startsWith(hellDrawn + "/"))
     // pixel transitions of shaders/pixel_transition.frag, in shader order
@@ -262,7 +262,7 @@ Singleton {
     // the screen's pixels (every art pixel a whole square), from then on what that screen
     // shows — the desktop, the lock, the login screen, the alive wallpaper (the theme's colours
     // still come from the picture itself: services/PaletteGenerator). Pixel art, and a GIF that
-    // moves, stay as they are. Heaven's only: hell's paintings are the circle's.
+    // moves, stay as they are. Heaven's only: underworld's paintings are the circle's.
     readonly property bool pixelOn: Config.wallpaper.pixel && !hellOn && !desktop10
     property var pixeled: ({})         // key (path, screen, the numbers) -> the script's JSON
     property var pixelOrigin: ({})     // a copy -> the picture it was made from
@@ -633,7 +633,7 @@ Singleton {
             }
         }
     }
-    // settled: Config.ready comes before the settings' values (and the wizard, the demon)
+    // settled: Config.ready comes before the settings' values (and the wizard, the demoness)
     Timer {
         id: releaseOffer
         interval: 20000
@@ -653,7 +653,7 @@ Singleton {
         }
     }
 
-    // a pick in hell: hell's wallpaper for this circle only (the next circle puts its own)
+    // a pick in underworld: underworld's wallpaper for this circle only (the next circle puts its own)
     function _hellEdit(fn) {
         const w = JSON.parse(JSON.stringify(hellWall || {
             "fallback": "",
@@ -875,8 +875,8 @@ Singleton {
         id: loginWallsRun
     }
 
-    // no Hell pack yet: fetch it once (scripts/hell-wallpaper.py downloads the Hell folder of
-    // the wallpapers repo into its cache, like the installer would into ~/Pictures/Hell)
+    // no Underworld pack yet: fetch it once (scripts/underworld-wallpaper.py downloads the Underworld folder of
+    // the wallpapers repo into its cache, like the installer would into ~/Pictures/Underworld)
     property bool fetching: false
     function fetchHell() {
         if (fetching)
@@ -886,7 +886,7 @@ Singleton {
     }
     Process {
         id: fetcher
-        command: ["python3", Quickshell.shellDir + "/scripts/hell-wallpaper.py", root.hellDrawn, "--pack", root.hellPack, "--cache", root.hellCache, "1920x1080"]
+        command: ["python3", Quickshell.shellDir + "/scripts/underworld-wallpaper.py", root.hellDrawn, "--pack", root.hellPack, "--cache", root.hellCache, "1920x1080"]
         onExited: {
             root.fetching = false;
             root.scan();
@@ -973,7 +973,7 @@ Singleton {
 
     Process {
         id: scanner
-        // heaven's pictures: the Hell pack is hell's (C2: no picking the wrong realm by accident)
+        // heaven's pictures: the Underworld pack is underworld's (C2: no picking the wrong realm by accident)
         // then the layered scenes (scripts/scene-list.py): a scene is one wallpaper, its neutral
         // picture in the list, never its layers, masks and frames
         command: ["sh", "-c", 'find -L "$1" -maxdepth 3 -type f "(" -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.bmp" ")" -not -path "*/Screenshots/*" -not -path "$2/*"; echo "@scenes"; python3 "$3" "$1" "$4"', "sh", root.heavenDir, root.hellPack, Quickshell.shellDir + "/scripts/scene-list.py", root.releasesDir]
@@ -997,7 +997,7 @@ Singleton {
     Process {
         id: hellScanner
         // the pack (installed, else its fetched copy — the same names), then the drawn hells
-        command: ["sh", "-c", 'for d in "$1" "$2"; do ls "$d"/*.png 2>/dev/null && break; done; ls "$3"/hell-*.png 2>/dev/null; true', "sh", root.hellPack, root.hellCache, root.hellDrawn]
+        command: ["sh", "-c", 'for d in "$1" "$2"; do ls "$d"/*.png 2>/dev/null && break; done; ls "$3"/underworld-*.png 2>/dev/null; true', "sh", root.hellPack, root.hellCache, root.hellDrawn]
         stdout: StdioCollector {
             onStreamFinished: root.hellImages = text.split("\n").filter(l => l !== "")
         }

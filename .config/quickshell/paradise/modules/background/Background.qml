@@ -15,7 +15,7 @@ import "../../services/DesktopPlacement.js" as Placement
 
 // Two background-layer surfaces per screen:
 //   paradise-wallpaper — the picture, the desktop widgets' faces, the release's name
-//                       (ReleaseMark) and the demon's broken glass (ScreenCracks); niri keeps it
+//                       (ReleaseMark) and the demoness's broken glass (ScreenCracks); niri keeps it
 //                       in the backdrop (layer-rule place-within-backdrop): it
 //                       does not slide with workspaces and shows once in the
 //                       overview, but gets no input
@@ -219,7 +219,7 @@ Variants {
                 id: deskCard
                 anchors.fill: parent
             }
-            // where the pointer is, over the widgets too (Pointer: the demon's glass
+            // where the pointer is, over the widgets too (Pointer: the demoness's glass
             // clears up as it comes near)
             HoverHandler {
                 onPointChanged: if (hovered)
@@ -242,7 +242,7 @@ Variants {
                 selectionEnabled: !Niri.overviewOpen
                 // any of ParadiseOS's popups (the clock's calendar, a flyout, a menu) holds the pointer grab too
                 menuOpen: menu.visible || menu.reopening || !!PopupManager.active
-                accent: Theme.hell ? Theme.hellAccent : Theme.accent
+                accent: Theme.underworld ? Theme.hellAccent : Theme.accent
                 stroke: Math.max(1, Math.round(Theme.u / 2))
                 animate: !Motion.still && StreamMode.effectsOn(win.modelData.name)
 
@@ -421,7 +421,7 @@ Variants {
                 }
             }
 
-            // the ring on the middle button, and the right-click menu's heaven's and hell's looks
+            // the ring on the middle button, and the right-click menu's heaven's and underworld's looks
             RadialMenu {
                 id: ring
                 parentWindow: win

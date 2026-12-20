@@ -128,8 +128,8 @@ Singleton {
         Quickshell.execDetached(["find", shotsDir, "-maxdepth", "1", "-name", "shot-*.png", "!", "-path", path, "-mmin", "+60", "-delete"]);
     }
     // where the picture goes: the place picked in Settings, or ("auto") the first of the corners
-    // and sides that the angel, the desktop widgets and the notifications' corner leave free
-    // (it sat on the angel in the bottom-right corner); all taken: the least covered one
+    // and sides that the guardian, the desktop widgets and the notifications' corner leave free
+    // (it sat on the guardian in the bottom-right corner); all taken: the least covered one
     function placeOn(name) {
         const pick = Config.capture.shotPreviewAt || "auto";
         const sc = Shell.screenByName(name);
@@ -139,9 +139,9 @@ Singleton {
         // the window keeps clear of the bar by itself: the places are measured inside it
         const bar = Theme.barHeight, e = BarLayout.edge;
         const t = e === "top" ? bar : 0, b = e === "bottom" ? bar : 0, l = e === "left" ? bar : 0, r = e === "right" ? bar : 0;
-        // the angel in her corner (her sprite up to half the screen high)
-        if (Angel.present && Angel.screenName === name)
-            busy.push(Angel.streamer && Config.stream.streamerSide === "left" ? [0, H * 0.45, u * 190, H * 0.55] : [W - u * 190, H * 0.45, u * 190, H * 0.55]);
+        // the guardian in her corner (her sprite up to half the screen high)
+        if (Guardian.present && Guardian.screenName === name)
+            busy.push(Guardian.streamer && Config.stream.streamerSide === "left" ? [0, H * 0.45, u * 190, H * 0.55] : [W - u * 190, H * 0.45, u * 190, H * 0.55]);
         const faces = DesktopWidgets.faces;
         for (const w of DesktopWidgets.widgets) {
             const f = faces[w.uid];

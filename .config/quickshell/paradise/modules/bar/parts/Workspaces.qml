@@ -13,7 +13,7 @@ Item {
 
     required property string screenName
     readonly property var list: Niri.workspacesOn(screenName)
-    // the hell bar (BarItem): the active desk is the accent (a state), a desk with windows the
+    // the underworld bar (BarItem): the active desk is the accent (a state), a desk with windows the
     // sprite tone, an empty one only its outline; app icons in the circle's ramp
     property bool barInk: false
     // a taskbar on the left or the right edge (BarItem): the hearts in a column, no name badge

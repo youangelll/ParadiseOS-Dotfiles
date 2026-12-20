@@ -5,7 +5,7 @@ usage: qt-theme.py PALETTE.json
        qt-theme.py --status        JSON: {"on", "platformTheme", "niri", "qt6ct"}
 
 On (palette key qtStyle): qt6ct carries the look — a colour scheme from the palette
-(~/.config/qt6ct/colors/paradise.conf: heaven's, or hell's while the demon rules, the
+(~/.config/qt6ct/colors/paradise.conf: heaven's, or underworld's while the demoness rules, the
 palette's "apps" overrides), a pixel stylesheet (~/.config/qt6ct/qss/paradise.qss: the ParadiseOS
 pixel frame on buttons and fields — a 2 px outline with corners stepped in by one art pixel and
 a 2 px bevel, the same frame GTK gets (templates/gtk3.css); the accent for selections) and
@@ -13,7 +13,7 @@ Fusion underneath. The frames are small nine-slice PNGs next to the stylesheet; 
 names a hash of them, so new frames change its text and qt6ct reloads it.
 qt6ct watches its folder — only the folder itself, not qss/ or colors/ — so after a change a
 stamp is written there (.paradise-stamp) and running Qt apps take the new look on the fly
-(qt6ct waits 3 s), heaven ↔ hell included. Telegram draws its own fields: the stylesheet
+(qt6ct waits 3 s), heaven ↔ underworld included. Telegram draws its own fields: the stylesheet
 leaves them to it (its theme follows ParadiseOS too, scripts/telegram-theme.py).
 Apps only use qt6ct with QT_QPA_PLATFORMTHEME=qt6ct: this sets it in niri's environment
 block (cfg/misc.kdl, the old value kept in a comment), in systemd's user manager and

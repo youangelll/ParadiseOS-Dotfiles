@@ -41,7 +41,7 @@ else
   g "echo $(base64 -w0 "$S") | base64 -d >/usr/local/bin/paradise-install-disk && chmod 755 /usr/local/bin/paradise-install-disk"
 fi
 g "paradise-install-disk list" >"$D/list.json"
-g "setsid sh -c 'echo angel-test | INSTALL_DISK=/dev/vda INSTALL_CONFIRM=/dev/vda INSTALL_USER=tester \
+g "setsid sh -c 'echo guardian-test | INSTALL_DISK=/dev/vda INSTALL_CONFIRM=/dev/vda INSTALL_USER=tester \
    INSTALL_TZ=Europe/Moscow INSTALL_LOCALE=ru_RU.UTF-8 paradise-install-disk >/tmp/progress 2>/tmp/err; echo \$? >/tmp/rc' \
    </dev/null >/dev/null 2>&1 &"
 start=$SECONDS last=""

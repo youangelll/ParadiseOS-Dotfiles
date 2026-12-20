@@ -12,7 +12,7 @@ import qs.widgets
 // scripts/audio-tap.py: pw-record of an output's monitor, a whole multichannel
 // interface or one channel pair → FIFO → cava. cava's own `source = <sink>`
 // silently fell back to the default *input*, i.e. the microphone.
-// In hell (Theme.realm) the bars are dried blood; a loud one's top block is the one accent.
+// In underworld (Theme.realm) the bars are dried blood; a loud one's top block is the one accent.
 // cava and the tap stop while nobody can see the desk (locked, fullscreen game) and in the
 // eco mode (services/Power: two processes and 30 frames a second for looks),
 // and run only in the widget's face (`face`, DesktopWidgetHost) — its input copy (shown over
@@ -286,7 +286,7 @@ Item {
                     anchors.bottom: parent.bottom
                     width: bar.width
                     height: root.block
-                    color: Theme.hell ? Qt.alpha(Theme.hellBlood, 0.35) : Qt.alpha(Theme.accent2, 0.25)
+                    color: Theme.underworld ? Qt.alpha(Theme.hellBlood, 0.35) : Qt.alpha(Theme.accent2, 0.25)
                 }
                 // stacked pixel blocks, pink at the bottom fading to cyan at the top. `rows` blocks
                 // made once, the lit ones shown: a Repeater over the count destroyed and made
@@ -306,7 +306,7 @@ Item {
                             visible: lit >= 0
                             width: bar.width
                             height: root.block
-                            color: !Theme.hell ? Theme.mix(Theme.accent2, Theme.accent, (lit + 1) / root.rows) : lit === 0 && stack.count > root.rows * 0.65 ? Theme.hellAccent : Theme.hellBlood
+                            color: !Theme.underworld ? Theme.mix(Theme.accent2, Theme.accent, (lit + 1) / root.rows) : lit === 0 && stack.count > root.rows * 0.65 ? Theme.hellAccent : Theme.hellBlood
                         }
                     }
                 }

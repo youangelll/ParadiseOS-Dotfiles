@@ -196,9 +196,9 @@ ShellRoot {
                 appearance.titleButtons = "win10";
                 stage.check("gtk-button-only-change", JSON.parse(ThemeExport.paletteText).d10ButtonLook === "win10");
                 appearance.accent = "#f4f4f4";
-                appearance.titleButtons = "angel";
+                appearance.titleButtons = "guardian";
                 const lightBar = JSON.parse(ThemeExport.paletteText);
-                stage.check("gtk-light-title", lightBar.d10TitleText === "#000000" && lightBar.browserBarText === "#000000" && lightBar.d10ButtonLook === "angel");
+                stage.check("gtk-light-title", lightBar.d10TitleText === "#000000" && lightBar.browserBarText === "#000000" && lightBar.d10ButtonLook === "guardian");
                 appearance.accentBorders = saved[0];
                 appearance.accent = saved[1];
                 appearance.titleButtons = saved[2];

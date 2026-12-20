@@ -153,6 +153,6 @@ Item {
         kind: "tiny"
         color: root.ink
         style: Text.Outline
-        styleColor: root.phone.hell ? Theme.hellBody : Theme.face
+        styleColor: root.phone.underworld ? Theme.hellBody : Theme.face
     }
 }

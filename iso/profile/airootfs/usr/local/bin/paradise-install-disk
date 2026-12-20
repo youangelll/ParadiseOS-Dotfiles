@@ -119,7 +119,7 @@ say 40 paradise
 if ! c su - "$U" -c "git clone -q --depth 1 --branch main https://github.com/youangelll/ParadiseOS-Dotfiles.git ~/ParadiseOS-Dotfiles"; then
   echo "WARNING: GitHub out of reach, the image's copy of ParadiseOS"
   rm -rf "$M/home/$U/ParadiseOS-Dotfiles"
-  cp -a /home/angel/ParadiseOS-Dotfiles "$M/home/$U/ParadiseOS-Dotfiles"
+  cp -a /home/guardian/ParadiseOS-Dotfiles "$M/home/$U/ParadiseOS-Dotfiles"
   c chown -R "$U:$U" "/home/$U/ParadiseOS-Dotfiles"
 fi
 # wallpapers, apps, games and voice: the first run in the new system offers them (SetupIntro), not asked twice;

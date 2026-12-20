@@ -8,7 +8,7 @@ import qs.config
 import "AngelLines.js" as Lines
 
 // Wellbeing (2026-10-08), like GNOME's (and Noctalia's): how long you sit at the computer, a
-// daily limit, and the breaks the angel (the demon) reminds you of — the eyes (20-20-20), a
+// daily limit, and the breaks the guardian (the demoness) reminds you of — the eyes (20-20-20), a
 // stretch, a glass of water. Settings → Wellbeing; `paradise wellbeing`.
 //
 //   counting   while you're there: some input in the last 2 minutes (a playing video keeps it,
@@ -19,7 +19,7 @@ import "AngelLines.js" as Lines
 //   breaks     every kind counts minutes of use since its last break; you away for 20 s rests
 //              the eyes, for `moveLength` minutes everything but the water (that one is a glass).
 //              Due while a game fills the screen, on stream or with do-not-disturb: it waits
-//   who        the angel with two buttons; a notification when she isn't around (or by choice)
+//   who        the guardian with two buttons; a notification when she isn't around (or by choice)
 Singleton {
     id: root
 
@@ -252,16 +252,16 @@ Singleton {
                 return remind(k);
     }
 
-    readonly property bool angelHere: cfg.via === "angel" && Angel.present && !Angel.transition
+    readonly property bool angelHere: cfg.via === "guardian" && Guardian.present && !Guardian.transition
     function lines(kind) {
-        const set = Angel.demon ? Lines.wellbeing.demon : Lines.wellbeing.angel;
+        const set = Guardian.demoness ? Lines.wellbeing.demoness : Lines.wellbeing.guardian;
         return set[kind] || [];
     }
     function text(kind) {
         const l = lines(kind);
         if (!l.length)
             return "";
-        const s = Story.render(Angel.line(l, "wb-" + kind + Angel.demon));
+        const s = Story.render(Guardian.line(l, "wb-" + kind + Guardian.demoness));
         const sat = kind === "limit" || kind === "limitAgain" ? todaySeconds : _move;
         return s.replace(/%t/g, fmt(sat)).replace(/%n/g, String(waterToday)).replace(/%g/g, String(cfg.waterGoal));
     }
@@ -303,7 +303,7 @@ Singleton {
         if (!msg)
             return;
         // she's busy talking: the next tick
-        if (angelHere && !forced && (Angel.talking || Angel.menuOpen))
+        if (angelHere && !forced && (Guardian.talking || Guardian.menuOpen))
             return;
         asking = kind;
         _askedAt = Date.now();
@@ -325,7 +325,7 @@ Singleton {
                 "label": Story.render(b.label)
             }));
         if (angelHere) {
-            Angel.say(msg, bs.map(b => ({
+            Guardian.say(msg, bs.map(b => ({
                         "label": b.label,
                         "icon": b.icon,
                         "run": () => root.answer(kind, b.id)
@@ -413,9 +413,9 @@ Singleton {
         rev++;
         save();
         Achievements.note("wellbeing.water");
-        if (angelHere && Angel.present) {
+        if (angelHere && Guardian.present) {
             const goal = d.water === cfg.waterGoal;
-            Angel.say(text(goal ? "goal" : "waterDone"), null, 0, true);
+            Guardian.say(text(goal ? "goal" : "waterDone"), null, 0, true);
         }
     }
     function undrink() {
@@ -445,7 +445,7 @@ Singleton {
                 _pending = "";
                 Achievements.note("wellbeing.break", "eyes");
                 if (angelHere)
-                    Qt.callLater(() => Angel.say(text("eyesDone"), null, 4000, true));
+                    Qt.callLater(() => Guardian.say(text("eyesDone"), null, 4000, true));
             }
         }
         if (was >= cfg.moveLength * 60) {
@@ -462,8 +462,8 @@ Singleton {
     Timer {
         id: backSoon
         interval: 4000
-        onTriggered: if (root.angelHere && !Angel.talking)
-            Angel.say(root.text("moveDone"), null, 0, true)
+        onTriggered: if (root.angelHere && !Guardian.talking)
+            Guardian.say(root.text("moveDone"), null, 0, true)
     }
 
     // ---- the file ----
@@ -549,7 +549,7 @@ Singleton {
             },
             "quiet": quietWhy,
             "asking": asking,
-            "via": angelHere ? "angel" : "notify",
+            "via": angelHere ? "guardian" : "notify",
             "apps": topApps(dayKey(), 5).map(a => a.name + " " + fmt(a.s))
         });
     }

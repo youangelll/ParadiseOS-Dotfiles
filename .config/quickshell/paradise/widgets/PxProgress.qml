@@ -82,7 +82,7 @@ Item {
         anchors.fill: parent
         sunken: true
         color: Theme.sunken
-        hell: Theme.hell
+        underworld: Theme.underworld
 
         Item {
             id: well

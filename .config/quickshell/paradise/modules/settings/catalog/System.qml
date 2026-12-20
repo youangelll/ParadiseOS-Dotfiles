@@ -649,17 +649,17 @@ CatPage {
         }
     }
     // fastfetch in ParadiseOS's styles (scripts/fastfetch_style.py, services/FastfetchLogo):
-    // a card each, the picked one run for real below — in heaven or in any circle of hell
+    // a card each, the picked one run for real below — in heaven or in any circle of underworld
     CatGroup {
         id: ffGroup
         name: "fastfetch"
         title: "fastfetch"
         icon: "monitor"
         property string pick: FastfetchLogo.style
-        property string realm: Angel.demon ? (HellLook.circle || "base") : "heaven"
+        property string realm: Guardian.demoness ? (HellLook.circle || "base") : "heaven"
         readonly property var styles: FastfetchLogo.styles
         readonly property var circles: ["base", "limbo", "lust", "gluttony", "greed", "wrath", "heresy", "violence", "fraud", "treachery"]
-        // what ThemeExport.fastfetchHell gives terminal-hell.py, for any circle
+        // what ThemeExport.fastfetchHell gives terminal-underworld.py, for any circle
         function hellOf(c) {
             const look = HellLook.merged(HellLook.fallback, HellLook.looks.base, c !== "base" ? HellLook.looks[c] : null);
             const p = look.palette, n = look.n || 0;
@@ -700,7 +700,7 @@ CatPage {
             const st = pick === "own" ? "compact" : pick;
             let cmd = FastfetchLogo.args("preview", st);
             if (realm !== "heaven") {
-                cmd = cmd.concat(["--hell", JSON.stringify(hellOf(realm))]);
+                cmd = cmd.concat(["--underworld", JSON.stringify(hellOf(realm))]);
                 // before any circle: the emblem with horns
                 cmd[cmd.indexOf("--emblem-rows") + 1] = JSON.stringify(Logos.emblem(FastfetchLogo.emblem, true));
             }
@@ -813,7 +813,7 @@ CatPage {
         }
         CatChoice {
             label: I18n.t("Показать", "Show")
-            hint: I18n.t("рай — как сейчас; круги — как будет в аду (там fastfetch меняется сам)", "heaven is how it is now; the circles are how hell shows it (it changes there by itself)")
+            hint: I18n.t("рай — как сейчас; круги — как будет в аду (там fastfetch меняется сам)", "heaven is how it is now; the circles are how underworld shows it (it changes there by itself)")
             combo: true
             model: [
                 {
@@ -823,7 +823,7 @@ CatPage {
             ].concat(ffGroup.circles.map(c => {
                 const look = c === "base" ? null : HellLook.looks[c];
                 return {
-                    "label": c === "base" ? I18n.t("Ад (до кругов)", "Hell (before the circles)") : (look && look.n ? Theme.roman(look.n) + " · " : "") + I18n.label(look ? look.name || {} : {}),
+                    "label": c === "base" ? I18n.t("Ад (до кругов)", "Underworld (before the circles)") : (look && look.n ? Theme.roman(look.n) + " · " : "") + I18n.label(look ? look.name || {} : {}),
                     "value": c
                 };
             }))
@@ -1192,7 +1192,7 @@ CatPage {
         CatButton {
             present: !Config.game.enabled && !Theme.desktop10
             label: I18n.t("Игра выключена", "The game is off")
-            hint: I18n.t("ParadiseOS без ангела, демоницы и новеллы. Включишь — ангел снова в углу.", "ParadiseOS without the angel, the demon or the novel. Switch it on and she's back.")
+            hint: I18n.t("ParadiseOS без ангела, демоницы и новеллы. Включишь — ангел снова в углу.", "ParadiseOS without the guardian, the demoness or the novel. Switch it on and she's back.")
             icon: "heart"
             accent: true
             text: I18n.t("Включить игру", "Turn the game on")

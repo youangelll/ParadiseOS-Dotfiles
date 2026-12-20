@@ -7,7 +7,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 class AssistantHookTests(unittest.TestCase):
  def test_provider_lifecycle(self):
-  source=(ROOT/'services/Angel.qml').read_text()
+  source=(ROOT/'services/Guardian.qml').read_text()
   api=source[source.index('    property var assistant:'):source.index('    property double hiddenUntil:')]
   with tempfile.TemporaryDirectory() as tmp:
    path=Path(tmp)

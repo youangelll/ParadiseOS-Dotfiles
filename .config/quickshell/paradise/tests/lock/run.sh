@@ -66,7 +66,7 @@ platform=(QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR="$T/rt")
 if [[ "${PARADISE_LOCK_TEST_GPU:-}" == 1 && -n "${WAYLAND_DISPLAY:-}" ]]; then
   platform=(QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR")
 fi
-env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-angel}" \
+env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-guardian}" \
   XDG_CONFIG_HOME="$H/.config" XDG_STATE_HOME="$H/.local/state" \
   XDG_CACHE_HOME="$H/.cache" XDG_DATA_HOME="$H/.local/share" "${platform[@]}" \
   QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \

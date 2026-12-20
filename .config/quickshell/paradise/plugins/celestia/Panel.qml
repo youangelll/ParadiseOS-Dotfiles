@@ -61,7 +61,7 @@ Column {
     Limits {
         visible: root.tab === "limits"
         width: parent.width
-        mac: Skin.mac && !Skin.hell
+        mac: Skin.mac && !Skin.underworld
     }
     PxButton {
         visible: root.tab === "limits"

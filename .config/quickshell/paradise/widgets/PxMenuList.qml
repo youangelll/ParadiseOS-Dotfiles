@@ -203,7 +203,7 @@ Item {
         height: col.implicitHeight + inset * 2
         // everything but the rows: what a limited height leaves them
         readonly property real chrome: (plainText.visible ? plainText.height : 0) + (quickRow.visible ? quickRow.height + quickLine.height : 0) + headCol.height + footCol.height + inset * 2
-        hell: list.t.hellBox
+        underworld: list.t.hellBox
         color: list.t.face
         outline: list.t.outline
         flat: list.t.flat

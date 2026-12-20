@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strata (the file manager) in ParadiseOS's colours, heaven and hell (entry "strata" of
+"""Strata (the file manager) in ParadiseOS's colours, heaven and underworld (entry "strata" of
 templates/templates.json; Settings → Default apps → Files · Strata picks it).
 
   strata-theme.py build PALETTE.json   write ~/.config/strata/themes/paradise.toml for the palette
@@ -7,8 +7,8 @@ templates/templates.json; Settings → Default apps → Files · Strata picks it
 
 Strata leaves GTK's CSS alone (~/.config/gtk-4.0/gtk.css can't reach it, on purpose): its look is
 nine colour tokens in a TOML file. It watches ~/.config/strata/themes while it runs and re-applies
-a changed file to every open window, so a new palette, the dark or light mode and the demon's
-hell reach it on the fly — once «ParadiseOS» is the theme it uses (scripts/strata-setup.py apply).
+a changed file to every open window, so a new palette, the dark or light mode and the demoness's
+underworld reach it on the fly — once «ParadiseOS» is the theme it uses (scripts/strata-setup.py apply).
 
 The tokens, darkest to lightest in a dark theme as Strata's own themes have them: background
 (the desk), surface (the sidebar: the face), muted (hover: faceAlt), highlight (the selection:
@@ -24,7 +24,7 @@ from pathlib import Path
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 THEME = CONFIG / "strata/themes/paradise.toml"
 
-# hell's colours, the same as scripts/telegram-theme.py and Theme.hell*
+# underworld's colours, the same as scripts/telegram-theme.py and Theme.underworld*
 HELL = {
     "body": "#160609", "face": "#2a0b10", "faceAlt": "#3d1016", "sunken": "#0c0305",
     "edge": "#050102", "hi": "#6e1a21", "blood": "#b3142b", "ember": "#ff6a1a",
@@ -65,7 +65,7 @@ def readable(fill, text, toward, ratio=4.5):
 
 
 def tokens(pal):
-    if pal.get("realm") == "hell":
+    if pal.get("realm") == "underworld":
         h = {k: rgb(v) for k, v in HELL.items()}
         bg, text = h["sunken"], h["text"]
         return {
@@ -96,7 +96,7 @@ def tokens(pal):
 
 
 def render(pal):
-    realm = "hell" if pal.get("realm") == "hell" else "heaven"
+    realm = "underworld" if pal.get("realm") == "underworld" else "heaven"
     lines = [f"# ParadiseOS · {realm} · {pal.get('mode', 'dark')} — written by ParadiseOS (scripts/strata-theme.py)",
              'name = "ParadiseOS"']
     lines += [f'{k} = "{hexa(v)}"' for k, v in tokens(pal).items()]

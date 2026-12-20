@@ -10,7 +10,7 @@ import qs.widgets
 // The heaven lock (Settings → Lock → Look: Heaven): a gacha game's login screen in pixels.
 // A gate over a sea of clouds; the sky follows the shell's theme — light: dawn, day,
 // dusk or a pastel twilight by the hour; dark: a night of stars in the same hours.
-//   the angel   stands by the gate (LockAngel): dozes, wakes when you type, shuts her
+//   the guardian   stands by the gate (LockAngel): dozes, wakes when you type, shuts her
 //               eyes on the password, cries at a mistake, cheers at the unlock
 //   the prayer  the unlock is a wish (HeavenStars): free once a day, then 160 ✦; a falling
 //               star, 3★ / 4★ / 5★ with pity, a card for the album or one of her skins
@@ -33,7 +33,7 @@ Item {
     readonly property real boxScale: Math.max(1, Math.round(Theme.u * (Config.lock.size || 1)) / Theme.u)
     readonly property point fxOrigin: Qt.point(0.5, (gate.y + gate.height * 0.55) / Math.max(1, height))
     property bool awake: false
-    readonly property string user: Quickshell.env("USER") || "angel"
+    readonly property string user: Quickshell.env("USER") || "guardian"
     property string uid: ""
     // the side panels need room: a landscape screen
     readonly property bool roomy: width >= 1500 && width > height
@@ -182,7 +182,7 @@ Item {
         }
     }
 
-    // ---- the gate, and the angel by it ----
+    // ---- the gate, and the guardian by it ----
     HeavenGate {
         id: gate
         cell: Math.max(Theme.u * 2, Math.floor(Math.min(root.height * 0.52 / rows, root.width * 0.5 / cols)))
@@ -191,7 +191,7 @@ Item {
         heart: Theme.accent
     }
     LockAngel {
-        id: angel
+        id: guardian
         visible: Config.lock.heavenAngel && root.primary
         lockScope: root.lockScope
         // a portrait screen has less room beside the gate: she is smaller there
@@ -208,9 +208,9 @@ Item {
     }
     // what she says
     Item {
-        visible: angel.visible && angel.say !== ""
-        x: Math.round(angel.x + angel.width * 0.5 - width / 2)
-        y: Math.round(angel.y - height - Theme.u * 2)
+        visible: guardian.visible && guardian.say !== ""
+        x: Math.round(guardian.x + guardian.width * 0.5 - width / 2)
+        y: Math.round(guardian.y - height - Theme.u * 2)
         width: bubbleText.implicitWidth + Theme.u * 14
         height: bubbleText.implicitHeight + Theme.u * 10
         HeavenPlate {
@@ -221,7 +221,7 @@ Item {
         PxText {
             id: bubbleText
             anchors.centerIn: parent
-            text: angel.say
+            text: guardian.say
             color: root.ink
         }
     }
@@ -1056,7 +1056,7 @@ Item {
                     PxText {
                         anchors.verticalCenter: parent.verticalCenter
                         // the prize opens in the chest on the desktop (services/Chests); the preview tells it here
-                        text: !root.got ? "" : !root.lockScope.previewing ? I18n.t("сундук с наградой ждёт на рабочем столе ✦", "a chest with the prize waits on the desktop ✦") : (root.got.kind === "skin" ? I18n.t("скин ангела: ", "the angel's skin: ") : I18n.t("карточка: ", "card: ")) + root.got.name + (root.got.fresh ? I18n.t("  · НОВОЕ!", "  · NEW!") : I18n.t("  · повтор +%1 ✦", "  · duplicate +%1 ✦").arg(root.got.refund))
+                        text: !root.got ? "" : !root.lockScope.previewing ? I18n.t("сундук с наградой ждёт на рабочем столе ✦", "a chest with the prize waits on the desktop ✦") : (root.got.kind === "skin" ? I18n.t("скин ангела: ", "the guardian's skin: ") : I18n.t("карточка: ", "card: ")) + root.got.name + (root.got.fresh ? I18n.t("  · НОВОЕ!", "  · NEW!") : I18n.t("  · повтор +%1 ✦", "  · duplicate +%1 ✦").arg(root.got.refund))
                         color: root.ink
                         font.bold: root.got && root.got.fresh
                     }
@@ -1124,7 +1124,7 @@ Item {
             root.lockScope.hurry();
             root.awake = true;
             doze.restart();
-            angel.poke();
+            guardian.poke();
             field.focusField();
         }
     }

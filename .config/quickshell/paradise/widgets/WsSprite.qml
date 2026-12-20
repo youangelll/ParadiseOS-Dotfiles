@@ -12,7 +12,7 @@ PxIcon {
     property bool lit: false
     property color tone: Theme.accent4          // the fill when not lit
     property bool playful: true                 // spin / twinkle on activation
-    // the hell bar: one tone (fill) for the whole sprite, an outline in the dim text
+    // the underworld bar: one tone (fill) for the whole sprite, an outline in the dim text
     property bool barInk: false
     readonly property string kind: ["heart", "star", "cd"].includes(sprite) ? sprite : "heart"
     property int turn: 0                        // quarter turns

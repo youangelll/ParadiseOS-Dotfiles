@@ -7,9 +7,9 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The way between hell's circles, drawn (services/CircleFx runs it): on every screen that
+// The way between underworld's circles, drawn (services/CircleFx runs it): on every screen that
 // may show it, the dark (faintly the coming circle's colour) comes down in an ordered dither over everything on the Top layer
-// (the bar too), the circle's number in hell's blackletter comes up out of it with its
+// (the bar too), the circle's number in underworld's blackletter comes up out of it with its
 // name and one line about it, and the dark lifts. Never takes input; Overlay-layer things
 // (Start, the power menu, notifications, polkit, the OSD) and the lock stay above it.
 Scope {

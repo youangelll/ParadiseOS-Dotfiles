@@ -5,7 +5,7 @@
 // ParadiseOS's surfaces and text by their brightness, Steam's blues onto the accent, its greens
 // onto "ok", its reds onto "danger"; the rest stays. They become the --ao-* variables, which
 // colors.json fills in — fetched again every few seconds, so a new palette, the dark or light
-// mode, the demon's hell and each of its circles show up at once.
+// mode, the demoness's underworld and each of its circles show up at once.
 const ROOT = document.documentElement;
 const COLORS = new URL("colors.json", import.meta.url);
 

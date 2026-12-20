@@ -5,14 +5,14 @@ import QtQuick
 import Quickshell
 import qs.config
 
-// The demon punched the desktop (Angel.punched): where, what broke and how far it has spread.
+// The demoness punched the desktop (Guardian.punched): where, what broke and how far it has spread.
 // Drawn by modules/y2k/ScreenCracks inside the wallpaper's own surface (the backdrop), so the
 // glass stays exactly where her fist landed: the same screen, the same corner, through workspace
 // switches (niri slides every Background/Bottom layer surface with the workspace, except the one
 // placed within the backdrop), the overview, widgets resizing and her moving to another screen.
 // The spot is chosen once per punch — the corner square that overlaps the least of the bar, the
-// desktop widgets and her — and kept until the glass falls out (Angel.shattered).
-// Settings → Y2K → Angel or demon: cracks full | weak | off, and what she breaks
+// desktop widgets and her — and kept until the glass falls out (Guardian.shattered).
+// Settings → Y2K → Guardian or demoness: cracks full | weak | off, and what she breaks
 // (Config.y2k.breakage): circle (the default: one of the circle's own set, story/circles.json →
 // breakage — Limbo's fog, Treachery's frost…) | any one kind always (HellLook.breakageKinds:
 // glass, tv, burn, claws, sigil, fog, whirl, ooze, coin, ripple, spatter, pitch, frost) |
@@ -24,7 +24,7 @@ Singleton {
 
     property string screenName: ""
     property bool on: false                  // cracks on the glass
-    property bool falling: false             // the angel is back: shards drop out
+    property bool falling: false             // the guardian is back: shards drop out
     property real grow: 0                    // 0..1 how far the cracks have spread
     property real fall: 0                    // 0..1 of the drop
     property int seed: 1
@@ -132,7 +132,7 @@ Singleton {
                 "left": [0, 0, bar, H],
                 "right": [W - bar, 0, bar, H]
             })[BarLayout.edge]);
-        if (Angel.screenName === screenName)
+        if (Guardian.screenName === screenName)
             busy.push([W - Theme.u * 176, H - Theme.u * 160, Theme.u * 176, Theme.u * 160]);
         const faces = DesktopWidgets.faces;
         for (const w of DesktopWidgets.widgets) {
@@ -168,7 +168,7 @@ Singleton {
     readonly property bool wanted: on && Config.y2k.cracks !== "off" && screenName !== "" && StreamMode.effectsOn(screenName) && !Shell.fullscreenOn(screenName) && !Shell.locked
 
     Connections {
-        target: Angel
+        target: Guardian
         function onPunched(name, sound) {
             root.screenName = name;
             root.seed = Math.floor(Math.random() * 100000) + 1;
@@ -188,20 +188,20 @@ Singleton {
         }
         // the character changed some other way (settings): the glass goes with her
         function onDemonChanged() {
-            if (!Angel.demon && !Angel.transition)
+            if (!Guardian.demoness && !Guardian.transition)
                 root.on = false;
         }
-        // the angel is back but the glass could not fall out where she is (stream mode, a
+        // the guardian is back but the glass could not fall out where she is (stream mode, a
         // fullscreen game): it must not stay in heaven
         function onTransitionChanged() {
-            if (!Angel.transition && !Angel.demon)
+            if (!Guardian.transition && !Guardian.demoness)
                 leftover.restart();
         }
     }
     Timer {
         id: leftover
         interval: 1600
-        onTriggered: if (root.on && !root.falling && !Angel.demon)
+        onTriggered: if (root.on && !root.falling && !Guardian.demoness)
             root.on = false
     }
     function shatter() {

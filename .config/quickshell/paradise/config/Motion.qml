@@ -11,9 +11,9 @@ import Quickshell.Io
 //          "calm mode" was); the rest moves gently
 //   off    no animations at all, an optimisation mode: the shell's (transitions, menus,
 //          wallpapers, the workspace and window effects), niri's own (niri-game-mode keeps
-//          `animations { off }` while this is on, as it does for a fullscreen window) and hell's
-//          (the circle's splash, the quake, the glass, the flames, the weather). Heaven ⇄ hell
-//          switches at once. Only the angel and the demon keep breathing: blink, wings, tail.
+//          `animations { off }` while this is on, as it does for a fullscreen window) and underworld's
+//          (the circle's splash, the quake, the glass, the flames, the weather). Heaven ⇄ underworld
+//          switches at once. Only the guardian and the demoness keep breathing: blink, wings, tail.
 // The separate animation choices (menus, hearts, wallpaper transition…) stay for fine tuning;
 // `off` wins over them without changing them.
 Singleton {

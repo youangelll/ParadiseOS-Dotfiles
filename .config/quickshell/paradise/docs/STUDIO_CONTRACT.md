@@ -21,7 +21,7 @@ The plan must specify:
 - Actual data sources, update frequency, empty/loading/error/offline states.
 - Settings, actions, dependencies and limitations; list "none" if none.
 - How it starts, stops, and releases timers/processes when disabled.
-- For a desktop widget: its heaven look and its hell look (section "Two realms").
+- For a desktop widget: its heaven look and its underworld look (section "Two realms").
 
 For a vague request, choose sensible defaults and explain them. Prefer a
 desktop widget at `Skin.px(300)` × `Skin.px(160)`. Keep desktop content within
@@ -92,11 +92,11 @@ supplied in full):
 
 - Which look: `Skin.mac` / `Skin.pixel` (the theme), `Skin.macWidgets` (desktop
   widgets: their own style setting — a desktopWidget checks this one, not
-  `Skin.mac`), `Skin.hell` (the demon's realm, see "Two realms"), `Skin.dark`.
+  `Skin.mac`), `Skin.underworld` (the demoness's realm, see "Two realms"), `Skin.dark`.
 - Colours: `Skin.accent`, `accentText`, `text`, `textDim`, `textFaint`,
   `surface` (a card's body: glass in macOS), `surfaceAlt`, `sunken`,
   `separator`, `hover`, `danger`, `ok`, `warn`, `shadow`; `Skin.mix(a, b, t)`.
-  They follow light/dark, the user's accent colour and hell by themselves.
+  They follow light/dark, the user's accent colour and underworld by themselves.
 - Bar ink: `Skin.ink(screenName)` — in macOS the menu bar is black or white by
   the wallpaper under it (the theme's ink with its band or as islands); a bar widget is one colour in it, like a macOS menu
   bar extra (a line icon `MacIcon { name; color: Skin.ink(screenName) }`, short
@@ -139,44 +139,44 @@ Memory and CPU (ParadiseOS keeps its RAM low): load parts lazily (`Loader` with
 per-frame JavaScript animation, no growing arrays, models or caches without a
 bound. `Canvas` repaints only when its data changes (requestPaint on change).
 
-## Two realms: heaven and hell
+## Two realms: heaven and underworld
 
 ParadiseOS has two dimensions. Heaven is the usual look. When the user throws the
-angel into hell the demon rules: the wallpaper becomes pixel hell and the desktop
-widgets burn and rise again in their hell versions (Y2K → Angel or demon →
-Widgets in hell). Every desktop widget you make is designed for both:
+guardian into underworld the demoness rules: the wallpaper becomes pixel underworld and the desktop
+widgets burn and rise again in their underworld versions (Y2K → Guardian or demoness →
+Widgets in underworld). Every desktop widget you make is designed for both:
 
-- manifest.json declares `"realms": ["heaven", "hell"]`. Without it the shell
-  re-inks the widget with a shader in hell — a fallback, not acceptable for a
+- manifest.json declares `"realms": ["heaven", "underworld"]`. Without it the shell
+  re-inks the widget with a shader in underworld — a fallback, not acceptable for a
   new widget.
-- `Theme.realm` is "heaven" or "hell"; `Theme.hell` is true in hell. Bind to
+- `Theme.realm` is "heaven" or "underworld"; `Theme.underworld` is true in underworld. Bind to
   them, never cache them. The flip happens in the middle of the burn; the host
-  draws the burn and the hell window frame (obsidian, flames on top, blood
+  draws the burn and the underworld window frame (obsidian, flames on top, blood
   drips) — never animate the switch, never draw your own frame or flames
   around the content.
-- Hell is not a recolour: give the hell version its own character with the same
+- Underworld is not a recolour: give the underworld version its own character with the same
   data and the same controls in the same places — a clock in Roman numerals
   (`Theme.roman(n)`), a CPU meter called "Heat", counters as souls, a progress
   bar as a burning fuse, a cover as a burning record. Keep the size within
   ±20 % so the widget doesn't jump. Labels stay `I18n.t("…", "…")` in both.
-- Hell palette (fixed, not from the flavour): `Theme.hellBody`, `hellFace`,
+- Underworld palette (fixed, not from the flavour): `Theme.hellBody`, `hellFace`,
   `hellFaceAlt`, `hellSunken` (obsidian), `hellEdge`, `hellHi`, `hellLo`
   (bevels), `hellBlood`, `hellEmber`, `hellFlame`, `hellGold`, `hellText`
   (bone), `hellTextDim`. In heaven keep the Theme API (`Skin.accent` …).
-- Font: `Theme.fontHell` (Jacquard 12 Hell, a pixel blackletter with Latin
+- Font: `Theme.fontHell` (Jacquard 12 Underworld, a pixel blackletter with Latin
   and Cyrillic) — use it when `Theme.hellCovers(text)`, at `Theme.hellPx(n)`
   px (21·n); other text keeps `Theme.fontHellText` or the normal fonts.
-- Native controls follow with `PxBox { hell: Theme.hell }` and
-  `PxButton { hell: Theme.hell }`. PxIcon names "skull", "pentagram" and "fire"
-  suit hell.
-- Same timers and processes in both realms; a small stepped animation in hell
+- Native controls follow with `PxBox { underworld: Theme.underworld }` and
+  `PxButton { underworld: Theme.underworld }`. PxIcon names "skull", "pentagram" and "fire"
+  suit underworld.
+- Same timers and processes in both realms; a small stepped animation in underworld
   (≥ 120 ms a step, only while visible) is fine, per-frame loops are not.
 - Bar widgets and other entry points may stay heaven-only.
 - The README describes both looks.
 
-A request to "make the hell version" of an installed plugin (EDIT MODE) adds
-exactly this: `realms`, the hell look of the desktop widget bound to
-`Theme.hell`, and a README note — nothing else changes.
+A request to "make the underworld version" of an installed plugin (EDIT MODE) adds
+exactly this: `realms`, the underworld look of the desktop widget bound to
+`Theme.underworld`, and a README note — nothing else changes.
 
 ## Data honesty
 
@@ -260,14 +260,14 @@ that is already installed and in use; its current files are supplied.
    plugin needs them; no per-frame JavaScript animation loops.
 8. Colours, fonts and sizes come from the Theme API (`Skin.accent`,
    `Skin.text`, `Skin.px(n)` …) — no hex colours, font names or bare pixel
-   numbers; hell's own colours from `Theme.hell…` inside the hell look; every
+   numbers; underworld's own colours from `Theme.underworld…` inside the underworld look; every
    label is `I18n.t("Русский", "English")`.
 9. `plugin` may arrive after creation: `plugin ? plugin.get("k", d) : d`.
 10. manifest.json is valid JSON, file names match exactly (case-sensitive),
     `enabledByDefault` is false, and the entry point of the plan's kind exists.
-11. A desktop widget declares `"realms": ["heaven", "hell"]` and has a real hell
-    look bound to `Theme.hell` (palette, font and controls as in "Two realms"),
-    readable in both realms. The check loads it in heaven and in hell.
+11. A desktop widget declares `"realms": ["heaven", "underworld"]` and has a real underworld
+    look bound to `Theme.underworld` (palette, font and controls as in "Two realms"),
+    readable in both realms. The check loads it in heaven and in underworld.
 12. The manifest declares `"themes": ["pixel", "mac"]` and every visual entry
     point reads the Theme API (`Skin.…`) and works in both looks: no ".exe" or
     pixel art in macOS, a monochrome `Skin.ink(screenName)` bar widget in the

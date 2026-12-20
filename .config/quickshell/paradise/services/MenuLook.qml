@@ -7,7 +7,7 @@ import "../widgets/MacIcons.js" as MacIcons  // serp-skin
 
 // The look of the pixel menus (widgets/PxMenu: the desktop's, a widget's, the bar's, a task's,
 // the tray's, the Halo's): one look for all of them, the bevelled box of Settings' cards, with
-// a hell recolour (Theme.hell: the desktop is in hell while the demon rules). The table of
+// a underworld recolour (Theme.underworld: the desktop is in underworld while the demoness rules). The table of
 // tokens below is what the rows and the frame are drawn from. Everything is pixel-hard: no soft
 // gradients, no blurred shadows.
 Singleton {
@@ -66,12 +66,12 @@ Singleton {
         "litText": Theme.text, "litInk": Theme.text
     })
 
-    readonly property bool hell: Theme.hell
+    readonly property bool underworld: Theme.underworld
     // tokens: frame (face, edge, hi, lo, flat, outline, hellBox, shadow, shadowColor, shadowU),
     // title (headText), rows (pad in art px, text, dim, ink for icons, outlineText: the text's
     // 1-pixel outline or "transparent", lit, litText, litInk, markerColor), lines (sepLo, sepHi),
     // tiles (tileBg, tileEdge, tileBevel)
-    // classic in hell: hell's obsidian box (PxBox.hell), a blood-red highlight
+    // classic in underworld: underworld's obsidian box (PxBox.underworld), a blood-red highlight
     readonly property var classicHell: ({
             "name": "classic",
             "face": Theme.hellPanel,
@@ -101,7 +101,7 @@ Singleton {
             "tileBevel": true
         })
     // classic as it always was; also what a PxMenuItem outside any PxMenu wears (the bar's
-    // own menus, Start), in hell too: its box is not this engine's
+    // own menus, Start), in underworld too: its box is not this engine's
     readonly property var plain: ({
             "name": "classic",
             "face": Qt.alpha(Theme.menuSurface, Theme.panelAlpha),
@@ -130,7 +130,7 @@ Singleton {
             "tileEdge": Theme.edge,
             "tileBevel": true
         })
-    readonly property var classic: Serp.on ? serp : hell ? classicHell : plain  // serp-skin
+    readonly property var classic: Serp.on ? serp : underworld ? classicHell : plain  // serp-skin
     // serp-skin: the Serpantinum skin's menus. `serp` marks the set: PxMenuList lays `plate` (a
     // flat rounded Serp.solid) under a frame that draws nothing, rows light up rounded
     readonly property var serp: ({
@@ -168,7 +168,7 @@ Singleton {
             "prev": "skip-back", "next": "skip-forward", "pin": "star", "maximize": "maximize-2",
             "minimize": "minimize-2", "warn": "circle-x", "sparkleStar": "sparkles", "wifiOff": "wifi-off",
             "bolt": "zap", "chat": "bot", "width": "sliders-horizontal", "height": "sliders-horizontal",
-            "spider": "activity", "skull": "angel-horns", "rotate": "rotate-ccw", "pill": "toggle-right",
+            "spider": "activity", "skull": "guardian-horns", "rotate": "rotate-ccw", "pill": "toggle-right",
             "note": "file-text", "allDesks": "layout-grid", "phone": "airplay", "headphones": "volume-2",
             "ampoule": "sun", "ethernet": "ethernet-port", "eye": "eye", "pause": "pause", "minus": "minus"
         })

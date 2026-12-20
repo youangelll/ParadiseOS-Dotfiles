@@ -7,7 +7,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The Angel's diary (services/Diary, story/diary.json), over the desktop: a black leather book
+// The Guardian's diary (services/Diary, story/diary.json), over the desktop: a black leather book
 // with a gold pentagram slides in from its side, the key (story/items.json, the thing that
 // opens it) turns in the clasp, and the cover swings open from that side — "right": the spine
 // on the left, like a book; "left": the spine on the right (Settings → Achievements, or the
@@ -127,7 +127,7 @@ PanelWindow {
         clasp = 1;
         swing = 0;
         openAnim.restart();
-        Sounds.play(Theme.hell ? "circleSoft" : "harp");
+        Sounds.play(Theme.underworld ? "circleSoft" : "harp");
     }
     function finish() {
         openAnim.stop();
@@ -594,7 +594,7 @@ PanelWindow {
             y: win.pageH + win.coverPad * 2.2
             spacing: win.pageW * 0.05
             PxButton {
-                hell: Theme.hell
+                underworld: Theme.underworld
                 compact: true
                 icon: "arrowLeft"
                 enabled: win.spread > 0
@@ -610,14 +610,14 @@ PanelWindow {
                 styleColor: "#1a0508"
             }
             PxButton {
-                hell: Theme.hell
+                underworld: Theme.underworld
                 compact: true
                 icon: "arrowRight"
                 enabled: win.spread < win.spreads - 1
                 onClicked: win.go(1)
             }
             PxButton {
-                hell: Theme.hell
+                underworld: Theme.underworld
                 compact: true
                 icon: "close"
                 text: I18n.t("Закрыть", "Close")
@@ -634,7 +634,7 @@ PanelWindow {
                 const l = ((Diary.doc.lines || {}).steps || []);
                 return l.length ? Story.render(l[0]) : I18n.t("Шаги… она возвращается", "Steps… she's coming back");
             }
-            text: Diary.returningSoon ? watchNote.stepsLine : Diary.watching ? I18n.t("Она смотрит.", "She is watching.") : Angel.away ? I18n.t("Её нет. Читай, пока можно.", "She's away. Read while you can.") : ""
+            text: Diary.returningSoon ? watchNote.stepsLine : Diary.watching ? I18n.t("Она смотрит.", "She is watching.") : Guardian.away ? I18n.t("Её нет. Читай, пока можно.", "She's away. Read while you can.") : ""
             color: Diary.returningSoon || Diary.watching ? "#ff6b6b" : "#f3e3bd"
             font.family: Theme.fontScript
             font.pixelSize: win.pageH * 0.045

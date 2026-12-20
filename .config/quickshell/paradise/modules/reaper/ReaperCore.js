@@ -1,18 +1,18 @@
 .pragma library
 
 // «Смерть на смене» (modules/reaper/ReaperWindow), after Peace, Death!: souls come one by one,
-// the player sends each to Heaven, Hell or Limbo by what it carries. Every day adds a rule; the
+// the player sends each to Heaven, Underworld or Limbo by what it carries. Every day adds a rule; the
 // rules are in priority order — the first one a soul matches decides, none: Heaven.
 // tests/reaper/run.sh checks this file.
 
 const rules = [
     { "id": "mask",   "day": 5, "to": "limbo",  "ru": "без лица → Чистилище", "en": "no face → Limbo" },
     { "id": "halo",   "day": 2, "to": "heaven", "ru": "нимб → Рай",           "en": "halo → Heaven" },
-    { "id": "horns",  "day": 3, "to": "hell",   "ru": "рога → Ад",            "en": "horns → Hell" },
+    { "id": "horns",  "day": 3, "to": "underworld",   "ru": "рога → Ад",            "en": "horns → Underworld" },
     { "id": "cross",  "day": 7, "to": "heaven", "ru": "крест → Рай",          "en": "cross → Heaven" },
     { "id": "cat",    "day": 6, "to": "heaven", "ru": "с котом → Рай",        "en": "with a cat → Heaven" },
-    { "id": "knife",  "day": 1, "to": "hell",   "ru": "нож → Ад",             "en": "knife → Hell" },
-    { "id": "bottle", "day": 4, "to": "hell",   "ru": "бутылка → Ад",         "en": "bottle → Hell" }
+    { "id": "knife",  "day": 1, "to": "underworld",   "ru": "нож → Ад",             "en": "knife → Underworld" },
+    { "id": "bottle", "day": 4, "to": "underworld",   "ru": "бутылка → Ад",         "en": "bottle → Underworld" }
 ];
 const lastDay = 7;
 

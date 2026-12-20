@@ -279,7 +279,7 @@ CatPage {
                             // its icon: the pixel one, a line icon in the Mac look
                             Item {
                                 id: cardIcon
-                                readonly property bool mac: Skin.mac && !Skin.hell
+                                readonly property bool mac: Skin.mac && !Skin.underworld
                                 width: mac ? GoldenGate.px(24) : pxIcon.width
                                 height: mac ? GoldenGate.px(24) : pxIcon.height
                                 PxIcon {
@@ -442,12 +442,12 @@ CatPage {
                                             Shell.settingsGo(page, "studio");
                                         }
                                     }
-                                    // its desktop widget only knows heaven: Studio draws its hell (offered while the demon rules)
+                                    // its desktop widget only knows heaven: Studio draws its underworld (offered while the demoness rules)
                                     PxButton {
-                                        visible: Angel.hellShown && Config.developer.enabled && PluginStudio.needsHell(card.modelData)
+                                        visible: Guardian.hellShown && Config.developer.enabled && PluginStudio.needsHell(card.modelData)
                                         compact: true
                                         icon: "fire"
-                                        text: I18n.t("Адская версия", "Hell version")
+                                        text: I18n.t("Адская версия", "Underworld version")
                                         enabled: !PluginStudio.busy
                                         onClicked: {
                                             PluginStudio.hellRequest = card.modelData.id;

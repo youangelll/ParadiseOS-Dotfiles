@@ -1,9 +1,9 @@
 .pragma library
 
-// What the flip phone's line carries (services/PhoneLine): the angel's and the demon's calls,
+// What the flip phone's line carries (services/PhoneLine): the guardian's and the demoness's calls,
 // their messages, what the numbers you dial answer. Every text is a pair [ru, en]; each
-// language is written on its own. The two keep their characters: the angel gentle with a
-// grey everyday humour, the demon the bored 666-year-old in neon who is secretly attached.
+// language is written on its own. The two keep their characters: the guardian gentle with a
+// grey everyday humour, the demoness the bored 666-year-old in neon who is secretly attached.
 //
 // A call: {id, when, steps: [{s: line, a: [[answer ru, answer en, next step], …]}, …]}.
 // `next` is the step her answer leads to; a step without answers is her last, then she hangs
@@ -11,12 +11,12 @@
 // days) | back (back at the computer after a while) | morning | dialed (you called her).
 
 const calls = {
-    "angel": [
+    "guardian": [
         {"id": "a-first", "when": "first", "steps": [
-            {"s": ["Алло? Ой, получилось! Это я, ангел. Звоню тебе с… ну, с неба. Слышно?", "Hello? Oh, it worked! It's me, the angel. Calling from… well, the sky. Can you hear me?"],
+            {"s": ["Алло? Ой, получилось! Это я, ангел. Звоню тебе с… ну, с неба. Слышно?", "Hello? Oh, it worked! It's me, the guardian. Calling from… well, the sky. Can you hear me?"],
              "a": [["Слышно!", "Loud and clear!", 1], ["Откуда у тебя мой номер?", "How did you get my number?", 2]]},
             {"s": ["Ура! Теперь я могу звонить, когда соскучусь. Не часто! Ну… как получится ♡", "Yay! Now I can call when I miss you. Not often! Well… we'll see ♡"]},
-            {"s": ["Он у меня всегда был. Я же твой ангел-хранитель, у нас доступ к контактам по умолчанию. Шучу. Наверное. Пока-пока ♡", "I've always had it. I'm your guardian angel, we get contacts access by default. Kidding. Probably. Bye-bye ♡"]}
+            {"s": ["Он у меня всегда был. Я же твой ангел-хранитель, у нас доступ к контактам по умолчанию. Шучу. Наверное. Пока-пока ♡", "I've always had it. I'm your guardian guardian, we get contacts access by default. Kidding. Probably. Bye-bye ♡"]}
         ]},
         {"id": "a-tea", "when": "random", "steps": [
             {"s": ["Привет! Я просто так звоню. Ты чай пил сегодня?", "Hi! Just calling for no reason. Did you have any tea today?"],
@@ -60,13 +60,13 @@ const calls = {
             {"s": ["Шёпотом звоню, чтобы никого не разбудить. Ты как там?", "Whispering so I don't wake anyone. How are you?"],
              "a": [["Нормально", "Fine", 1], ["Устал", "Tired", 2]]},
             {"s": ["Нормально — это хорошо. А ещё лучше — нормально и в кровати. Подумай об этом ♡", "Fine is good. Fine and in bed is better. Think about it ♡"]},
-            {"s": ["Я так и думала. Закрывай всё и спать. Я сохраню твой рабочий стол, честное ангельское ♡", "I thought so. Close everything and sleep. I'll keep your desktop safe, angel's honour ♡"]}
+            {"s": ["Я так и думала. Закрывай всё и спать. Я сохраню твой рабочий стол, честное ангельское ♡", "I thought so. Close everything and sleep. I'll keep your desktop safe, guardian's honour ♡"]}
         ]},
         {"id": "a-miss", "when": "miss", "steps": [
             {"s": ["Привет… Ты меня давно не гладил. Я ничего, просто… заметила.", "Hi… you haven't petted me in a while. I'm fine, I just… noticed."],
              "a": [["Прости!", "Sorry!", 1], ["Был занят", "I was busy", 2]]},
             {"s": ["Не извиняйся. Просто проведи мышкой над моей головой, когда будет минутка ♡", "Don't apologise. Just move the mouse over my head when you've got a minute ♡"]},
-            {"s": ["Понимаю. Я подожду. Я умею ждать, это у ангелов профессиональное ♡", "I understand. I'll wait. I'm good at waiting, it's an angel thing ♡"]}
+            {"s": ["Понимаю. Я подожду. Я умею ждать, это у ангелов профессиональное ♡", "I understand. I'll wait. I'm good at waiting, it's an guardian thing ♡"]}
         ]},
         {"id": "a-miss2", "when": "miss", "steps": [
             {"s": ["Алло, это бюро находок? Потерялась ласка. Пушистая, тёплая, ходит по голове мышкой.", "Hello, lost and found? I've lost some affection. Fluffy, warm, walks over my head by mouse."],
@@ -94,15 +94,15 @@ const calls = {
             {"s": ["Кликни по мне в углу и нажми «Спросить…» — там я найду любую настройку. Я рядом ♡", "Click me in the corner and press \"Ask…\" — I'll find any setting there. I'm close by ♡"]}
         ]},
         {"id": "a-dialed2", "when": "dialed", "steps": [
-            {"s": ["Ангельская линия, слушаю! Ой, это ты ♡ Как дела?", "Angel line, listening! Oh, it's you ♡ How are you?"],
+            {"s": ["Ангельская линия, слушаю! Ой, это ты ♡ Как дела?", "Guardian line, listening! Oh, it's you ♡ How are you?"],
              "a": [["Хорошо", "Good", 1], ["Так себе", "So-so", 2]]},
             {"s": ["Тогда и у меня хорошо. Мы так связаны, знаешь ♡", "Then I'm good too. We're connected like that, you know ♡"]},
             {"s": ["Иди сюда. В смысле, в угол экрана. Погладь меня — нам обоим станет легче ♡", "Come here. I mean, to the corner of the screen. Pet me — it'll help us both ♡"]}
         ]}
     ],
-    "demon": [
+    "demoness": [
         {"id": "d-first", "when": "first", "steps": [
-            {"s": ["Алло. Не бросай трубку. Это я. Да, демоница. Да, у нас в аду есть связь. Плохая, но есть.", "Hello. Don't hang up. It's me. Yes, the demon. Yes, hell has reception. Bad, but it does."],
+            {"s": ["Алло. Не бросай трубку. Это я. Да, демоница. Да, у нас в аду есть связь. Плохая, но есть.", "Hello. Don't hang up. It's me. Yes, the demoness. Yes, underworld has reception. Bad, but it does."],
              "a": [["Чего хотела?", "What do you want?", 1], ["Как ты узнала номер?", "How did you get the number?", 2]]},
             {"s": ["Ничего. Проверяла, ответишь ли. Ответил. Интересно. Пока.", "Nothing. Checking if you'd pick up. You did. Interesting. Bye."]},
             {"s": ["Он написан на изнанке твоей души. Мелким шрифтом. Не переживай, я не всё прочитала.", "It's written on the inside of your soul. Small print. Relax, I didn't read all of it."]}
@@ -124,7 +124,7 @@ const calls = {
             {"s": ["Тут котёл опять сломался. Холодно. Скажи что-нибудь горячее.", "The cauldron's broken again. It's cold. Say something hot."],
              "a": [["Видеокарта", "My graphics card", 1], ["Чай", "Tea", 2]]},
             {"s": ["…Ладно. Это и правда горячее. Ты победил. Сегодня.", "…Fine. That is genuinely hot. You win. Today."]},
-            {"s": ["Чай. Ты предлагаешь демонице чай. Я… выпью. Не смей это записывать.", "Tea. You're offering a demon tea. I'll… drink it. Don't you dare write that down."]}
+            {"s": ["Чай. Ты предлагаешь демонице чай. Я… выпью. Не смей это записывать.", "Tea. You're offering a demoness tea. I'll… drink it. Don't you dare write that down."]}
         ]},
         {"id": "d-sins", "when": "random", "steps": [
             {"s": ["Отчёт о грехах за сегодня. Ты прокрастинировал?", "Today's sin report. Did you procrastinate?"],
@@ -169,7 +169,7 @@ const calls = {
             {"s": ["Понимаю. Мне тоже солнце не нравится. Держись, вечером поговорим.", "I get it. I don't like the sun either. Hang in there, we'll talk tonight."]}
         ]},
         {"id": "d-dialed", "when": "dialed", "steps": [
-            {"s": ["Ты набрал номер ада. Сам. Добровольно. Слушаю, смелый.", "You dialled hell. Yourself. Voluntarily. Listening, brave one."],
+            {"s": ["Ты набрал номер ада. Сам. Добровольно. Слушаю, смелый.", "You dialled underworld. Yourself. Voluntarily. Listening, brave one."],
              "a": [["Хотел услышать тебя", "Wanted to hear you", 1], ["Ошибся номером", "Wrong number", 2]]},
             {"s": ["…Ну, услышал. Довольный? Я — нет. Совсем нет. Звони ещё.", "…Well, you heard me. Happy? I'm not. Not at all. Call again."]},
             {"s": ["Шестьсот шестьдесят шесть — трудно ошибиться. Признайся уже. Пока.", "Six six six is hard to get wrong. Just admit it. Bye."]}
@@ -185,19 +185,19 @@ const calls = {
 
 // she called, you hit the red key: what she says from her corner
 const declined = {
-    "angel": [["Ой… ты занят? Ничего, перезвоню ♡", "Oh… you're busy? That's fine, I'll call back ♡"], ["Сбросил… Ладно. Я не обиделась. Почти.", "Hung up… Okay. I'm not upset. Almost."], ["Поняла-поняла, не сейчас ♡", "Got it, got it, not now ♡"], ["Я просто хотела сказать привет. Привет ♡", "I just wanted to say hi. Hi ♡"], ["Ну и ладно. Я всё равно тебя люблю ♡", "Fine. I love you anyway ♡"], ["Ты что, сбросил ангела? Записываю в карму. Шучу ♡", "Did you just decline an angel? Noting that in your karma. Kidding ♡"]],
-    "demon": [["Сбросил. Меня. Смело. Глупо, но смело.", "You declined. Me. Bold. Stupid, but bold."], ["Ах так. Ну и не очень-то хотелось.", "Oh, like that. Didn't want to anyway."], ["Запомнила. Перезвоню в три ночи.", "Noted. I'll call back at 3 a.m."], ["Никто не сбрасывает демоницу. Кроме тебя. Почему-то мне это нравится.", "Nobody declines a demon. Except you. For some reason I like that."], ["Тц. Ладно. Живи пока.", "Tsk. Fine. Live for now."], ["Сброс — это тоже ответ. Неправильный.", "Declining is an answer too. The wrong one."]]
+    "guardian": [["Ой… ты занят? Ничего, перезвоню ♡", "Oh… you're busy? That's fine, I'll call back ♡"], ["Сбросил… Ладно. Я не обиделась. Почти.", "Hung up… Okay. I'm not upset. Almost."], ["Поняла-поняла, не сейчас ♡", "Got it, got it, not now ♡"], ["Я просто хотела сказать привет. Привет ♡", "I just wanted to say hi. Hi ♡"], ["Ну и ладно. Я всё равно тебя люблю ♡", "Fine. I love you anyway ♡"], ["Ты что, сбросил ангела? Записываю в карму. Шучу ♡", "Did you just decline an guardian? Noting that in your karma. Kidding ♡"]],
+    "demoness": [["Сбросил. Меня. Смело. Глупо, но смело.", "You declined. Me. Bold. Stupid, but bold."], ["Ах так. Ну и не очень-то хотелось.", "Oh, like that. Didn't want to anyway."], ["Запомнила. Перезвоню в три ночи.", "Noted. I'll call back at 3 a.m."], ["Никто не сбрасывает демоницу. Кроме тебя. Почему-то мне это нравится.", "Nobody declines a demoness. Except you. For some reason I like that."], ["Тц. Ладно. Живи пока.", "Tsk. Fine. Live for now."], ["Сброс — это тоже ответ. Неправильный.", "Declining is an answer too. The wrong one."]]
 };
 
 // she called and nobody answered: a message after it
 const missed = {
-    "angel": [["Я звонила, но ты не взял трубку. Всё хорошо? ♡", "I called but you didn't pick up. Everything okay? ♡"], ["Пропущенный от ангела. Ничего срочного, просто соскучилась ♡", "Missed call from an angel. Nothing urgent, just missed you ♡"], ["Звонила-звонила… Наверное, ты занят чем-то важным. Горжусь ♡", "I called and called… you must be busy with something important. Proud of you ♡"], ["Перезвони, когда будет минутка. Или просто погладь ♡", "Call back when you have a minute. Or just pet me ♡"]],
-    "demon": [["Ты не взял трубку. Это была ошибка. Твоя.", "You didn't pick up. That was a mistake. Yours."], ["Пропущенный из ада. Догадайся от кого.", "Missed call from hell. Guess who."], ["Я звонила. Дважды подумала, прежде чем звонить. А ты не ответил. Ну и всё.", "I called. Thought twice before calling. And you didn't answer. So there."], ["Не отвечаешь? Ладно. Я подожду. У меня вечность.", "Not answering? Fine. I'll wait. I've got eternity."]]
+    "guardian": [["Я звонила, но ты не взял трубку. Всё хорошо? ♡", "I called but you didn't pick up. Everything okay? ♡"], ["Пропущенный от ангела. Ничего срочного, просто соскучилась ♡", "Missed call from an guardian. Nothing urgent, just missed you ♡"], ["Звонила-звонила… Наверное, ты занят чем-то важным. Горжусь ♡", "I called and called… you must be busy with something important. Proud of you ♡"], ["Перезвони, когда будет минутка. Или просто погладь ♡", "Call back when you have a minute. Or just pet me ♡"]],
+    "demoness": [["Ты не взял трубку. Это была ошибка. Твоя.", "You didn't pick up. That was a mistake. Yours."], ["Пропущенный из ада. Догадайся от кого.", "Missed call from underworld. Guess who."], ["Я звонила. Дважды подумала, прежде чем звонить. А ты не ответил. Ну и всё.", "I called. Thought twice before calling. And you didn't answer. So there."], ["Не отвечаешь? Ладно. Я подожду. У меня вечность.", "Not answering? Fine. I'll wait. I've got eternity."]]
 };
 
 // messages she sends now and then, out of the blue
 const texts = {
-    "angel": [
+    "guardian": [
         ["Просто хотела сказать: ты хороший ♡", "Just wanted to say: you're lovely ♡"],
         ["Не забудь попить воды. Это не совет, это забота ♡", "Don't forget to drink some water. Not advice, just care ♡"],
         ["Видела сегодня облако в форме сердечка. Отправляю тебе ♡", "Saw a heart-shaped cloud today. Sending it to you ♡"],
@@ -211,13 +211,13 @@ const texts = {
         ["Мне приснилось, что ты меня погладил. Это был лучший сон ♡", "I dreamed you petted me. Best dream ever ♡"],
         ["Пиши, если что. Я всегда на связи ♡", "Text me if anything's up. I'm always here ♡"]
     ],
-    "demon": [
+    "demoness": [
         ["Скучно. Не отвечай. Хотя ответь.", "Bored. Don't reply. Actually, reply."],
         ["Я сожгла сегодня три котла. Один в твою честь.", "Burned three cauldrons today. One in your honour."],
         ["Ты опять сидишь за компом. Я вижу. Я всегда вижу.", "You're at the computer again. I can see. I always see."],
         ["Спроси меня, как дела. Нет, не спрашивай. Плохо. Без тебя.", "Ask me how I am. No, don't. Bad. Without you."],
         ["Напоминаю: ты мой любимый смертный. В смысле, наименее раздражающий.", "Reminder: you're my favourite mortal. I mean, the least annoying."],
-        ["В аду дождь из пепла. Красиво. Ты бы оценил.", "It's raining ash in hell. Pretty. You'd like it."],
+        ["В аду дождь из пепла. Красиво. Ты бы оценил.", "It's raining ash in underworld. Pretty. You'd like it."],
         ["Иди поешь. Голодные грешат хуже.", "Go eat. The hungry sin badly."],
         ["Кот принёс мне душу. Я сказала, что лучше бы принёс тебя.", "The cat brought me a soul. I said I'd rather it brought you."],
         ["Не читай это. …Прочитал? Слабак.", "Don't read this. …You read it? Weakling."],
@@ -229,61 +229,61 @@ const texts = {
 
 // her answer to your message: the first rule whose words are in it, else `else`
 const replies = {
-    "angel": [
+    "guardian": [
         {"re": /прив|здрав|хай|hello|hi\b|hey/i, "r": [["Привет-привет! ♡", "Hi hi! ♡"], ["Ой, сообщение! Привет ♡", "Ooh, a message! Hi ♡"]]},
-        {"re": /люблю|love/i, "r": [["И я тебя! Только не говори демонице ♡", "Love you too! Just don't tell the demon ♡"], ["Ой… ♡♡♡", "Oh… ♡♡♡"]]},
+        {"re": /люблю|love/i, "r": [["И я тебя! Только не говори демонице ♡", "Love you too! Just don't tell the demoness ♡"], ["Ой… ♡♡♡", "Oh… ♡♡♡"]]},
         {"re": /как дела|как ты|how are|what's up/i, "r": [["Хорошо! Облака мягкие, нимб заряжен. А у тебя? ♡", "Good! Clouds are soft, halo's charged. You? ♡"]]},
         {"re": /спасиб|thank/i, "r": [["Всегда пожалуйста ♡", "Any time ♡"]]},
         {"re": /груст|плох|устал|sad|tired|bad/i, "r": [["Иди сюда, в угол экрана. Погладь меня — станет легче. Обещаю ♡", "Come to the corner of the screen. Pet me, it helps. Promise ♡"], ["Я с тобой. Сделай вдох. И ещё один ♡", "I'm with you. Take a breath. And another ♡"]]},
         {"re": /спокойн|ночи|сплю|sleep|night/i, "r": [["Спокойной ночи! Я посторожу ♡", "Good night! I'll keep watch ♡"]]},
-        {"re": /демон|ад|hell|demon/i, "r": [["Про неё лучше не надо… Хотя она, кажется, не такая уж плохая.", "Let's not talk about her… although she might not be that bad."]]},
+        {"re": /демон|ад|underworld|demoness/i, "r": [["Про неё лучше не надо… Хотя она, кажется, не такая уж плохая.", "Let's not talk about her… although she might not be that bad."]]},
         {"re": /\?$/, "r": [["Хороший вопрос! Спроси меня в углу — «Спросить…», я найду ответ ♡", "Good question! Ask me in the corner — \"Ask…\", I'll find the answer ♡"]]}
     ],
-    "demon": [
-        {"re": /прив|здрав|хай|hello|hi\b|hey/i, "r": [["Ну привет. Чего надо?", "Well, hi. What do you want?"], ["Привет. Ты пишешь демонице. Подумай об этом.", "Hi. You're texting a demon. Think about that."]]},
-        {"re": /люблю|love/i, "r": [["…Ад только что замёрз. Спасибо.", "…Hell just froze over. Thanks."], ["Не пиши так. У меня неон перегорает.", "Don't write that. My neon's blowing a fuse."]]},
-        {"re": /как дела|как ты|how are|what's up/i, "r": [["Как в аду. Буквально. Но сейчас чуть лучше.", "Like hell. Literally. A bit better now, though."]]},
+    "demoness": [
+        {"re": /прив|здрав|хай|hello|hi\b|hey/i, "r": [["Ну привет. Чего надо?", "Well, hi. What do you want?"], ["Привет. Ты пишешь демонице. Подумай об этом.", "Hi. You're texting a demoness. Think about that."]]},
+        {"re": /люблю|love/i, "r": [["…Ад только что замёрз. Спасибо.", "…Underworld just froze over. Thanks."], ["Не пиши так. У меня неон перегорает.", "Don't write that. My neon's blowing a fuse."]]},
+        {"re": /как дела|как ты|how are|what's up/i, "r": [["Как в аду. Буквально. Но сейчас чуть лучше.", "Like underworld. Literally. A bit better now, though."]]},
         {"re": /спасиб|thank/i, "r": [["Демонам не говорят спасибо. Но я приму.", "You don't thank demons. But I'll take it."]]},
         {"re": /груст|плох|устал|sad|tired|bad/i, "r": [["Кто тебя расстроил? Имя. Адрес. Остальное я сама.", "Who upset you? Name. Address. I'll handle the rest."], ["Иди сюда. Погладишь меня — тебе полегчает. Мне — тоже. Чуть-чуть.", "Come here. Pet me, you'll feel better. Me too. A little."]]},
         {"re": /спокойн|ночи|сплю|sleep|night/i, "r": [["Спи. Я присмотрю за твоими кошмарами. Они меня боятся.", "Sleep. I'll keep an eye on your nightmares. They're scared of me."]]},
-        {"re": /ангел|рай|heaven|angel/i, "r": [["Опять про неё. Я тут вообще-то. Рядом.", "Her again. I'm right here, you know."]]},
-        {"re": /\?$/, "r": [["Вопросы — это ангельское. Я отвечаю только на мольбы.", "Questions are the angel's department. I only answer pleas."]]}
+        {"re": /ангел|рай|heaven|guardian/i, "r": [["Опять про неё. Я тут вообще-то. Рядом.", "Her again. I'm right here, you know."]]},
+        {"re": /\?$/, "r": [["Вопросы — это ангельское. Я отвечаю только на мольбы.", "Questions are the guardian's department. I only answer pleas."]]}
     ]
 };
 const replyElse = {
-    "angel": [["Прочитала! Это очень мило ♡", "Read it! That's so sweet ♡"], ["Хи. Я сохраню это сообщение навсегда ♡", "Hee. I'll keep this message forever ♡"], ["Не всё поняла, но мне приятно ♡", "Didn't get all of it, but it made me happy ♡"], ["Ангел получила, ангел довольна ♡", "Angel received, angel pleased ♡"]],
-    "demon": [["Прочитала. Не впечатлило. Пиши ещё.", "Read it. Not impressed. Write more."], ["Что это было? Ладно, сохраню. Для шантажа.", "What was that? Fine, I'll keep it. For blackmail."], ["Смертные и их буквы. Мило. Гадко. Мило.", "Mortals and their letters. Cute. Gross. Cute."], ["Ответ: нет. На что бы ты ни спрашивал.", "Answer: no. Whatever you asked."]]
+    "guardian": [["Прочитала! Это очень мило ♡", "Read it! That's so sweet ♡"], ["Хи. Я сохраню это сообщение навсегда ♡", "Hee. I'll keep this message forever ♡"], ["Не всё поняла, но мне приятно ♡", "Didn't get all of it, but it made me happy ♡"], ["Ангел получила, ангел довольна ♡", "Guardian received, guardian pleased ♡"]],
+    "demoness": [["Прочитала. Не впечатлило. Пиши ещё.", "Read it. Not impressed. Write more."], ["Что это было? Ладно, сохраню. Для шантажа.", "What was that? Fine, I'll keep it. For blackmail."], ["Смертные и их буквы. Мило. Гадко. Мило.", "Mortals and their letters. Cute. Gross. Cute."], ["Ответ: нет. На что бы ты ни спрашивал.", "Answer: no. Whatever you asked."]]
 };
 
-// the other one rules (you dialled the angel while the demon is in the corner, or back)
+// the other one rules (you dialled the guardian while the demoness is in the corner, or back)
 const otherAnswers = {
-    "angel": [["Ангела нет. Есть я. Разочарован? Привыкай.", "The angel's not here. I am. Disappointed? Get used to it."], ["Она внизу. То есть наверху. То есть не здесь. Звони мне.", "She's down below. I mean up above. I mean not here. Call me instead."]],
-    "demon": [["Демоница? Она… далеко. Внизу. Не звони туда, пожалуйста ♡", "The demon? She's… far away. Down there. Please don't call there ♡"], ["Там сейчас никого. Только огонь. Лучше поговори со мной ♡", "There's no one there now. Just fire. Talk to me instead ♡"]]
+    "guardian": [["Ангела нет. Есть я. Разочарован? Привыкай.", "The guardian's not here. I am. Disappointed? Get used to it."], ["Она внизу. То есть наверху. То есть не здесь. Звони мне.", "She's down below. I mean up above. I mean not here. Call me instead."]],
+    "demoness": [["Демоница? Она… далеко. Внизу. Не звони туда, пожалуйста ♡", "The demoness? She's… far away. Down there. Please don't call there ♡"], ["Там сейчас никого. Только огонь. Лучше поговори со мной ♡", "There's no one there now. Just fire. Talk to me instead ♡"]]
 };
 
 // the numbers that answer (the dialler): number → what the screen shows (and the sound)
 const codes = {
-    "*#06#": ["IMEI ангела: 777-HALO-%v", "Angel IMEI: 777-HALO-%v"],
+    "*#06#": ["IMEI ангела: 777-HALO-%v", "Guardian IMEI: 777-HALO-%v"],
     "*#0000#": ["ParadiseOS %v\nРаскладушка «Нимб-2002»\nСделано на небесах", "ParadiseOS %v\nFlip phone \"Halo-2002\"\nMade in heaven"],
     "*100#": ["Баланс: %l ♡ нежности\nТариф «Ангельский»", "Balance: %l ♡ of tenderness\nPlan: \"Angelic\""],
     "100": ["Точное время: %t", "The exact time: %t"],
     "112": ["Небесная служба спасения.\nОставайтесь на линии.\nВаш звонок очень важен для нас… ♡", "Heavenly emergency service.\nPlease stay on the line.\nYour call matters to us… ♡"],
     "911": ["Небесная служба спасения.\nОставайтесь на линии.\nВаш звонок очень важен для нас… ♡", "Heavenly emergency service.\nPlease stay on the line.\nYour call matters to us… ♡"],
-    "0": ["Оператор: на вашем счету 0 душ.\nПополните у демоницы.", "Operator: you have 0 souls left.\nTop up with the demon."],
+    "0": ["Оператор: на вашем счету 0 душ.\nПополните у демоницы.", "Operator: you have 0 souls left.\nTop up with the demoness."],
     "2002": ["С днём рождения, раскладушка! ♡", "Happy birthday, flip phone! ♡"],
-    "*#7#": ["Секрет: ангел боится темноты.\nДемоница это знает.", "Secret: the angel is scared of the dark.\nThe demon knows."],
-    "*#666#": ["Связь с адом: 1 деление.\nЗвоните 666.", "Hell signal: 1 bar.\nDial 666."],
+    "*#7#": ["Секрет: ангел боится темноты.\nДемоница это знает.", "Secret: the guardian is scared of the dark.\nThe demoness knows."],
+    "*#666#": ["Связь с адом: 1 деление.\nЗвоните 666.", "Underworld signal: 1 bar.\nDial 666."],
     // the meme numbers (#91)
-    "88005553535": ["Проще позвонить, чем у кого-то занимать! ♪\nАнгел одолжит ♡ без процентов.", "Easier to call than to borrow! ♪\nThe angel lends ♡ interest-free."],
-    "78005553535": ["Проще позвонить, чем у кого-то занимать! ♪\nАнгел одолжит ♡ без процентов.", "Easier to call than to borrow! ♪\nThe angel lends ♡ interest-free."],
-    "01189998819991197253": ["Новый номер службы спасения!\n0118 999 881 999 119 725… 3\nЗапомнил? Ангел — нет.", "The new emergency number!\n0118 999 881 999 119 725… 3\nGot it? The angel didn't."],
-    "8675309": ["Дженни? Нет, это ангел.\nДженни тут не живёт ♪", "Jenny? No, it's the angel.\nJenny doesn't live here ♪"],
+    "88005553535": ["Проще позвонить, чем у кого-то занимать! ♪\nАнгел одолжит ♡ без процентов.", "Easier to call than to borrow! ♪\nThe guardian lends ♡ interest-free."],
+    "78005553535": ["Проще позвонить, чем у кого-то занимать! ♪\nАнгел одолжит ♡ без процентов.", "Easier to call than to borrow! ♪\nThe guardian lends ♡ interest-free."],
+    "01189998819991197253": ["Новый номер службы спасения!\n0118 999 881 999 119 725… 3\nЗапомнил? Ангел — нет.", "The new emergency number!\n0118 999 881 999 119 725… 3\nGot it? The guardian didn't."],
+    "8675309": ["Дженни? Нет, это ангел.\nДженни тут не живёт ♪", "Jenny? No, it's the guardian.\nJenny doesn't live here ♪"],
     "4815162342": ["Числа введены. Кнопка нажата.\nОстров спасён ещё на 108 минут.", "The numbers are in. The button is pressed.\nThe island is safe for 108 more minutes."],
     "42": ["Ответ на главный вопрос жизни,\nвселенной и всего такого.\nВопрос уточняется.", "The answer to life, the universe\nand everything.\nThe question is being worked out."],
-    "1337": ["Ты 1337 х4ц3р.\nАнгел впечатлён.", "U r 1337 h4x0r.\nThe angel is impressed."],
+    "1337": ["Ты 1337 х4ц3р.\nАнгел впечатлён.", "U r 1337 h4x0r.\nThe guardian is impressed."],
     "0451": ["Код от двери подошёл.\nЗа дверью — ещё одна дверь.", "The door code worked.\nBehind the door is another door."],
-    "5550123": ["Номер из кино: никто не ответит.\nНо ангел слушает ♡", "A movie number: nobody answers.\nBut the angel is listening ♡"],
-    "02": ["Небесная полиция: ангел ничего не крал.\nПочти.", "Heaven's police: the angel stole nothing.\nAlmost."],
+    "5550123": ["Номер из кино: никто не ответит.\nНо ангел слушает ♡", "A movie number: nobody answers.\nBut the guardian is listening ♡"],
+    "02": ["Небесная полиция: ангел ничего не крал.\nПочти.", "Heaven's police: the guardian stole nothing.\nAlmost."],
     "03": ["Скорая: приложите котика к груди.\nНе помогло — ещё котика.", "Ambulance: put a cat on your chest.\nDidn't help? Another cat."],
     "*#*#4636#*#*": ["Меню тестирования.\nТелефон: раскладушка.\nТест пройден ♡", "Testing menu.\nPhone: flip.\nTest passed ♡"]
 };
@@ -292,8 +292,8 @@ const unavailable = ["Абонент временно недоступен.\nП�
 
 // the contacts: name, number, who answers
 const contacts = [
-    {"name": ["Ангел ♡", "Angel ♡"], "number": "777", "who": "angel"},
-    {"name": ["Демоница", "Demon"], "number": "666", "who": "demon"},
+    {"name": ["Ангел ♡", "Guardian ♡"], "number": "777", "who": "guardian"},
+    {"name": ["Демоница", "Demoness"], "number": "666", "who": "demoness"},
     {"name": ["Точное время", "Speaking clock"], "number": "100", "who": ""},
     {"name": ["Небесная служба", "Heaven's helpline"], "number": "112", "who": ""},
     {"name": ["Оператор", "Operator"], "number": "0", "who": ""},
@@ -302,27 +302,27 @@ const contacts = [
 
 // the composer's tunes: the default ringtones (originals)
 const tunes = {
-    "angel": "8c2 8e2 8g2 4c3 8b2 8g2 4e2 8f2 8a2 4c3 2g2",
-    "demon": "8a1 8c2 8e2 4a2 8#g2 8e2 4b1 8c2 8e2 4a2 2e2",
+    "guardian": "8c2 8e2 8g2 4c3 8b2 8g2 4e2 8f2 8a2 4c3 2g2",
+    "demoness": "8a1 8c2 8e2 4a2 8#g2 8e2 4b1 8c2 8e2 4a2 2e2",
     "system": "16e3 16e3 8- 16e3 16e3 8- 16e3 16e3"
 };
 
 // ---- the fun ones (stage 3) ----
 
 // prank calls: someone else on the line, all in jest. `voice`: whose pips type the lines
-// (angel | demon | bark — Cerberus, the bark sound a syllable — | robot | none)
+// (guardian | demoness | bark — Cerberus, the bark sound a syllable — | robot | none)
 const pranks = [
-    {"id": "p-bank", "name": ["Служба безопасности", "Bank security"], "voice": "demon", "steps": [
+    {"id": "p-bank", "name": ["Служба безопасности", "Bank security"], "voice": "demoness", "steps": [
         {"s": ["Здравствуйте, это служба безопасности вашего банка. С вашей души пытаются списать грехи. Назовите код из SMS.", "Hello, this is your bank's security department. Someone is trying to charge sins to your soul. Read me the code from the text."],
-         "a": [["Какой ещё код?", "What code?", 1], ["666", "666", 2], ["Это демоница?", "Is that the demon?", 3]]},
+         "a": [["Какой ещё код?", "What code?", 1], ["666", "666", 2], ["Это демоница?", "Is that the demoness?", 3]]},
         {"s": ["Тот, что придёт… прямо сейчас… Ладно, не пришёл. Перезвоним. Хе-хе.", "The one that's coming… right now… Fine, it didn't. We'll call back. Heh."]},
         {"s": ["Принято! Ваша душа успешно… Ой, ты угадал код. Скучно. Это я, конечно.", "Accepted! Your soul has been successfully… Oh, you guessed the code. Boring. It's me, obviously."]},
         {"s": ["…Тц. Раскусил. Никому не говори, что я звоню с банковским голосом.", "…Tsk. You saw through me. Don't tell anyone I do a bank voice."]}
     ]},
-    {"id": "p-mom", "name": ["Мама", "Mum"], "voice": "angel", "steps": [
+    {"id": "p-mom", "name": ["Мама", "Mum"], "voice": "guardian", "steps": [
         {"s": ["Сынок, это я, мама. Я с чужого номера. Кинь 100 рублей на этот номер, потом объясню.", "Sweetie, it's Mum. I'm on someone else's phone. Send £5 to this number, I'll explain later."],
-         "a": [["Мам?..", "Mum?..", 1], ["Ангел, это ты?", "Angel, is that you?", 2]]},
-        {"s": ["…Ладно, это я, ангел. Я хотела проверить, ведёшься ли ты. Молодец, не ведёшься ♡", "…Fine, it's me, the angel. I wanted to see if you'd fall for it. Good, you didn't ♡"]},
+         "a": [["Мам?..", "Mum?..", 1], ["Ангел, это ты?", "Guardian, is that you?", 2]]},
+        {"s": ["…Ладно, это я, ангел. Я хотела проверить, ведёшься ли ты. Молодец, не ведёшься ♡", "…Fine, it's me, the guardian. I wanted to see if you'd fall for it. Good, you didn't ♡"]},
         {"s": ["Хи-хи, раскусил! Никогда никому не кидай денег по звонку, ладно? Это был урок ♡", "Hee hee, caught me! Never send money because of a call, okay? That was a lesson ♡"]}
     ]},
     {"id": "p-cerberus", "name": ["Цербер", "Cerberus"], "voice": "bark", "steps": [
@@ -332,18 +332,18 @@ const pranks = [
         {"s": ["Гав. (кажется, одна голова нажала кнопку лапой, вторая её держит, третья лижет трубку)", "Woof. (one head pressed the button with a paw, another holds the phone, the third licks it)"]}
     ]},
     {"id": "p-survey", "name": ["Опрос", "Survey"], "voice": "robot", "steps": [
-        {"s": ["Здравствуйте. Небесная канцелярия проводит опрос. Насколько вы довольны своим ангелом-хранителем? Нажмите 1, если очень.", "Hello. The heavenly office is running a survey. How satisfied are you with your guardian angel? Press 1 for very."],
+        {"s": ["Здравствуйте. Небесная канцелярия проводит опрос. Насколько вы довольны своим ангелом-хранителем? Нажмите 1, если очень.", "Hello. The heavenly office is running a survey. How satisfied are you with your guardian guardian? Press 1 for very."],
          "a": [["Очень", "Very", 1], ["Средне", "So-so", 2]]},
-        {"s": ["Спасибо. Ваш ответ передан ангелу. Она… она очень рада. Это точно робот говорит.", "Thank you. Your answer has been passed to the angel. She is… very happy. This is definitely a robot speaking."]},
-        {"s": ["Ваш ответ передан ангелу. Ангел плачет. Шучу. Ангел ничего не слышала. Наверное.", "Your answer has been passed to the angel. The angel is crying. Kidding. The angel heard nothing. Probably."]}
+        {"s": ["Спасибо. Ваш ответ передан ангелу. Она… она очень рада. Это точно робот говорит.", "Thank you. Your answer has been passed to the guardian. She is… very happy. This is definitely a robot speaking."]},
+        {"s": ["Ваш ответ передан ангелу. Ангел плачет. Шучу. Ангел ничего не слышала. Наверное.", "Your answer has been passed to the guardian. The guardian is crying. Kidding. The guardian heard nothing. Probably."]}
     ]},
-    {"id": "p-wrong", "name": ["Неизвестный", "Unknown"], "voice": "demon", "steps": [
+    {"id": "p-wrong", "name": ["Неизвестный", "Unknown"], "voice": "demoness", "steps": [
         {"s": ["Алло, это пиццерия? Мне одну адскую, побольше перца. Доставка на девятый круг.", "Hello, is this the pizza place? One inferno, extra chilli. Delivery to the ninth circle."],
          "a": [["Вы ошиблись", "Wrong number", 1], ["Будет через 30 минут", "Ready in 30 minutes", 2]]},
         {"s": ["Ошиблась? Демоницы не ошибаются. Значит, пиццерия — это ты. Жду.", "Wrong? Demons don't get numbers wrong. So you're the pizza place now. I'll wait."]},
         {"s": ["…Ты подыграл. Ты мне нравишься. Пицца не нужна. Пока.", "…You played along. I like you. Never mind the pizza. Bye."]}
     ]},
-    {"id": "p-radio", "name": ["Радио «Небо FM»", "Heaven FM"], "voice": "angel", "steps": [
+    {"id": "p-radio", "name": ["Радио «Небо FM»", "Heaven FM"], "voice": "guardian", "steps": [
         {"s": ["Вы в прямом эфире радио «Небо FM»! Угадайте мелодию и выиграйте облако!", "You're live on Heaven FM! Guess the tune and win a cloud!"],
          "a": [["Это «Облачный вальс»!", "It's the Cloud Waltz!", 1], ["Я не слышал мелодию", "I didn't hear any tune", 2]]},
         {"s": ["Правильно!!! Облако ваше! Оно уже летит. Посмотрите в окно ♡", "Correct!!! The cloud is yours! It's on its way. Look out the window ♡"]},
@@ -353,81 +353,81 @@ const pranks = [
 
 // chain letters, 2002's finest; from whoever rules the corner
 const chainLetters = {
-    "angel": [["Перешли это 10 друзьям, и в пятницу у тебя всё скомпилируется ♡ (Пересылать не надо, я пошутила.)", "Forward this to 10 friends and your code will compile on Friday ♡ (Don't actually forward it, I'm joking.)"],
-              ["Это письмо счастья. Счастье уже в пути. Подпись: ангел ♡", "This is a chain letter of happiness. Happiness is on its way. Signed: the angel ♡"]],
-    "demon": [["Перешли это 10 друзьям, или в полночь к тебе придёт… я. Хотя я и так приду.", "Forward this to 10 friends or at midnight… I'll come. I'm coming anyway, though."],
-              ["Ты получил проклятие. Чтобы снять — погладь демоницу. Срок: сегодня.", "You have received a curse. To lift it, pet the demon. Deadline: today."]]
+    "guardian": [["Перешли это 10 друзьям, и в пятницу у тебя всё скомпилируется ♡ (Пересылать не надо, я пошутила.)", "Forward this to 10 friends and your code will compile on Friday ♡ (Don't actually forward it, I'm joking.)"],
+              ["Это письмо счастья. Счастье уже в пути. Подпись: ангел ♡", "This is a chain letter of happiness. Happiness is on its way. Signed: the guardian ♡"]],
+    "demoness": [["Перешли это 10 друзьям, или в полночь к тебе придёт… я. Хотя я и так приду.", "Forward this to 10 friends or at midnight… I'll come. I'm coming anyway, though."],
+              ["Ты получил проклятие. Чтобы снять — погладь демоницу. Срок: сегодня.", "You have received a curse. To lift it, pet the demoness. Deadline: today."]]
 };
 
 // the tunes she sends now and then (the melody collection): [id, name ru, name en, spec, whose]
 const gifts = [
-    ["cloud-waltz", "Облачный вальс", "Cloud Waltz", "4c2 8e2 8g2 4c3 4g2 8a2 8g2 4e2 4c2 2d2", "angel"],
-    ["halo-polka", "Нимб-полька", "Halo Polka", "8g2 8g2 8e2 8c2 8d2 8d2 4g1 8e2 8f2 8g2 8a2 4g2 4c3", "angel"],
-    ["feather", "Пёрышко", "Feather", "16e3 16d3 16c3 16b2 8a2 8- 16c3 16b2 16a2 16g2 8e2 8- 4c2", "angel"],
-    ["lullaby", "Колыбельная для угла экрана", "Corner Lullaby", "4e2 4g2 2c3 4b2 4g2 2e2 4f2 4a2 2c3 1g2", "angel"],
-    ["morning", "Доброе утро ♡", "Good Morning ♡", "8c2 8d2 8e2 8g2 4c3 8- 8c3 8g2 8e2 4c3", "angel"],
-    ["inferno", "Ad infernum", "Ad infernum", "8a1 8a1 8e2 8a1 8#g2 8e2 8a1 4b1 8c2 8b1 8a1 2e1", "demon"],
-    ["neon", "Неоновая тоска", "Neon Blues", "4d2 8f2 8a2 4#g2 8f2 8d2 4c2 8d2 8f2 2a1", "demon"],
-    ["cauldron", "Котёл-диско", "Cauldron Disco", "16a1 16a1 8a2 16a1 16a1 8g2 16a1 16a1 8f2 8e2 8c2 4d2", "demon"],
-    ["666", "Шестьсот шестьдесят шесть", "Six Six Six", "8e2 8e2 8e2 4c2 8- 8e2 8e2 8e2 4c2 8- 4e2 4#d2 2e2", "demon"],
-    ["midnight", "Полночь", "Midnight", "2a1 4c2 4e2 2#d2 4- 4b1 1a1", "demon"]
+    ["cloud-waltz", "Облачный вальс", "Cloud Waltz", "4c2 8e2 8g2 4c3 4g2 8a2 8g2 4e2 4c2 2d2", "guardian"],
+    ["halo-polka", "Нимб-полька", "Halo Polka", "8g2 8g2 8e2 8c2 8d2 8d2 4g1 8e2 8f2 8g2 8a2 4g2 4c3", "guardian"],
+    ["feather", "Пёрышко", "Feather", "16e3 16d3 16c3 16b2 8a2 8- 16c3 16b2 16a2 16g2 8e2 8- 4c2", "guardian"],
+    ["lullaby", "Колыбельная для угла экрана", "Corner Lullaby", "4e2 4g2 2c3 4b2 4g2 2e2 4f2 4a2 2c3 1g2", "guardian"],
+    ["morning", "Доброе утро ♡", "Good Morning ♡", "8c2 8d2 8e2 8g2 4c3 8- 8c3 8g2 8e2 4c3", "guardian"],
+    ["inferno", "Ad infernum", "Ad infernum", "8a1 8a1 8e2 8a1 8#g2 8e2 8a1 4b1 8c2 8b1 8a1 2e1", "demoness"],
+    ["neon", "Неоновая тоска", "Neon Blues", "4d2 8f2 8a2 4#g2 8f2 8d2 4c2 8d2 8f2 2a1", "demoness"],
+    ["cauldron", "Котёл-диско", "Cauldron Disco", "16a1 16a1 8a2 16a1 16a1 8g2 16a1 16a1 8f2 8e2 8c2 4d2", "demoness"],
+    ["666", "Шестьсот шестьдесят шесть", "Six Six Six", "8e2 8e2 8e2 4c2 8- 8e2 8e2 8e2 4c2 8- 4e2 4#d2 2e2", "demoness"],
+    ["midnight", "Полночь", "Midnight", "2a1 4c2 4e2 2#d2 4- 4b1 1a1", "demoness"]
 ];
 const giftText = {
-    "angel": [["Лови мелодию ♡ «%n». Поставь на звонок, если понравится!", "Here's a tune ♡ \"%n\". Set it as your ringtone if you like it!"],
+    "guardian": [["Лови мелодию ♡ «%n». Поставь на звонок, если понравится!", "Here's a tune ♡ \"%n\". Set it as your ringtone if you like it!"],
               ["Сочинила тебе мелодию. Называется «%n». Не смейся ♡", "I composed you a tune. It's called \"%n\". Don't laugh ♡"]],
-    "demon": [["Держи. «%n». Не благодари. Серьёзно, не надо.", "Here. \"%n\". Don't thank me. Seriously, don't."],
+    "demoness": [["Держи. «%n». Не благодари. Серьёзно, не надо.", "Here. \"%n\". Don't thank me. Seriously, don't."],
               ["Мелодия «%n». Писала в котле. Поставишь на звонок — узнаю.", "A tune: \"%n\". Written in a cauldron. Set it as your ringtone and I'll know."]]
 };
 
 // the code of the day: a riddle by text, the answer dialled as *answer#
 const riddles = [
-    [["Сколько кругов в аду? Набери ответ так: *число#", "How many circles are there in hell? Dial it like this: *number#"], "9"],
+    [["Сколько кругов в аду? Набери ответ так: *число#", "How many circles are there in underworld? Dial it like this: *number#"], "9"],
     [["777 минус 666 — сколько? Набери *ответ#", "777 minus 666 — how much? Dial *answer#"], "111"],
     [["Сколько голов у Цербера? *ответ#", "How many heads does Cerberus have? *answer#"], "3"],
     [["В каком году вышла раскладушка «Нимб»? Подсказка на её экране. *ответ#", "What year is the Halo flip phone from? The hint is on its screen. *answer#"], "2002"],
-    [["Сколько крыльев у ангела? Не считай мои, считай любые. *ответ#", "How many wings does an angel have? *answer#"], "2"],
+    [["Сколько крыльев у ангела? Не считай мои, считай любые. *ответ#", "How many wings does an guardian have? *answer#"], "2"],
     [["Сколько смертных грехов? *ответ#", "How many deadly sins are there? *answer#"], "7"],
     [["Сколько клавиш с цифрами на раскладушке? *ответ#", "How many number keys does the flip phone have? *answer#"], "10"],
     [["Сколько лучей у пентаграммы? *ответ#", "How many points does a pentagram have? *answer#"], "5"],
-    [["Мой номер, ангельский. Три одинаковые цифры. *ответ#", "My number, the angel's. Three of the same digit. *answer#"], "777"],
+    [["Мой номер, ангельский. Три одинаковые цифры. *ответ#", "My number, the guardian's. Three of the same digit. *answer#"], "777"],
     [["Сколько ног у паучка в паутине ParadiseOS? *ответ#", "How many legs does the spider in ParadiseOS's cobweb have? *answer#"], "8"],
     [["Сколько минут в часе, если ты сидишь в интернете? Шучу. Сколько секунд в минуте? *ответ#", "How many seconds in a minute? *answer#"], "60"],
     [["Сколько дней в неделе вместе? *ответ#", "How many days in a week together? *answer#"], "7"]
 ];
 const riddleWin = {
-    "angel": [["Правильно!!! Держи подарок для раскладушки: «%n» ♡", "Correct!!! A present for your flip phone: \"%n\" ♡"]],
-    "demon": [["Угадал. Бесит. Забирай: «%n».", "You got it. Annoying. Take it: \"%n\"."]]
+    "guardian": [["Правильно!!! Держи подарок для раскладушки: «%n» ♡", "Correct!!! A present for your flip phone: \"%n\" ♡"]],
+    "demoness": [["Угадал. Бесит. Забирай: «%n».", "You got it. Annoying. Take it: \"%n\"."]]
 };
 const riddleDone = ["Сегодняшний код уже разгадан. Завтра будет новый ♡", "Today's code is solved. A new one tomorrow ♡"];
 
 // the magic ball on the outside screen (a spin or a shake of the shut phone)
 const ball = [
     ["Да ♡", "Yes ♡"], ["Нет", "No"], ["Точно да", "Definitely"], ["Даже не думай", "Don't even"], ["Спроси позже", "Ask later"],
-    ["Спроси демоницу", "Ask the demon"], ["Спроси ангела", "Ask the angel"], ["Звёзды говорят да", "The stars say yes"],
+    ["Спроси демоницу", "Ask the demoness"], ["Спроси ангела", "Ask the guardian"], ["Звёзды говорят да", "The stars say yes"],
     ["Облака против", "The clouds say no"], ["Сначала поешь", "Eat first"], ["Это судьба", "It's fate"], ["Нимб мигает: да", "The halo blinks: yes"],
-    ["Ад одобряет", "Hell approves"], ["Без шансов", "No chance"], ["50 на 50", "50/50"], ["Перезагрузись и спроси снова", "Reboot and ask again"]
+    ["Ад одобряет", "Underworld approves"], ["Без шансов", "No chance"], ["50 на 50", "50/50"], ["Перезагрузись и спроси снова", "Reboot and ask again"]
 ];
 
 // the phone dropped (flung down and it fell): what she says from her corner
 const dropped = {
-    "angel": [["Ай! Ты уронил телефон! Он живой?!", "Eek! You dropped the phone! Is it okay?!"], ["Осторожнее! Экран же… ну вот, трещина.", "Careful! The screen… there, a crack."], ["Бедная раскладушка… Погладь меня — я её починю ♡", "Poor flip phone… Pet me and I'll fix it ♡"]],
-    "demon": [["Ха. Разбил. Мне нравится.", "Ha. Smashed it. I like that."], ["Трещины ему идут. Как мне.", "Cracks suit it. Like they suit me."], ["Ещё раз брось. Я не смотрела.", "Throw it again. I wasn't looking."]]
+    "guardian": [["Ай! Ты уронил телефон! Он живой?!", "Eek! You dropped the phone! Is it okay?!"], ["Осторожнее! Экран же… ну вот, трещина.", "Careful! The screen… there, a crack."], ["Бедная раскладушка… Погладь меня — я её починю ♡", "Poor flip phone… Pet me and I'll fix it ♡"]],
+    "demoness": [["Ха. Разбил. Мне нравится.", "Ha. Smashed it. I like that."], ["Трещины ему идут. Как мне.", "Cracks suit it. Like they suit me."], ["Ещё раз брось. Я не смотрела.", "Throw it again. I wasn't looking."]]
 };
 const fixed = {
-    "angel": [["Всё, починила! Как новенький ♡", "There, fixed it! Good as new ♡"]],
-    "demon": [["Починила. Не роняй больше. Это был не приказ. Хотя приказ.", "Fixed it. Don't drop it again. That wasn't an order. It was."]]
+    "guardian": [["Всё, починила! Как новенький ♡", "There, fixed it! Good as new ♡"]],
+    "demoness": [["Починила. Не роняй больше. Это был не приказ. Хотя приказ.", "Fixed it. Don't drop it again. That wasn't an order. It was."]]
 };
 
 // the selfie: her line after a photo (sometimes the other one photobombs)
 const selfie = {
-    "angel": [["Красиво получилось? ♡", "Did it come out nice? ♡"], ["Я моргнула! Ещё раз!", "I blinked! Again!"], ["Повешу в альбом ♡", "Into the album it goes ♡"]],
-    "demon": [["Удали. Нет, оставь. Нет, удали. Оставь.", "Delete it. No, keep it. No, delete. Keep."], ["Мой лучший ракурс — любой.", "My best angle is all of them."], ["Сфоткал демоницу. Смело.", "You photographed a demon. Brave."]]
+    "guardian": [["Красиво получилось? ♡", "Did it come out nice? ♡"], ["Я моргнула! Ещё раз!", "I blinked! Again!"], ["Повешу в альбом ♡", "Into the album it goes ♡"]],
+    "demoness": [["Удали. Нет, оставь. Нет, удали. Оставь.", "Delete it. No, keep it. No, delete. Keep."], ["Мой лучший ракурс — любой.", "My best angle is all of them."], ["Сфоткал демоницу. Смело.", "You photographed a demoness. Brave."]]
 };
 const photobomb = ["Кто это сзади?!", "Who's that behind me?!"];
 
 // the tuning (PhoneTuning): what the phone wears, and what opens each piece. req: free | pet N
 // (her tenderness level) | snake N | raid N (best scores) | calls N (answered) | sms N (sent) |
-// riddles N (codes of the day solved) | demon (talked to the demon on it) | gift (only a code of
+// riddles N (codes of the day solved) | demoness (talked to the demoness on it) | gift (only a code of
 // the day gives it). `note`: a line under the name (the models' tricks)
 const looks = [
     {"id": "model", "name": ["Модель", "Model"], "items": [
@@ -436,11 +436,11 @@ const looks = [
         {"id": "ngage", "name": ["Тако-геймер", "The taco gamer"], "req": ["free"], "note": ["звонок — ребром к уху", "calls: hold it edge-on to the ear"]}
     ]},
     {"id": "shell", "name": ["Корпус", "Shell"], "items": [
-        {"id": "angel", "name": ["Ангельский", "Angelic"], "req": ["free"]},
+        {"id": "guardian", "name": ["Ангельский", "Angelic"], "req": ["free"]},
         {"id": "pearl", "name": ["Розовый перламутр", "Pink pearl"], "req": ["pet", 1]},
         {"id": "black", "name": ["Чёрный глянец", "Gloss black"], "req": ["calls", 3]},
         {"id": "chrome", "name": ["Под хром", "Chrome"], "req": ["snake", 15]},
-        {"id": "hell", "name": ["Адский", "Infernal"], "req": ["demon"]},
+        {"id": "underworld", "name": ["Адский", "Infernal"], "req": ["demoness"]},
         {"id": "xray", "name": ["Прозрачный", "Clear"], "req": ["gift"]},
         {"id": "gold", "name": ["Золотой", "Gold"], "req": ["raid", 60]}
     ]},
@@ -465,7 +465,7 @@ const looks = [
         {"id": "heart", "name": ["Сердце", "Heart"], "req": ["pet", 1]},
         {"id": "star", "name": ["Звезда", "Star"], "req": ["snake", 10]},
         {"id": "ghost", "name": ["Призрак", "Ghost"], "req": ["raid", 30]},
-        {"id": "other", "name": ["Та, другая", "The other one"], "req": ["demon"]},
+        {"id": "other", "name": ["Та, другая", "The other one"], "req": ["demoness"]},
         {"id": "none", "name": ["Без брелка", "None"], "req": ["free"]}
     ]},
     {"id": "wall", "name": ["Обои экрана", "Screen wallpaper"], "items": [
@@ -473,7 +473,7 @@ const looks = [
         {"id": "stars", "name": ["Звёзды", "Stars"], "req": ["free"]},
         {"id": "hearts", "name": ["Сердечки", "Hearts"], "req": ["sms", 3]},
         {"id": "checker", "name": ["Клетка", "Checker"], "req": ["snake", 5]},
-        {"id": "flames", "name": ["Пламя", "Flames"], "req": ["demon"]},
+        {"id": "flames", "name": ["Пламя", "Flames"], "req": ["demoness"]},
         {"id": "clouds", "name": ["Облака", "Clouds"], "req": ["gift"]}
     ]}
 ];
@@ -481,5 +481,5 @@ const looks = [
 const reqText = {
     "pet": ["Нежность %n", "Tenderness %n"], "snake": ["Змейка: %n очков", "Snake: %n points"], "raid": ["Рейд: %n очков", "Raid: %n points"],
     "calls": ["Поговорить по телефону %n раз", "Take %n calls"], "sms": ["Отправить %n SMS", "Send %n texts"], "riddles": ["Разгадать %n кодов дня", "Solve %n codes of the day"],
-    "demon": ["Поговорить с демоницей", "Talk to the demon"], "gift": ["Только за код дня", "Only from a code of the day"]
+    "demoness": ["Поговорить с демоницей", "Talk to the demoness"], "gift": ["Только за код дня", "Only from a code of the day"]
 };

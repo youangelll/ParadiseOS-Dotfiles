@@ -4,17 +4,17 @@ import qs.services
 import qs.widgets
 
 // Terminal bubble with a ">_" face; bobs gently (stepped) while Codex works.
-// Mac look (Skin.mac, not on hell's desktop): the "terminal" line icon instead — tinted by the
+// Mac look (Skin.mac, not on underworld's desktop): the "terminal" line icon instead — tinted by the
 // state, or with `mono` one colour (`monoColor`: the menu bar's ink) and a state dot. 8 × pixel.
 Item {
     id: root
 
     property int pixel: Theme.u
     property string state: CodexState.state
-    // the demon rules: two little horns on the bubble (on the bar too); on the desktop
-    // in hell (Theme.hell) the circle's dark colours, the state in its one accent
-    property bool horns: Angel.demon || Theme.hell
-    property bool hellLook: Theme.hell
+    // the demoness rules: two little horns on the bubble (on the bar too); on the desktop
+    // in underworld (Theme.underworld) the circle's dark colours, the state in its one accent
+    property bool horns: Guardian.demoness || Theme.underworld
+    property bool hellLook: Theme.underworld
     readonly property var rows: horns ? hornRows : haloRows
     readonly property var hornRows: [
         ".r.......r.",

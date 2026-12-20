@@ -16,7 +16,7 @@ import qs.widgets
 // the input source, sound, Bluetooth, Wi-Fi, the apps' tray icons and the plugins' panel widgets
 // (menu bar extras). The screen's desks and an overview button (MacDesks, Config.mac.barDesks and
 // barOverview) stand where Settings puts them: before the emblem, by the clock or left of the status
-// icons (barDesksAt, barOverviewAt). While the demon rules: hell's ink and her horns on the emblem.
+// icons (barDesksAt, barOverviewAt). While the demoness rules: underworld's ink and her horns on the emblem.
 // Islands (Config.mac.barStyle, GoldenGate.islands): the same rows, each on a glass pill held off
 // the top edge: the desks on the left and the menus, the status items on the right. The Halo in the
 // bar (GoldenGate.haloInBar), either style: its window of its own lies over the bar's middle at the
@@ -152,7 +152,7 @@ PanelWindow {
                 MacIcon {
                     visible: title.modelData.emblem === true
                     anchors.centerIn: parent
-                    name: Angel.demon || Story.marked ? "angel-horns" : "angel"
+                    name: Guardian.demoness || Story.marked ? "guardian-horns" : "guardian"
                     size: GoldenGate.px(17)
                     color: win.ink
                 }

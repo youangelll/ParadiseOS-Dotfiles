@@ -9,7 +9,7 @@ import qs.widgets
 // bottom, the top, or upright on the left or the right (BarContent.vertical). Auto-hide (Bar →
 // Auto-hide): the bar slides off its edge leaving a thin line there, windows get the whole
 // screen; the pointer at that edge, Start or a bar menu bring it back.
-// In hell (BarLayout.hell): the circle's ground with calm plates under the widgets and a
+// In underworld (BarLayout.underworld): the circle's ground with calm plates under the widgets and a
 // thin rim along the top (HellBarFrame) — nothing above the bar, nothing over its buttons.
 PanelWindow {
     id: win
@@ -53,7 +53,7 @@ PanelWindow {
     // the line that stays at the edge while it hides, the pointer finds it there
     readonly property int peek: Math.max(2, Theme.u)
 
-    readonly property bool hell: BarLayout.hell
+    readonly property bool underworld: BarLayout.underworld
     // Desktop 10: Windows 10's 40 px (30 with «Use small taskbar buttons»), grown with big text
     readonly property int barHeight: Theme.desktop10 ? (Config.desktop10Appearance.smallButtons ? Math.max(30, Theme.fit(15)) : Math.max(40, Theme.fit(22))) : Theme.barHeight
     // how deep the bar is from its edge: its height across, its width upright (room for the
@@ -103,7 +103,7 @@ PanelWindow {
         item: box
     }
 
-    // the pointer over the taskbar, in screen coordinates (Pointer: the demon's
+    // the pointer over the taskbar, in screen coordinates (Pointer: the demoness's
     // glass over the Start button clears up as it comes near)
     HoverHandler {
         id: hover
@@ -119,24 +119,24 @@ PanelWindow {
         height: win.vertical ? parent.height : win.thick
         x: win.edge === "left" ? -win.slide : win.edge === "right" ? win.slide : 0
         y: win.edge === "bottom" ? win.slide : win.edge === "top" ? -win.slide : 0
-        color: win.hell ? "transparent" : Theme.desktop10 ? Theme.desktop10Taskbar : Theme.panel
-        flat: Theme.desktop10 || settingsSkin === "windose" || p5 || (Theme.zine && !win.hell)
-        hell: win.hell
+        color: win.underworld ? "transparent" : Theme.desktop10 ? Theme.desktop10Taskbar : Theme.panel
+        flat: Theme.desktop10 || settingsSkin === "windose" || p5 || (Theme.zine && !win.underworld)
+        underworld: win.underworld
         outline: false
 
         Rectangle {
             // a thin see-through line on the side facing the desktop, like Windows 11's: it
             // parts the wallpaper from the bar without standing out (the text colour, faint)
-            visible: !win.hell && !Theme.desktop10
+            visible: !win.underworld && !Theme.desktop10
             width: win.vertical ? Theme.u : parent.width
             height: win.vertical ? parent.height : Theme.desktop10 ? 1 : Theme.u
             x: win.edge === "left" ? box.width - box.inset - Theme.u : -box.inset
             y: win.edge === "top" ? box.height - box.inset - Theme.u : -box.inset
             color: taskbarContent.pixelBar ? Theme.pixelDivider : Qt.alpha(Theme.text, Theme.dark ? 0.13 : 0.16)
         }
-        // hell: the ground, the plates under the widgets, the rim on top
+        // underworld: the ground, the plates under the widgets, the rim on top
         HellBarFrame {
-            visible: win.hell
+            visible: win.underworld
             x: -box.inset
             y: -box.inset
             width: box.width

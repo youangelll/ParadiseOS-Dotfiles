@@ -7,14 +7,14 @@
 #   paradise browser — the default browser (Mod+B; Settings → Default apps), an installed one when it isn't
 #   paradise files [DIR] — the default file manager (Mod+E; Settings → Default apps: Strata), on DIR or home
 #   paradise ws <n|up|down|prev> | alttab next|prev|cancel|apps|appsback|appwin|appwinback | lens in|out|close|toggle | start | restart | stop | run | status | log | report | sprites | switch paradise|noctalia
-#   ParadiseOS is also a game played over your desktop (an angel, a demon, a story that follows
+#   ParadiseOS is also a game played over your desktop (an guardian, a demoness, a story that follows
 #   your choices). Out of it at once, any time: `paradise game off` or Mod+Ctrl+Shift+Escape;
 #   back: `paradise game on`. `paradise game status | reset` (the save, ~/.config/paradise/save.json).
 #   Achievements (the game on only): `paradise ach status | list | events | validate | streak`.
-#   The Angel's diary (its key is an achievement's): `paradise diary open [page] | list | validate`.
+#   The Guardian's diary (its key is an achievement's): `paradise diary open [page] | list | validate`.
 #   paradise perf [seconds] | --stand | --profile | --budget — what the shell spends and where (scripts/perf.py)
 #   paradise motion full|calm|off — how much moves: calm = no flashes, shaking or sudden loud
-#   sounds; off = no animations at all (the shell, niri, hell), an optimisation mode
+#   sounds; off = no animations at all (the shell, niri, underworld), an optimisation mode
 #   paradise pixelWall [status] | on | off | size N | colors N | dither N — any wallpaper redrawn in
 #   big pixels (Settings → Wallpaper → Pixel wallpaper), a copy per screen; the file is not touched
 #   paradise studio [edit [picture]] | close | status — the wallpaper editor
@@ -63,7 +63,7 @@
 #   (apps, system packages, fish): a window with a tick each, installed right there — one admin
 #   password, no terminal
 #   paradise sddm [status] | build | install [--palette ngo|system] [--look L] | look L — the login
-#   screen (SDDM) in one of ParadiseOS's looks (stream heaven retro hell quiet); install asks for the
+#   screen (SDDM) in one of ParadiseOS's looks (stream heaven retro underworld quiet); install asks for the
 #   admin password (pkexec), `look` after that needs none
 SHELL_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/paradise"
 CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/paradise"
@@ -447,7 +447,7 @@ case "$1" in
   reap)
     recovery record "${SERVICE_RESULT:-success}" "${EXIT_STATUS:-}"
     failed_start
-    # programs left turned down by hell's circles (services/AppDuck) get their volume back
+    # programs left turned down by underworld's circles (services/AppDuck) get their volume back
     python3 "$SHELL_DIR/scripts/duck-restore.py" 2>/dev/null
     cg="/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup)"
     [ "${cg##*/}" = "$UNIT" ] || exit 0
@@ -654,7 +654,7 @@ case "$1" in
     qs_shell ipc call paradise game "$*" ;;
   ach|achievements)
     # the achievements: status | list | events | check | validate | streak (+ owner/dev: grant,
-    # revoke, toast <id> [hell|heaven], note <event> [key] [n], reset [counts])
+    # revoke, toast <id> [underworld|heaven], note <event> [key] [n], reset [counts])
     shift
     qs_shell ipc call paradise ach "$*" ;;
   wellbeing|screentime)
@@ -662,14 +662,14 @@ case "$1" in
     shift
     qs_shell ipc call paradise wellbeing "$*" ;;
   diary)
-    # the Angel's diary: open [page] | close | list | validate | status | watch
+    # the Guardian's diary: open [page] | close | list | validate | status | watch
     # (+ owner/dev: read-reset, preview on|off, away [min], back, trust [reset])
     shift
     qs_shell ipc call paradise diary "$*" ;;
   debug)
     # the game's debug panel, the author's only (owner/debug, after `paradise author login`):
     # open | close | toggle | snapshot | restore | restart | tab <id> | status;
-    # cycles [N] [PATTERN]: heaven ⇄ hell N times, then every app must be in heaven's colours
+    # cycles [N] [PATTERN]: heaven ⇄ underworld N times, then every app must be in heaven's colours
     shift
     if [ "${1:-}" = cycles ]; then
       [ -f "$SHELL_DIR/owner/debug/theme-cycles.py" ] || { echo "owner only" >&2; exit 1; }

@@ -165,7 +165,7 @@ PanelWindow {
         return [own].concat(["clock", "weather", "screen"].filter(k => k !== own && k !== restLeft && restHas(k)));
     }
     readonly property string restRight: musicEar ? "music" : restRights.length ? restRights[restTurn % restRights.length] : "none"
-    readonly property bool restCat: Config.halo.idleMiddle === "cat" || Config.halo.idleMiddle === "angel"
+    readonly property bool restCat: Config.halo.idleMiddle === "cat" || Config.halo.idleMiddle === "guardian"
     // (in the menu bar it rests as a pill even with nothing at rest: an island doesn't shrink to the ring)
     readonly property bool rest: !main && !vol && !seeking && (inBar || restLeft !== "none" || restRight !== "none" || restCat)
     Timer {
@@ -746,13 +746,13 @@ PanelWindow {
     readonly property bool glued: skin === "notch"
     readonly property bool earsRest: skin === "ears" && rest && !expanded && !card.visible
     readonly property int pillY: skin === "bar" ? Math.round((GoldenGate.barHeight - closedH) / 2) : glued ? 0 : skin === "float" ? (Serp.on ? u * 4 : u * 4 + topGap) : u + topGap  // serp-skin: on the islands' line
-    readonly property bool hell: Theme.hell
+    readonly property bool underworld: Theme.underworld
     // the widgets' see-through plate, a little denser: it lies over windows
-    readonly property color baseFace: hell ? Theme.hellPanel : Qt.alpha(Theme.face, Math.max(0.9, Theme.panelAlpha))
+    readonly property color baseFace: underworld ? Theme.hellPanel : Qt.alpha(Theme.face, Math.max(0.9, Theme.panelAlpha))
     // (the notch is black on a dark theme; by day the text is dark, so the day's plate)
-    readonly property color face: skin === "bar" ? GoldenGate.barGlass : skin === "notch" && (Theme.dark || hell) ? "#000000" : skin === "tamagotchi" ? Qt.tint(baseFace, "#402f6f9f") : baseFace
-    readonly property color line: skin === "bar" ? GoldenGate.glassEdge : skin === "notch" ? "transparent" : hell ? Theme.hellEdge : Theme.edge
-    readonly property color inkColor: hell ? "#ff4d4d" : Serp.on ? Serp.text : Theme.text  // serp-skin
+    readonly property color face: skin === "bar" ? GoldenGate.barGlass : skin === "notch" && (Theme.dark || underworld) ? "#000000" : skin === "tamagotchi" ? Qt.tint(baseFace, "#402f6f9f") : baseFace
+    readonly property color line: skin === "bar" ? GoldenGate.glassEdge : skin === "notch" ? "transparent" : underworld ? Theme.hellEdge : Theme.edge
+    readonly property color inkColor: underworld ? "#ff4d4d" : Serp.on ? Serp.text : Theme.text  // serp-skin
     readonly property color textInk: Serp.on ? Serp.text : Theme.text  // serp-skin
     readonly property color textInkDim: Serp.on ? Serp.subtext1 : Theme.textDim  // serp-skin
 
@@ -1091,7 +1091,7 @@ PanelWindow {
                 id: frame
                 visible: win.expanded && !Serp.on  // serp-skin: the island above instead
                 anchors.fill: parent
-                hell: win.hell
+                underworld: win.underworld
                 compact: true
                 decor: false
                 closable: false
@@ -1117,9 +1117,9 @@ PanelWindow {
                         PxText {
                             anchors.verticalCenter: parent.verticalCenter
                             text: win.headName
-                            font.family: win.hell && Theme.latin(text) ? Theme.fontHell : Theme.fontBody
-                            font.pixelSize: win.hell && Theme.latin(text) ? Theme.hellPx(Theme.fs) : Theme.sizeBody
-                            color: win.hell ? Theme.hellText : Theme.zine ? Theme.titleText : Theme.text
+                            font.family: win.underworld && Theme.latin(text) ? Theme.fontHell : Theme.fontBody
+                            font.pixelSize: win.underworld && Theme.latin(text) ? Theme.hellPx(Theme.fs) : Theme.sizeBody
+                            color: win.underworld ? Theme.hellText : Theme.zine ? Theme.titleText : Theme.text
                         }
                     }
                     Row {
@@ -1140,7 +1140,7 @@ PanelWindow {
                                     anchors.centerIn: parent
                                     width: dot.index === win.page ? win.u * 4 : win.u * 2
                                     height: width
-                                    color: dot.index === win.page || (win.pages[dot.index] === "events" && win.eventsNew) || dotHover.hovered ? win.accent : win.hell ? Theme.hellTextDim : Theme.textDim
+                                    color: dot.index === win.page || (win.pages[dot.index] === "events" && win.eventsNew) || dotHover.hovered ? win.accent : win.underworld ? Theme.hellTextDim : Theme.textDim
                                 }
                                 HoverHandler {
                                     id: dotHover
@@ -1163,7 +1163,7 @@ PanelWindow {
                 id: beat
                 // the song plays in any capsule (a recording takes the pill first) or beside the rest
                 // (a song without synced lyrics: its cover at the side): the bass stays
-                // (the angel may keep the bass running with the glow off: Bass.angelListens)
+                // (the guardian may keep the bass running with the glow off: Bass.angelListens)
                 readonly property bool here: Config.halo.bassGlow !== false && (win.items.some(i => i.kind === "music") || win.musicEar) && !win.vol && !win.seeking && Halo.music && Lyrics.playing
                 readonly property real m: win.bassHalo ? 8 : 0
                 x: -m * win.u
@@ -1463,7 +1463,7 @@ PanelWindow {
                                             visible: ev.index > 0
                                             width: parent.width
                                             height: win.u
-                                            color: Serp.on ? Serp.line : win.hell ? Theme.hellEdge : Theme.edge  // serp-skin
+                                            color: Serp.on ? Serp.line : win.underworld ? Theme.hellEdge : Theme.edge  // serp-skin
                                         }
                                         Card {
                                             width: parent.width
@@ -1719,7 +1719,7 @@ PanelWindow {
         case "trophy":
             return c ? [c.name, c.desc, c.reward ? I18n.t("Награда: ", "Reward: ") + c.reward : ""].filter(x => x).join("\n") : "";
         case "chest":
-            return I18n.t("Бесплатная молитва: карточка в альбом или скин ангела.", "A free prayer: a card for the album or one of the angel's skins.");
+            return I18n.t("Бесплатная молитва: карточка в альбом или скин ангела.", "A free prayer: a card for the album or one of the guardian's skins.");
         }
         return "";
     }
@@ -1730,7 +1730,7 @@ PanelWindow {
             return "";
         if (c.kind === "diary")
             return I18n.t("Новая запись в дневнике", "A new page in the diary");
-        if (c.hell || Theme.hell)
+        if (c.underworld || Theme.underworld)
             return c.secret ? I18n.t("Тайный грех", "A secret sin") : I18n.t("Грех засчитан", "A sin counted");
         return (c.secret ? I18n.t("Тайное достижение", "Secret achievement") : I18n.t("Достижение", "Achievement")) + " · " + (c.plugin || Achievements.tierName(c.tier));
     }
@@ -2106,7 +2106,7 @@ PanelWindow {
     // RunCat's cat (modules/halo/HaloCat.js) in the text colour: a steady frame each 200 ms (it
     // used to follow win.cpu, so the shell's own load sped it up, a feedback loop); a
     // minute without input it sleeps as a loaf, breathing, a «z» rising; the pointer on the Halo
-    // wakes it; in hell it turns red. One still frame when motion is reduced
+    // wakes it; in underworld it turns red. One still frame when motion is reduced
     component RestCat: Item {
         id: cat
         property int pixel: win.u
@@ -2548,14 +2548,14 @@ PanelWindow {
         property bool lit: false
         readonly property bool hovered: wellHov.hovered
         signal clicked
-        hell: win.hell
+        underworld: win.underworld
         sunken: true
-        readonly property color base: win.hell ? Theme.hellSunken : Theme.sunken
+        readonly property color base: win.underworld ? Theme.hellSunken : Theme.sunken
         color: Serp.on ? "transparent" : lit || (clickable && wellHov.hovered) ? Theme.mix(base, win.accent, 0.22) : base  // serp-skin
-        edgeColor: lit ? win.accent : win.hell ? Theme.hellEdge : Theme.edge
+        edgeColor: lit ? win.accent : win.underworld ? Theme.hellEdge : Theme.edge
         // serp-skin: no bevels and no outline — the rounded plate below draws it
         outline: !Serp.on
-        flat: Serp.on || settingsSkin === "windose" || p5 || (Theme.zine && !hell)
+        flat: Serp.on || settingsSkin === "windose" || p5 || (Theme.zine && !underworld)
         Rectangle {
             visible: Serp.on
             anchors.fill: parent
@@ -2583,7 +2583,7 @@ PanelWindow {
         property bool seekable: false
         // a download's bar: RetroUI's crawling stripes over the trough of cells (the Win10 skin)
         property bool striped: false
-        readonly property bool stripes: striped && !win.hell && Theme.win10
+        readonly property bool stripes: striped && !win.underworld && Theme.win10
         signal seek(real frac)
         readonly property int cell: win.u * 3
         readonly property int gap: win.u
@@ -2826,7 +2826,7 @@ PanelWindow {
                 PxButton {
                     id: prevBtn
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: "prev"
                     iconPixel: Math.max(1, win.u - 1)
                     enabled: !!Lyrics.player && Lyrics.player.canGoPrevious
@@ -2834,7 +2834,7 @@ PanelWindow {
                 }
                 PxButton {
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: Lyrics.playing ? "pause" : "play"
                     iconPixel: Math.max(1, win.u - 1)
                     onClicked: if (Lyrics.player && Lyrics.player.canTogglePlaying)
@@ -2842,7 +2842,7 @@ PanelWindow {
                 }
                 PxButton {
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: "next"
                     iconPixel: Math.max(1, win.u - 1)
                     enabled: !!Lyrics.player && Lyrics.player.canGoNext
@@ -2864,7 +2864,7 @@ PanelWindow {
                     readonly property string word: I18n.t("Ритм", "Rhythm")
                     visible: JSON.parse(Plugins.enabledIds).includes("osu-mini")
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: "music"
                     iconPixel: Math.max(1, win.u - 1)
                     text: transport.parent.width >= prevBtn.width * 3 + transport.spacing * 3 + rhythmProbe.implicitWidth + (swap.visible ? swap.width + transport.spacing : 0) ? word : ""
@@ -2882,7 +2882,7 @@ PanelWindow {
                     readonly property var next: list.length > 1 ? list[(list.indexOf(Lyrics.player) + 1) % list.length] : null
                     visible: !!next
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     text: "⇄"
                     onClicked: Lyrics.pinned = next
                     onHoveredChanged: win.hint(swap, (Lyrics.player ? win.playerName(Lyrics.player) : "") + " → " + (next ? win.playerName(next) : ""), hovered)
@@ -3118,7 +3118,7 @@ PanelWindow {
             readonly property bool done: !!tip && win.tipDone === Halo.rang
             visible: !!tip
             compact: true
-            hell: win.hell
+            underworld: win.underworld
             enabled: !done
             icon: done ? "check" : tip && tip.kind === "water" ? "drop" : tip && tip.kind === "eyes" ? "eye" : "heart"
             text: done ? I18n.t("Засчитано в Благополучии ♡", "Counted in Wellbeing ♡") : tip && tip.kind === "water" ? I18n.t("Стакан выпит", "Drank a glass") : tip && tip.kind === "eyes" ? I18n.t("Смотрю вдаль", "Looking away") : I18n.t("Иду размяться", "Going to stretch")
@@ -3184,14 +3184,14 @@ PanelWindow {
             PxButton {
                 visible: win.shelfEnabled
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "document"
                 text: I18n.t("На полку", "To the shelf")
                 onClicked: win.shotToShelf(shotPic.path)
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Открыть", "Open")
                 onClicked: {
                     Quickshell.execDetached(["xdg-open", shotPic.path]);
@@ -3200,7 +3200,7 @@ PanelWindow {
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "folder"
                 text: I18n.t("В папке", "In folder")
                 onClicked: {
@@ -3230,7 +3230,7 @@ PanelWindow {
             spacing: win.u * 2
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: Capture.recPaused ? "play" : "pause"
                 text: Capture.recPaused ? I18n.t("Дальше", "Go on") : I18n.t("Пауза", "Pause")
                 onClicked: Capture.pauseRecord()
@@ -3238,14 +3238,14 @@ PanelWindow {
             // the webcam's bubble in the recording (extras/cam-bubble), on and off as it goes
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "camera"
                 checked: Config.capture.recordCam
                 onClicked: Config.capture.recordCam = !Config.capture.recordCam
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 danger: true
                 text: I18n.t("Стоп", "Stop")
                 onClicked: Capture.stopRecord()
@@ -3273,7 +3273,7 @@ PanelWindow {
             spacing: win.u * 2
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: win.running(card.t) ? "pause" : "play"
                 text: win.running(card.t) ? I18n.t("Пауза", "Pause") : I18n.t("Дальше", "Go on")
                 onClicked: Timers.toggle(card.item.id)
@@ -3281,13 +3281,13 @@ PanelWindow {
             PxButton {
                 visible: !!card.t && card.t.kind === "stopwatch" && !!card.t.start
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Круг", "Lap")
                 onClicked: Timers.lap(card.item.id)
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "close"
                 text: I18n.t("Убрать", "Remove")
                 onClicked: Timers.stop(card.item.id)
@@ -3386,7 +3386,7 @@ PanelWindow {
             PxButton {
                 visible: !!Halo.flashNote && Halo.flashNote.hasInlineReply
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Ответить", "Reply")
                 onClicked: {
                     Notifs.replyTo = Halo.flashNote;
@@ -3398,7 +3398,7 @@ PanelWindow {
                 PxButton {
                     required property var modelData
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     text: modelData.text || modelData.identifier
                     onClicked: {
                         modelData.invoke();
@@ -3431,7 +3431,7 @@ PanelWindow {
             PxButton {
                 id: send
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.t("Отправить", "Send")
                 enabled: replyField.text.trim() !== ""
@@ -3445,7 +3445,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "notif" && !!Halo.flashNote && Notifs.canOpen(Halo.flashNote)
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Открыть", "Open")
                 onClicked: {
                     Notifs.open(Halo.flashNote);
@@ -3456,7 +3456,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "castPause"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "play"
                 text: I18n.t("Снова в эфир", "Back on air")
                 onClicked: {
@@ -3467,7 +3467,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "notif"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "close"
                 text: I18n.t("Скрыть", "Dismiss")
                 onClicked: Halo.flashDone()
@@ -3475,7 +3475,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "call"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 checkable: true
                 checked: Halo.callMuted
                 icon: Halo.callMuted ? "micMute" : "mic"
@@ -3485,7 +3485,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "call"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Открыть ", "Open ") + Halo.callApp
                 onClicked: {
                     Halo.callOpen();
@@ -3495,7 +3495,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "trophy" || card.kind === "chest"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Открыть", "Open")
                 onClicked: {
                     win.expanded = false;
@@ -3505,14 +3505,14 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "chest"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 text: I18n.t("Потом", "Later")
                 onClicked: Halo.chestWaiting = false
             }
             PxButton {
                 visible: card.kind === "dlDone" && !!card.item.path && !win.onAir
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "folder"
                 text: I18n.t("В папке", "Show in folder")
                 onClicked: {
@@ -3524,7 +3524,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "dl"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "folder"
                 text: I18n.t("Папка", "Folder")
                 onClicked: {
@@ -3535,7 +3535,7 @@ PanelWindow {
             PxButton {
                 visible: card.kind === "update" || card.kind === "updated" || card.kind === "net"
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "gear"
                 text: I18n.t("Подробнее", "Details")
                 onClicked: {
@@ -3898,7 +3898,7 @@ PanelWindow {
                 }
                 PxButton {
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: "star"
                     checkable: true
                     checked: win.multiItems.every(i => i.fav)
@@ -3910,7 +3910,7 @@ PanelWindow {
                 }
                 PxButton {
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     icon: "close"
                     text: I18n.t("Убрать", "Remove")
                     onClicked: {
@@ -3921,7 +3921,7 @@ PanelWindow {
                 }
                 PxButton {
                     compact: true
-                    hell: win.hell
+                    underworld: win.underworld
                     text: I18n.t("Снять выбор", "Unpick")
                     onClicked: win.multi = []
                 }
@@ -3950,7 +3950,7 @@ PanelWindow {
                         readonly property var it: acts.it
                         visible: !!it && (modelData.id === "look" ? it.kind !== "link" && it.kind !== "text" : modelData.id === "folder" ? ["file", "image", "folder"].includes(it.kind) : modelData.id === "discord" ? it.kind === "file" && !it.missing && VideoGrab.isVideo(it.path) : true)
                         compact: true
-                        hell: win.hell
+                        underworld: win.underworld
                         icon: modelData.icon
                         iconPixel: Math.max(1, win.u - 1)
                         checkable: modelData.id === "fav"
@@ -4068,7 +4068,7 @@ PanelWindow {
             PxButton {
                 id: back
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "arrowLeft"
                 iconPixel: Math.max(1, win.u - 1)
                 onHoveredChanged: win.hint(back, I18n.t("К полке (Esc)", "Back to the shelf (Esc)"), hovered)
@@ -4099,7 +4099,7 @@ PanelWindow {
                         id: toolBtn
                         required property var modelData
                         compact: true
-                        hell: win.hell
+                        underworld: win.underworld
                         icon: modelData.icon
                         iconPixel: Math.max(1, win.u - 1)
                         checkable: modelData.id === "fav"
@@ -4331,13 +4331,13 @@ PanelWindow {
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: win.running(tr.t) ? "pause" : "play"
                 onClicked: Timers.toggle(tr.t.id)
             }
             PxButton {
                 compact: true
-                hell: win.hell
+                underworld: win.underworld
                 icon: "close"
                 onClicked: Timers.stop(tr.t.id)
             }
@@ -4356,9 +4356,9 @@ PanelWindow {
 
         PxBox {
             anchors.fill: parent
-            hell: win.hell
+            underworld: win.underworld
             sunken: qtTap.pressed || qt.on
-            color: qt.on ? win.accent : qtHover.hovered ? Theme.mix(win.hell ? Theme.hellFace : Theme.face, win.accent, 0.25) : win.hell ? Theme.hellFace : Theme.face
+            color: qt.on ? win.accent : qtHover.hovered ? Theme.mix(win.underworld ? Theme.hellFace : Theme.face, win.accent, 0.25) : win.underworld ? Theme.hellFace : Theme.face
             visible: !Serp.on  // serp-skin
         }
         // serp-skin: the tile as the skin's plate

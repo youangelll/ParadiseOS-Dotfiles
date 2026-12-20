@@ -382,14 +382,14 @@ Singleton {
     readonly property var palettes: ["realm", "traffic", "ice", "mono", "custom"]
     readonly property var stops: stopsOf(Config.ready ? Config.peripherals.palette : "realm", Theme.realm)
     function stopsOf(palette, realm) {
-        const hell = realm === "hell";
+        const underworld = realm === "underworld";
         switch (palette) {
         case "traffic":
             return ["#e5484d", "#f5c542", "#3fb68b"];
         case "ice":
             return ["#3a4fd8", "#39c5e8", "#e8fbff"];
         case "mono":
-            return [hell ? Theme.hellAccent : Theme.accent];
+            return [underworld ? Theme.hellAccent : Theme.accent];
         case "custom":
             {
                 const own = (Config.peripherals.colors || []).filter(c => /^#[0-9a-f]{6}$/i.test(String(c)));
@@ -397,11 +397,11 @@ Singleton {
                     return own;
             }
         }
-        return hell ? [Theme.hellBlood, Theme.hellEmber, Theme.hellFlame, Theme.hellGold] : [Theme.danger, Theme.accent3, Theme.accent2, Theme.accent];
+        return underworld ? [Theme.hellBlood, Theme.hellEmber, Theme.hellFlame, Theme.hellGold] : [Theme.danger, Theme.accent3, Theme.accent2, Theme.accent];
     }
 
     // ---- running low: a notification a step, once per discharge of a device ----
-    signal lowReached(var device, string level)     // the angel listens (services/Angel)
+    signal lowReached(var device, string level)     // the guardian listens (services/Guardian)
     property var _told: ({})                         // id -> "ok" | "low" | "veryLow"
     property var _fullTold: ({})
     readonly property string iconDir: Quickshell.shellDir + "/data/icons/"

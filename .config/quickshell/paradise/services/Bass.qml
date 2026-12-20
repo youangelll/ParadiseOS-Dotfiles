@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 
 // The bass of what plays, for the Halo's glow (modules/halo: the closed pill with the music
-// glows along its inner edge with the bass, a kick flashes it), for the angel's nod and for a layered
+// glows along its inner edge with the bass, a kick flashes it), for the guardian's nod and for a layered
 // wallpaper that flinches on the kicks (modules/background/WallpaperView). Its own small cava through
 // scripts/audio-tap.py (what everything plays): nine bands from 40 Hz to 11 kHz with cava's
 // autosens, so the low ones say how much of the sound is bass, whatever the volume —
@@ -19,7 +19,7 @@ import qs.config
 //   hype    0…1: the song's first three kicks 1, the first after ten quiet seconds 0.5, the rest 0:
 //           the wallpaper's wave rings hard as a song comes in and calms down after
 //   beat()  on the song's beat: the kicks' tempo (bpm), kept through a few missed or quiet beats
-//           — the angel nods on it, not on every bass note
+//           — the guardian nods on it, not on every bass note
 //   snared() on a snare or a clap (crack 0…1: how hard), hatted() on a hi-hat or a cymbal — the
 //           wallpaper's CRT losing its signal and its scanline. Tuned on a drum loop through cava (all snares,
 //           ~95 % of the hats) and on a piano with a voice (no snare at all)
@@ -28,7 +28,7 @@ Singleton {
 
     // the song in any capsule: a recording (or a timer) goes first, the bass goes on
     readonly property bool shownMusic: Halo.items.some(i => i.kind === "music")
-    // the angel in her corner nods to it (modules/y2k/AngelHelper: she says she listens)
+    // the guardian in her corner nods to it (modules/y2k/AngelHelper: she says she listens)
     property bool angelListens: false
     // the layered wallpapers that flinch on it, running now (WallpaperView: walls += 1 / -1)
     property int walls: 0
@@ -160,7 +160,7 @@ Singleton {
         kicks++;
         kicked();
     }
-    // the same from angel-ear: it has done the hearing, these are its lines (src/main.rs)
+    // the same from guardian-ear: it has done the hearing, these are its lines (src/main.rs)
     function earLine(line) {
         const p = line.split(" ");
         const v = parseFloat(p[1]);
@@ -186,7 +186,7 @@ Singleton {
             hatted();
         }
     }
-    // angel-ear hears instead of cava (scripts/angel-niri-install.sh; Debug → Wallpaper sounds). Not
+    // guardian-ear hears instead of cava (scripts/angel-niri-install.sh; Debug → Wallpaper sounds). Not
     // installed or dead: cava, until the next start or the Debug toggle
     property bool earGone: false
     readonly property bool earAsked: Config.system.angelEar
@@ -200,7 +200,7 @@ Singleton {
     }
     Process {
         running: root.wanted && root.earOn
-        command: [Quickshell.env("HOME") + "/.local/bin/angel-ear"]
+        command: [Quickshell.env("HOME") + "/.local/bin/guardian-ear"]
         stdout: SplitParser {
             onRead: line => root.earLine(line)
         }

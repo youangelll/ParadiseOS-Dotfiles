@@ -1,7 +1,7 @@
 #version 440
 // Workspace transitions: the frozen frame of the old workspace (`source`) is
 // taken away over the live new one. Transparent where the new workspace shows.
-// mode: 0 pixel dissolve, 1 zoom, 2 card, 3 wipe, 4 fade, 5 heaven / hell (`realm`),
+// mode: 0 pixel dissolve, 1 zoom, 2 card, 3 wipe, 4 fade, 5 heaven / underworld (`realm`),
 //       6 glitch, 7 CRT.
 // dir: 1 the switch goes down (the new desk comes from below, as in niri's slide), -1 up.
 layout(location = 0) in vec2 qt_TexCoord0;
@@ -17,7 +17,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 resolution;
     vec4 accent;
     float dir;
-    float realm;    // 0 heaven, 1 hell
+    float realm;    // 0 heaven, 1 underworld
 };
 layout(binding = 1) uniform sampler2D source;
 
@@ -157,7 +157,7 @@ void main() {
                 outc = pre(c, 1.0 - smoothstep(0.8, 1.0, p));
             }
         } else {
-            // hell: it burns away from the edges on a ragged front; char behind the
+            // underworld: it burns away from the edges on a ragged front; char behind the
             // embers, sparks over the hole
             float m = min(min(px.x, resolution.x - px.x), min(px.y, resolution.y - px.y)) / (min(resolution.x, resolution.y) * 0.5);
             float n = vnoise(g / 14.0) * 0.65 + vnoise(g / 5.0) * 0.35;

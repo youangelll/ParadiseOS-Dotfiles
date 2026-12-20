@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""ParadiseOS pixel wordmarks (Panel → Logo: Windose, Hell, Y2K Chrome) drawn from real pixel
-fonts, so the letters are the same size as the text wordmarks (Classic 95, Angel +):
+"""ParadiseOS pixel wordmarks (Panel → Logo: Windose, Underworld, Y2K Chrome) drawn from real pixel
+fonts, so the letters are the same size as the text wordmarks (Classic 95, Guardian +):
 
   windose  Pixeloid Sans Bold 9 px, white sticker letters, ink outline, a coloured rim;
            the O is a pill (accent top, white bottom)
   chrome   Pixeloid Sans Bold 9 px in Y2K chrome bands (white → silver → grey horizon →
            pink), ink outline, a sparkle
-  hell     Jacquard 24 (a pixel blackletter, OFL) at half the art pixel: red letters with
+  underworld     Jacquard 24 (a pixel blackletter, OFL) at half the art pixel: red letters with
            a dark-red drop shadow, a near-black outline and a few drips
 
 A dev tool: its output is pasted into widgets/Logos.js (no fonts needed at run time).
 AngelLogo scales an art pixel to fontSize / 9 × `scale`, the grid of the 9 px title
-font, so the rows here line up with "angel" set in it (each mark keeps the whole line
+font, so the rows here line up with "guardian" set in it (each mark keeps the whole line
 box — ascent to descent — and pads it evenly, centred like the text).
 
   wordmark-art.py --pixeloid DIR --jacquard FILE [--preview out.png] [--js]
@@ -67,19 +67,19 @@ def rows(g):
 
 
 def windose(pix_bold):
-    angel = render(pix_bold, 9, "angel")
+    guardian = render(pix_bold, 9, "guardian")
     s = render(pix_bold, 9, "S")
-    h = angel.shape[0]
+    h = guardian.shape[0]
     top = int(np.nonzero(s.any(1))[0].min())        # cap height rows
     bot = int(np.nonzero(s.any(1))[0].max())
     ph = bot - top + 1
     pill = np.zeros((h, 6), bool)
     pill[top:bot + 1, :] = True
     pill[top, 0] = pill[top, 5] = pill[bot, 0] = pill[bot, 5] = False   # rounded
-    word = hcat([angel, pill, s], 1)
+    word = hcat([guardian, pill, s], 1)
     pad = 2
     m = np.pad(word, pad)
-    pm = np.pad(hcat([np.zeros_like(angel), pill, np.zeros_like(s)], 1), pad)
+    pm = np.pad(hcat([np.zeros_like(guardian), pill, np.zeros_like(s)], 1), pad)
     g = grid(*m.shape)
     g[grow(m, 2) & ~grow(m, 1)] = "x"                 # coloured rim
     g[grow(m, 1) & ~m] = "#"                          # ink outline
@@ -111,7 +111,7 @@ def chrome(pix_bold):
     return rows(g), 1
 
 
-def hell(jacquard):
+def underworld(jacquard):
     word = render(jacquard, 24, "ParadiseOS")
     h, w = word.shape
     pad = 3
@@ -150,14 +150,14 @@ PALETTE = {  # preview colours (a pink dark theme); the shell uses the theme's
 def preview(marks, out, pix_regular):
     scale = 2       # an 18 px title: the 9 px grid at 2 screen px
     blocks = []
-    # the reference: "angel" + "OS" set in the title font as AngelLogo does (18 px)
+    # the reference: "guardian" + "OS" set in the title font as AngelLogo does (18 px)
     ft = ImageFont.truetype(pix_regular, 18)
     ref = Image.new("RGBA", (200, 30), (0, 0, 0, 0))
     d = ImageDraw.Draw(ref)
     d.fontmode = "1"
-    d.text((0, 2), "angel", font=ft, fill=PALETTE["o"])
-    d.text((int(ft.getlength("angel")), 2), "OS", font=ImageFont.truetype(pix_regular.replace(".ttf", "-Bold.ttf"), 18), fill=PALETTE["x"])
-    blocks.append(("angel (text)", ref))
+    d.text((0, 2), "guardian", font=ft, fill=PALETTE["o"])
+    d.text((int(ft.getlength("guardian")), 2), "OS", font=ImageFont.truetype(pix_regular.replace(".ttf", "-Bold.ttf"), 18), fill=PALETTE["x"])
+    blocks.append(("guardian (text)", ref))
     for name, (rws, sc) in marks.items():
         px = scale * sc
         h, w = len(rws), max(len(r) for r in rws)
@@ -193,7 +193,7 @@ def main():
     import os
     pdir = os.path.expanduser(a.pixeloid)
     bold = os.path.join(pdir, "PixeloidSans-Bold.ttf")
-    marks = {"windose": windose(bold), "hell": hell(a.jacquard), "chrome": chrome(bold)}
+    marks = {"windose": windose(bold), "underworld": underworld(a.jacquard), "chrome": chrome(bold)}
     if a.preview:
         preview(marks, a.preview, os.path.join(pdir, "PixeloidSans.ttf"))
     if a.js:

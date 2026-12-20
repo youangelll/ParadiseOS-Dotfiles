@@ -19,7 +19,7 @@ Singleton {
     property bool streamActive: false
     property bool calm: false
     property bool still: false
-    property bool hell: false
+    property bool underworld: false
     property bool privacy: false
     property bool liveCrop: false
     property var cropWindow: -1
@@ -73,12 +73,12 @@ Singleton {
             streamActive = !!m.active;
             calm = !!m.calm;
             still = !!m.still;
-            hell = !!m.hell;
+            underworld = !!m.underworld;
             privacy = !!m.privacy;
             liveCrop = !!m.liveCrop;
             Motion.calm = calm;
             Motion.still = still;
-            Theme.realm = hell ? "hell" : "heaven";
+            Theme.realm = underworld ? "underworld" : "heaven";
         } else if (m.t === "start" || m.t === "toggle") {
             // (not while it fades: the key did nothing for half a second after a copy)
             if (m.t === "toggle" && CircleSearch.open) {

@@ -22,14 +22,14 @@ Scope {
 
         signal stream(bool active)              // stream mode on/off (OBS or by hand)
         signal awake(string reason)             // stay awake: manual | stream | fullscreen; "" = off
-        signal realm(string realm)              // heaven | hell — the widgets' world
-        signal character(string who)            // angel | demon — who the player is
-        signal circle(string circle)            // the hell circle the player is in ("" outside)
+        signal realm(string realm)              // heaven | underworld — the widgets' world
+        signal character(string who)            // guardian | demoness — who the player is
+        signal circle(string circle)            // the underworld circle the player is in ("" outside)
         signal locked(bool locked)
         signal idle(bool active)                // the idle screen
         signal theme(string mode)               // dark | light
         signal dnd(bool on)                     // Do not disturb
-        signal angelSaid(string line)           // the corner helper spoke: {"who": angel|demon, "text": …}
+        signal angelSaid(string line)           // the corner helper spoke: {"who": guardian|demoness, "text": …}
 
         function now(): string {
             return JSON.stringify({
@@ -37,7 +37,7 @@ Scope {
                 "awake": Awake.active,
                 "awakeReason": Awake.reason,
                 "realm": Theme.realm,
-                "character": Angel.demon ? "demon" : "angel",
+                "character": Guardian.demoness ? "demoness" : "guardian",
                 "circle": Story.circle,
                 "locked": Shell.locked,
                 "idle": Idle.active,
@@ -76,14 +76,14 @@ Scope {
         }
     }
     Connections {
-        target: Angel
+        target: Guardian
         enabled: root.live
         function onDemonChanged() {
-            ev.character(Angel.demon ? "demon" : "angel");
+            ev.character(Guardian.demoness ? "demoness" : "guardian");
         }
         function onSaid(text) {
             ev.angelSaid(JSON.stringify({
-                "who": Angel.demon ? "demon" : "angel",
+                "who": Guardian.demoness ? "demoness" : "guardian",
                 "text": text
             }));
         }

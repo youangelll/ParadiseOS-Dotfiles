@@ -71,7 +71,7 @@ widgets_on() { # the desktop widgets of the README's desktop
 }
 
 terminal() { # a kitty with ParadiseOS's fastfetch, floating in the lower right (the widgets stay in sight)
-  "$RIG" run kitty -o update_check_interval=0 --title angel -e fish -c 'fastfetch; read -P ""'
+  "$RIG" run kitty -o update_check_interval=0 --title guardian -e fish -c 'fastfetch; read -P ""'
   sleep 4
   act toggle-window-floating; act set-window-width 1120; act set-window-height 520
   act move-floating-window -x 760 -y 420
@@ -120,10 +120,10 @@ shot_report() { # Settings → About: «report a problem» packs an archive, not
 }
 shot_sddm_login() {
   stand pixel dark
-  # the greeter lists the machine's users and remembers the last one: here it sees only "angel"
+  # the greeter lists the machine's users and remembers the last one: here it sees only "guardian"
   local fake; fake="$(mktemp -d)"
-  printf 'root:x:0:0::/root:/bin/bash\nangel:x:%s:%s:angel:/home/angel:/bin/bash\n' "$(id -u)" "$(id -g)" >"$fake/passwd"
-  printf '[Last]\nUser=angel\nSession=niri.desktop\n' >"$fake/state.conf"
+  printf 'root:x:0:0::/root:/bin/bash\nangel:x:%s:%s:guardian:/home/guardian:/bin/bash\n' "$(id -u)" "$(id -g)" >"$fake/passwd"
+  printf '[Last]\nUser=guardian\nSession=niri.desktop\n' >"$fake/state.conf"
   # ParadiseOS's own login theme where it is installed (scripts/sddm-theme.py), else the legacy one
   local theme="$ROOT/sddm/themes/pixel-cyberpunk"
   [[ -f /usr/share/sddm/themes/paradise/Main.qml ]] && theme=/usr/share/sddm/themes/paradise
@@ -174,7 +174,7 @@ scene_menu() {
 }
 gif_menu() { stand pixel dark; wall 03-gate wall-1-night.png; record 7 menu scene_menu; }
 
-# the same menu in its six looks (hell's seventh stays out of the picture)
+# the same menu in its six looks (underworld's seventh stays out of the picture)
 scene_menu_styles() {
   local s st; s="$(screen)"
   for st in list radial y2k tiles wings harp; do

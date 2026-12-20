@@ -8,7 +8,7 @@ import qs.widgets
 // The tuning (PhoneScreen): what the phone wears — the shell, rhinestones, a sticker, the charm,
 // the screen's wallpaper (PhoneScripts.looks). ◀ ▶ the part, 2 8 the piece, OK puts it on. A
 // locked piece says what opens it (PhoneLine.locked): her tenderness, Snake and Raid scores,
-// calls and texts, codes of the day, a talk with the demon; some only a code of the day gives.
+// calls and texts, codes of the day, a talk with the demoness; some only a code of the day gives.
 Item {
     id: root
 

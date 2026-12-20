@@ -143,14 +143,14 @@ Item {
             pixel: Theme.u * 4
             scale: 0.96 + 0.04 * glow * (root.plugin ? root.plugin.get("swell", 1.0) : 1)
         }
-        // hell (manifest "realms"): her words in blackletter, the obsidian palette
+        // underworld (manifest "realms"): her words in blackletter, the obsidian palette
         PxText {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: Pulse.wordFor(Theme.hell)
+            text: Pulse.wordFor(Theme.underworld)
             kind: "title"
-            font.family: Theme.hell && Theme.latin(text) ? Theme.fontHell : Theme.fontTitle
-            font.pixelSize: Theme.hell && Theme.latin(text) ? Theme.hellPx(Theme.fs) : Theme.sizeTitle
-            color: Theme.hell ? Pulse.hellColorFor(Pulse.state, Theme) : Pulse.colorFor(Pulse.state, Theme)
+            font.family: Theme.underworld && Theme.latin(text) ? Theme.fontHell : Theme.fontTitle
+            font.pixelSize: Theme.underworld && Theme.latin(text) ? Theme.hellPx(Theme.fs) : Theme.sizeTitle
+            color: Theme.underworld ? Pulse.hellColorFor(Pulse.state, Theme) : Pulse.colorFor(Pulse.state, Theme)
         }
         PxText {
             visible: !!Pulse.presence
@@ -158,21 +158,21 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             text: Pulse.presence ? Pulse.presence.message : ""
-            dim: !Theme.hell
-            color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+            dim: !Theme.underworld
+            color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
         }
         Limits {
             width: parent.width
             compact: true
-            hell: Theme.hell
+            underworld: Theme.underworld
         }
         PxText {
             visible: Pulse.list.length > 1
             anchors.horizontalCenter: parent.horizontalCenter
-            text: (Theme.hell ? I18n.t("душ в работе: ", "souls at work: ") : I18n.t("сессий: ", "sessions: ")) + Pulse.list.length
+            text: (Theme.underworld ? I18n.t("душ в работе: ", "souls at work: ") : I18n.t("сессий: ", "sessions: ")) + Pulse.list.length
             kind: "tiny"
-            dim: !Theme.hell
-            color: Theme.hell ? Theme.hellGold : Theme.textDim
+            dim: !Theme.underworld
+            color: Theme.underworld ? Theme.hellGold : Theme.textDim
         }
     }
 }

@@ -5,7 +5,7 @@
     "en": "Trial: Heresy"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -27,11 +27,11 @@
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Скажи, что ангела не было. Скажи — и стены Дита откроются.",
-        "en": "Say there never was an angel. Say it — and the walls of Dis will open."
+        "en": "Say there never was an guardian. Say it — and the walls of Dis will open."
       },
       "choices": [
         {
@@ -41,7 +41,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Упрям{g:ый|ая|ый(ая)}. Стены открылись всё равно. Ниже.",
@@ -60,7 +60,7 @@
             "heresy": "+1"
           },
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Вот и ложись в свою гробницу. Она тёплая.",
@@ -76,7 +76,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Гробницы ждут ответа. Они умеют ждать.",

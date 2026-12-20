@@ -344,20 +344,20 @@ CatPage {
         icon: "palette"
         CatCustom {
             label: I18n.t("Стиль", "Style")
-            hint: !Heaven.menuOk(Config.desktop.menuStyle) ? DeskMenu.styleLabel(Config.desktop.menuStyle) + I18n.t(" выбрано, но ещё закрыто: ", " is picked but still locked: ") + Heaven.lockHint(Heaven.menuItem(Config.desktop.menuStyle)) + I18n.t(". Пока — обычный список", ". The usual list until then") : ["wings", "harp"].some(s => !Heaven.menuOk(s)) && !DeskMenu.hellish ? ["wings", "harp"].filter(s => !Heaven.menuOk(s)).map(s => DeskMenu.styleLabel(s) + " — " + Heaven.lockHint(Heaven.menuItem(s))).join("; ") : DeskMenu.hellish ? I18n.t("сейчас правит демоница — её «", "the demon rules now — her “") + DeskMenu.styleLabel(DeskMenu.style) + I18n.t("» («Ангелочек» → «Игра»)", "” (Angel → The game)") : ({
+            hint: !Heaven.menuOk(Config.desktop.menuStyle) ? DeskMenu.styleLabel(Config.desktop.menuStyle) + I18n.t(" выбрано, но ещё закрыто: ", " is picked but still locked: ") + Heaven.lockHint(Heaven.menuItem(Config.desktop.menuStyle)) + I18n.t(". Пока — обычный список", ". The usual list until then") : ["wings", "harp"].some(s => !Heaven.menuOk(s)) && !DeskMenu.hellish ? ["wings", "harp"].filter(s => !Heaven.menuOk(s)).map(s => DeskMenu.styleLabel(s) + " — " + Heaven.lockHint(Heaven.menuItem(s))).join("; ") : DeskMenu.hellish ? I18n.t("сейчас правит демоница — её «", "the demoness rules now — her “") + DeskMenu.styleLabel(DeskMenu.style) + I18n.t("» («Ангелочек» → «Игра»)", "” (Guardian → The game)") : ({
                     "list": I18n.t("как все меню: ряд значков сверху, короткий список под ним", "like every menu: a row of icons on top, a short list under it"),
                     "wings": I18n.t("райское: под нимбом раскрываются крылья, пункты — перья; ←/→ — на другое крыло, ↑/↓ — вдоль крыла", "heaven's own: wings unfold under a halo, the entries are feathers; ←/→ to the other wing, ↑/↓ along one"),
                     "harp": I18n.t("райское: арфа на облаке, пункты — струны; наведи — струна звенит, проведи поперёк — глиссандо", "heaven's own: a harp on a cloud, the entries are strings; hover plucks one, a sweep across is a glissando"),
-                    "pentagram": I18n.t("пентаграмма ада: 5 главных на лучах, остальное — руны", "hell's pentagram: the main five on its points, the rest as runes")
+                    "pentagram": I18n.t("пентаграмма ада: 5 главных на лучах, остальное — руны", "underworld's pentagram: the main five on its points, the rest as runes")
                 })[DeskMenu.chosen] || ""
             CatBox {
                 Flow {
                     width: parent.width
                     spacing: Theme.u * 4
                     Repeater {
-                        // the pentagram is hell's own: offered only while the demon rules
+                        // the pentagram is underworld's own: offered only while the demoness rules
                         // (or while it is the one in use — the portal lets it stay in heaven)
-                        model: DeskMenu.styles.filter(s => s !== "pentagram" || Angel.hellShown || DeskMenu.chosen === s)
+                        model: DeskMenu.styles.filter(s => s !== "pentagram" || Guardian.hellShown || DeskMenu.chosen === s)
                         PxButton {
                             id: styleCard
                             required property string modelData
@@ -427,8 +427,8 @@ CatPage {
             onToggled: c => Config.desktop.menuIcons = c
         }
         CatToggle {
-            label: I18n.t("Игрушки в меню ада", "Toys in hell's menus")
-            hint: I18n.t("С меню ада можно поиграть: крутить колесо, зажигать свечи… Пункты работают как обычно.", "Hell's menus can be played with: spin the wheel, light candles… The entries work as usual.")
+            label: I18n.t("Игрушки в меню ада", "Toys in underworld's menus")
+            hint: I18n.t("С меню ада можно поиграть: крутить колесо, зажигать свечи… Пункты работают как обычно.", "Underworld's menus can be played with: spin the wheel, light candles… The entries work as usual.")
             checked: Config.desktop.menuToys !== false
             onToggled: c => Config.desktop.menuToys = c
         }

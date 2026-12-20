@@ -13,8 +13,8 @@ Column {
     id: root
 
     property bool compact: false
-    // hell's look (the desktop orb while the demon rules): fire meters, bone text
-    property bool hell: false
+    // underworld's look (the desktop orb while the demoness rules): fire meters, bone text
+    property bool underworld: false
     property bool mac: false
     spacing: mac ? DesktopWidgets.mpx(8) : Theme.u * (compact ? 2 : 4)
 
@@ -119,7 +119,7 @@ Column {
         Column {
             id: r
             required property var modelData
-            readonly property color c: root.hell ? (modelData.w.left <= 15 ? Theme.hellBlood : modelData.w.left <= 40 ? Theme.hellEmber : Theme.hellFlame) : Usage.colorFor(modelData.w.left, Theme)
+            readonly property color c: root.underworld ? (modelData.w.left <= 15 ? Theme.hellBlood : modelData.w.left <= 40 ? Theme.hellEmber : Theme.hellFlame) : Usage.colorFor(modelData.w.left, Theme)
             width: root.width
             spacing: Theme.u
             Row {
@@ -127,13 +127,13 @@ Column {
                 PxText {
                     width: parent.width / 2
                     text: r.modelData.label
-                    dim: !root.hell
-                    color: root.hell ? Theme.hellTextDim : Theme.textDim
+                    dim: !root.underworld
+                    color: root.underworld ? Theme.hellTextDim : Theme.textDim
                 }
                 PxText {
                     width: parent.width / 2
                     horizontalAlignment: Text.AlignRight
-                    text: (root.hell ? I18n.t("душ осталось ", "Souls left ") : I18n.t("осталось ", "Remaining ")) + r.modelData.w.left + "%"
+                    text: (root.underworld ? I18n.t("душ осталось ", "Souls left ") : I18n.t("осталось ", "Remaining ")) + r.modelData.w.left + "%"
                     color: r.c
                     font.bold: true
                 }
@@ -143,8 +143,8 @@ Column {
                 width: parent.width
                 height: Theme.u * (root.compact ? 6 : 8)
                 sunken: true
-                hell: root.hell
-                color: root.hell ? Theme.hellSunken : Theme.sunken
+                underworld: root.underworld
+                color: root.underworld ? Theme.hellSunken : Theme.sunken
                 Row {
                     anchors.fill: parent
                     spacing: Math.max(1, Theme.u / 2)

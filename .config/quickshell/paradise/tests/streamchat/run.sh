@@ -47,7 +47,7 @@ cat >"$H/.config/paradise/settings.json" <<'JSON'
 JSON
 [[ -n "${PARADISE_CHAT_SHOTS:-}" ]] && mkdir -p "$PARADISE_CHAT_SHOTS"
 log="${PARADISE_TEST_LOG:-$T/qs.log}"
-env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-angel}" \
+env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-guardian}" \
   XDG_CONFIG_HOME="$H/.config" XDG_STATE_HOME="$H/.local/state" \
   XDG_CACHE_HOME="$H/.cache" XDG_DATA_HOME="$H/.local/share" XDG_RUNTIME_DIR="$T/rt" \
   QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \

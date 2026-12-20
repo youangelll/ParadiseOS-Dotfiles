@@ -139,7 +139,7 @@ CatPage {
                 icon: "heart"
                 onClicked: {
                     lockPage.nav.settingsOpen = false;
-                    Shell.lockPreviewDemo = "angel";
+                    Shell.lockPreviewDemo = "guardian";
                     Shell.lockPreview = true;
                 }
             }
@@ -261,7 +261,7 @@ CatPage {
             label: I18n.t("Название «стрима»", "Stream title")
             hint: I18n.t("Подпись над «эфиром» на экране блокировки.", "The caption over the lock screen's «stream».")
             text: Config.lock.streamTitle
-            placeholder: I18n.t("ангел ушёл на перерыв ♡ скоро вернусь", "angel is on a break ♡ be right back")
+            placeholder: I18n.t("ангел ушёл на перерыв ♡ скоро вернусь", "guardian is on a break ♡ be right back")
             onEdited: Config.lock.streamTitle = text
         }
         CatToggle {
@@ -292,7 +292,7 @@ CatPage {
         }
         CatToggle {
             present: lockPage.ngo && Config.lock.stream
-            label: I18n.t("Вебка с ангелом", "Webcam with the angel")
+            label: I18n.t("Вебка с ангелом", "Webcam with the guardian")
             hint: I18n.t("спит, пока тебя нет, просыпается от клавиш, закрывает глаза на пароле, плачет при ошибке", "sleeps while you are away, wakes at a key, shuts her eyes on the password, cries at a mistake")
             checked: Config.lock.streamCam
             onToggled: c => Config.lock.streamCam = c
@@ -325,7 +325,7 @@ CatPage {
         icon: "star"
         CatToggle {
             present: Config.lock.style === "heaven"
-            label: I18n.t("Ангел у врат", "The angel by the gate")
+            label: I18n.t("Ангел у врат", "The guardian by the gate")
             hint: I18n.t("дремлет, просыпается, не подглядывает пароль, грустит при ошибке, радуется входу", "dozes, wakes up, never peeks at the password, is sad at a mistake, cheers at the unlock")
             checked: Config.lock.heavenAngel
             onToggled: c => Config.lock.heavenAngel = c
@@ -379,7 +379,7 @@ CatPage {
                 "id": "heaven",
                 "icon": "sparkle",
                 "name": I18n.t("Небеса", "Heaven"),
-                "hint": I18n.t("золотые врата над облаками, небо по времени суток, ангел дремлет рядом", "a gold gate above the clouds, the sky of the hour, the angel dozing by it")
+                "hint": I18n.t("золотые врата над облаками, небо по времени суток, ангел дремлет рядом", "a gold gate above the clouds, the sky of the hour, the guardian dozing by it")
             },
             {
                 "id": "retro",
@@ -388,9 +388,9 @@ CatPage {
                 "hint": I18n.t("Y2K-рабочий стол: окно входа, «Пуск», ошибка как в 98-й", "a Y2K desktop: the logon dialog, Start, the error box of ’98")
             },
             {
-                "id": "hell",
+                "id": "underworld",
                 "icon": "ghost",
-                "name": I18n.t("Ад", "Hell"),
+                "name": I18n.t("Ад", "Underworld"),
                 "hint": I18n.t("пентаграмма, угли, договор о душе — подпись паролем", "a pentagram, embers, a contract for your soul signed with the password")
             },
             {
@@ -616,7 +616,7 @@ CatPage {
         }
         CatChoice {
             label: I18n.t("Цвета", "Colours")
-            hint: I18n.t("Небеса и Ад держат свои цвета; остальные облики — NGO-розовый или цвета системы", "Heaven and Hell keep their own colours; the other looks take NGO pink or the desktop's")
+            hint: I18n.t("Небеса и Ад держат свои цвета; остальные облики — NGO-розовый или цвета системы", "Heaven and Underworld keep their own colours; the other looks take NGO pink or the desktop's")
             model: [
                 {
                     "label": I18n.t("NGO-розовый", "NGO pink"),
@@ -815,8 +815,8 @@ CatPage {
             enabled: Config.idle.aod
         }
         CatToggle {
-            label: I18n.t("Спящий ангел", "The angel asleep")
-            hint: I18n.t("На других экранах дремлет ангел.", "The angel dozes on the other screens.")
+            label: I18n.t("Спящий ангел", "The guardian asleep")
+            hint: I18n.t("На других экранах дремлет ангел.", "The guardian dozes on the other screens.")
             checked: Config.idle.aodAngel
             onToggled: c => Config.idle.aodAngel = c
             enabled: Config.idle.aod

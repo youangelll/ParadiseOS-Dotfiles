@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import qs.config
 
-// The way between hell's circles (services/Story → run; modules/y2k/CircleTransition draws
+// The way between underworld's circles (services/Story → run; modules/y2k/CircleTransition draws
 // it): the screen goes dark through an ordered dither (faintly the new circle's colour), a low
 // heavy blow sounds in the dark (Sounds "circle") with the circle's sin over it ("circleSin"), the new circle's number and name come up out of the black and stand a
 // moment, then the dark lifts on the circle's look. `atDark` runs once the screen is black

@@ -117,7 +117,7 @@ Singleton {
             "alttab": ["альт таб", "переключение окон", "alt tab", "window switcher"],
             "animations": ["анимации", "анимация окон", "открытие окон", "animations", "window animation"],
             "sound": ["звук", "громкость", "микрофон", "аудио", "колонки", "наушники", "osd", "sound", "audio", "volume", "microphone", "speakers", "headphones"],
-            "sfx": ["звуки", "звуки системы", "клик", "клики", "щелчок", "клавиши", "набор", "печать", "звук уведомления", "тихие часы", "sounds", "system sounds", "click", "clicks", "typing", "notification sound", "quiet hours", "грехи", "круги ада", "переход круга", "sins", "hell circles", "приглушить", "микшер", "duck"],
+            "sfx": ["звуки", "звуки системы", "клик", "клики", "щелчок", "клавиши", "набор", "печать", "звук уведомления", "тихие часы", "sounds", "system sounds", "click", "clicks", "typing", "notification sound", "quiet hours", "грехи", "круги ада", "переход круга", "sins", "underworld circles", "приглушить", "микшер", "duck"],
             "network": ["сеть", "интернет", "вайфай", "кабель", "wifi", "network", "internet", "ethernet"],
             "care": ["обслуживание", "очистка", "мусор", "кэш", "место на диске", "освободить место", "обслуживание устройства", "device care", "maintenance", "cleanup", "disk space", "smart", "игры", "доктор игр", "steam", "proton", "префикс", "шейдеры", "снимки", "snapper", "games", "shader cache", "помощник", "агент", "сломалось", "helper", "agent", "claude", "codex", "opencode"],
             "quickshare": ["отправить рядом", "airdrop", "эирдроп", "localsend", "локалсенд", "quick share", "передать файл", "на телефон", "с телефона", "nearby share", "send to phone", "share"],
@@ -138,10 +138,10 @@ Singleton {
             "terminal": ["терминал", "fastfetch", "фастфетч", "неофетч", "neofetch", "логотип в терминале", "консоль", "terminal", "console", "logo"],
             "stream": ["стрим", "эфир", "трансляция", "стример", "stream", "broadcast", "on air", "streamer"],
             "obs": ["obs", "обс", "websocket", "порт", "port"],
-            "stream-angel": ["ангел на стриме", "стример", "вебка", "голос", "микрофон", "angel on stream", "streamer", "voice"],
+            "stream-guardian": ["ангел на стриме", "стример", "вебка", "голос", "микрофон", "guardian on stream", "streamer", "voice"],
             "a11y": ["доступность", "спецвозможности", "accessibility", "размер интерфейса", "масштаб", "крупнее", "мельче", "пиксель", "ui size", "scale", "bigger", "smaller", "pixel", "меньше движения", "анимации", "тряска", "вспышки", "спокойно", "reduce motion", "animations", "shaking", "flashes", "calm", "контраст", "прозрачность", "чёткость", "читаемость", "contrast", "transparency", "readability", "лупа", "увеличение", "зум", "приблизить", "magnifier", "lens", "zoom", "найти курсор", "потрясти мышь", "потерял курсор", "shake", "find pointer", "голосовой ввод", "диктовка", "voxtype", "voice typing", "dictation"],
-            "helper": ["y2k", "ангел", "ангелочек", "помощник", "помощница", "демоница", "облик", "angel", "helper", "demon", "looks"],
-            "game": ["игра", "спокойный режим", "ад", "круги", "портал", "новелла", "истории", "game", "calm", "hell", "circles", "portal", "novel"],
+            "helper": ["y2k", "ангел", "ангелочек", "помощник", "помощница", "демоница", "облик", "guardian", "helper", "demoness", "looks"],
+            "game": ["игра", "спокойный режим", "ад", "круги", "портал", "новелла", "истории", "game", "calm", "underworld", "circles", "portal", "novel"],
             "rewards": ["награды", "достижения", "ачивки", "звёзды", "звезды", "сундуки", "сундук", "пропуск", "молитвы", "rewards", "achievements", "stars", "chests", "pass"],
             "diary": ["дневник", "закладка", "diary", "bookmark"]
         })
@@ -340,18 +340,18 @@ Singleton {
     // on every step of a language or skin switch, the entries read them through their text
     readonly property string _pageInfoText: JSON.stringify(pageInfo)
     readonly property var _pages: JSON.parse(_pageInfoText)
-    // hell's own groups and rows ("page|Russian title"): their pages hide them while the
-    // angel is here (Angel.hellShown), so the search does too …
+    // underworld's own groups and rows ("page|Russian title"): their pages hide them while the
+    // guardian is here (Guardian.hellShown), so the search does too …
     readonly property var hellOnly: ["cursor|Курсор в аду", "y2k|Демоница", "y2k|ПКМ в аду", "y2k|Настройки в аду", "y2k|Виджеты в аду", "y2k|Курсор в аду", "y2k|Какой ад на обоях", "y2k|Трещины на экране", "y2k|Alt+Tab в аду", "y2k|Терминал в аду", "y2k|Приложения в аду", "y2k|Лирика в аду", "y2k|Колесо Ада", "y2k|Панель в аду", "y2k|Ад"]
-    // … and these groups go by the angel's name there
+    // … and these groups go by the guardian's name there
     readonly property var heavenGroups: ({
             "y2k|Рай и ад": {
                 "ru": "Ангел и портал",
-                "en": "Angel and the portal"
+                "en": "Guardian and the portal"
             },
             "sfx|Голос ангела и демоницы": {
                 "ru": "Голос ангела",
-                "en": "The angel's voice"
+                "en": "The guardian's voice"
             }
         })
     function _inHeaven(e) {
@@ -390,7 +390,7 @@ Singleton {
     }
     readonly property var _docsNow: {
         const lang = I18n.english ? "en" : "ru", other = I18n.english ? "ru" : "en";
-        const heaven = !Angel.hellShown;
+        const heaven = !Guardian.hellShown;
         const out = [];
         const seenPages = {};
         const developer = Config.developer.enabled;

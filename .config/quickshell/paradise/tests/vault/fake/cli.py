@@ -15,7 +15,7 @@ from pathlib import Path
 DIR = Path(os.environ["FAKE_VAULT_DIR"])
 MASTER = "correct horse"
 LOGINS = [
-    {"id": "11111111-aaaa", "name": "GitHub", "user": "angel@example.com", "password": "gh-secret-1", "url": "https://github.com/login", "totp": "123456"},
+    {"id": "11111111-aaaa", "name": "GitHub", "user": "guardian@example.com", "password": "gh-secret-1", "url": "https://github.com/login", "totp": "123456"},
     {"id": "22222222-bbbb", "name": "Почта", "user": "ангел", "password": "пароль-ё", "url": "https://mail.example.org", "totp": ""},
     {"id": "33333333-cccc", "name": "Wi-Fi дома", "user": "", "password": "wifi pass with spaces", "url": "", "totp": ""},
 ]
@@ -71,7 +71,7 @@ def bw(a):
         if mode == "out":
             print(json.dumps({"serverUrl": s.get("bw_server"), "lastSync": None, "status": "unauthenticated"}))
         else:
-            print(json.dumps({"serverUrl": s.get("bw_server"), "lastSync": "2026-10-11T10:00:00.000Z", "userEmail": "angel@example.com",
+            print(json.dumps({"serverUrl": s.get("bw_server"), "lastSync": "2026-10-11T10:00:00.000Z", "userEmail": "guardian@example.com",
                               "userId": "u-1", "status": "unlocked" if opened else "locked"}))
         return 0
     if mode == "out":
@@ -117,7 +117,7 @@ def rbw(a):
     if a[:2] == ["config", "show"]:
         if mode == "unset":
             die("rbw config show: failed to load config: No such file or directory (os error 2)")
-        print(json.dumps({"email": "angel@example.com", "base_url": None, "lock_timeout": 3600, "pinentry": "pinentry"}))
+        print(json.dumps({"email": "guardian@example.com", "base_url": None, "lock_timeout": 3600, "pinentry": "pinentry"}))
         return 0
     if a[:1] == ["unlocked"]:
         if mode != "unlocked":
@@ -178,12 +178,12 @@ def op(a):
     a = [x for i, x in enumerate(a) if x != "--session" and (i == 0 or a[i - 1] != "--session")]
     signed = mode == "open" and (s.get("op_app") or (token and token == s.get("op_session")))
     if a[:2] == ["account", "list"]:
-        print(json.dumps([] if mode == "out" else [{"url": "my.1password.com", "email": "angel@example.com", "user_uuid": "U1", "account_uuid": "A1"}]))
+        print(json.dumps([] if mode == "out" else [{"url": "my.1password.com", "email": "guardian@example.com", "user_uuid": "U1", "account_uuid": "A1"}]))
         return 0
     if a[:1] == ["whoami"]:
         if not signed:
             die("[ERROR] 2026/10/11 10:00:00 account is not signed in")
-        print(json.dumps({"url": "my.1password.com", "email": "angel@example.com", "user_uuid": "U1", "account_uuid": "A1"}))
+        print(json.dumps({"url": "my.1password.com", "email": "guardian@example.com", "user_uuid": "U1", "account_uuid": "A1"}))
         return 0
     if a[:1] == ["signin"]:
         if mode == "out":

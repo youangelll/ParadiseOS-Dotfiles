@@ -614,7 +614,7 @@ CatPage {
         icon: "gear"
         CatChoice {
             label: I18n.t("Стиль виджетов", "Widget style")
-            hint: I18n.t("«Авто»: карточки macOS со скином Golden Gate, пиксельные окна с остальными. В аду — всегда адские", "Auto: macOS cards with the Golden Gate skin, pixel windows with the others. In hell always hell's own")
+            hint: I18n.t("«Авто»: карточки macOS со скином Golden Gate, пиксельные окна с остальными. В аду — всегда адские", "Auto: macOS cards with the Golden Gate skin, pixel windows with the others. In underworld always underworld's own")
             model: [
                 {
                     "label": I18n.t("Авто", "Auto"),

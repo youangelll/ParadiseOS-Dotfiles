@@ -4,7 +4,7 @@ import "Cerberus.js" as Frames
 
 // A puppy Cerberus in the circle's colours (widgets/Cerberus.js): `frame` steps the run
 // (five frames), `asleep` lies him down with zzz, `blink` hides the zzz for a beat.
-// The cat plugin is one in hell; the Wheel of Hell lets a big one run across the screen.
+// The cat plugin is one in underworld; the Wheel of Underworld lets a big one run across the screen.
 // Fur in the sprite tone and the heads a step lighter (Theme.hellSprite, hellSpriteHi: they
 // stand out from the dark plates and walls, 3:1 at least), the dark outline around them,
 // bone-white collar spikes; the eyes and the tail's flame take the accent only while he is

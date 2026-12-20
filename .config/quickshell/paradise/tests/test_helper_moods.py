@@ -12,7 +12,7 @@ class HelperMoodTests(unittest.TestCase):
   bindings=[]
   for name in ['assistantMood','assistantBusy','expressive','blinking']:
    line=next(line.strip() for line in source.splitlines() if re.search(r'property (string|bool) '+name+':',line))
-   bindings.append(line.replace('Angel.','angel.').replace('Motion.','motion.'))
+   bindings.append(line.replace('Guardian.','guardian.').replace('Motion.','motion.'))
   rotation=next(line.strip().removeprefix('rotation: ') for line in source.splitlines() if line.strip().startswith('rotation: win.expressive'))
   with tempfile.TemporaryDirectory() as tmp:
    file=Path(tmp)/'tst_moods.qml'
@@ -21,7 +21,7 @@ import QtTest
 TestCase {
  name:"HelperMoods"
  QtObject { id:provider; property string helperMood:"happy"; property bool helperBusy:false }
- QtObject { id:angel; property var assistant:provider; property string transition:"" }
+ QtObject { id:guardian; property var assistant:provider; property string transition:"" }
  QtObject { id:motion; property bool calm:false }
  QtObject { id:grab; property bool held:false }
  QtObject {
@@ -33,8 +33,8 @@ TestCase {
    motion.calm=true; verify(!win.blinking); compare(win.rotation,0); motion.calm=false;
    grab.held=true; compare(win.rotation,0); grab.held=false;
    provider.helperMood="thinking"; provider.helperBusy=true; verify(win.rotation!==0); verify(!win.blinking);
-   angel.transition="ascend"; compare(win.rotation,0); angel.transition="";
-   angel.assistant=null; compare(win.assistantMood,""); compare(win.rotation,0);
+   guardian.transition="ascend"; compare(win.rotation,0); guardian.transition="";
+   guardian.assistant=null; compare(win.assistantMood,""); compare(win.rotation,0);
  }
 }''')
    r=subprocess.run(['/usr/lib/qt6/bin/qmltestrunner','-input',tmp],capture_output=True,text=True,env={**os.environ,'QT_QPA_PLATFORM':'offscreen','QT_QUICK_BACKEND':'software'},timeout=30)

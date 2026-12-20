@@ -175,14 +175,14 @@
     "эфир",
     "stream mode"
   ],
-  "y2k/stream-angel": [
+  "y2k/stream-guardian": [
     "ангел на стриме",
     "стример",
     "вебка",
-    "angel on stream",
+    "guardian on stream",
     "streamer"
   ],
-  "y2k/stream-angel-voice": [
+  "y2k/stream-guardian-voice": [
     "микрофон",
     "рот",
     "голос",
@@ -190,21 +190,21 @@
     "mic",
     "voice"
   ],
-  "y2k/stream-angel-obs": [
+  "y2k/stream-guardian-obs": [
     "obs",
     "окно для obs",
     "mod+alt+a",
     "спрятать ангела"
   ],
-  "y2k/demon-corner": [
+  "y2k/demoness-corner": [
     "ангел в углу",
     "помощница",
     "помощник",
     "демоница",
     "размер ангела",
-    "angel",
+    "guardian",
     "helper",
-    "demon"
+    "demoness"
   ],
   "y2k/looks": [
     "внешность",
@@ -218,10 +218,10 @@
     "как выглядит",
     "look"
   ],
-  "y2k/hell": [
+  "y2k/underworld": [
     "ад",
     "круги ада",
-    "hell",
+    "underworld",
     "circles"
   ],
   "y2k/novel": [
@@ -862,7 +862,7 @@
     "под музыку",
     "визуализатор",
     "эквалайзер",
-    "angel-ear",
+    "guardian-ear",
     "cava",
     "bpm",
     "rhythm",

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The theme export to the apps, offscreen (scripts/test-ui.sh runs it, so does CI):
 # services/ThemeExport.qml against a slow stand-in renderer — the realm turning after the
-# angel is back (a return "as in the game"), quick toggles while a render runs, a change
-# during a render, a wallpaper accent landing in hell (it must change nothing). Whatever happens, the last state
+# guardian is back (a return "as in the game"), quick toggles while a render runs, a change
+# during a render, a wallpaper accent landing in underworld (it must change nothing). Whatever happens, the last state
 # must be the one on disk. The real renderer never runs here (it reloads kitty).
 #
 #   tests/theme/run.sh [ParadiseOS dir]     exit 0 = all good, 77 = no quickshell
@@ -51,7 +51,7 @@ with open(os.path.join(os.environ["HOME"], "renders.log"), "a") as f:
     f.write("%s %s %s\n" % (p.get("realm"), p.get("accent"), hashlib.md5(text.encode()).hexdigest()))
 PY
 
-# "From wallpaper": heaven's and hell's accents differ, so a palette from the wrong realm shows;
+# "From wallpaper": heaven's and underworld's accents differ, so a palette from the wrong realm shows;
 # the widgets stay out of it (the driver turns the realm itself, as their burn does midway)
 cat >"$H/.config/paradise/settings.json" <<'JSON'
 {"setup": {"complete": true}, "stream": {"auto": false}, "y2k": {"sounds": false, "helper": false, "boot": false, "hellWidgets": false},
@@ -63,7 +63,7 @@ JSON
 log="${PARADISE_TEST_LOG:-$T/qs.log}"
 runner=()
 command -v dbus-run-session >/dev/null && runner=(dbus-run-session --)
-env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-angel}" \
+env -i PATH="$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-guardian}" \
   XDG_CONFIG_HOME="$H/.config" XDG_STATE_HOME="$H/.local/state" \
   XDG_CACHE_HOME="$H/.cache" XDG_DATA_HOME="$H/.local/share" XDG_RUNTIME_DIR="$T/rt" \
   QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \

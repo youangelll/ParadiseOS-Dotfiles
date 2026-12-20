@@ -40,7 +40,7 @@ Singleton {
     // the picture itself, not its pixel copy (services/Wallpapers: pixel): the colours stay put
     // while the pixels are switched on and off or a slider is moved
     readonly property string wallpaper: Wallpapers.origin(Wallpapers.resolve(screenName, workspace ? workspace.idx : 1))
-    // never in hell: there the colours are the circle's (Theme.generated), whatever the picture
+    // never in underworld: there the colours are the circle's (Theme.generated), whatever the picture
     readonly property bool auto: Config.ready && Config.appearance.flavor === "wallpaper" && Config.appearance.autoWallpaperColors && !Wallpapers.hellOn
     // Golden Gate's "Colour from the wallpaper" follows the picture as well
     readonly property bool macAuto: Config.ready && Theme.macLook && !!Config.mac.wallpaperTint && !Wallpapers.hellOn
@@ -256,7 +256,7 @@ Singleton {
             }
         }
     }
-    // heaven's accent only: hell's picture recolours nothing (hell wears its circle's colours)
+    // heaven's accent only: underworld's picture recolours nothing (underworld wears its circle's colours)
     function apply(accent, switchFlavor) {
         // Golden Gate keeps its own; the pixel theme's only when it asked
         if (macAuto && Config.mac.wallpaperAccent !== accent)

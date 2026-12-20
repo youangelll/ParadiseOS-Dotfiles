@@ -6,7 +6,7 @@ import qs.services
 // clear … tinted) and a soft shadow under it. Behind it the window asks niri for blur and
 // saturation (BackgroundEffect, GoldenGate.blurOn). Over the tint the rim: with the glass on
 // (GoldenGate.glassFx) shaders/liquid_glass.frag — the specular edge and the lens's light; with
-// Reduce transparency, game mode or hell the plain 1 px edge and highlight, and no shader at all
+// Reduce transparency, game mode or underworld the plain 1 px edge and highlight, and no shader at all
 // (the Loader drops it). The shader has no time in it: it is drawn only when the window draws.
 Item {
     id: root

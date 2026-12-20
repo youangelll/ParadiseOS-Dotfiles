@@ -1,7 +1,7 @@
 .pragma library
 
-// A puppy Cerberus (26x13, facing right) — the cat plugin's hell look, the Wheel of
-// Hell's runner (CerberusSprite draws it): '#' outline, 'f' fur,
+// A puppy Cerberus (26x13, facing right) — the cat plugin's underworld look, the Wheel of
+// Underworld's runner (CerberusSprite draws it): '#' outline, 'f' fur,
 // 'g' the heads (a shade lighter), 'r' red eyes, 'y' the flame on the tail, 'o' a
 // tongue, 'w' the bone spikes of the collar. Five run frames, one asleep (zzz in 'y').
 const cerberusRun = [

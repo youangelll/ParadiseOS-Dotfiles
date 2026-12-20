@@ -589,18 +589,18 @@ def validate_files(files, directory, spec, taken, edit=False):
                 errors.append(desktop + ": missing " + prop)
         if re.search(r"\b(?:PanelWindow|PopupWindow|Window)\s*\{", source):
             errors.append(desktop + ": return content Item, not a window")
-    # heaven and hell (contract "Two realms"): a new desktop widget draws both;
+    # heaven and underworld (contract "Two realms"): a new desktop widget draws both;
     # an edited one keeps what it declares
     realms = manifest.get("realms")
-    if realms is not None and (not isinstance(realms, list) or any(r not in ("heaven", "hell") for r in realms)):
-        errors.append('manifest.realms must be a list of "heaven" and "hell"')
+    if realms is not None and (not isinstance(realms, list) or any(r not in ("heaven", "underworld") for r in realms)):
+        errors.append('manifest.realms must be a list of "heaven" and "underworld"')
     elif isinstance(desktop, str) and desktop in files:
-        if not edit and set(realms or []) != {"heaven", "hell"}:
-            errors.append('A desktop widget must draw both realms: add "realms": ["heaven", "hell"] to manifest.json '
-                          "and a hell look bound to Theme.hell (contract: Two realms)")
-        if "hell" in (realms or []) and not any(re.search(r"\bTheme\.(?:hell|realm)\b", t)
+        if not edit and set(realms or []) != {"heaven", "underworld"}:
+            errors.append('A desktop widget must draw both realms: add "realms": ["heaven", "underworld"] to manifest.json '
+                          "and a underworld look bound to Theme.underworld (contract: Two realms)")
+        if "underworld" in (realms or []) and not any(re.search(r"\bTheme\.(?:underworld|realm)\b", t)
                                                 for n, t in files.items() if n.endswith((".qml", ".js"))):
-            errors.append('manifest.realms has "hell", but no QML reads Theme.hell or Theme.realm')
+            errors.append('manifest.realms has "underworld", but no QML reads Theme.underworld or Theme.realm')
     # pixel and macOS (contract "Two looks"): a new plugin draws both and takes its look from the
     # Theme API; an edited one keeps what it declares
     themes = manifest.get("themes")
@@ -619,7 +619,7 @@ def validate_files(files, directory, spec, taken, edit=False):
             continue
         code = re.sub(r"//[^\n]*", "", text)
         if re.search(r"(?<![\w#])[\"']#[0-9a-fA-F]{3,8}[\"']", code):
-            errors.append(name + ": hard-coded colour; use the Theme API (Skin.text, Skin.accent …) or Theme.hell… in hell")
+            errors.append(name + ": hard-coded colour; use the Theme API (Skin.text, Skin.accent …) or Theme.underworld… in underworld")
         if re.search(r"font\.family\s*:\s*[\"']", code):
             errors.append(name + ": hard-coded font family; use PxText kind or Skin.font / Skin.mono")
         if "I18n.exe(" in code:
@@ -657,13 +657,13 @@ ShellRoot {
                 continue;
             }
             // every entry point in both looks (Skin.force: pixel, then macOS — the bindings of the
-            // pixel one re-run under it), a desktop widget also made in hell
+            // pixel one re-run under it), a desktop widget also made in underworld
             // (a service or a launcher provider has no look: made once)
-            const runs = e.kind === "desktopWidget" ? [["pixel", "heaven"], ["mac", "heaven"], ["pixel", "hell"]] : e.kind === "main" || e.kind === "launcher" ? [["pixel", ""]] : [["pixel", ""], ["mac", ""]];
+            const runs = e.kind === "desktopWidget" ? [["pixel", "heaven"], ["mac", "heaven"], ["pixel", "underworld"]] : e.kind === "main" || e.kind === "launcher" ? [["pixel", ""]] : [["pixel", ""], ["mac", ""]];
             for (const [look, realm] of runs) {
                 Skin.force = look;
                 Theme.realm = realm || "heaven";
-                const tag = look + (realm === "hell" ? " hell" : "");
+                const tag = look + (realm === "underworld" ? " underworld" : "");
                 const props = {"plugin": plugin};
                 if (e.kind === "desktopWidget") { props.screenName = "CHECK-1"; props.widget = {"uid": "check", "x": 0, "y": 0, "settings": {}}; }
                 if (e.kind === "barWidget") { props.screenName = "CHECK-1"; props.barWindow = null; }

@@ -5,7 +5,7 @@
     "en": "Limbo: acquainted"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -13,11 +13,11 @@
       "trigger": "close",
       "cond": "circle == \"limbo\" and closeness == 1",
       "next": "ask",
-      "note": "the demon of limbo and the player: closeness acquainted (story/game.json → closeness)"
+      "note": "the demoness of limbo and the player: closeness acquainted (story/game.json → closeness)"
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Я завела на вас отдельную папку. Можно вопрос не по форме: вам здесь не скучно?",
@@ -31,7 +31,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Отмечено. Двойной галочкой.",
@@ -47,7 +47,7 @@
           },
           "tone": "negative",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Это лимб. Здесь иначе нельзя.",
@@ -66,7 +66,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Молчание тоже ответ. Записала.",

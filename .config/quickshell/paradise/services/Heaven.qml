@@ -9,14 +9,14 @@ import qs.config
 // the reward of an achievement (story/achievements.json → "reward", services/Achievements).
 // Everything that shows or applies one of them asks has(id) and nothing else, so no other
 // path can open a locked thing or lock an open one:
-//   the game off ("Just the desktop")  everything here is open — no angel, nothing to earn
+//   the game off ("Just the desktop")  everything here is open — no guardian, nothing to earn
 //   the game on                        open once its achievement is earned; locked again when
 //                                      the game is turned back on after "Just the desktop"
 //   no achievement gives it            open (nothing to earn it by: an admin took it off)
 // A locked pick is kept as it is in settings.json (the harp stays chosen): the shell shows
 // the usual thing instead until it is earned, then the pick comes back by itself.
 // Besides the looks, things (story/items.json → `things`): an object that lies in the
-// achievement's card and opens something in the system (the Angel's diary, services/Diary).
+// achievement's card and opens something in the system (the Guardian's diary, services/Diary).
 Singleton {
     id: root
 
@@ -32,14 +32,14 @@ Singleton {
         {
             "id": "look.mini",
             "ru": "Ангел: малышка 20×21",
-            "en": "Angel: the 20×21 mini",
+            "en": "Guardian: the 20×21 mini",
             "icon": "heart",
             "page": "y2k"
         },
         {
             "id": "look.chibi",
             "ru": "Ангел: чиби",
-            "en": "Angel: chibi",
+            "en": "Guardian: chibi",
             "icon": "heart",
             "page": "y2k"
         },
@@ -60,7 +60,7 @@ Singleton {
         {
             "id": "fx.rays",
             "ru": "Лучи и хор ангела",
-            "en": "The angel's rays and choir",
+            "en": "The guardian's rays and choir",
             "icon": "sun",
             "page": "y2k"
         },
@@ -174,7 +174,7 @@ Singleton {
         return a.secret ? I18n.t("откроется за тайное достижение", "opens with a secret achievement") : I18n.t("откроется за достижение «", "opens with the achievement “") + Achievements.nameOf(a) + I18n.t("»", "”");
     }
 
-    // the menu looks and the angel's looks behind the ids
+    // the menu looks and the guardian's looks behind the ids
     function menuItem(style) {
         return style === "wings" ? "menu.wings" : style === "harp" ? "menu.harp" : "";
     }

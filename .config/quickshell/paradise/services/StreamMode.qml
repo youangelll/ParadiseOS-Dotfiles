@@ -6,9 +6,9 @@ import Quickshell.Io
 import qs.config
 
 // Stream mode: while OBS streams (obs-websocket, scripts/obs-watch.py) or when
-// switched on by hand, ParadiseOS keeps out of the picture — the angel leaves the
+// switched on by hand, ParadiseOS keeps out of the picture — the guardian leaves the
 // streamed screens, its sounds stay quiet, Do not disturb is on, and sparkles,
-// the loading screen and the angel/demon effects skip the streamed screens.
+// the loading screen and the guardian/demoness effects skip the streamed screens.
 // Settings → Y2K → Stream mode; `paradise stream on|off|auto`.
 Singleton {
     id: root
@@ -46,7 +46,7 @@ Singleton {
         return !(Config.stream.effects && onStream(name));
     }
     readonly property bool quiet: active && Config.stream.mute
-    // the angel's screen during the stream: off the streamed screens, or none
+    // the guardian's screen during the stream: off the streamed screens, or none
     function angelScreen(wanted) {
         if (!active || !Config.stream.hideAngel || !wanted || !onStream(wanted.name))
             return wanted;
@@ -92,7 +92,7 @@ Singleton {
     }
 
     // ---- OBS as a habit: the two achievements (a stream or a recording of a minute or more
-    // counts) and, once, the angel's hint that she can sit on the stream (StreamerCast) ----
+    // counts) and, once, the guardian's hint that she can sit on the stream (StreamerCast) ----
     property bool obsRec: false
     property real liveSince: 0
     property real recSince: 0
@@ -126,10 +126,10 @@ Singleton {
             return;
         Config.stream.castHinted = true;
         const text = I18n.t("Пст… в OBS можно взять меня с края экрана на стрим: «Источник → Захват экрана (PipeWire)» → окно «%1». Сяду в уголок кадра ♡", "Psst… OBS can take me from the edge of your screen onto the stream: “Source → Screen Capture (PipeWire)” → the window “%1”. I'll sit in the corner of the frame ♡").arg(Niri.castTitle);
-        if (Angel.present && !Angel.demon)
-            Angel.say(text, [], 14000);
+        if (Guardian.present && !Guardian.demoness)
+            Guardian.say(text, [], 14000);
         else
-            Quickshell.execDetached(["notify-send", "-a", "ParadiseOS", "-i", "camera-web", I18n.t("OBS и ангел", "OBS and the angel"), text]);
+            Quickshell.execDetached(["notify-send", "-a", "ParadiseOS", "-i", "camera-web", I18n.t("OBS и ангел", "OBS and the guardian"), text]);
     }
 
     // Settings → Streaming → OBS: connect again (a new port, OBS just started)

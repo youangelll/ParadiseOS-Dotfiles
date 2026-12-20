@@ -11,13 +11,13 @@ const C = load(process.argv[2], "rules, lastDay, active, newRule, quota, seconds
 const A = load(process.argv[2].replace("Core", "Art"), "W, H, colors, at, room, heavenLight, doors, fire, hole, clock, eye, flame, death, scythe, people, spill");
 const T = load(process.argv[2].replace("Core", "Lines"), "cast, talk, after, soulLine");
 assert.strictEqual(C.verdict({}, 7).to, "heaven");
-assert.strictEqual(C.verdict({knife: true}, 1).to, "hell");
-assert.strictEqual(C.verdict({knife: true, halo: true}, 1).to, "hell");     // the halo isn't a rule yet
+assert.strictEqual(C.verdict({knife: true}, 1).to, "underworld");
+assert.strictEqual(C.verdict({knife: true, halo: true}, 1).to, "underworld");     // the halo isn't a rule yet
 assert.strictEqual(C.verdict({knife: true, halo: true}, 2).to, "heaven");
 assert.strictEqual(C.verdict({halo: true, horns: true}, 3).to, "heaven");
 assert.strictEqual(C.verdict({mask: true, halo: true}, 5).to, "limbo");
 assert.strictEqual(C.verdict({cat: true, bottle: true}, 6).to, "heaven");
-assert.strictEqual(C.verdict({cross: true, horns: true}, 7).to, "hell");
+assert.strictEqual(C.verdict({cross: true, horns: true}, 7).to, "underworld");
 for (let d = 1; d <= C.lastDay; d++)
     assert.ok(C.newRule(d), "a new rule on day " + d);
 for (let i = 0; i < 2000; i++) {
@@ -34,7 +34,7 @@ for (let i = 0; i < 2000; i++) {
 for (const r of C.rules)
     assert.notDeepStrictEqual(C.sprite({[r.id]: true}), C.sprite({}), r.id);
 // every picture: even rows, only colours of the palette
-const pics = {room: A.room(), death: A.death, scythe: A.scythe(true), hell: A.doors().hell, heaven: A.doors().heaven,
+const pics = {room: A.room(), death: A.death, scythe: A.scythe(true), underworld: A.doors().underworld, heaven: A.doors().heaven,
     off: A.eye(null, 0, 0, false), eye: A.eye(1, 1, 1, true), clock: A.clock(5), spill: A.spill("H", 25, 14)};
 for (let p = 0; p < 12; p++) Object.assign(pics, {["light" + p]: A.heavenLight(p), ["fire" + p]: A.fire(p), ["hole" + p]: A.hole(p)});
 A.flame.forEach((f, i) => pics["flame" + i] = f);

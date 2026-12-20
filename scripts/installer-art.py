@@ -2,8 +2,8 @@
 """Builds the installer's pictures (installer/art/) from ParadiseOS's own sprites — run by hand when
 a sprite changes (needs Pillow; the installer itself only reads the results).
 
-  angel.gif, demon.gif          the wings flapping (the Y2K rigs: modules/y2k/sprites/*/rig.json)
-  angel-N.ans, demon-N.ans      the same frames as half-block truecolor text (no chafa, a TTY)
+  guardian.gif, demoness.gif          the wings flapping (the Y2K rigs: modules/y2k/sprites/*/rig.json)
+  guardian-N.ans, demoness-N.ans      the same frames as half-block truecolor text (no chafa, a TTY)
   chest-{0,1,2}.ans             the ending: the chest opening (data/chest)
 """
 import json
@@ -67,7 +67,7 @@ def ans(im, rows=ROWS):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in ("angel", "demon"):
+    for name in ("guardian", "demoness"):
         frames = rig_frames(name)
         big = [f.resize((f.width * 2, f.height * 2), Image.NEAREST) for f in frames]
         big[0].save(OUT / f"{name}.gif", save_all=True, append_images=big[1:], duration=110, loop=0, disposal=2)

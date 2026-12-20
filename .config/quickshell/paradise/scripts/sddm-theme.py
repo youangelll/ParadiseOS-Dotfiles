@@ -3,11 +3,11 @@
 
   sddm-theme.py build [--wallpaper FILE] [--tall FILE] [--palette ngo|system] [--look LOOK] [--out DIR]
       puts the theme together in ~/.cache/paradise/sddm/paradise (or DIR): its QML, the
-      pixel fonts, the wallpaper shader, the sleeping angel (modules/y2k/sprites/angel),
+      pixel fonts, the wallpaper shader, the sleeping guardian (modules/y2k/sprites/guardian),
       the wallpapers (walls/wide.jpg for landscape screens, walls/tall.jpg for portrait
       ones; --tall defaults to --wallpaper) and a theme.conf with ParadiseOS's NGO pink (the
       default) or the desktop's own colours (~/.cache/paradise/palette.json), the look
-      (stream, heaven, retro, hell, quiet — see extras/sddm/paradise/Main.qml) and the
+      (stream, heaven, retro, underworld, quiet — see extras/sddm/paradise/Main.qml) and the
       shell's language
   sddm-theme.py install [same options]
       builds it, then asks for the admin password (pkexec) to copy it to
@@ -50,7 +50,7 @@ CACHE = Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache")) / "paradise"
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config")) / "paradise"
 FONTS = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local" / "share")) / "fonts" / "pixel"
 TARGET = Path("/usr/share/sddm/themes/paradise")
-LOOKS = ("stream", "heaven", "retro", "hell", "quiet")
+LOOKS = ("stream", "heaven", "retro", "underworld", "quiet")
 WALL_BOX = "2560x2560"                                   # walls are fitted into this
 CONF_D = Path("/etc/sddm.conf.d/zz-paradise.conf")
 
@@ -171,8 +171,8 @@ def put_walls(walls: Path, wide, tall):
 
 
 def angel_into(out: Path):
-    """the sleeping angel of the second camera: the rig's pictures and its layout as JS"""
-    rig_dir = HERE / "modules" / "y2k" / "sprites" / "angel"
+    """the sleeping guardian of the second camera: the rig's pictures and its layout as JS"""
+    rig_dir = HERE / "modules" / "y2k" / "sprites" / "guardian"
     rig = None
     try:
         rig = json.loads((rig_dir / "rig.json").read_text())
@@ -180,13 +180,13 @@ def angel_into(out: Path):
         pass
     names = ["body", "eyes"] + list((rig or {}).get("parts", {}))
     if rig and all((rig_dir / f"{n}.png").is_file() for n in names):
-        (out / "angel").mkdir(exist_ok=True)
+        (out / "guardian").mkdir(exist_ok=True)
         for n in names:
-            shutil.copy2(rig_dir / f"{n}.png", out / "angel" / f"{n}.png")
+            shutil.copy2(rig_dir / f"{n}.png", out / "guardian" / f"{n}.png")
     else:
         rig = None
     (out / "AngelRig.js").write_text(
-        "// written by `paradise sddm build` from modules/y2k/sprites/angel/rig.json\n"
+        "// written by `paradise sddm build` from modules/y2k/sprites/guardian/rig.json\n"
         ".pragma library\n\nvar rig = " + json.dumps(rig) + ";\n")
 
 
@@ -212,7 +212,7 @@ def build(out: Path, wallpaper, palette_name, tall=None, look="stream"):
         if (FONTS / name).is_file():
             shutil.copy2(FONTS / name, fonts / name)
             found.append(name)
-    # hell's blackletter with Cyrillic (ParadiseOS's own build of Jacquard 12)
+    # underworld's blackletter with Cyrillic (ParadiseOS's own build of Jacquard 12)
     if (HERE / "data" / "fonts" / "Jacquard12Hell-Regular.ttf").is_file():
         shutil.copy2(HERE / "data" / "fonts" / "Jacquard12Hell-Regular.ttf", fonts / "Jacquard12Hell-Regular.ttf")
         found.append("Jacquard12Hell-Regular.ttf")
@@ -275,7 +275,7 @@ def source_fingerprint(here: Path = HERE, fonts: Path = FONTS):
               here / "data" / "fonts" / "Jacquard12Hell-Regular.ttf",
               here / "scripts" / "sddm-theme.py"]
     inputs.extend((here / "extras" / "sddm" / "paradise").rglob("*"))
-    inputs.extend((here / "modules" / "y2k" / "sprites" / "angel").rglob("*"))
+    inputs.extend((here / "modules" / "y2k" / "sprites" / "guardian").rglob("*"))
     inputs.extend(fonts / name for name in ("PixeloidSans.ttf", "PixeloidSans-Bold.ttf", "CozetteVector.ttf"))
     digest = hashlib.sha256()
     for path in sorted((p for p in inputs if p.is_file()), key=str):

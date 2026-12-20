@@ -8,9 +8,9 @@ let n = 0;
 const is = (t, want) => { assert.deepEqual(urls(t), want, t); n++; };
 
 is("https://example.org/x", ["url https://example.org/x"]);
-is("see www.angel.dev, and github.com/mixadod/ParadiseOS.", ["url https://www.angel.dev", "url https://github.com/mixadod/ParadiseOS"]);
+is("see www.guardian.dev, and github.com/mixadod/ParadiseOS.", ["url https://www.guardian.dev", "url https://github.com/mixadod/ParadiseOS"]);
 is("(ссылка: Github.com/x)", ["url https://Github.com/x"]);
-is("пиши на angel@mail.ru или звони +7 (999) 123-45-67", ["mail mailto:angel@mail.ru", "phone tel:+79991234567"]);
+is("пиши на guardian@mail.ru или звони +7 (999) 123-45-67", ["mail mailto:guardian@mail.ru", "phone tel:+79991234567"]);
 is("8 999 123 45 67", ["phone tel:89991234567"]);
 is("https://en.wikipedia.org/wiki/Halo_(series)).", ["url https://en.wikipedia.org/wiki/Halo_(series)"]);
 is("«пример.рф»", ["url https://пример.рф"]);

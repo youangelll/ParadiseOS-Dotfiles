@@ -22,7 +22,7 @@ class SourceStampTest(unittest.TestCase):
                 root / "extras/sddm/paradise/Main.qml",
                 root / "shaders/sddm_wall.frag.qsb",
                 root / "data/fonts/Jacquard12Hell-Regular.ttf",
-                root / "modules/y2k/sprites/angel/body.png",
+                root / "modules/y2k/sprites/guardian/body.png",
                 font_dir / "PixeloidSans.ttf",
                 root / "scripts/sddm-theme.py",
             ]

@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 import "../novel/NovelCore.js" as Core
 
-// The Angel's diary: a book a thing opens (story/items.json → "opens": "diary", the key the
+// The Guardian's diary: a book a thing opens (story/items.json → "opens": "diary", the key the
 // achievement "Six windows in a row" leaves in its card). Its pages are story/diary.json:
 // each is written once its achievement is earned (`after`) and its condition holds (`when`,
 // the achievements' conditions: services/Achievements → ctx, fns); the rest show as torn out,
@@ -17,7 +17,7 @@ import "../novel/NovelCore.js" as Core
 //   the save      ~/.config/paradise/save.json → achievements.diary {read: {page: ms},
 //                 seen: {page: ms}} — what was read, which new pages were announced
 //   the game off  every page is open (all of heaven is), nothing is noted
-//   watch         it is HER diary: read it while she is away (Angel.away — she leaves the screen
+//   watch         it is HER diary: read it while she is away (Guardian.away — she leaves the screen
 //                 now and then for a few minutes, story/diary.json → watch). Opened in front of
 //                 her, or still open when she is back: caught — she takes it, is hurt, her trust
 //                 goes down by the times caught (1, 2, 3…), the first time she hides it in
@@ -49,7 +49,7 @@ Singleton {
     readonly property var readMarks: state.read || ({})
 
     function title() {
-        return I18n.label(doc.title) || I18n.t("Дневник Ангела", "The Angel's Diary");
+        return I18n.label(doc.title) || I18n.t("Дневник Ангела", "The Guardian's Diary");
     }
     function subtitle() {
         return I18n.label(doc.subtitle) || "";
@@ -125,11 +125,11 @@ Singleton {
                 return false;
             }
             caught("again");
-        } else if (Story.enabled && Angel.away)
+        } else if (Story.enabled && Guardian.away)
             Achievements.note("diary.sneak");
         startAt = at || "";
         Shell.diaryOpen = true;
-        Achievements.note("diary.open", Theme.hell ? "hell" : "heaven");
+        Achievements.note("diary.open", Theme.underworld ? "underworld" : "heaven");
         return true;
     }
     function close() {
@@ -139,11 +139,11 @@ Singleton {
     // ---- reading behind her back ----
     readonly property var rules: doc.watch || ({})
     readonly property var player: Story.player || ({})
-    // she would see it: the game on, the angel (not the demon in hell, not in limbo), not away
-    readonly property bool watching: sees(Angel.away)
-    // read fresh, not through `watching`: on Angel.awayChanged that binding may not have caught up
+    // she would see it: the game on, the guardian (not the demoness in underworld, not in limbo), not away
+    readonly property bool watching: sees(Guardian.away)
+    // read fresh, not through `watching`: on Guardian.awayChanged that binding may not have caught up
     function sees(away) {
-        return Story.enabled && Story.ready && !preview && !Angel.demon && !Story.limbo && !away;
+        return Story.enabled && Story.ready && !preview && !Guardian.demoness && !Story.limbo && !away;
     }
     readonly property bool hidden: Story.enabled && !!player.diaryHidden
     readonly property int trustStart: Number(rules.trust) > 0 ? Number(rules.trust) : 10
@@ -158,7 +158,7 @@ Singleton {
         if (!list.length)
             return;
         const l = list[Math.floor(Math.random() * list.length)];
-        Angel.say(Story.render(l), null, ms || 0);
+        Guardian.say(Story.render(l), null, ms || 0);
     }
     function caught(kind) {
         const first = !player.diaryHidden;
@@ -171,7 +171,7 @@ Singleton {
         // she takes it: the book shuts
         if (kind !== "again")
             Shell.diaryOpen = false;
-        Angel.hush();
+        Guardian.hush();
         sayLine(first ? "caught" : "caughtAgain", 9000);
         tick++;
     }
@@ -181,20 +181,20 @@ Singleton {
         Story.player.trust = now;
         const marks = Array.isArray(rules.chillAt) ? rules.chillAt.map(Number) : [6, 3, 0];
         const crossed = Array.from(player.trustMarks || []);
-        let chill = 0;
+        let frost = 0;
         for (const m of marks)
             if (was > m && now <= m && !crossed.includes(m)) {
                 crossed.push(m);
-                chill++;
+                frost++;
             }
-        if (chill) {
+        if (frost) {
             Story.player.trustMarks = crossed;
-            Story.chillBy(chill);
+            Story.chillBy(frost);
         }
     }
 
-    // her walks: planned once the key is had, never in hell, limbo or the game off
-    readonly property bool walks: Story.enabled && Story.ready && owned && !preview && !Angel.demon && !Story.limbo
+    // her walks: planned once the key is had, never in underworld, limbo or the game off
+    readonly property bool walks: Story.enabled && Story.ready && owned && !preview && !Guardian.demoness && !Story.limbo
     function minutesBetween() {
         const r = Array.isArray(rules.everyMinutes) && rules.everyMinutes.length === 2 ? rules.everyMinutes.map(Number) : [12, 35];
         return r[0] + Math.random() * Math.max(0, r[1] - r[0]);
@@ -211,10 +211,10 @@ Singleton {
     Timer {
         id: walkTimer
         onTriggered: {
-            if (!root.walks || Angel.away)
+            if (!root.walks || Guardian.away)
                 return;
             // not mid-word, mid-show, locked, or while the book lies open in front of her
-            if (Angel.transition || Angel.menuOpen || Angel.talking || Shell.locked || Shell.diaryOpen) {
+            if (Guardian.transition || Guardian.menuOpen || Guardian.talking || Shell.locked || Shell.diaryOpen) {
                 root.planWalk(1);
                 return;
             }
@@ -223,11 +223,11 @@ Singleton {
     }
     // she goes: a word first (if she is on screen), then off the screen for `minutes`
     function leave(minutes) {
-        if (!Story.enabled || Angel.demon || Angel.away)
+        if (!Story.enabled || Guardian.demoness || Guardian.away)
             return false;
         walkTimer.stop();
         pendingMinutes = minutes;
-        if (Angel.shown) {
+        if (Guardian.shown) {
             sayLine("leave", 3500);
             goTimer.restart();
         } else
@@ -242,8 +242,8 @@ Singleton {
     }
     function goNow() {
         const ms = Math.max(5000, Math.round(pendingMinutes * 60000));
-        Angel.hush();
-        Angel.awayUntil = Date.now() + ms;
+        Guardian.hush();
+        Guardian.awayUntil = Date.now() + ms;
         backTimer.interval = ms;
         backTimer.restart();
         const warn = Math.max(0, Number(rules.warnSeconds) || 10) * 1000;
@@ -257,19 +257,19 @@ Singleton {
     }
     Timer {
         id: backTimer
-        onTriggered: Angel.awayUntil = 0
+        onTriggered: Guardian.awayUntil = 0
     }
     // back (her time is up, or called back): what she sees
     Connections {
-        target: Angel
+        target: Guardian
         function onAwayChanged() {
-            if (Angel.away)
+            if (Guardian.away)
                 return;
             goTimer.stop();
             backTimer.stop();
             stepsTimer.stop();
             root.returningSoon = false;
-            Angel.now = Date.now();
+            Guardian.now = Date.now();
             if (Shell.diaryOpen && root.sees(false))
                 root.caught("back");
             else
@@ -372,8 +372,8 @@ Singleton {
                 if (e)
                     out.push(id + I18n.t(": условие: ", ": condition: ") + e);
             }
-            if (p.hand && p.hand !== "angel" && p.hand !== "demon")
-                out.push(id + ": hand: angel | demon");
+            if (p.hand && p.hand !== "guardian" && p.hand !== "demoness")
+                out.push(id + ": hand: guardian | demoness");
         }
         return out;
     }

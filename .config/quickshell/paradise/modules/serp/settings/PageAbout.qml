@@ -27,7 +27,7 @@ SPage {
                     color: Qt.alpha(Serp.accent, 0.16)
                     SIcon {
                         anchors.centerIn: parent
-                        name: "angel"
+                        name: "guardian"
                         size: Serp.px(28)
                         color: Serp.accent
                     }

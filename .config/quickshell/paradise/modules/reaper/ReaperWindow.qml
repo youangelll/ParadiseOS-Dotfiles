@@ -10,7 +10,7 @@ import "ReaperArt.js" as Art
 import "ReaperLines.js" as Lines
 
 // «Смерть на смене» (services/Reaper), after Peace, Death!: Death's office (ReaperArt), the souls
-// float in from the queue one by one and say something; ← Heaven, ↓ Limbo, → Hell, by the rules
+// float in from the queue one by one and say something; ← Heaven, ↓ Limbo, → Underworld, by the rules
 // on the left (ReaperCore.js). Before a day the Boss (the eye on the monitor) or a colleague comes
 // to talk (ReaperLines.js) and brings the day's new rule; after a shift the Boss has his say.
 // Sort the day's quota before the time runs out, three mistakes end the shift.
@@ -56,7 +56,7 @@ FloatingWindow {
     readonly property var fresh: Core.newRule(day)
 
     function place(to) {
-        return to === "heaven" ? I18n.t("Рай", "Heaven") : to === "hell" ? I18n.t("Ад", "Hell") : I18n.t("Чистилище", "Limbo");
+        return to === "heaven" ? I18n.t("Рай", "Heaven") : to === "underworld" ? I18n.t("Ад", "Underworld") : I18n.t("Чистилище", "Limbo");
     }
     function pick(list) {
         return list[Math.floor(Math.random() * list.length)];
@@ -165,7 +165,7 @@ FloatingWindow {
     }
     Key {
         sequences: ["Right", "D", "В", "3"]
-        onActivated: root.sort("hell")
+        onActivated: root.sort("underworld")
     }
     Key {
         sequences: ["Return", "Enter", "Space"]
@@ -326,7 +326,7 @@ FloatingWindow {
                         property int shown: 0             // the soul's words typed so far
 
                         readonly property var stand: Art.at.stand
-                        readonly property var target: dir === "heaven" ? [Art.at.heaven[0] + 6, 30] : dir === "hell" ? [Art.at.hell[0] + 6, 30] : [stand[0], stand[1] + 28]
+                        readonly property var target: dir === "heaven" ? [Art.at.heaven[0] + 6, 30] : dir === "underworld" ? [Art.at.underworld[0] + 6, 30] : [stand[0], stand[1] + 28]
                         readonly property real px: mode === "in" ? stand[0] : mode === "out" ? stand[0] + (target[0] - stand[0]) * t : stand[0]
                         readonly property real py: mode === "in" ? Art.at.queue[1] + (stand[1] - Art.at.queue[1]) * t : mode === "out" ? stand[1] + (target[1] - stand[1]) * t : stand[1] + (Math.floor(tick / 4) % 2)
                         readonly property real fade: mode === "in" ? 0.35 + 0.65 * t : mode === "out" && dir !== "limbo" ? Math.min(1, (1 - t) * 2.5) : 1
@@ -346,7 +346,7 @@ FloatingWindow {
                             mode = "out";
                             t = 0;
                             stampText = ok ? root.place(to) : "✗";
-                            stampColor = !ok ? Art.colors.r : to === "heaven" ? Art.colors.y : to === "hell" ? Art.colors.L : Art.colors.V;
+                            stampColor = !ok ? Art.colors.r : to === "heaven" ? Art.colors.y : to === "underworld" ? Art.colors.L : Art.colors.V;
                             glint = true;
                             angry = !ok;
                             if (!ok)
@@ -473,24 +473,24 @@ FloatingWindow {
                             visible: scene.open === "heaven"
                             bitmap: Art.spill("H", Art.at.heaven[2] - 6, 14)
                         }
-                        // Hell: flames behind its door
+                        // Underworld: flames behind its door
                         Px {
-                            ax: Art.at.hell[0] + 3
-                            ay: Art.at.hell[1] + 3
-                            visible: scene.open === "hell"
+                            ax: Art.at.underworld[0] + 3
+                            ay: Art.at.underworld[1] + 3
+                            visible: scene.open === "underworld"
                             bitmap: Art.fire(scene.tick % 8)
                         }
                         Px {
-                            ax: Art.at.hell[0] + 3
-                            ay: Art.at.hell[1] + 3
-                            visible: scene.open !== "hell"
-                            bitmap: Art.doors().hell
+                            ax: Art.at.underworld[0] + 3
+                            ay: Art.at.underworld[1] + 3
+                            visible: scene.open !== "underworld"
+                            bitmap: Art.doors().underworld
                         }
                         Px {
-                            ax: Art.at.hell[0] + 3 - 7
+                            ax: Art.at.underworld[0] + 3 - 7
                             ay: 65
-                            visible: scene.open === "hell"
-                            bitmap: Art.spill("L", Art.at.hell[2] - 6, 14)
+                            visible: scene.open === "underworld"
+                            bitmap: Art.spill("L", Art.at.underworld[2] - 6, 14)
                         }
                         // the clock: the shift's time going round
                         Px {
@@ -650,8 +650,8 @@ FloatingWindow {
                         }
                         PxButton {
                             icon: "arrowRight"
-                            text: root.place("hell")
-                            onClicked: root.sort("hell")
+                            text: root.place("underworld")
+                            onClicked: root.sort("underworld")
                         }
                     }
 
@@ -672,7 +672,7 @@ FloatingWindow {
                             PxText {
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("Души идут по одной. ← Рай, → Ад", "Souls come one by one. ← Heaven, → Hell") + (root.day >= 5 ? I18n.t(", ↓ Чистилище", ", ↓ Limbo") : "") + I18n.t(" — как велит памятка. Норма ", " — as the memo says. Quota ") + root.quota + I18n.t(" душ за ", " souls in ") + root.seconds + I18n.t(" с, три ошибки — провал.", " s, three mistakes and it's over.")
+                                text: I18n.t("Души идут по одной. ← Рай, → Ад", "Souls come one by one. ← Heaven, → Underworld") + (root.day >= 5 ? I18n.t(", ↓ Чистилище", ", ↓ Limbo") : "") + I18n.t(" — как велит памятка. Норма ", " — as the memo says. Quota ") + root.quota + I18n.t(" душ за ", " souls in ") + root.seconds + I18n.t(" с, три ошибки — провал.", " s, three mistakes and it's over.")
                             }
                             PxText {
                                 visible: !!root.fresh

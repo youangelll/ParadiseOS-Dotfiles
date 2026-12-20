@@ -21,7 +21,7 @@ Item {
     readonly property string movie: Wallpapers.videoOf(shown)
     // At rest the transition shader only copies toTex. Draw that same Image directly
     // and release the shader source, unless the layered/animated paths need it.
-    readonly property bool direct: progress >= 1 && !Theme.hell && !live.visible && !sceneWall.covers
+    readonly property bool direct: progress >= 1 && !Theme.underworld && !live.visible && !sceneWall.covers
     // decoded at the screen's real pixels: Qt reads sourceSize as physical
     // pixels, so logical ones blur the picture on a scaled monitor (issue #18)
     readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1
@@ -29,7 +29,7 @@ Item {
     // -1 = no transition; "random" picks again for every change
     property int styleIndex: Wallpapers.transitionIndex(Config.wallpaper.transition)
     readonly property bool verdict: styleIndex >= 0 && styleIndex === Wallpapers.transitionIndex("verdict")
-    // the verdict's word: which way the change went (into hell or out of it), else down
+    // the verdict's word: which way the change went (into underworld or out of it), else down
     property bool wasHell: Wallpapers.hellOn
     property string verdictWord: ""
     // the layered scene on show (widgets/SceneWall), for the desktop widgets to stand in; else null
@@ -308,9 +308,9 @@ Item {
 
     Item {
         anchors.fill: parent
-        // in hell the circle lays its dark over the picture (HellLook.backdrop); heaven
+        // in underworld the circle lays its dark over the picture (HellLook.backdrop); heaven
         // draws the wallpaper untouched
-        layer.enabled: Theme.hell
+        layer.enabled: Theme.underworld
         layer.smooth: false
         layer.effect: ShaderEffect {
             readonly property var b: HellLook.backdrop || ({})
@@ -331,10 +331,10 @@ Item {
             fragmentShader: Qt.resolvedUrl("../../shaders/hell_backdrop.frag.qsb")
         }
 
-        // In hell the still remains inside the backdrop layer.
+        // In underworld the still remains inside the backdrop layer.
         ShaderEffect {
             anchors.fill: parent
-            visible: root.progress < 1 || Theme.hell
+            visible: root.progress < 1 || Theme.underworld
             property var fromTex: fromSrc
             property var toTex: toSrc
             property real progress: root.progress
@@ -380,7 +380,7 @@ Item {
             readonly property string folder: Wallpapers.sceneOf(root.shown)
             readonly property bool covers: visible && scene !== null && loadedOnce  // once its layers have loaded: no black flash
             anchors.fill: parent
-            visible: root.crop && folder !== "" && root.progress >= 1 && !anim.running && !Theme.hell
+            visible: root.crop && folder !== "" && root.progress >= 1 && !anim.running && !Theme.underworld
             dir: visible ? folder : ""
             still: Motion.still || !StreamMode.effectsOn(root.screenName) || (StreamMode.onAir && StreamMode.screens.length > 0 && !StreamMode.screens.includes(root.screenName))
             wind: SceneWind.strength

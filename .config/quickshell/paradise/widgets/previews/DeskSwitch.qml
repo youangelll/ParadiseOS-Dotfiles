@@ -77,7 +77,7 @@ Scene {
             return hash(i, j) < p ? neu(u, v) : old(u, v);
         case "realm":
             {
-                if (Theme.hell) {
+                if (Theme.underworld) {
                     // burns away from the edges
                     const m = Math.min(u, 1 - u, v, 1 - v) * 2 + (hash(i, j) - 0.5) * 0.3 - (p * 1.45 - 0.22);
                     if (m < 0)

@@ -13,16 +13,16 @@ import qs.config
 //   pc2k      «Нулевые», a home PC of 2002: shipped in data/sounds/pc2k (scripts/pc2k-sounds.py,
 //             synthesised tones + CC0 recordings), yours of the same name in …/sounds/pc2k first
 // A pack without a file for an event (and every effect below) plays the Y2K one.
-// Events: startup notify error click shutdown angel wallpaper, a USB device plugged in
+// Events: startup notify error click shutdown guardian wallpaper, a USB device plugged in
 // or out (usbIn usbOut: scripts/usb-watch.py, a hub's burst plays once), the "cute" ones
 // (open toggle screenshot volume windowClose — Config.y2k.cuteSounds), the
-// demon's voice, and the effects crack/choir/rocks/shatter (always synthesised;
-// rocks: the demon's 8-bit rockfall, shatter: the screen breaking when the
-// angel and the demon swap; circle: the low hit in the dark between hell's circles,
+// demoness's voice, and the effects crack/choir/rocks/shatter (always synthesised;
+// rocks: the demoness's 8-bit rockfall, shatter: the screen breaking when the
+// guardian and the demoness swap; circle: the low hit in the dark between underworld's circles,
 // circleSoft its calm version; circleSin: the sin of the circle coming up, one of its two sounds by
 // chance over the blow — coins in Greed, a punch in Wrath, a snicker in Fraud (CC0 recordings
-// put on a stage with reverb and a path across the stereo field by scripts/hell-sounds.py,
-// shipped in data/sounds/hell, not synthesised); harp: the harp menu's strings, HarpLook;
+// put on a stage with reverb and a path across the stereo field by scripts/underworld-sounds.py,
+// shipped in data/sounds/underworld, not synthesised); harp: the harp menu's strings, HarpLook;
 // webSnap/webSwipe/webClear:
 // the cobwebs' thread snapping, a swipe of their quick-time event, the web gone; desktopOn/Off:
 // the windows switching to Desktop or the Strip, an 8-bit arpeggio up or down; deskCrash/Knock/Drop:
@@ -45,7 +45,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property var events: ["startup", "notify", "error", "click", "shutdown", "angel", "wallpaper", "open", "toggle", "screenshot", "volume", "windowClose", "demon", "crack", "choir", "rocks", "shatter", "voice", "clickRight", "key", "windowOpen", "workspace", "lock", "unlock", "usbIn", "usbOut", "bark", "circle", "circleSoft", "circleSin", "harp", "achievement", "stars", "chestOpen", "chestTick", "chestPrize", "chestLegend", "webSnap", "webSwipe", "webClear", "desktopOn", "desktopOff", "windowCycle", "deskCrash", "deskKnock", "deskDrop", "deskFly", "deskSlide"]
+    readonly property var events: ["startup", "notify", "error", "click", "shutdown", "guardian", "wallpaper", "open", "toggle", "screenshot", "volume", "windowClose", "demoness", "crack", "choir", "rocks", "shatter", "voice", "clickRight", "key", "windowOpen", "workspace", "lock", "unlock", "usbIn", "usbOut", "bark", "circle", "circleSoft", "circleSin", "harp", "achievement", "stars", "chestOpen", "chestTick", "chestPrize", "chestLegend", "webSnap", "webSwipe", "webClear", "desktopOn", "desktopOff", "windowCycle", "deskCrash", "deskKnock", "deskDrop", "deskFly", "deskSlide"]
     // off until switched on in System sounds (typing and such would surprise)
     readonly property var optIn: ["clickRight", "key", "windowOpen", "workspace", "lock", "unlock", "windowCycle"]
     // over a fullscreen window (a game, a film), when asked (y2k.quietFullscreen): all quiet but
@@ -67,12 +67,12 @@ Singleton {
     readonly property string customDir: base + "/custom"
     readonly property var cute: ["open", "toggle", "screenshot", "volume", "windowClose"]
     readonly property var effects: ["crack", "choir", "rocks", "shatter", "voice", "bark", "circle", "circleSoft", "circleSin", "harp", "webSnap", "webSwipe", "webClear"]
-    // heaven ⇄ hell's sounds: never piled up (story/game.json → pace.soundGap)
+    // heaven ⇄ underworld's sounds: never piled up (story/game.json → pace.soundGap)
     readonly property var transitions: ["crack", "choir", "rocks", "shatter", "circle", "circleSoft", "circleSin"]
     // ones shipped with the shell rather than synthesised into the pack (the pack check skips them)
     readonly property var shipped: ["circleSin"]
     // the helper's own sounds follow "Her voice" (Config.y2k.helperVolume) on top of the volume
-    readonly property var helperSounds: ["angel", "demon", "crack", "choir", "rocks", "shatter", "voice", "voiceAngel", "voiceDemon", "bark"].concat(fallenVoice)
+    readonly property var helperSounds: ["guardian", "demoness", "crack", "choir", "rocks", "shatter", "voice", "voiceAngel", "voiceDemon", "bark"].concat(fallenVoice)
     function volumeOf(name) {
         const v = Math.max(0, Math.min(1, Config.y2k.soundVolume));
         const own = Math.max(0, Math.min(1.5, Number(tweak(name).vol === undefined ? 1 : tweak(name).vol)));
@@ -278,9 +278,9 @@ Singleton {
             return;
         _play(name, false, soft);
     }
-    // ---- hell's circles: the sin of the one coming up (CircleFx, at the blow). Two each in
-    // data/sounds/hell/<circle>-1|2.ogg; one by chance, never the same twice running.
-    readonly property string hellDir: Quickshell.shellDir + "/data/sounds/hell"
+    // ---- underworld's circles: the sin of the one coming up (CircleFx, at the blow). Two each in
+    // data/sounds/underworld/<circle>-1|2.ogg; one by chance, never the same twice running.
+    readonly property string hellDir: Quickshell.shellDir + "/data/sounds/underworld"
     property string sinCircle: ""
     property string _lastSin: ""
     function playSin(circle, soft) {
@@ -620,7 +620,7 @@ Singleton {
                 root.play("volume");
         }
     }
-    // every wallpaper change, not only the first (the angel only comments now and then)
+    // every wallpaper change, not only the first (the guardian only comments now and then)
     property double wallpaperQuietUntil: 0
     function quietWallpaper(ms) {
         wallpaperQuietUntil = Date.now() + ms;
@@ -697,7 +697,7 @@ Singleton {
         onExited: code => {
             root.overdoseReady = code === 0;
             if (code === 0)
-                root.play("angel");
+                root.play("guardian");
         }
     }
 

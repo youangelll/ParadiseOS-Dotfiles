@@ -50,7 +50,7 @@ NOTES = [
 ]
 
 
-def label(o, hell=False):
+def label(o, underworld=False):
     return o.get("ru", "")
 
 

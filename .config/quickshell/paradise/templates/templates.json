@@ -1,6 +1,6 @@
 [
-  { "id": "terminal-hell", "name": "Терминал в аду (фон kitty, реплика в fish)", "command": "python3 {{shellDir}}/scripts/terminal-hell.py {{paletteFile}}",
-    "writes": ["~/.local/share/paradise/terminal/{realm,hell.png,hell-lines.txt,fastfetch.jsonc,fastfetch-logo.txt}", "~/.config/fish/conf.d/paradise-realm.fish"] },
+  { "id": "terminal-underworld", "name": "Терминал в аду (фон kitty, реплика в fish)", "command": "python3 {{shellDir}}/scripts/terminal-underworld.py {{paletteFile}}",
+    "writes": ["~/.local/share/paradise/terminal/{realm,underworld.png,underworld-lines.txt,fastfetch.jsonc,fastfetch-logo.txt}", "~/.config/fish/conf.d/paradise-realm.fish"] },
   { "id": "kitty",     "name": "kitty",       "template": "kitty.conf",    "target": "~/.config/kitty/themes/paradise.conf", "reload": "pkill -USR1 -x kitty", "terminal": true },
   { "id": "foot",      "name": "foot",        "template": "foot.ini",      "target": "~/.config/foot/themes/paradise", "terminal": true },
   { "id": "alacritty", "name": "Alacritty",   "template": "alacritty.toml","target": "~/.config/alacritty/themes/paradise.toml", "terminal": true },

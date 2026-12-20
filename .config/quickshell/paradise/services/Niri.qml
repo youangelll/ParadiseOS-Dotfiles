@@ -21,7 +21,7 @@ Singleton {
     function isHidden(ws) {
         return !!ws && String(ws.name || "").indexOf(hiddenPrefix) === 0;
     }
-    // the angel's window for OBS (modules/y2k/StreamerCast) is the shell's own and nobody's to
+    // the guardian's window for OBS (modules/y2k/StreamerCast) is the shell's own and nobody's to
     // see: kept out of `windows` (the taskbar, Alt+Tab, minimizing), its id and workspace here
     readonly property string castTitle: "ParadiseOS · ангел для OBS"
     property int castWindowId: -1

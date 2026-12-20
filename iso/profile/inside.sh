@@ -10,7 +10,7 @@ rm -rf /work/*
 cp -r /usr/share/archiso/configs/releng "$P"
 cp /etc/pacman.d/mirrorlist "$P/airootfs/etc/pacman.d/mirrorlist"
 
-# releng's live is root on tty1 with the install guide; ours is the angel user's ParadiseOS session
+# releng's live is root on tty1 with the install guide; ours is the guardian user's ParadiseOS session
 rm -f "$P/airootfs/etc/systemd/system/getty@tty1.service.d/autologin.conf" \
       "$P/airootfs/root/.zlogin" "$P/airootfs/root/.automated_script.sh" \
       "$P/airootfs/etc/motd"

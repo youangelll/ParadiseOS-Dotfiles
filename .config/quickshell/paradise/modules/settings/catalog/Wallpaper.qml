@@ -12,8 +12,8 @@ CatPage {
     id: page
     heading: I18n.t("Обои", "Wallpaper")
     subtitle: I18n.t("Картинку выбирают в выборщике (Win+Ctrl+W), здесь — как обои живут: папка, переходы, сцены.", "The picture is picked in the picker (Win+Ctrl+W); here is how wallpapers live: the folder, transitions, scenes.")
-    // heaven ⇄ hell: another set of pictures (the folder settings are heaven's)
-    readonly property bool hell: Wallpapers.hellOn
+    // heaven ⇄ underworld: another set of pictures (the folder settings are heaven's)
+    readonly property bool underworld: Wallpapers.hellOn
     property string output: Shell.focusedScreen ? Shell.focusedScreen.name : ""
     property int wsIdx: {
         const w = Niri.activeWorkspace(output);
@@ -94,13 +94,13 @@ CatPage {
             onClicked: Wallpapers.setDesktop10Background(background.scope, page.output, page.wsIdx, "")
         }
     }
-    // in hell: hell's own wallpaper, heaven's waits untouched (C2)
+    // in underworld: underworld's own wallpaper, heaven's waits untouched (C2)
     CatCustom {
         wide: true
         CatBox {
-            // in hell: hell's own wallpaper, heaven's waits untouched (C2)
+            // in underworld: underworld's own wallpaper, heaven's waits untouched (C2)
             PxBox {
-                visible: Angel.demon
+                visible: Guardian.demoness
                 width: parent.width
                 height: hellNote.implicitHeight + Theme.u * 8
                 color: Theme.mix(Theme.toneFor("face", parent), Theme.danger, 0.18)
@@ -118,12 +118,12 @@ CatPage {
                         id: hellNote
                         width: parent.width - Theme.u * 20 - (Wallpapers.hellPackHere ? 0 : Theme.u * 40)
                         wrapMode: Text.Wrap
-                        text: (I18n.t("Это обои Ада: здесь только адские картины, обои Рая не меняются и вернутся с ангелом. Выбранная картина держится до следующего круга.", "These are hell's wallpapers: only hell's pictures here; heaven's stay as they are and come back with the angel. A picked one stays until the next circle.") + (Wallpapers.hellPackHere ? "" : " " + I18n.t("Адский набор картин не скачан — пока только нарисованные.", "Hell's painting pack isn't downloaded — only the drawn hells for now.")))
+                        text: (I18n.t("Это обои Ада: здесь только адские картины, обои Рая не меняются и вернутся с ангелом. Выбранная картина держится до следующего круга.", "These are underworld's wallpapers: only underworld's pictures here; heaven's stay as they are and come back with the guardian. A picked one stays until the next circle.") + (Wallpapers.hellPackHere ? "" : " " + I18n.t("Адский набор картин не скачан — пока только нарисованные.", "Underworld's painting pack isn't downloaded — only the drawn hells for now.")))
                     }
                     PxButton {
                         visible: !Wallpapers.hellPackHere
                         compact: true
-                        hell: true
+                        underworld: true
                         icon: "download"
                         enabled: !Wallpapers.fetching
                         text: Wallpapers.fetching ? I18n.t("Скачиваю…", "Downloading…") : I18n.t("Скачать", "Download")
@@ -215,8 +215,8 @@ CatPage {
             onActivated: v => page.output = v
         }
         CatField {
-            // hell's pictures have their own place (the Hell pack, the drawn hells)
-            present: !page.hell
+            // underworld's pictures have their own place (the Underworld pack, the drawn hells)
+            present: !page.underworld
             label: I18n.t("Папка", "Folder")
             id: dirField
             text: Wallpapers.heavenDir.replace(Config.home + "/", "~/")
@@ -238,7 +238,7 @@ CatPage {
         // new pictures into the folder: picked (the chooser opens where the last pick was) or
         // dragged in from the file manager
         CatCustom {
-            present: !page.hell
+            present: !page.underworld
             label: I18n.t("Добавить обои", "Add wallpapers")
             hint: Wallpapers.importNote || I18n.t("Скопирует картинки и видео MP4 или WebM в папку выше. Можно перетащить файлы прямо сюда из файлового менеджера", "Copies pictures and MP4 or WebM videos into the folder above. Files can be dragged right here from the file manager")
             CatBox {
@@ -287,7 +287,7 @@ CatPage {
         name: "video"
         title: I18n.t("Видеообои", "Video wallpapers")
         icon: "image"
-        present: !page.hell
+        present: !page.underworld
         CatToggle {
             label: I18n.t("Проигрывать видео", "Play videos")
             hint: I18n.t("MP4 и WebM идут по кругу без звука. Под окнами, в игре и при блокировке видео останавливается.", "MP4 and WebM loop silently. Playback stops when covered, in a game or while locked.")
@@ -339,7 +339,7 @@ CatPage {
         }
         CatToggle {
             label: I18n.t("Живые обои", "Alive wallpaper")
-            hint: Motion.still ? I18n.t("сейчас выключено: движение в оболочке остановлено", "off now: motion is turned off in the shell") : Theme.hell ? I18n.t("в Аду своё: оживает только в Раю", "hell has its own: comes alive in heaven only") : ""
+            hint: Motion.still ? I18n.t("сейчас выключено: движение в оболочке остановлено", "off now: motion is turned off in the shell") : Theme.underworld ? I18n.t("в Аду своё: оживает только в Раю", "underworld has its own: comes alive in heaven only") : ""
             checked: Config.wallpaper.live
             onToggled: c => Config.wallpaper.live = c
         }
@@ -553,10 +553,10 @@ CatPage {
         readonly property string picked: Wallpapers.pick(Wallpapers.raw(page.output, page.wsIdx), page.output)
         readonly property string shownFile: Wallpapers.resolve(page.output, page.wsIdx)
         readonly property var info: Wallpapers.pixelInfo(picked, page.output)
-        readonly property bool busy: Config.wallpaper.pixel && !page.hell && !!picked && !info
+        readonly property bool busy: Config.wallpaper.pixel && !page.underworld && !!picked && !info
         readonly property string said: {
-            if (page.hell)
-                return I18n.t("в Аду свои картины: их не перерисовываю", "hell has its own paintings: they are not redrawn");
+            if (page.underworld)
+                return I18n.t("в Аду свои картины: их не перерисовываю", "underworld has its own paintings: they are not redrawn");
             if (!picked)
                 return "";
             if (!info)
@@ -588,7 +588,7 @@ CatPage {
                 // the copy of this screen's picture: whole, and its middle at the screen's own pixels
                 Row {
                     id: pixRow
-                    visible: Config.wallpaper.pixel && !page.hell && !!pixelGroup.picked
+                    visible: Config.wallpaper.pixel && !page.underworld && !!pixelGroup.picked
                     width: parent.width
                     spacing: Theme.u * 4
                     Repeater {
@@ -733,7 +733,7 @@ CatPage {
         CatChoice {
             present: Config.wallpaper.transition === "verdict" || Config.wallpaper.transition === "random"
             label: I18n.t("Слово «Вердикта»", "The verdict's word")
-            hint: I18n.t("«Авто» — DESCEND в ад, ASCEND обратно; без слова — пиксельный нимб. Своё слово — verdictTitle в settings.json", "Auto: DESCEND into hell, ASCEND back; no word: a pixel halo. A word of your own: verdictTitle in settings.json")
+            hint: I18n.t("«Авто» — DESCEND в ад, ASCEND обратно; без слова — пиксельный нимб. Своё слово — verdictTitle в settings.json", "Auto: DESCEND into underworld, ASCEND back; no word: a pixel halo. A word of your own: verdictTitle in settings.json")
             model: [
                 {
                     "label": I18n.t("Авто", "Auto"),

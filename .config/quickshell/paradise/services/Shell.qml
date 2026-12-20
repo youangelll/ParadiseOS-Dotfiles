@@ -75,7 +75,7 @@ Singleton {
         }
     }
     property bool clipboardOpen: false
-    property bool diaryOpen: false          // the Angel's diary (services/Diary, modules/diary/DiaryBook)
+    property bool diaryOpen: false          // the Guardian's diary (services/Diary, modules/diary/DiaryBook)
     property bool gameOpen: false            // osu!mini window (plugin osu-mini)
     property string gameAsk: ""              // "rhythm": the window opens on a round under the playing track
     property bool locked: false
@@ -300,7 +300,7 @@ Singleton {
     readonly property var onlyScreens: (Quickshell.env("PARADISE_SCREENS") || "").split(",").filter(s => s !== "")
     readonly property var screens: dev && onlyScreens.length ? Quickshell.screens.filter(s => onlyScreens.includes(s.name)) : Quickshell.screens
     readonly property var focusedScreen: screens.find(s => s.name === Niri.focusedOutput) || screens[0]
-    // The main screen (Settings → Monitor → Main screen): the desktop widgets, the angel
+    // The main screen (Settings → Monitor → Main screen): the desktop widgets, the guardian
     // and her cracks, rays and quake, the idle screen and the sidebar live there. Not
     // picked, or not connected: the widest screen — the main landscape monitor next to
     // portrait side screens. The lock's password box is there too (Config.lock.passwordOn
@@ -333,13 +333,13 @@ Singleton {
         return !!size && size[0] >= s.width && size[1] >= s.height;
     }
     // nobody looks at this screen: locked, the first-run wizard over it, the idle screen over
-    // it, or a fullscreen window on top. Timers that only animate things (angel, cava, clocks,
+    // it, or a fullscreen window on top. Timers that only animate things (guardian, cava, clocks,
     // the live wallpaper) pause then.
     function hiddenScreen(name) {
         return locked || setupLocked || idleOver(name) || fullscreenOn(name);
     }
     // a game runs (niri-game-mode's $XDG_RUNTIME_DIR/niri-game-mode/state says "game"): what only
-    // animates (the live wallpaper, the spectrum, hell's flames) stands still on every screen, the
+    // animates (the live wallpaper, the spectrum, underworld's flames) stands still on every screen, the
     // other one too, so niri draws nothing but the game. The clocks and the readings go on.
     // Motion goes "off" for it too: the bar, the Halo, the menus without animations.
     property bool gaming: false

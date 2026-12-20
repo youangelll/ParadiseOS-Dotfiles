@@ -15,7 +15,7 @@
   ],
   "realms": [
     "heaven",
-    "hell"
+    "underworld"
   ],
   "barWidget": "TyperBar.qml",
   "launcher": "TyperLauncher.qml",

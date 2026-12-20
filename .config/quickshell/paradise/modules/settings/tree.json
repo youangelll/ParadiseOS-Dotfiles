@@ -10,7 +10,7 @@
     "\"developer\"/\"owner\"/\"game\": shown only in developer mode / to the owner / while the game is on. \"plugins\": the category",
     "where plugins' own settings pages are listed (\"after\": a plugin page that goes after a page).",
     "\"mac\": the Golden Gate skin's own tree (services/GoldenGate.on): its look-and-feel pages (modules/settings/catalog/Mac.qml and the groups of the other files that fit a Mac) and the system pages without the pixel skins' groups. Its own \"legacy\" leads the old ids there; an id it doesn't know goes to \"fallback\". The pixel tree's pages are not shown while the skin is on.",
-    "2026-10-07 rebuild: Windows 11 sections, each with short pages. A page shows its \"blocks\" at once and folds its \"more\" under «Ещё…» (loaded when opened; the search opens it). \"src/@\" adds what sits outside src's groups (the Apply buttons, a log line). \"ruHell\"/\"enHell\": the name while the demon rules.",
+    "2026-10-07 rebuild: Windows 11 sections, each with short pages. A page shows its \"blocks\" at once and folds its \"more\" under «Ещё…» (loaded when opened; the search opens it). \"src/@\" adds what sits outside src's groups (the Apply buttons, a log line). \"ruHell\"/\"enHell\": the name while the demoness rules.",
     "\"preview\": a live preview over the page (PxPreview): its scene (widgets/previews) and the setting whose value it plays."
   ],
   "account": {
@@ -108,14 +108,14 @@
           "en": "Sounds",
           "icon": "music",
           "hintRu": "щелчки, звуки событий, голос ангела, свои звуки",
-          "hintEn": "clicks, event sounds, the angel's voice, your own sounds",
+          "hintEn": "clicks, event sounds, the guardian's voice, your own sounds",
           "blocks": [
             "sfx/general"
           ],
           "more": [
             "sfx/mouse-keyboard",
             "sfx/system-events",
-            "sfx/angel-demon",
+            "sfx/guardian-demoness",
             "sfx/your-own-sounds"
           ],
           "links": [
@@ -129,7 +129,7 @@
           "en": "Music and rhythm",
           "icon": "music",
           "hintRu": "обои, Нимб, окна, ангел и текст песни под музыку",
-          "hintEn": "the wallpaper, the Halo, the windows, the angel and the lyrics with the music",
+          "hintEn": "the wallpaper, the Halo, the windows, the guardian and the lyrics with the music",
           "blocks": [
             "wallpaper/scene-rhythm",
             "halo/bass",
@@ -226,7 +226,7 @@
           "en": "Wellbeing",
           "icon": "clock",
           "hintRu": "сколько ты за компьютером, лимит, напоминания ангела про воду и перерывы",
-          "hintEn": "how long you're at the computer, a limit, the angel's water and break reminders",
+          "hintEn": "how long you're at the computer, a limit, the guardian's water and break reminders",
           "blocks": [
             "wellbeing/screen-time",
             "wellbeing/breaks",
@@ -354,7 +354,7 @@
           ],
           "links": [
             "keyboard",
-            "obs:stream-angel-obs"
+            "obs:stream-guardian-obs"
           ]
         },
         {
@@ -585,7 +585,7 @@
           ],
           "links": [
             "a11y:shake-find-pointer",
-            "hell:cursor-hell"
+            "underworld:cursor-underworld"
           ],
           "more": [
             "y2k/glitter"
@@ -680,7 +680,7 @@
           ],
           "links": [
             "start",
-            "hell:hell"
+            "underworld:underworld"
           ]
         },
         {
@@ -993,7 +993,7 @@
       "icon": "camera",
       "tint": "#e0457a",
       "hintRu": "стрим-режим, ангел на стриме, OBS",
-      "hintEn": "stream mode, the angel on stream, OBS",
+      "hintEn": "stream mode, the guardian on stream, OBS",
       "pages": [
         {
           "id": "stream",
@@ -1010,7 +1010,7 @@
             "y2k/stream-mode-more"
           ],
           "links": [
-            "stream-angel",
+            "stream-guardian",
             "capture",
             "obs"
           ]
@@ -1024,25 +1024,25 @@
           "hintEn": "the link to OBS: status and port",
           "blocks": [
             "obs/obs",
-            "y2k/stream-angel-obs"
+            "y2k/stream-guardian-obs"
           ],
           "links": [
             "stream",
-            "stream-angel"
+            "stream-guardian"
           ]
         },
         {
-          "id": "stream-angel",
+          "id": "stream-guardian",
           "ru": "Ангел на стриме",
-          "en": "The angel on stream",
+          "en": "The guardian on stream",
           "icon": "mic",
           "hintRu": "сидит в кадре и говорит твоим голосом",
           "hintEn": "sits in the frame and talks with your voice",
           "blocks": [
-            "y2k/stream-angel"
+            "y2k/stream-guardian"
           ],
           "more": [
-            "y2k/stream-angel-voice"
+            "y2k/stream-guardian-voice"
           ],
           "links": [
             "stream"
@@ -1084,7 +1084,7 @@
     {
       "id": "game",
       "ru": "Ангел ✧",
-      "en": "Angel ✧",
+      "en": "Guardian ✧",
       "icon": "heart",
       "tint": "#f06aa8",
       "hintRu": "она в углу, игра, награды, дневник",
@@ -1093,20 +1093,20 @@
         {
           "id": "helper",
           "ru": "Ангел",
-          "en": "The angel",
+          "en": "The guardian",
           "icon": "heart",
           "hintRu": "показывать, размер, экран, болтовня, внешность",
           "hintEn": "show her, size, screen, chatter, looks",
           "blocks": [
-            "y2k/demon-corner",
+            "y2k/demoness-corner",
             "y2k/looks"
           ],
           "more": [],
           "ruHell": "Демоница",
-          "enHell": "The demon",
+          "enHell": "The demoness",
           "links": [
-            "sfx:angel-demon",
-            "stream-angel"
+            "sfx:guardian-demoness",
+            "stream-guardian"
           ]
         },
         {
@@ -1115,10 +1115,10 @@
           "en": "The game",
           "icon": "star",
           "hintRu": "игра, рай и ад, эффекты",
-          "hintEn": "the game, heaven and hell, effects",
+          "hintEn": "the game, heaven and underworld, effects",
           "blocks": [
             "system/game",
-            "y2k/angel-or-demon",
+            "y2k/guardian-or-demoness",
             "y2k/game-effects"
           ],
           "more": [
@@ -1127,19 +1127,19 @@
           "links": [
             "rewards",
             "helper",
-            "hell"
+            "underworld"
           ]
         },
         {
-          "id": "hell",
+          "id": "underworld",
           "ru": "Ад и новелла",
-          "en": "Hell and the novel",
+          "en": "Underworld and the novel",
           "icon": "ghost",
           "hintRu": "круги ада, курсор демоницы, новелла",
-          "hintEn": "hell's circles, the demon's cursor, the novel",
+          "hintEn": "underworld's circles, the demoness's cursor, the novel",
           "blocks": [
-            "y2k/hell",
-            "cursor/cursor-hell"
+            "y2k/underworld",
+            "cursor/cursor-underworld"
           ],
           "more": [
             "y2k/novel"
@@ -1342,7 +1342,7 @@
     "after": {
       "nightlight": "display",
       "speedtest": "network",
-      "stream-stats": "stream-angel",
+      "stream-stats": "stream-guardian",
       "realm-toggle": "game",
       "window-visibility-indicator": "windows",
       "emoji-picker": "keyboard",
@@ -1387,12 +1387,12 @@
       "page": "rewards",
       "to": "stars/stars-wish"
     },
-    "hell": {
-      "page": "hell",
-      "to": "y2k/hell"
+    "underworld": {
+      "page": "underworld",
+      "to": "y2k/underworld"
     },
     "novel": {
-      "page": "hell",
+      "page": "underworld",
       "to": "y2k/novel"
     },
     "developer": {
@@ -1437,7 +1437,7 @@
       "wallpaper-scene",
       "deskmenu",
       "helper",
-      "hell"
+      "underworld"
     ],
     "drop": [
       "y2k/nod",
@@ -1529,7 +1529,7 @@
       "after": {
         "nightlight": "display",
         "speedtest": "network",
-        "stream-stats": "stream-angel",
+        "stream-stats": "stream-guardian",
         "realm-toggle": "game",
         "window-visibility-indicator": "windows",
         "emoji-picker": "keyboard",
@@ -1633,7 +1633,7 @@
             "en": "Music and rhythm",
             "icon": "music",
             "hintRu": "Нимб, ангел и текст песни под музыку",
-            "hintEn": "the Halo, the angel and the lyrics with the music",
+            "hintEn": "the Halo, the guardian and the lyrics with the music",
             "blocks": [
               "halo/bass",
               "y2k/nod",
@@ -1663,7 +1663,7 @@
             "en": "Screen Time",
             "icon": "clock",
             "hintRu": "сколько ты за компьютером, лимит, напоминания ангела про воду и перерывы",
-            "hintEn": "how long you're at the computer, a limit, the angel's water and break reminders",
+            "hintEn": "how long you're at the computer, a limit, the guardian's water and break reminders",
             "blocks": [
               "wellbeing/screen-time",
               "wellbeing/breaks",
@@ -2286,11 +2286,11 @@
       {
         "id": "mac-fun",
         "ru": "Стрим и Ангелочек",
-        "en": "Streaming and the angel",
+        "en": "Streaming and the guardian",
         "icon": "heart",
         "tint": "#ff375f",
         "hintRu": "стрим, OBS, ангел, игра, награды",
-        "hintEn": "streaming, OBS, the angel, the game, rewards",
+        "hintEn": "streaming, OBS, the guardian, the game, rewards",
         "pages": [
           {
             "id": "stream",
@@ -2319,35 +2319,35 @@
             ]
           },
           {
-            "id": "stream-angel",
+            "id": "stream-guardian",
             "ru": "Ангел на стриме",
-            "en": "The angel on stream",
+            "en": "The guardian on stream",
             "icon": "mic",
             "hintRu": "сидит в кадре и говорит твоим голосом",
             "hintEn": "sits in the frame and talks with your voice",
             "blocks": [
-              "y2k/stream-angel"
+              "y2k/stream-guardian"
             ],
             "more": [
-              "y2k/stream-angel-voice",
-              "y2k/stream-angel-obs"
+              "y2k/stream-guardian-voice",
+              "y2k/stream-guardian-obs"
             ]
           },
           {
             "id": "helper",
             "ru": "Ангел",
-            "en": "The angel",
+            "en": "The guardian",
             "icon": "heart",
             "hintRu": "показывать, размер, экран, болтовня, внешность",
             "hintEn": "show her, size, screen, chatter, looks",
             "blocks": [
-              "y2k/demon-corner"
+              "y2k/demoness-corner"
             ],
             "more": [
               "y2k/looks"
             ],
             "ruHell": "Демоница",
-            "enHell": "The demon"
+            "enHell": "The demoness"
           },
           {
             "id": "game",
@@ -2355,15 +2355,15 @@
             "en": "The game",
             "icon": "star",
             "hintRu": "игра, рай и ад, эффекты, новелла",
-            "hintEn": "the game, heaven and hell, effects, the novel",
+            "hintEn": "the game, heaven and underworld, effects, the novel",
             "blocks": [
               "system/game",
-              "y2k/angel-or-demon"
+              "y2k/guardian-or-demoness"
             ],
             "more": [
               "y2k/game-effects",
-              "y2k/hell",
-              "cursor/cursor-hell",
+              "y2k/underworld",
+              "cursor/cursor-underworld",
               "y2k/novel",
               "y2k/sounds"
             ]
@@ -2594,9 +2594,9 @@
       "y2k": {
         "page": "helper"
       },
-      "hell": {
+      "underworld": {
         "page": "game",
-        "to": "y2k/hell"
+        "to": "y2k/underworld"
       },
       "novel": {
         "page": "game",

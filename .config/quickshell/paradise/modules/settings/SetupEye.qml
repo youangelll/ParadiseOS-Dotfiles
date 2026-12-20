@@ -9,7 +9,7 @@ import qs.widgets
 // installer's bar on the other screen — where that screen really is, following the bar's edge as
 // it fills. At the ophanim's first flash (timeline `glimpses`, 22 s) it snaps round to look
 // straight out at you, the pupil wide, and trembles; under it Latin flickers by too fast to read
-// whole (do not trust the angel — nor the demons). When the ophanim rises for good (50 s) the eye
+// whole (do not trust the guardian — nor the demons). When the ophanim rises for good (50 s) the eye
 // is gone: this computer's name stands in its place, glitching, and slanted rows of
 // УМРИ УМРИ УМРИ spread over the screen around it to the end.
 // All the screens run on the one clock (SetupIntro.t), so they keep together up to a frame.

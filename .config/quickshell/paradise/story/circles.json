@@ -1,9 +1,9 @@
 {
-  "_comment": "How hell looks: one entry per circle (config/HellLook.qml). 'base' is hell before any circle and the defaults every circle starts from — a circle lists only what it changes. n: the circle's number (1 at the top, 9 at the bottom); name, where: its title and one line about it; sin: the story variable that leads a fall here (services/Game); voice: how the demon talks here (story/voices.json); palette: the hell tokens (Theme.hell*); bar: the stone behind the bar (shaders/hell_texture.frag: stone ash water ice iron sand pitch whirl); edge: the rim of windows and widgets (shaders/hell_edge.frag); backdrop: the dark laid over the wallpaper (shaders/hell_backdrop.frag: dim, desat, vignette 0..1, tint), its paintings from the Hell pack (pictures: landscape and portrait names — scripts/hell-wallpaper.py --prefer) and its ambient — fog wind rain dust ripple embers sand pitch ice, still but for a rare event; labels: the word after a reading on hell's widgets; cursor: the pointer while the demon rules (Config.cursor.hell \"circle\": scripts/cursors.py builds ParadiseOS-Circle-<Circle> from its palette — primary fill, secondary shade, border — its shapes and its rare animation fx in the cursor's own frames: fog wisp drip glint boil embers blink, fxColour; still: false plays it always); breakage: what the demon's fist breaks in this circle (Config.y2k.breakage \"circle\": one of these each punch — widgets/BreakageArt, shaders/breakage.frag: glass tv burn claws sigil fog whirl ooze coin ripple spatter pitch frost); palette may also set the hell bar's roles barIcon, barHover, barActive, sprite, spriteHi (config/HellLook.qml barRoles). dress: how hell dresses Settings and the right-click menu in this circle (Config.y2k.hellSettings / hellMenu \"circle\"): settings — grimoire (the book) or the circle's own (modules/settings/dresses: registry letter bill ledger tablet tomb thorns playbill ice), menu — pentagram or the circle's own (modules/background/circles: queue whirl plate roulette ripples tombs blades masks shards).",
+  "_comment": "How underworld looks: one entry per circle (config/HellLook.qml). 'base' is underworld before any circle and the defaults every circle starts from — a circle lists only what it changes. n: the circle's number (1 at the top, 9 at the bottom); name, where: its title and one line about it; sin: the story variable that leads a fall here (services/Game); voice: how the demoness talks here (story/voices.json); palette: the underworld tokens (Theme.underworld*); bar: the stone behind the bar (shaders/hell_texture.frag: stone ash water ice iron sand pitch whirl); edge: the rim of windows and widgets (shaders/hell_edge.frag); backdrop: the dark laid over the wallpaper (shaders/hell_backdrop.frag: dim, desat, vignette 0..1, tint), its paintings from the Underworld pack (pictures: landscape and portrait names — scripts/underworld-wallpaper.py --prefer) and its ambient — fog wind rain dust ripple embers sand pitch ice, still but for a rare event; labels: the word after a reading on underworld's widgets; cursor: the pointer while the demoness rules (Config.cursor.underworld \"circle\": scripts/cursors.py builds ParadiseOS-Circle-<Circle> from its palette — primary fill, secondary shade, border — its shapes and its rare animation fx in the cursor's own frames: fog wisp drip glint boil embers blink, fxColour; still: false plays it always); breakage: what the demoness's fist breaks in this circle (Config.y2k.breakage \"circle\": one of these each punch — widgets/BreakageArt, shaders/breakage.frag: glass tv burn claws sigil fog whirl ooze coin ripple spatter pitch frost); palette may also set the underworld bar's roles barIcon, barHover, barActive, sprite, spriteHi (config/HellLook.qml barRoles). dress: how underworld dresses Settings and the right-click menu in this circle (Config.y2k.hellSettings / hellMenu \"circle\"): settings — grimoire (the book) or the circle's own (modules/settings/dresses: registry letter bill ledger tablet tomb thorns playbill ice), menu — pentagram or the circle's own (modules/background/circles: queue whirl plate roulette ripples tombs blades masks shards).",
   "base": {
     "name": {
       "ru": "Ад",
-      "en": "Hell"
+      "en": "Underworld"
     },
     "palette": {
       "body": "#0b0809",
@@ -140,8 +140,8 @@
       "tint": "#0c0c0d",
       "ambient": "fog",
       "pictures": [
-        "hell-limbo",
-        "hell-limbo-portrait"
+        "underworld-limbo",
+        "underworld-limbo-portrait"
       ]
     },
     "breakage": [
@@ -243,8 +243,8 @@
       "tint": "#0d0710",
       "ambient": "wind",
       "pictures": [
-        "hell-lust",
-        "hell-lust-portrait"
+        "underworld-lust",
+        "underworld-lust-portrait"
       ]
     },
     "breakage": [
@@ -346,8 +346,8 @@
       "tint": "#0a0c08",
       "ambient": "rain",
       "pictures": [
-        "hell-gluttony",
-        "hell-gluttony-portrait"
+        "underworld-gluttony",
+        "underworld-gluttony-portrait"
       ]
     },
     "breakage": [
@@ -450,8 +450,8 @@
       "tint": "#0c0a07",
       "ambient": "dust",
       "pictures": [
-        "hell-greed",
-        "hell-greed-portrait"
+        "underworld-greed",
+        "underworld-greed-portrait"
       ]
     },
     "breakage": [
@@ -553,8 +553,8 @@
       "tint": "#060b0a",
       "ambient": "ripple",
       "pictures": [
-        "hell-wrath",
-        "hell-wrath-portrait"
+        "underworld-wrath",
+        "underworld-wrath-portrait"
       ]
     },
     "breakage": [
@@ -656,8 +656,8 @@
       "tint": "#0b0807",
       "ambient": "embers",
       "pictures": [
-        "hell-heresy",
-        "hell-heresy-portrait"
+        "underworld-heresy",
+        "underworld-heresy-portrait"
       ]
     },
     "breakage": [
@@ -758,8 +758,8 @@
       "tint": "#0d0606",
       "ambient": "sand",
       "pictures": [
-        "hell-violence",
-        "hell-violence-portrait"
+        "underworld-violence",
+        "underworld-violence-portrait"
       ]
     },
     "breakage": [
@@ -866,8 +866,8 @@
       "tint": "#060606",
       "ambient": "pitch",
       "pictures": [
-        "hell-fraud",
-        "hell-fraud-portrait"
+        "underworld-fraud",
+        "underworld-fraud-portrait"
       ]
     },
     "breakage": [
@@ -969,8 +969,8 @@
       "tint": "#070a0e",
       "ambient": "ice",
       "pictures": [
-        "hell-treachery",
-        "hell-treachery-portrait"
+        "underworld-treachery",
+        "underworld-treachery-portrait"
       ]
     },
     "breakage": [

@@ -8,7 +8,7 @@ import qs.widgets
 import qs.modules.y2k
 
 // The phone's camera (PhoneScreen): not a screenshot — a selfie with her. In the finder she
-// (the demon while she rules) poses over a backdrop, ◀ ▶ change it, 5 / OK / the green key
+// (the demoness while she rules) poses over a backdrop, ◀ ▶ change it, 5 / OK / the green key
 // shoot: a flash, the shutter, a pose of her own each time (a wink, a smile, wings up, a
 // tilt), the date in yellow in the corner as the 2002 cameras stamped it; now and then the
 // other one photobombs. The photo goes to the album (PhoneLine.keepPhoto, files in
@@ -21,10 +21,10 @@ Item {
     readonly property int k: Theme.u
     readonly property color ink: phone.screenInk
     readonly property color dimInk: phone.screenDim
-    readonly property string who: Angel.demon ? "demon" : "angel"
+    readonly property string who: Guardian.demoness ? "demoness" : "guardian"
 
     property string mode: "finder"         // finder | album
-    readonly property var backdrops: [["clouds", I18n.t("Облака", "Clouds"), "#bfe3ff", "#ffffff"], ["stars", I18n.t("Ночь", "Night"), "#1b1638", "#ffe07a"], ["hearts", I18n.t("Сердечки", "Hearts"), "#ffd2e4", "#ff6fa8"], ["flames", I18n.t("Ад", "Hell"), "#2a0a10", "#ff5a3a"], ["checker", I18n.t("Студия", "Studio"), "#e9e4f2", "#b9a8d8"]]
+    readonly property var backdrops: [["clouds", I18n.t("Облака", "Clouds"), "#bfe3ff", "#ffffff"], ["stars", I18n.t("Ночь", "Night"), "#1b1638", "#ffe07a"], ["hearts", I18n.t("Сердечки", "Hearts"), "#ffd2e4", "#ff6fa8"], ["flames", I18n.t("Ад", "Underworld"), "#2a0a10", "#ff5a3a"], ["checker", I18n.t("Студия", "Studio"), "#e9e4f2", "#b9a8d8"]]
     property int bd: 0
     readonly property var album: Story.phone ? Story.phone.album || [] : []
     property int pic: 0
@@ -155,7 +155,7 @@ Item {
             visible: root.bomb && posing.running || root.bomb && root.caption !== ""
             x: parent.width - width * 0.6
             y: parent.height * 0.25
-            who: root.who === "angel" ? "demon" : "angel"
+            who: root.who === "guardian" ? "demoness" : "guardian"
             pixel: root.k * 2
             rotation: -20
         }
@@ -168,10 +168,10 @@ Item {
             width: ready ? implicitWidth : 0
             height: ready ? implicitHeight : 0
             who: root.who
-            angelVariant: Angel.angelLook === "glitch" || Angel.angelLook === "ophanim" ? Angel.angelLook : ""
-            // the chibi demon is gone (the owner, 26.10): the neon one for every look
+            angelVariant: Guardian.angelLook === "glitch" || Guardian.angelLook === "ophanim" ? Guardian.angelLook : ""
+            // the chibi demoness is gone (the owner, 26.10): the neon one for every look
             demonVariant: "glitch"
-            skin: root.who === "demon" && Story.inHell ? HellLook.circle : ""
+            skin: root.who === "demoness" && Story.inHell ? HellLook.circle : ""
             use: true
             tick: root.tick
             swingTick: root.tick

@@ -4,7 +4,7 @@
 // Icons.js alphabet ('#' ink, 'o' accent, 'x' accent2, 'y' gold, 'w' white, 'f' lavender,
 // 'r' red) plus a few colours of their own that AngelLogo passes as a palette.
 
-// ---- emblems: 19 wide; the first `halo` rows are the halo (horns while the demon rules) ----
+// ---- emblems: 19 wide; the first `halo` rows are the halo (horns while the demoness rules) ----
 const emblems = {
     heart: {
         halo: 4,
@@ -40,7 +40,7 @@ const emblems = {
             "..................."
         ]
     },
-    // no halo: the demon turns the star red instead
+    // no halo: the demoness turns the star red instead
     star: {
         halo: 0,
         rows: [
@@ -100,10 +100,10 @@ const horns = [
     ".....rr.....rr....."
 ];
 
-// emblem rows: the halo swapped for horns while the demon rules
-function emblem(name, demon) {
+// emblem rows: the halo swapped for horns while the demoness rules
+function emblem(name, demoness) {
     const e = emblems[name] || emblems.heart;
-    if (!demon || !e.halo)
+    if (!demoness || !e.halo)
         return e.rows;
     return horns.slice(horns.length - e.halo).concat(e.rows.slice(e.halo));
 }
@@ -111,12 +111,12 @@ function emblemHasHalo(name) {
     return !!(emblems[name] || emblems.heart).halo;
 }
 
-// ---- pixel wordmarks (the text ones — classic, angel — are drawn by AngelLogo) ----
+// ---- pixel wordmarks (the text ones — classic, guardian — are drawn by AngelLogo) ----
 // Made by scripts/wordmark-art.py from pixel fonts, on the 9 px title font's grid, so
-// their letters are as tall as "angel" set in it; `scale` is the art pixel against that
-// grid (hell: Jacquard 24 at half of it).
+// their letters are as tall as "guardian" set in it; `scale` is the art pixel against that
+// grid (underworld: Jacquard 24 at half of it).
 //   windose: white sticker letters, an ink outline, a coloured rim; the O is a pill
-//   hell:    Jacquard 24 blackletter in red, a dark-red shadow, drips ('r' 'd' 'k' 'e')
+//   underworld:    Jacquard 24 blackletter in red, a dark-red shadow, drips ('r' 'd' 'k' 'e')
 //   chrome:  Y2K bands white → silver → grey horizon → pink ('s' 'g' 'p'), a sparkle
 const wordmarks = {
     windose: {
@@ -139,7 +139,7 @@ const wordmarks = {
             "...............xxxxxxxxx........................"
         ]
     },
-    hell: {
+    underworld: {
         scale: 0.5,
         rows: [
             "............................................................................",

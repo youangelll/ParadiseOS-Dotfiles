@@ -23,11 +23,11 @@ import "../novel/NovelCore.js" as Core
 //   in a row    "within": N — the `count` events must follow each other at most N seconds
 //               apart ("Six windows in a row"); the times are only kept while the shell runs
 //   showing     a card slides in (modules/y2k/AchievementToast), one at a time, with a chime;
-//               never over the lock screen or the first-run wizard (they wait). Hell's own
-//               card while the demon rules, or for one marked "hell": true; a thing it gives
+//               never over the lock screen or the first-run wizard (they wait). Underworld's own
+//               card while the demoness rules, or for one marked "underworld": true; a thing it gives
 //               (story/items.json) lies in the card and opens from there
 //   testing     the owner's page (owner/AchievementsAdmin → «Тест и сброс») and `paradise ach
-//               reset | note <event> [key] [n] | grant | revoke | toast <id> [hell]`
+//               reset | note <event> [key] [n] | grant | revoke | toast <id> [underworld]`
 Singleton {
     id: root
 
@@ -82,10 +82,10 @@ Singleton {
     // `key`: what tells one from another (kinds counts the different ones)
     readonly property var events: [
         {
-            "id": "angel.menu",
+            "id": "guardian.menu",
             "ru": "Клик по ангелу или демонице",
-            "en": "A click on the angel or the demon",
-            "key": "angel | demon"
+            "en": "A click on the guardian or the demoness",
+            "key": "guardian | demoness"
         },
         {
             "id": "settings.open",
@@ -146,7 +146,7 @@ Singleton {
             "en": "Go to another desk"
         },
         {
-            "id": "hell.summon",
+            "id": "underworld.summon",
             "ru": "Призвать душу свечами пентаграммы",
             "en": "Summon a soul with the pentagram's candles",
             "key": "the soul's circle"
@@ -154,7 +154,7 @@ Singleton {
         {
             "id": "deskmenu.toy",
             "ru": "Поиграть с меню по ПКМ в аду (колесо, вилка, камни…)",
-            "en": "Play with hell's right-click menu (the wheel, the fork, the stones…)",
+            "en": "Play with underworld's right-click menu (the wheel, the fork, the stones…)",
             "key": "the menu's look"
         },
         {
@@ -219,18 +219,18 @@ Singleton {
         {
             "id": "fall",
             "ru": "Ангел упала в ад",
-            "en": "The angel fell into hell"
+            "en": "The guardian fell into underworld"
         },
         {
             "id": "circle",
             "ru": "Войти в круг ада",
-            "en": "Enter a circle of hell",
+            "en": "Enter a circle of underworld",
             "key": "the circle"
         },
         {
             "id": "outcome",
             "ru": "Исход из ада",
-            "en": "An outcome of hell",
+            "en": "An outcome of underworld",
             "key": "stars | pact | limbo | amnesty"
         },
         {
@@ -253,18 +253,18 @@ Singleton {
         {
             "id": "diary.open",
             "ru": "Открыть дневник Ангела",
-            "en": "Open the Angel's diary",
-            "key": "heaven | hell"
+            "en": "Open the Guardian's diary",
+            "key": "heaven | underworld"
         },
         {
             "id": "diary.sneak",
             "ru": "Открыть дневник, пока ангела нет",
-            "en": "Open the diary while the angel is away"
+            "en": "Open the diary while the guardian is away"
         },
         {
             "id": "diary.caught",
             "ru": "Ангел застала с дневником",
-            "en": "The angel caught you with the diary",
+            "en": "The guardian caught you with the diary",
             "key": "open | again | back"
         },
         {
@@ -301,27 +301,27 @@ Singleton {
             "en": "A build over 10 minutes run to its end without a hit"
         },
         {
-            "id": "angel.pet",
+            "id": "guardian.pet",
             "ru": "Погладить ангела (или демоницу)",
-            "en": "Pet the angel (or the demon)",
-            "key": "angel | demon"
+            "en": "Pet the guardian (or the demoness)",
+            "key": "guardian | demoness"
         },
         {
-            "id": "angel.pet.top",
+            "id": "guardian.pet.top",
             "ru": "Нежность на самом верху",
             "en": "Tenderness at its very top",
-            "key": "angel | demon"
+            "key": "guardian | demoness"
         },
         {
-            "id": "angel.talk",
+            "id": "guardian.talk",
             "ru": "Поболтать: вопрос ангела или демоницы и ответ",
-            "en": "Let's chat: the angel's or the demon's question, answered",
-            "key": "angel | demon"
+            "en": "Let's chat: the guardian's or the demoness's question, answered",
+            "key": "guardian | demoness"
         },
         {
-            "id": "angel.tip",
+            "id": "guardian.tip",
             "ru": "Ангел дала совет",
-            "en": "The angel gave a tip"
+            "en": "The guardian gave a tip"
         },
         {
             "id": "explore",
@@ -333,7 +333,7 @@ Singleton {
             "id": "phone.call",
             "ru": "Поговорить с ней по раскладушке",
             "en": "Talk to her on the flip phone",
-            "key": "angel | demon"
+            "key": "guardian | demoness"
         },
         {
             "id": "phone.sms",
@@ -372,7 +372,7 @@ Singleton {
             "id": "phone.selfie",
             "ru": "Сделать селфи с ней",
             "en": "Take a selfie with her",
-            "key": "angel | demon"
+            "key": "guardian | demoness"
         },
         {
             "id": "phone.raid30",
@@ -388,7 +388,7 @@ Singleton {
     ]
     // + "act:<name>" for every action of story/game.json (a joke, "I love you", the throws…)
     readonly property var eventIds: events.map(e => e.id).concat(Object.keys(Story.rules.actions || {}).map(n => "act:" + n))
-    // "event" or "event:key" (one kind of it: "outcome:pact", "angel.menu:angel")
+    // "event" or "event:key" (one kind of it: "outcome:pact", "guardian.menu:guardian")
     function knownEvent(on) {
         on = String(on || "");
         return eventIds.includes(on) || (on.lastIndexOf(":") > 0 && eventIds.includes(on.slice(0, on.lastIndexOf(":"))));
@@ -397,7 +397,7 @@ Singleton {
     readonly property var condVars: ["days", "hour", "weekday", "calmDays", "closeOwn", "mac", "earned", "chapters", "realm"]
 
     // ---- counting ----
-    // > 0 while the demon's pranks change settings: what she does is not the player's
+    // > 0 while the demoness's pranks change settings: what she does is not the player's
     property int mute: 0
     readonly property double startedAt: Date.now()
     // the shell has settled (the windows and desks niri lists at start are not opened by anyone)
@@ -464,7 +464,7 @@ Singleton {
         const v = Story.ctxVars();
         const t = Date.now();
         const from = Story.createdAt || feats.since || t;
-        const close = Story.hell.close || {};
+        const close = Story.underworld.close || {};
         v.days = Math.max(0, Math.floor((t - from) / 86400000));
         v.hour = new Date().getHours();
         v.weekday = new Date().getDay();
@@ -528,7 +528,7 @@ Singleton {
         interval: 400
         onTriggered: root.check()
     }
-    // the days, the hour, the angel's warmth and the demons change without an event
+    // the days, the hour, the guardian's warmth and the demons change without an event
     Timer {
         running: root.active
         interval: 60000
@@ -580,7 +580,7 @@ Singleton {
                 root.note("plugin.create", id);
         }
     }
-    // settings the player changes (not the file loading, not the demon's pranks: mute)
+    // settings the player changes (not the file loading, not the demoness's pranks: mute)
     function changedByHand() {
         return Config.ready && settled();
     }
@@ -705,8 +705,8 @@ Singleton {
     property var queue: []
     property var current: null
     readonly property bool canShow: !Shell.locked && !Shell.setupLocked && !Shell.lockPreview
-    // hell: hell's own card (null: hell's when the demon rules or the achievement is hell's)
-    function announce(a, hell) {
+    // underworld: underworld's own card (null: underworld's when the demoness rules or the achievement is underworld's)
+    function announce(a, underworld) {
         const thing = a.reward ? Heaven.thing(a.reward) : null;
         queue = queue.concat([{
                 "kind": "achievement",
@@ -716,7 +716,7 @@ Singleton {
                 "icon": a.icon || "star",
                 "tier": a.tier || 1,
                 "secret": !!a.secret,
-                "hell": hell === undefined || hell === null ? !!a.hell : !!hell,
+                "underworld": underworld === undefined || underworld === null ? !!a.underworld : !!underworld,
                 "reward": a.reward && Heaven.ids.includes(a.reward) ? Heaven.label(a.reward) : "",
                 // a thing lies in the card: its picture and what it opens
                 "thing": thing ? thing.id : "",
@@ -726,8 +726,8 @@ Singleton {
             }]);
         pump();
     }
-    // a new page of the Angel's diary (services/Diary)
-    function announceDiary(pages, hell) {
+    // a new page of the Guardian's diary (services/Diary)
+    function announceDiary(pages, underworld) {
         if (!pages || !pages.length)
             return;
         const p = pages[0];
@@ -741,7 +741,7 @@ Singleton {
                 "icon": "document",
                 "tier": 1,
                 "secret": false,
-                "hell": hell === undefined || hell === null ? p.hand === "demon" : !!hell,
+                "underworld": underworld === undefined || underworld === null ? p.hand === "demoness" : !!underworld,
                 "reward": "",
                 "thing": thing ? thing.id : "",
                 "texture": thing ? thing.texture : null,
@@ -874,7 +874,7 @@ Singleton {
         _times = ({});
         return true;
     }
-    // an event as if the shell saw it: past `settled`, the demon's mute and the game's pace
+    // an event as if the shell saw it: past `settled`, the demoness's mute and the game's pace
     function simulate(event, key, times) {
         if (!active || !event)
             return false;
@@ -897,7 +897,7 @@ Singleton {
         }, null, 1);
     }
     function listText() {
-        return list.map(a => (got[a.id] ? "✓ " : "· ") + a.id + " [" + (a.tier || 1) + "] " + (I18n.label(a.name) || "") + (a.within > 0 ? " (" + (a.count || 1) + " in a row, ≤" + a.within + " s)" : "") + (a.reward ? " → " + a.reward : "") + (a.secret ? " (secret)" : "") + (a.hell ? " (hell)" : "")).join("\n");
+        return list.map(a => (got[a.id] ? "✓ " : "· ") + a.id + " [" + (a.tier || 1) + "] " + (I18n.label(a.name) || "") + (a.within > 0 ? " (" + (a.count || 1) + " in a row, ≤" + a.within + " s)" : "") + (a.reward ? " → " + a.reward : "") + (a.secret ? " (secret)" : "") + (a.underworld ? " (underworld)" : "")).join("\n");
     }
     // a plugin's own (Plugins.context → plugin.achieve / plugin.progress)
     function pluginAchieve(pid, aid) {

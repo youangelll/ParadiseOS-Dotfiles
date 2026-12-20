@@ -89,7 +89,7 @@ const icons = {
         "...#.#...",
         "....#...."
     ],
-    // a heart with the demon's horns (hell's salute at the end of a song)
+    // a heart with the demoness's horns (underworld's salute at the end of a song)
     heartHorns: [
         "r.......r",
         "rr.....rr",
@@ -770,7 +770,7 @@ const icons = {
         ".#######.",
         "..#...#.."
     ],
-    // the same face while the demon rules: horns where the halo was
+    // the same face while the demoness rules: horns where the halo was
     botHorns: [
         "r.......r",
         "rr.....rr",
@@ -782,8 +782,8 @@ const icons = {
         ".#######.",
         "..#...#.."
     ],
-    // in hell itself: a mask, not a face — hollow eyes with an ember in each, a shut slit
-    // for a mouth, the horns grown longer (claude.exe on hell's desktop)
+    // in underworld itself: a mask, not a face — hollow eyes with an ember in each, a shut slit
+    // for a mouth, the horns grown longer (claude.exe on underworld's desktop)
     botHell: [
         "r.......r",
         "rr.....rr",
@@ -816,7 +816,7 @@ const icons = {
         "..#w#w#..",
         "..#####.."
     ],
-    // the angel watching (the diary's bookmark, modules/diary/DiaryTab)
+    // the guardian watching (the diary's bookmark, modules/diary/DiaryTab)
     eye: [
         "...#####...",
         "..#ooooo#..",
@@ -1009,7 +1009,7 @@ const icons = {
         "###.###.###"
     ],
     // laptops (services/Power, Backlight, Gestures): the battery, a charger's bolt, eco's leaf,
-    // the touchpad, a fingerprint, rotation, airplane mode, the laptop, hell's coal heart
+    // the touchpad, a fingerprint, rotation, airplane mode, the laptop, underworld's coal heart
     battery: [
         "#########.",
         "#wooo...#.",

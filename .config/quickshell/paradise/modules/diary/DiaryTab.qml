@@ -7,7 +7,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The Angel's diary at hand: a leather bookmark on a screen edge, like the sidebar's tab
+// The Guardian's diary at hand: a leather bookmark on a screen edge, like the sidebar's tab
 // (modules/sidebar/SidebarHost), once the diary's key is had (services/Diary). A click opens
 // the diary, a drag moves the bookmark to another edge (it snaps to the nearest one); the
 // number on it is the pages not read yet. Settings → Achievements → Things turns it off
@@ -79,7 +79,7 @@ Scope {
                     height: width
                     color: "#e2b955"
                     glowColor: "#ff5a3c"
-                    glow: !Diary.watching && (tab.hot || Diary.unread > 0 || Angel.away)
+                    glow: !Diary.watching && (tab.hot || Diary.unread > 0 || Guardian.away)
                     animate: Motion.level !== "off"
                 }
                 PxIcon {

@@ -16,15 +16,15 @@ Scope {
     id: host
 
     readonly property var line: Novel.line
-    readonly property bool demon: line ? Novel.isDemon(line.who) : Angel.demon
+    readonly property bool demoness: line ? Novel.isDemon(line.who) : Guardian.demoness
 
     // ---- the dialogue box ----
     LazyLoader {
-        active: Novel.line !== null && !!Angel.screen
+        active: Novel.line !== null && !!Guardian.screen
 
         PanelWindow {
             id: box
-            screen: Angel.screen
+            screen: Guardian.screen
             anchors {
                 bottom: true
                 right: true
@@ -43,18 +43,18 @@ Scope {
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
 
             readonly property var l: Novel.line || ({
-                    "who": "angel",
+                    "who": "guardian",
                     "sprite": "",
                     "text": "",
                     "choices": []
                 })
-            // the demon's lines, and the narrator's while the demon rules, in the circle's colours
-            readonly property bool hell: Novel.isDemon(l.who) || (l.who === "narrator" && Angel.demon)
+            // the demoness's lines, and the narrator's while the demoness rules, in the circle's colours
+            readonly property bool underworld: Novel.isDemon(l.who) || (l.who === "narrator" && Guardian.demoness)
             property int shown: 0
             readonly property bool typed: shown >= l.text.length
             onLChanged: {
                 shown = 0;
-                Sounds.play(hell ? "demon" : "angel");
+                Sounds.play(underworld ? "demoness" : "guardian");
                 keys.forceActiveFocus();
             }
             Timer {
@@ -78,8 +78,8 @@ Scope {
                 width: parent.width
                 height: Math.max(portrait.visible ? portrait.height + Theme.u * 8 : 0, col.implicitHeight + Theme.u * 10)
                 anchors.bottom: parent.bottom
-                color: box.hell ? Theme.hellPanel : Theme.menuSurface
-                edgeColor: box.hell ? Theme.hellHi : Theme.menuBorder
+                color: box.underworld ? Theme.hellPanel : Theme.menuSurface
+                edgeColor: box.underworld ? Theme.hellHi : Theme.menuBorder
                 shadow: Config.appearance.shadows
                 opacity: 0
                 Component.onCompleted: opacity = 1
@@ -112,13 +112,13 @@ Scope {
                     PxText {
                         visible: box.l.who !== "narrator"
                         kind: "title"
-                        color: box.hell ? Theme.hellEmber : Theme.accent
+                        color: box.underworld ? Theme.hellEmber : Theme.accent
                         text: Novel.whoName(box.l.who)
                     }
                     ShakyText {
                         width: parent.width
                         text: box.l.text
-                        color: box.hell ? Theme.hellText : Theme.text
+                        color: box.underworld ? Theme.hellText : Theme.text
                         shown: box.shown
                         twitch: Config.y2k.textShake === "off" || Story.calm ? 0 : 0.04
                     }
@@ -134,7 +134,7 @@ Scope {
                                 required property var modelData
                                 required property int index
                                 width: parent.width
-                                hell: box.hell
+                                underworld: box.underworld
                                 icon: "chat"
                                 text: (index + 1) + ". " + modelData.text
                                 onClicked: Novel.choose(index)
@@ -146,7 +146,7 @@ Scope {
                         anchors.right: parent.right
                         kind: "tiny"
                         dim: true
-                        color: box.hell ? Theme.hellTextDim : Theme.textDim
+                        color: box.underworld ? Theme.hellTextDim : Theme.textDim
                         text: I18n.t("▶ клик — дальше", "▶ click to go on")
                     }
                 }
@@ -176,12 +176,12 @@ Scope {
 
     // ---- the crumpled paper: on the desk, or falling from her ----
     LazyLoader {
-        active: Novel.paper !== null && !Novel.noteOpen && !!Angel.screen
+        active: Novel.paper !== null && !Novel.noteOpen && !!Guardian.screen
 
         PanelWindow {
             id: deskNote
-            screen: Angel.screen
-            readonly property bool fromHer: Novel.paper && Novel.paper.from === "angel"
+            screen: Guardian.screen
+            readonly property bool fromHer: Novel.paper && Novel.paper.from === "guardian"
             anchors {
                 bottom: true
                 right: true
@@ -214,7 +214,7 @@ Scope {
             Timer {
                 interval: 450
                 repeat: true
-                running: !Motion.still && !Shell.hiddenScreen(Angel.screenName)
+                running: !Motion.still && !Shell.hiddenScreen(Guardian.screenName)
                 onTriggered: deskNote.tick++
             }
 
@@ -258,11 +258,11 @@ Scope {
 
     // ---- the paper unfolded ----
     LazyLoader {
-        active: Novel.noteOpen && Novel.paper !== null && !!Angel.screen
+        active: Novel.noteOpen && Novel.paper !== null && !!Guardian.screen
 
         PanelWindow {
             id: reader
-            screen: Angel.screen
+            screen: Guardian.screen
             anchors {
                 top: true
                 bottom: true
@@ -279,7 +279,7 @@ Scope {
                     "title": "",
                     "text": ""
                 })
-            // a demon's note: another hand, red ink
+            // a demoness's note: another hand, red ink
             readonly property color ink: Novel.isDemon(p.who) ? "#7a1410" : "#3b2415"
             property real open: 0
             Component.onCompleted: open = 1

@@ -67,7 +67,7 @@ printf '\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\1\0\0\0\1\10\6\0\0\0' >"$T/store/012
 log="${PARADISE_TEST_LOG:-$T/qs.log}"
 runner=()
 command -v dbus-run-session >/dev/null && runner=(dbus-run-session --)
-env -i PATH="$T/bin:$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-angel}" \
+env -i PATH="$T/bin:$PATH" LANG=C.UTF-8 HOME="$H" USER="${USER:-guardian}" \
   XDG_CONFIG_HOME="$H/.config" XDG_STATE_HOME="$H/.local/state" \
   XDG_CACHE_HOME="$H/.cache" XDG_DATA_HOME="$H/.local/share" XDG_RUNTIME_DIR="$T/rt" \
   QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \

@@ -23,7 +23,7 @@ Singleton {
         return focused;
     }
     // every incoming notification ({appName, summary, urgency, quiet}); the Y2K
-    // sounds and the angel listen here
+    // sounds and the guardian listen here
     signal arrived(var info)
     property var history: []     // plain objects, newest first
     readonly property int unread: history.filter(h => !h.read).length

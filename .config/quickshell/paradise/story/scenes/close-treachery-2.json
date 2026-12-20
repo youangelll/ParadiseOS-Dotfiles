@@ -5,7 +5,7 @@
     "en": "Treachery: close"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -13,11 +13,11 @@
       "trigger": "close",
       "cond": "circle == \"treachery\" and closeness == 2",
       "next": "ask",
-      "note": "the demon of treachery and the player: closeness close (story/game.json → closeness)"
+      "note": "the demoness of treachery and the player: closeness close (story/game.json → closeness)"
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Здесь все кого-то предали. Ты?",
@@ -31,7 +31,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Я верю.",
@@ -47,7 +47,7 @@
           },
           "tone": "negative",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "…Я тоже.",
@@ -66,7 +66,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Молчи. Лёд всё слышит.",

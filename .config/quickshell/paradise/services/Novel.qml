@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 import "../novel/NovelCore.js" as Core
 
-// The novel: chapters the angel (or the demon) plays out on the desktop, written in the
+// The novel: chapters the guardian (or the demoness) plays out on the desktop, written in the
 // dialogue editor (`paradise novel edit` — the author's tool in owner/novel-editor, fetched by
 // `paradise author`) into ~/ParadiseOs-Nov/story/*.json.
 // The rules — node types, templates, conditions — are novel/NovelCore.js, shared with the
@@ -35,16 +35,16 @@ Singleton {
     readonly property bool enabled: Config.novel.enabled && Story.enabled
     property var stories: ({})               // "chapter1" → story
     property var scenes: ({})                // "trial-greed" → a game scene (story/scenes)
-    property var sprites: ({})               // "angel" → {"happy": "/…/sprites/angel/happy.png"}
+    property var sprites: ({})               // "guardian" → {"happy": "/…/sprites/guardian/happy.png"}
     // the picture for a sprite name, "" when there is no such file (the box goes without it);
-    // a circle's demon without her own picture borrows the demoness's (sprites/demon/)
+    // a circle's demoness without her own picture borrows the demoness's (sprites/demoness/)
     function spriteFile(who, name) {
         const m = sprites[who] || {};
         const f = m[name || "neutral"] || "";
-        return f || (Core.isDemon(who) && who !== "demon" ? spriteFile("demon", name) : "");
+        return f || (Core.isDemon(who) && who !== "demoness" ? spriteFile("demoness", name) : "");
     }
-    // who speaks: a demon of hell (the demoness or a circle's), and the name over the line —
-    // the angel's is the one the player gave her (the chapters' var herName)
+    // who speaks: a demoness of underworld (the demoness or a circle's), and the name over the line —
+    // the guardian's is the one the player gave her (the chapters' var herName)
     function isDemon(who) {
         return Core.isDemon(who);
     }
@@ -58,7 +58,7 @@ Singleton {
     // ---- what modules/novel shows ----
     // the box: {who, sprite, text, choices: [{text, tone}], thread} or null
     property var line: null
-    // a crumpled paper on the desk: {from: desk|angel, title, text, thread} or null; noteOpen: unfolded
+    // a crumpled paper on the desk: {from: desk|guardian, title, text, thread} or null; noteOpen: unfolded
     property var paper: null
     property bool noteOpen: false
     readonly property bool wantsClick: !line && ((enabled && canShow && (waitsFor("main") === "click" || waitsFor("side") === "click")) || (waitsFor("game") === "click" && canShowFor("game")))
@@ -107,20 +107,20 @@ Singleton {
     // ---- may she show something now? ----
     // the game's scenes may come without her (limbo: nobody in the corner), and while the
     // circle's dark is down they wait
-    readonly property bool baseShow: Story.enabled && !Angel.transition && !CircleFx.active && !Shell.locked && !Idle.active && !StreamMode.active && !!Angel.screen && !Shell.hiddenScreen(Angel.screenName) && !Shell.fullscreenOn(Angel.screenName)
+    readonly property bool baseShow: Story.enabled && !Guardian.transition && !CircleFx.active && !Shell.locked && !Idle.active && !StreamMode.active && !!Guardian.screen && !Shell.hiddenScreen(Guardian.screenName) && !Shell.fullscreenOn(Guardian.screenName)
     function canShowFor(thread) {
         const st = storyOf(thread);
-        const who = st ? st.with || "angel" : "angel";
+        const who = st ? st.with || "guardian" : "guardian";
         if (!baseShow)
             return false;
         if (who === "any")
             return true;
-        return Angel.present && (who === "demon") === Angel.demon;
+        return Guardian.present && (who === "demoness") === Guardian.demoness;
     }
-    readonly property bool canShow: baseShow && Angel.present && (function () {
+    readonly property bool canShow: baseShow && Guardian.present && (function () {
             const st = stories[state.chapter];
-            const who = st ? st.with || "angel" : "angel";
-            return who === "any" || (who === "demon") === Angel.demon;
+            const who = st ? st.with || "guardian" : "guardian";
+            return who === "any" || (who === "demoness") === Guardian.demoness;
         })()
 
     // ---- text ----
@@ -246,9 +246,9 @@ Singleton {
             return go(thread, n.next);
         case "say":
             setWait(thread, "line");
-            Angel.hush();
+            Guardian.hush();
             line = {
-                "who": n.who || "angel",
+                "who": n.who || "guardian",
                 "sprite": n.sprite || "neutral",
                 "text": txt(n.text, thread),
                 "choices": [],
@@ -258,7 +258,7 @@ Singleton {
         case "choice":
             {
                 setWait(thread, "line");
-                Angel.hush();
+                Guardian.hush();
                 // `shuffle`: the answers in another order every time (the silent one stays
                 // last), so the right one isn't learnt by its place; `order` maps them back
                 const all = n.choices || [];
@@ -272,7 +272,7 @@ Singleton {
                     order = loud.concat(order.filter(i => all[i].tone === "silent"));
                 }
                 line = {
-                    "who": n.who || "angel",
+                    "who": n.who || "guardian",
                     "sprite": n.sprite || "neutral",
                     "text": txt(n.text, thread),
                     "choices": order.map(i => ({
@@ -288,12 +288,12 @@ Singleton {
             setWait(thread, "note");
             paper = {
                 "from": n.from || "desk",
-                "who": n.who || "angel",
+                "who": n.who || "guardian",
                 "title": txt(n.title || "", thread),
                 "text": txt(n.text || "", thread),
                 "thread": thread
             };
-            if (paper.from === "angel")
+            if (paper.from === "guardian")
                 dropped();
             return;
         case "set":
@@ -323,7 +323,7 @@ Singleton {
                 state = s;
                 return go(thread, n.next);
             }
-        // the game's own: into a circle, out of hell, on in another scene
+        // the game's own: into a circle, out of underworld, on in another scene
         case "circle":
             go(thread, n.next || "");
             if (n.to === "deeper")
@@ -406,7 +406,7 @@ Singleton {
         if (c.reply && c.reply.text) {
             _after = c.next || "";
             line = {
-                "who": c.reply.who || n.who || "angel",
+                "who": c.reply.who || n.who || "guardian",
                 "sprite": c.reply.sprite || "neutral",
                 "text": txt(c.reply.text, thread),
                 "choices": [],
@@ -443,7 +443,7 @@ Singleton {
         if (paper !== null)
             return false;
         paper = {
-            "from": from || "angel",
+            "from": from || "guardian",
             "title": title || "",
             "text": text || "",
             "thread": ""
@@ -543,7 +543,7 @@ Singleton {
                 state = s;
                 go("side", q);
                 if (waitsFor("side") === "click")
-                    Angel.say(I18n.t("Эй… можно спросить? Нажми на меня ♡", "Hey… can I ask you something? Click me ♡"), null, 7000);
+                    Guardian.say(I18n.t("Эй… можно спросить? Нажми на меня ♡", "Hey… can I ask you something? Click me ♡"), null, 7000);
             } else {
                 state = s;
             }
@@ -570,15 +570,15 @@ Singleton {
                     state = s2;
                     save();
                 }
-                // the angel lets hers fall; a demon's lies on the desk, nobody saw it come
+                // the guardian lets hers fall; a demoness's lies on the desk, nobody saw it come
                 paper = {
-                    "from": d.from || (Core.isDemon(d.who) ? "desk" : "angel"),
-                    "who": d.who || "angel",
+                    "from": d.from || (Core.isDemon(d.who) ? "desk" : "guardian"),
+                    "who": d.who || "guardian",
                     "title": "",
                     "text": txt(d.text),
                     "thread": ""
                 };
-                if (paper.from === "angel")
+                if (paper.from === "guardian")
                     dropped();
             }
         }

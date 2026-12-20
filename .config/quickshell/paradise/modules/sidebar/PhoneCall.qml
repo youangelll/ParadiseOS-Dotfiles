@@ -16,7 +16,7 @@ Item {
     readonly property int k: Theme.u
     readonly property var call: PhoneLine.call
     // her face: her calls, and the pranks made in her voice (or the other one's)
-    readonly property string face: !call ? "" : call.kind === "her" ? call.who : call.kind === "prank" && (call.voice === "angel" || call.voice === "demon") ? call.voice : ""
+    readonly property string face: !call ? "" : call.kind === "her" ? call.who : call.kind === "prank" && (call.voice === "guardian" || call.voice === "demoness") ? call.voice : ""
     readonly property bool her: face !== ""
     readonly property color ink: phone.screenInk
     readonly property color dimInk: phone.screenDim
@@ -74,7 +74,7 @@ Item {
             PhoneCharm {
                 visible: root.her
                 anchors.centerIn: parent
-                who: root.face || "angel"
+                who: root.face || "guardian"
                 pixel: root.k
                 tick: root.tick
                 talk: PhoneLine.speaking

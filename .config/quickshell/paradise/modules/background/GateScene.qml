@@ -52,7 +52,7 @@ Scope {
     readonly property string soundVersion: "2"
     readonly property var sounds: ["rumble", "slam", "tick1", "tick2", "swish", "stamp", "whoosh", "choir", "bell", "shine"]
 
-    // what the loading screen tells: the shell's keys, and now and then the angel
+    // what the loading screen tells: the shell's keys, and now and then the guardian
     readonly property var tips: [
         { "label": I18n.t("СОВЕТ", "TIP"), "text": I18n.t("Mod+Space - все программы под рукой", "Mod+Space - every app at hand") },
         { "label": I18n.t("СОВЕТ", "TIP"), "text": I18n.t("Mod+V открывает историю буфера обмена", "Mod+V opens the clipboard history") },

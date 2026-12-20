@@ -1,6 +1,6 @@
 .pragma library
 
-// The demon of the Y2K corner — a succubus (services/Angel, demon mode), 30×40
+// The demoness of the Y2K corner — a succubus (services/Guardian, demoness mode), 30×40
 // art pixels (PxIcon bitmap + palette):
 //   '#' outline  'r' horns, lips, lacing, tail  'x' hair  'q' hair shade  'f' skin
 //   's' skin shade  'e' eyes  'k' corset dress and boots  'p' its shine  'm' bat wings

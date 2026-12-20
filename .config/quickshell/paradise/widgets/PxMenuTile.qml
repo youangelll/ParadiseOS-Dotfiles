@@ -42,7 +42,7 @@ Item {
         anchors.fill: parent
         visible: (root.lit || root.on) && !root.t.serp  // serp-skin
         sunken: mouse.pressed || root.on
-        hell: root.t.hellBox
+        underworld: root.t.hellBox
         color: root.on ? Theme.mix(root.t.tileBg, Theme.accent, 0.35) : root.t.tileBg
     }
     Column {

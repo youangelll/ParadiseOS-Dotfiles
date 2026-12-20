@@ -23,7 +23,7 @@ PxButton {
     // Desktop 10: the action center's bubble, filled while something waits; focus assist: the moon
     icon: Theme.desktop10 ? (Config.notifications.dnd ? "moon" : Notifs.unread > 0 ? "actionCenterNew" : "actionCenter") : Config.notifications.dnd ? "bellOff" : "bell"
     // unread ones: a dot in the key's corner, not the count (80 and 2 read the same — something
-    // is waiting); the list itself is in the panel the click opens. The hell bar keeps the count.
+    // is waiting); the list itself is in the panel the click opens. The underworld bar keeps the count.
     text: barInk && Notifs.unread > 0 ? String(Notifs.unread) : ""
     checked: Theme.desktop10 ? Shell.actionCenterScreen !== "" && Shell.actionCenterScreen === screenName : pop.visible
 

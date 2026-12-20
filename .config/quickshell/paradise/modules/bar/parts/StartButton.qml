@@ -13,15 +13,15 @@ Item {
     property bool small: false
     property string screenName: ""
     property var barWindow: null
-    // the hell bar (BarItem binds it): the classic face goes flat, the capsule takes hell's colours
+    // the underworld bar (BarItem binds it): the classic face goes flat, the capsule takes underworld's colours
     property bool barInk: false
     // the bar's grid (BarItem): the emblem stands bare like the icons beside it, the face only
     // under the pointer or while Start is open
     property bool barGrid: false
 
-    // in hell (Y2K → Angel or demon → Start in hell) the button is hers: the circle's dark
-    // colours and the Hell wordmark, still
-    readonly property bool hellish: !Theme.desktop10 && Angel.demon && !!Config.y2k.hellStart
+    // in underworld (Y2K → Guardian or demoness → Start in underworld) the button is hers: the circle's dark
+    // colours and the Underworld wordmark, still
+    readonly property bool hellish: !Theme.desktop10 && Guardian.demoness && !!Config.y2k.hellStart
     readonly property bool capsule: !Theme.desktop10 && Config.bar.startButtonStyle === "capsule"
     readonly property bool open: Shell.startScreen !== "" && Shell.startScreen === screenName
 
@@ -36,7 +36,7 @@ Item {
         Accessible.name: I18n.t("Пуск", "Start")
         text: ""
         icon: ""
-        hell: root.hellish
+        underworld: root.hellish
         barInk: root.barInk
         flatChrome: Theme.desktop10
         flat: root.barGrid
@@ -52,8 +52,8 @@ Item {
             // Settings → Bar → Logo → "Wordmark on the Start button": off leaves the emblem
             emblemOnly: Theme.desktop10 || root.small || Config.bar.logoText === false
             emblemName: Theme.desktop10 ? "heart" : (emblemNames.includes(Config.bar.logoEmblem) ? Config.bar.logoEmblem : "heart")
-            horns: Theme.desktop10 ? false : Angel.demon || Story.marked
-            hell: root.hellish || root.barInk
+            horns: Theme.desktop10 ? false : Guardian.demoness || Story.marked
+            underworld: root.hellish || root.barInk
         }
         kind: root.small ? "body" : "title"
         checked: root.open
@@ -76,11 +76,11 @@ Item {
 
         readonly property int u: Theme.u
         readonly property bool down: mouse.pressed || root.open
-        readonly property bool hell: root.hellish || root.barInk
-        // a label of the user's own (bar.startLabel, e.g. hell's "hellOS") replaces "start"
+        readonly property bool underworld: root.hellish || root.barInk
+        // a label of the user's own (bar.startLabel, e.g. underworld's "hellOS") replaces "start"
         readonly property string label: Config.bar.startLabel && Config.bar.startLabel !== "ParadiseOS" ? Config.bar.startLabel : I18n.t("пуск", "start")
-        readonly property color base: hell ? (down ? Theme.mix(Theme.hellFace, Theme.hellBlood, 0.45) : mouse.containsMouse ? Theme.mix(Theme.hellBlood, Theme.hellEmber, 0.2) : Theme.hellBlood) : down ? Theme.mix(Theme.accent, "#000000", 0.22) : mouse.containsMouse ? Theme.mix(Theme.accent, "#ffffff", 0.12) : Theme.accent
-        readonly property color edge: hell ? Theme.hellEdge : Theme.edge
+        readonly property color base: underworld ? (down ? Theme.mix(Theme.hellFace, Theme.hellBlood, 0.45) : mouse.containsMouse ? Theme.mix(Theme.hellBlood, Theme.hellEmber, 0.2) : Theme.hellBlood) : down ? Theme.mix(Theme.accent, "#000000", 0.22) : mouse.containsMouse ? Theme.mix(Theme.accent, "#ffffff", 0.12) : Theme.accent
+        readonly property color edge: underworld ? Theme.hellEdge : Theme.edge
         readonly property color hi: Theme.mix(base, "#ffffff", 0.5)
         readonly property color lo: Theme.mix(base, "#000000", 0.45)
         readonly property int cols: Math.floor(width / u)
@@ -156,7 +156,7 @@ Item {
             AngelLogo {
                 anchors.verticalCenter: parent.verticalCenter
                 emblemOnly: true
-                hell: cap.hell
+                underworld: cap.underworld
             }
             Item {
                 visible: !root.small
@@ -175,7 +175,7 @@ Item {
                     id: word
                     text: cap.label
                     kind: "title"
-                    color: cap.hell ? Theme.hellText : Theme.selectText
+                    color: cap.underworld ? Theme.hellText : Theme.selectText
                 }
             }
         }

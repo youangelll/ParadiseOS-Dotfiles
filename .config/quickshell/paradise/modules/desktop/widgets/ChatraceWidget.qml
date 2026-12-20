@@ -24,7 +24,7 @@ Item {
     property bool face: true
     readonly property bool passive: true
 
-    readonly property bool hellish: Theme.hell
+    readonly property bool hellish: Theme.underworld
     readonly property color ink: hellish ? Theme.hellText : Theme.text
     readonly property color inkDim: hellish ? Theme.hellTextDim : Theme.textDim
     readonly property var race: StreamChat.race

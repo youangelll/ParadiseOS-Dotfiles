@@ -5,7 +5,7 @@ import qs.widgets
 import qs.modules.bar
 import "."
 
-// The cat on the panel. Pixel: the pixel cat (the Cerberus while the demon rules). Mac look
+// The cat on the panel. Pixel: the pixel cat (the Cerberus while the demoness rules). Mac look
 // (Skin.mac: the Golden Gate menu bar): a smooth one-colour cat in the bar's ink, like a menu
 // bar extra, and its popup a glass popover (BarPopup). Sizes and colours: the Theme API (Skin).
 Item {
@@ -15,7 +15,7 @@ Item {
     property string screenName
     property var barWindow
     readonly property bool showPercent: plugin ? plugin.get("showPercent", false) : false
-    // the hell bar draws the Cerberus as he is (his colours are made for the dark plates)
+    // the underworld bar draws the Cerberus as he is (his colours are made for the dark plates)
     // instead of tinting him; the popup open is the state the bar shows
     property bool hellBar: false
     readonly property bool barOpen: pop.visible
@@ -65,7 +65,7 @@ Item {
             panelId: "cat"
             anchorItem: root
             above: BarLayout.bottom
-            title: Skin.title(Angel.demon && !root.mac ? I18n.t("цербер", "cerberus") : root.mac ? I18n.t("Котик", "Cat") : I18n.t("котик", "cat"))
+            title: Skin.title(Guardian.demoness && !root.mac ? I18n.t("цербер", "cerberus") : root.mac ? I18n.t("Котик", "Cat") : I18n.t("котик", "cat"))
             icon: "heart"
             contentWidth: Skin.px(240)
             contentHeight: Skin.px(140)
@@ -88,7 +88,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     dim: true
                     readonly property int pace: Cpu.percent < (root.plugin ? root.plugin.get("walk", 15) : 15) ? 0 : Cpu.percent < (root.plugin ? root.plugin.get("run", 60) : 60) ? 1 : 2
-                    text: root.mac ? [I18n.t("Спит", "Sleeping"), I18n.t("Гуляет", "Walking"), I18n.t("Бежит", "Running")][pace] : Angel.demon ? [I18n.t("дремлет… zzz ×3", "Dozing… zzz ×3"), I18n.t("рыщет по процессам", "Prowling the processes"), I18n.t("ГОНИТСЯ ЗА ДУШАМИ!!", "CHASING SOULS!!")][pace] : [I18n.t("спит… zzz", "Sleeping… zzz"), I18n.t("гуляет ♡", "Walking ♡"), I18n.t("БЕЖИТ!!", "RUNNING!!")][pace]
+                    text: root.mac ? [I18n.t("Спит", "Sleeping"), I18n.t("Гуляет", "Walking"), I18n.t("Бежит", "Running")][pace] : Guardian.demoness ? [I18n.t("дремлет… zzz ×3", "Dozing… zzz ×3"), I18n.t("рыщет по процессам", "Prowling the processes"), I18n.t("ГОНИТСЯ ЗА ДУШАМИ!!", "CHASING SOULS!!")][pace] : [I18n.t("спит… zzz", "Sleeping… zzz"), I18n.t("гуляет ♡", "Walking ♡"), I18n.t("БЕЖИТ!!", "RUNNING!!")][pace]
                 }
             }
         }

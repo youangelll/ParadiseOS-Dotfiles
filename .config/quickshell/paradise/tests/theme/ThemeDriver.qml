@@ -7,7 +7,7 @@ import qs.config
 import qs.services
 
 // services/ThemeExport against a slow stand-in renderer (tests/theme/run.sh): the switches
-// heaven ⇄ hell in the orders that used to leave the apps in hell's colours. After each one
+// heaven ⇄ underworld in the orders that used to leave the apps in underworld's colours. After each one
 // the export must settle with palette.json = the palette of the state the shell is in.
 // Prints "TEST <name> PASS|FAIL [detail]", then "TEST DONE <failures>".
 Scope {
@@ -20,10 +20,10 @@ Scope {
         console.log("TEST " + name + " " + (ok ? "PASS" : "FAIL") + (detail ? " " + detail : ""));
     }
     function setDemon(on) {
-        Story.player.character = on ? "demon" : "angel";
+        Story.player.character = on ? "demoness" : "guardian";
     }
     property string heaven: ""                    // heaven's palette, as first rendered
-    property string hellText: ""                  // hell's palette before a wallpaper accent comes
+    property string hellText: ""                  // underworld's palette before a wallpaper accent comes
 
     // the plan: [what, argument] — "do" runs a function, "sleep" ms, "settle" waits for the
     // export to settle and reads palette.json, "check" a function given the file's md5
@@ -37,19 +37,19 @@ Scope {
                 root.heaven = ThemeExport.paletteText;
                 root.report("first-render", md5 === Qt.md5(ThemeExport.paletteText) && JSON.parse(root.heaven).realm === "heaven", "accent " + JSON.parse(root.heaven).accent);
             }],
-        // a return "as in the game": the angel is back (demon off), the export fires while the
+        // a return "as in the game": the guardian is back (demoness off), the export fires while the
         // widgets still burn, the realm turns heaven only then (and did not re-render)
         ["do", () => root.setDemon(true)],
         ["sleep", 900],
-        ["do", () => Theme.realm = "hell"],
+        ["do", () => Theme.realm = "underworld"],
         ["settle"],
-        ["check", md5 => root.report("hell-settles", md5 === Qt.md5(ThemeExport.paletteText) && JSON.parse(ThemeExport.paletteText).realm === "hell", "accent " + JSON.parse(ThemeExport.paletteText).accent)],
+        ["check", md5 => root.report("underworld-settles", md5 === Qt.md5(ThemeExport.paletteText) && JSON.parse(ThemeExport.paletteText).realm === "underworld", "accent " + JSON.parse(ThemeExport.paletteText).accent)],
         ["do", () => root.setDemon(false)],
         ["sleep", 700],
         ["do", () => Theme.realm = "heaven"],
         ["settle"],
         ["check", md5 => root.report("late-realm-return", md5 === Qt.md5(root.heaven) && ThemeExport.paletteText === root.heaven, "file " + md5.slice(0, 8) + " heaven " + Qt.md5(root.heaven).slice(0, 8))],
-        // out again while hell's render runs (0.8 s here, from the debounce's 0.5 s on): the
+        // out again while underworld's render runs (0.8 s here, from the debounce's 0.5 s on): the
         // way back comes due before it ends, and must not be dropped
         ["do", () => root.setDemon(true)],
         ["sleep", 650],
@@ -75,10 +75,10 @@ Scope {
         ["do", () => Config.appearance.customAccent = "#1f5f99"],
         ["settle"],
         ["check", md5 => root.report("heaven-again", md5 === Qt.md5(root.heaven), "file " + md5.slice(0, 8))],
-        // hell wears its own accent: a wallpaper accent landing a beat later changes nothing
+        // underworld wears its own accent: a wallpaper accent landing a beat later changes nothing
         ["do", () => {
                 root.setDemon(true);
-                Theme.realm = "hell";
+                Theme.realm = "underworld";
             }],
         ["settle"],
         ["do", () => {
@@ -87,7 +87,7 @@ Scope {
                 PaletteGenerator.apply("#336699", false);
             }],
         ["settle"],
-        ["check", md5 => root.report("hell-keeps-its-own", md5 === Qt.md5(ThemeExport.paletteText) && ThemeExport.paletteText === root.hellText && JSON.parse(ThemeExport.paletteText).accent !== JSON.parse(root.heaven).accent && ThemeExport.paletteText.indexOf("\"realm\": \"hell\"") >= 0, "accent " + JSON.parse(ThemeExport.paletteText).accent)],
+        ["check", md5 => root.report("underworld-keeps-its-own", md5 === Qt.md5(ThemeExport.paletteText) && ThemeExport.paletteText === root.hellText && JSON.parse(ThemeExport.paletteText).accent !== JSON.parse(root.heaven).accent && ThemeExport.paletteText.indexOf("\"realm\": \"underworld\"") >= 0, "accent " + JSON.parse(ThemeExport.paletteText).accent)],
         ["do", () => {
                 root.setDemon(false);
                 Theme.realm = "heaven";

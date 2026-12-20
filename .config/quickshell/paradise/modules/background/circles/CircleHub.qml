@@ -5,7 +5,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The middle of a circle's menu look: hell's horned logo (a click closes the menu) and the
+// The middle of a circle's menu look: underworld's horned logo (a click closes the menu) and the
 // hovered entry's full name above it. The look sets its shape and colours.
 Item {
     id: hub
@@ -37,7 +37,7 @@ Item {
         anchors.centerIn: parent
         scale: hub.menu.reveal
         emblemOnly: true
-        hell: true
+        underworld: true
         pixel: Math.max(1, Math.round(Theme.u * hub.menu.k * 0.75))
     }
     MouseArea {

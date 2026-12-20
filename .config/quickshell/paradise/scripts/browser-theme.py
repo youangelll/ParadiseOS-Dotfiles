@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browsers in ParadiseOS's colours, heaven and hell: Helium, Chromium, Firefox
+"""Browsers in ParadiseOS's colours, heaven and underworld: Helium, Chromium, Firefox
 (Settings → Windows → Browsers; entry "helium" of templates/templates.json builds the themes).
 
   browser-theme.py build PALETTE.json          write the static themes for the palette's realm
@@ -11,7 +11,7 @@
 
 Two looks:
   live    the browser follows GTK — ParadiseOS's GTK theme (scripts/gtk-live.py) switches live
-          between heaven and hell, title bar buttons included. Helium and Chromium: their
+          between heaven and underworld, title bar buttons included. Helium and Chromium: their
           theme "GTK" (Settings → Appearance → Theme). Firefox: its "System theme — auto",
           the default one.
   static  a theme file for the current palette and realm, read when the browser starts:
@@ -23,7 +23,7 @@ Two looks:
           other lines and a --load-extension of the user's own are kept). For Helium, where
           the GTK theme cannot show which tab is open (it paints the strip, the open tab and
           the toolbar in one colour and fills no other tab): here the open tab is the bright
-          one. The colours are read at the browser's start, so heaven and hell do not switch
+          one. The colours are read at the browser's start, so heaven and underworld do not switch
           live. `apply` (back to GTK) and `revert` take the line out again.
 
 Profiles are touched only by `apply`/`revert` (a button in Settings), never by `build`.
@@ -109,15 +109,15 @@ def luma(h):
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255
 
 
-def looks(p, hell):
-    """The browser's parts in the palette's (or hell's) colours, as #rrggbb.
+def looks(p, underworld):
+    """The browser's parts in the palette's (or underworld's) colours, as #rrggbb.
     The open tab must be seen at a glance. It is the toolbar's colour ("toolbar"), so that one
     is the bright one — in heaven the theme's own colour for the browsers' bar (palette key
     browserBar, Settings → Windows) — and the frame and the other tabs ("tab") are dark.
     Chromium lays the other tabs flat on the dark frame, the open one joins the toolbar.
     Helium paints its tab strip in the toolbar's colour too: there the other tabs are dark
     plates on it and the open one is the bright gap between them."""
-    if hell:
+    if underworld:
         h = HELL
         return {
             "frame": h["face"], "frameInactive": h["sunken"],
@@ -212,15 +212,15 @@ def write_text(path, text):
 
 
 def build(pal):
-    hell = pal.get("realm") == "hell"
-    realm = "hell" if hell else "heaven"
-    c = looks(pal, hell)
+    underworld = pal.get("realm") == "underworld"
+    realm = "underworld" if underworld else "heaven"
+    c = looks(pal, underworld)
     colors = chromium_colors(c)
     manifest = {
         "manifest_version": 3,
         "name": "ParadiseOS",
-        "version": "1.%d.%d" % (1 if hell else 0, int(hashlib.sha1(json.dumps(colors, sort_keys=True).encode()).hexdigest()[:6], 16) % 65535),
-        "description": "ParadiseOS — " + ("hell, while the demon rules" if hell else "heaven, the ParadiseOS palette") + " (rewritten by ParadiseOS; the browser reads it at start)",
+        "version": "1.%d.%d" % (1 if underworld else 0, int(hashlib.sha1(json.dumps(colors, sort_keys=True).encode()).hexdigest()[:6], 16) % 65535),
+        "description": "ParadiseOS — " + ("underworld, while the demoness rules" if underworld else "heaven, the ParadiseOS palette") + " (rewritten by ParadiseOS; the browser reads it at start)",
         "theme": {"colors": colors, "properties": {"ntp_background_alignment": "bottom"}},
     }
     new = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
@@ -280,7 +280,7 @@ def started_at(pid):
 
 def stale(b):
     """Open with old colours: its theme file (read at start) was rewritten after it started —
-    a theme switch (light/dark, heaven/hell) that shows only after a restart."""
+    a theme switch (light/dark, heaven/underworld) that shows only after a restart."""
     f = THEME / "manifest.json" if b["kind"] == "chromium" else FF_CSS
     pids = main_pids(b)
     start = started_at(pids[0]) if pids else None

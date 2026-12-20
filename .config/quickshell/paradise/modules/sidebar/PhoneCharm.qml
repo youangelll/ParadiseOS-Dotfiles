@@ -10,17 +10,17 @@ import "../y2k/DemonSpriteMini.js" as DemonMini
 PxIcon {
     id: root
 
-    property string who: "angel"
+    property string who: "guardian"
     property bool talk: false
     property int tick: 0
-    readonly property bool demon: who === "demon"
-    readonly property var art: demon ? DemonMini : AngelMini
+    readonly property bool demoness: who === "demoness"
+    readonly property var art: demoness ? DemonMini : AngelMini
     bitmap: talk && tick % 2 === 0 ? art.talk : Math.floor(tick / 3) % 2 ? art.down : art.up
-    ink: demon ? "#1a0a14" : (Theme.dark ? Theme.text : Theme.edge)
-    body: demon ? "#f7d9e3" : "#ffd9c7"
-    fill: demon ? "#ff3b6b" : Theme.accent
+    ink: demoness ? "#1a0a14" : (Theme.dark ? Theme.text : Theme.edge)
+    body: demoness ? "#f7d9e3" : "#ffd9c7"
+    fill: demoness ? "#ff3b6b" : Theme.accent
     fill2: "#3a1a46"
     fill3: Theme.dark ? "#ffe07a" : "#f5c542"
-    light: demon ? "#7a1e46" : "#ffffff"
+    light: demoness ? "#7a1e46" : "#ffffff"
     bad: "#d8203a"
 }

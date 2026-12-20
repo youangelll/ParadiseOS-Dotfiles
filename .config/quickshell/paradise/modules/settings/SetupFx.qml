@@ -9,7 +9,7 @@ import qs.widgets
 import "../y2k/AngelSpriteMini.js" as AngelMini
 
 // The setup wizard's life over its stage (SetupAssistant), drawn in pixels: now and then one
-// random effect — a trail of sparkles across the screen, a feather falling through, the angel
+// random effect — a trail of sparkles across the screen, a feather falling through, the guardian
 // peeking in from an edge, pixels twinkling in the ground — a red/blue split of the title for a
 // blink (the assistant draws it: `glitched`), the step change (the question breaks into blocks of
 // its ground and comes back out, or slides in) and the gloss passing over the cards (SetupGloss,
@@ -485,7 +485,7 @@ Item {
         }
     }
 
-    // ---- peek: the angel looks in from an edge for a moment (a little overshoot out, a look
+    // ---- peek: the guardian looks in from an edge for a moment (a little overshoot out, a look
     // round, back in). On the game step the title splits as it arrives ----
     property bool peekGlitch: false
     Timer {
@@ -559,7 +559,7 @@ Item {
         }
     }
     // a step's moment: the title splits on the steps the table names; on the game step the
-    // angel peeks in and the title splits as it arrives
+    // guardian peeks in and the title splits as it arrives
     function landed(stepId) {
         if (!live || !moving)
             return;

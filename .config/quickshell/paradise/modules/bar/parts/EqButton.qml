@@ -90,7 +90,7 @@ Item {
     PxBox {
         anchors.fill: parent
         sunken: pop.visible
-        hell: root.barInk
+        underworld: root.barInk
         color: root.barInk ? Theme.hellFace : Theme.face
     }
     PxText {

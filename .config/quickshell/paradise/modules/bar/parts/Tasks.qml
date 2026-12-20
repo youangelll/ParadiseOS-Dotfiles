@@ -27,7 +27,7 @@ Item {
     // scrolling up and down once there are more than fit
     property bool vertical: false
     readonly property int cellH: Math.min(width, Theme.u * 18)
-    // the hell bar (BarItem): flat buttons with the one plate rule, the focused window's the
+    // the underworld bar (BarItem): flat buttons with the one plate rule, the focused window's the
     // active plate, app icons in the circle's ramp
     property bool barInk: false
     property bool pixelBar: false

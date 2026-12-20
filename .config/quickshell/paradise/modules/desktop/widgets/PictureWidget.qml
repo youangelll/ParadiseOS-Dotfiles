@@ -62,9 +62,9 @@ Item {
     Rectangle {
         visible: root.polaroid && root.ok
         anchors.fill: parent
-        color: Theme.hell ? Theme.hellFaceAlt : "#f6f3ec"
+        color: Theme.underworld ? Theme.hellFaceAlt : "#f6f3ec"
         border.width: Math.max(1, Theme.u / 2)
-        border.color: Theme.hell ? Theme.hellEdge : Qt.alpha("#000000", 0.25)
+        border.color: Theme.underworld ? Theme.hellEdge : Qt.alpha("#000000", 0.25)
         PxText {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: Math.round((root.matBottom - height) / 2)
@@ -74,8 +74,8 @@ Item {
             elide: Text.ElideRight
             text: root.caption
             kind: "tiny"
-            font.family: Theme.hell ? Theme.fontHellText : Theme.fontBody
-            color: Theme.hell ? Theme.hellText : "#3a3340"
+            font.family: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+            color: Theme.underworld ? Theme.hellText : "#3a3340"
         }
     }
     Item {

@@ -13,7 +13,7 @@ Item {
     property var plugin
     property string screenName
     property var barWindow
-    // the pixel bar's hooks: its padding and the hell bar's ink go to the button
+    // the pixel bar's hooks: its padding and the underworld bar's ink go to the button
     property int hpad: -1
     property bool barInk: false
     readonly property string icon: btn.icon

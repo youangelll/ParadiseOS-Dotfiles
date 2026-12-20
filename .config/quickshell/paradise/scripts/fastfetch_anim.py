@@ -5,7 +5,7 @@
       prints what fastfetch printed, then moves its picture in place for the spec's seconds
       and leaves it exactly as it was: the same half-block pixels, only alive — wings flap, the
       halo bobs, a glint runs over it, sparkles come and go, the heart beats, she talks and
-      blinks; in hell flames flicker and embers rise. The receipt first comes out of the
+      blinks; in underworld flames flicker and embers rise. The receipt first comes out of the
       till line by line. Any key stops it (the key stays for the shell); nothing moves where
       the terminal can't show all of it at once.
   fastfetch_anim.py --patches SPEC
@@ -13,7 +13,7 @@
       — only the lines that differ from the still picture (runs as fastfetch_style's preview)
 
 The spec is written by scripts/fastfetch_style.py next to the config (paradise-anim.json; in
-hell terminal-hell.py's fastfetch-anim.json): {"seconds", "print", "layers": [{"rows", "pal",
+underworld terminal-underworld.py's fastfetch-anim.json): {"seconds", "print", "layers": [{"rows", "pal",
 "line", "col", "k" (the scale), "bg", "fx", "frames"}], "texts": [{"line", "col", "every",
 "on", "off"}]}. The fish function in ~/.config/fish/conf.d/paradise-fastfetch.fish pipes
 fastfetch through this when it greets a new terminal.

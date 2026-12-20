@@ -11,10 +11,10 @@ Templates are listed in <shell>/templates/templates.json and in
 Placeholders: {{key}} -> "#rrggbb", {{key.strip}} -> "rrggbb", plus
 {{mode}} (light|dark), {{flavor}}, {{gtkSuffix}} ("-dark" or ""), {{shellDir}},
 {{paletteFile}}, and the window-decoration keys ThemeExport adds ({{realm}},
-{{decor*}}: heaven's or hell's colours for title bars and their buttons).
+{{decor*}}: heaven's or underworld's colours for title bars and their buttons).
 Entries with "terminal": true render with the palette's "term" overrides on top
-(hell's colours while the demon rules, Y2K → Terminal in hell) and {{kittyExtra}};
-entries with "apps": true with its "apps" overrides (GTK, Qt: Y2K → Apps in hell).
+(underworld's colours while the demoness rules, Y2K → Terminal in underworld) and {{kittyExtra}};
+entries with "apps": true with its "apps" overrides (GTK, Qt: Y2K → Apps in underworld).
 An entry with a "command" lists the files it writes in "writes" (~/ paths, {a,b}
 alternatives): an update's snapshot takes them too, so «Вернуть как было» removes
 or restores them (scripts/update-txn.py).

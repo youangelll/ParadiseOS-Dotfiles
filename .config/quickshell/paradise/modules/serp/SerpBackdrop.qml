@@ -9,8 +9,8 @@ import qs.services
 // serp skin (after frostpix's pc-kit): the backdrop Serpantinum's liquid glass refracts. A Wayland client
 // can't see what lies behind its surface, so — as Serpantinum's WallpaperBlur does — every
 // layer-shell window keeps its own copy of the WALLPAPER, laid out in SCREEN space: the file the
-// background really draws on this screen's active desk (a scene's day or night still; hell's own
-// pictures in hell, darkened like modules/background/WallpaperView's hell layer), at half the
+// background really draws on this screen's active desk (a scene's day or night still; underworld's own
+// pictures in underworld, darkened like modules/background/WallpaperView's underworld layer), at half the
 // screen's size, a light frost on it, mipmapped (the shader blurs by mip level). One per window,
 // at the bottom; it draws nothing itself. The SGlass surfaces of the window sample `texture`.
 // The texture is rendered only when the picture, the screen or the frost changes (`live` for a
@@ -98,7 +98,7 @@ Item {
         const m = path && Wallpapers.sceneOf(path) ? Wallpapers.meta[path] : null;
         return m && m.w ? Qt.rect(8, 8, m.w - 16, m.h - 16) : null;
     }
-    readonly property bool hell: Theme.hell
+    readonly property bool underworld: Theme.underworld
     readonly property var hellLook: HellLook.backdrop || ({})
 
     visible: active
@@ -177,9 +177,9 @@ Item {
             blurEnabled: root.blur > 0
             blurMax: 16
             blur: Math.min(1, root.blur)
-            // hell: the circle's dark over the picture (HellLook.backdrop), roughly
-            saturation: root.hell ? -(root.hellLook.desat !== undefined ? root.hellLook.desat : 0.3) : 0
-            brightness: root.hell ? -0.6 * (root.hellLook.dim !== undefined ? root.hellLook.dim : 0.5) : 0
+            // underworld: the circle's dark over the picture (HellLook.backdrop), roughly
+            saturation: root.underworld ? -(root.hellLook.desat !== undefined ? root.hellLook.desat : 0.3) : 0
+            brightness: root.underworld ? -0.6 * (root.hellLook.dim !== undefined ? root.hellLook.dim : 0.5) : 0
         }
     }
 
@@ -188,7 +188,7 @@ Item {
         width: root.texW
         height: root.texH
         visible: false
-        sourceItem: root.active ? (root.blur > 0 || root.hell ? fx : stack) : null
+        sourceItem: root.active ? (root.blur > 0 || root.underworld ? fx : stack) : null
         textureSize: Qt.size(root.texW, root.texH)
         mipmap: true
         smooth: true

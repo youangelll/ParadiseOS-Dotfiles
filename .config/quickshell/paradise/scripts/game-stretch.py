@@ -7,10 +7,10 @@ itself or draws it into the top-left corner and leaves the rest black — the sa
 same build, it said nothing either way (corner on 27.10, whole window on 28.10, whole window
 after Apply in its video settings). So the resolution comes from the game's own settings and
 the way it draws from the window's pixels: only while the part right of the corner is black
-and the corner is not, _ANGEL_SATELLITE_STRETCH on the window says that corner — angel-satellite
+and the corner is not, _ANGEL_SATELLITE_STRETCH on the window says that corner — guardian-satellite
 stretches it over the whole window (the game moves its cursor itself). Otherwise the property
 says the window's own size, which stretches nothing. Games that change the screen's mode need
-none of this: angel-satellite stretches those by itself."""
+none of this: guardian-satellite stretches those by itself."""
 import ctypes
 import ctypes.util
 import glob

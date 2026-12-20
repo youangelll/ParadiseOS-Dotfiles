@@ -28,36 +28,36 @@ import "../../widgets/IconSets.js" as IconSets
 //   search    settings search: 40 typical queries, average and worst time
 //   rig       the helper's pictures (SpriteRig): both figures read, sized as
 //             their rig.json says, all nine circle skins, swapped and played through without errors
-//   alttab    the Alt+Tab switcher styles (and hell's own) load and follow the pick
+//   alttab    the Alt+Tab switcher styles (and underworld's own) load and follow the pick
 //   bar       bar widgets (Wi-Fi, Bluetooth, wired, tray, desk sprites) load, their panels open
 //   wrap      long switch labels wrap inside a narrow group instead of running past it
 //   start     every Start look (the bodies of StartOverlay) loads, searches, walks with the keys, Esc closes
 //   heaven-menus  heaven's own right-click menus (wings, harp) build round a pointer; all
 //             16 entries fit and stay apart at every size on landscape and portrait screens at
 //             scale 1–2, middle and corner; their ink reads in every heaven palette
-//   hell      the built-in desktop widgets and a hell window frame load in heaven and in hell,
-//             the widgets burn over and back, the six hell cursors are in the catalog; each
+//   underworld      the built-in desktop widgets and a underworld window frame load in heaven and in underworld,
+//             the widgets burn over and back, the six underworld cursors are in the catalog; each
 //             circle's own Settings dress and right-click menu build and read
 //   game      the save (services/Story) loads, all nine circles and every scene are valid
 //             data, each circle has its trial; a fall lands on the heaviest sin, a right
 //             answer goes a circle deeper, the pact gets out with its mark; the game turns
 //             off and on again
-//   game-exit the way out of hell with the game's clock moved instead of waited (issue #31):
+//   game-exit the way out of underworld with the game's clock moved instead of waited (issue #31):
 //             too early → the minutes left; ten minutes later → the trial; a time saved in
 //             the future, a scene that no longer exists, limbo across a restart, a player
 //             stuck under the old rules (a broken plea counter) — none blocks the way out;
 //             pleas are understood in any wording, with typos and the wrong layout
 //   debug     the game's debug panel: every tab builds, its writes and overrides take
-//   pace      into hell through the portal shows the circle; back and forth within
+//   pace      into underworld through the portal shows the circle; back and forth within
 //             story/game.json's pace.quickSwitch is instant, later the whole show again (C1)
-//   walls     heaven's wallpaper stays as it is in hell, a pick in hell lasts for its circle,
-//             an older save is untangled, hell's accent is its own (C2)
-//   motion    Motion off: no animation lengths, heaven ⇄ hell at once without the shows;
+//   walls     heaven's wallpaper stays as it is in underworld, a pick in underworld lasts for its circle,
+//             an older save is untangled, underworld's accent is its own (C2)
+//   motion    Motion off: no animation lengths, heaven ⇄ underworld at once without the shows;
 //             calm is the game's calm; the old game.calm toggle migrates (C4); heaven's own
-//             menus never show in hell
+//             menus never show in underworld
 //   achievements  the list is valid, each heaven thing has its achievement; the game off opens
 //             all of heaven and counts nothing, on again re-locks; earning and taking back
-//             open and lock; counts, kinds, progress; the demon's pranks count for nothing
+//             open and lock; counts, kinds, progress; the demoness's pranks count for nothing
 //   cava      the cava widget (over a stand-in cava) starts, and starts again after it was
 //             hidden and shown with the same config (B4: the lock, sleep, a fullscreen game)
 //   rmb       a right-click menu opens where the button went down (B2); a right click into
@@ -193,7 +193,7 @@ Scope {
             id: altTabStage
             property string style: ""
             active: style !== ""
-            sourceComponent: style === "ngo" ? atNgo : style === "y2k" ? atY2k : style === "hell" ? atHell : atAngel
+            sourceComponent: style === "ngo" ? atNgo : style === "y2k" ? atY2k : style === "underworld" ? atHell : atAngel
         }
         Component {
             id: atAngel
@@ -321,8 +321,8 @@ Scope {
                 }
             }
         }
-        // the desktop widgets' content in heaven and in hell (Theme.realm), each of its layouts
-        // S / M / L, and a hell frame (hidden: cava must not start its audio tap here)
+        // the desktop widgets' content in heaven and in underworld (Theme.realm), each of its layouts
+        // S / M / L, and a underworld frame (hidden: cava must not start its audio tap here)
         Loader {
             id: hellStage
             property string kind: ""
@@ -360,7 +360,7 @@ Scope {
             id: frameStage
             active: hellStage.kind === "frame"
             sourceComponent: PxWindow {
-                hell: true
+                underworld: true
                 compact: true
                 title: "clock.exe"
                 width: Theme.u * 120
@@ -573,7 +573,7 @@ Scope {
                 macPass = true;
                 startPages(false);
             } else {
-                // in hell the Golden Gate tree is shown in the Windows 11 look: its categories'
+                // in underworld the Golden Gate tree is shown in the Windows 11 look: its categories'
                 // own pages ("cat:<id>") are places of the tree, not the fallback (#59)
                 const cats = SettingsTree.categories.filter(c => c.pages.length > 1).map(c => "cat:" + c.id);
                 const lost = cats.filter(id => SettingsTree.resolve(id).page !== id);
@@ -938,7 +938,7 @@ Scope {
             }
             report("search-every-row", misses.length === 0, misses.length ? misses.length + " not found by name: " + misses.slice(0, 8).join("; ") : "all rows found by name");
             // everyday words lead to their page (among the first three)
-            const wordsTo = [["fastfetch", "terminal"], ["неофетч", "terminal"], ["скрин", "capture"], ["запись экрана", "capture"], ["obs", "obs"], ["лупа", "lens"], ["контраст", "contrast"], ["хоткеи", "shortcuts"], ["блюр", "theme-glass"], ["диктовка", "voice"], ["сундуки", "rewards"], ["заставка", "lock"], ["стример", "stream-angel"], ["режим разработчика", "lab"], ["таскбар", "taskbar"]];
+            const wordsTo = [["fastfetch", "terminal"], ["неофетч", "terminal"], ["скрин", "capture"], ["запись экрана", "capture"], ["obs", "obs"], ["лупа", "lens"], ["контраст", "contrast"], ["хоткеи", "shortcuts"], ["блюр", "theme-glass"], ["диктовка", "voice"], ["сундуки", "rewards"], ["заставка", "lock"], ["стример", "stream-guardian"], ["режим разработчика", "lab"], ["таскбар", "taskbar"]];
             // a page id as the tree has it now (an old one leads where Settings send it: lab →
             // developer, lens → a11y), so a page renamed or merged doesn't break the list
             const pageNow = id => SettingsTree.resolve(id).page || id;
@@ -1159,14 +1159,14 @@ Scope {
         if (phase === "rig") {
             // one look a tick: another folder's rig.json is read in the background. The swap
             // flips `who` in one go: with the figures' looks apart (the helper: an ophanim
-            // angel and a glitch demon) both are read up front, so the flip ("!") needs no wait;
+            // guardian and a glitch demoness) both are read up front, so the flip ("!") needs no wait;
             // every frame of every part gets shown
-            const steps = [["", "", "angel"], ["", "", "demon"], ["glitch", "glitch", "angel"], ["glitch", "glitch", "demon"], ["", "", "demon"], ["ophanim", "glitch", "angel"], ["ophanim", "glitch", "demon!"], ["ophanim", "glitch", "angel!"]]
-                .concat(["limbo", "lust", "gluttony", "greed", "wrath", "heresy", "violence", "fraud", "treachery"].map(s => ["ophanim", "glitch", "demon", s]))
-                .concat([["ophanim", "glitch", "demon", "__missing__"], ["ophanim", "glitch", "angel!"]]);
+            const steps = [["", "", "guardian"], ["", "", "demoness"], ["glitch", "glitch", "guardian"], ["glitch", "glitch", "demoness"], ["", "", "demoness"], ["ophanim", "glitch", "guardian"], ["ophanim", "glitch", "demoness!"], ["ophanim", "glitch", "guardian!"]]
+                .concat(["limbo", "lust", "gluttony", "greed", "wrath", "heresy", "violence", "fraud", "treachery"].map(s => ["ophanim", "glitch", "demoness", s]))
+                .concat([["ophanim", "glitch", "demoness", "__missing__"], ["ophanim", "glitch", "guardian!"]]);
             if (rigStep < steps.length) {
                 const [av, dv, w, skin] = steps[rigStep];
-                const who = w.replace("!", ""), atOnce = w.endsWith("!"), variant = who === "angel" ? av : dv;
+                const who = w.replace("!", ""), atOnce = w.endsWith("!"), variant = who === "guardian" ? av : dv;
                 if (!rigAsked) {
                     rig.angelVariant = av;
                     rig.demonVariant = dv;
@@ -1183,15 +1183,15 @@ Scope {
                 rigStep++;
                 const r = rig.rig;
                 const name = (skin || variant ? (skin || variant) + " " : "") + who;
-                const circleSkin = who === "demon" && skin && skin !== "__missing__";
-                const folder = circleSkin ? "demon-" + skin : who + (variant ? "-" + variant : "");
+                const circleSkin = who === "demoness" && skin && skin !== "__missing__";
+                const folder = circleSkin ? "demoness-" + skin : who + (variant ? "-" + variant : "");
                 if (!rig.ready || rig.file.name !== folder || rig.file.loadedPath !== rig.file.path)
                     rigSeen.push(name + " FAIL: " + (rig.ready ? "still " + rig.file.loadedPath.replace(/.*sprites\//, "") : "no rig"));
                 else if (rig.implicitWidth !== r.size[0] * rig.px || rig.implicitHeight !== r.size[1] * rig.px || rig.body.width !== r.body.w * rig.px)
                     rigSeen.push(name + " FAIL: " + rig.implicitWidth + "×" + rig.implicitHeight + " for " + r.size);
                 else
                     rigSeen.push(name + " " + r.size[0] + "×" + r.size[1] + " " + Object.keys(r.parts).join("+"));
-                // every circle's demon has both wings and the tail (and may have more: gluttony's belly)
+                // every circle's demoness has both wings and the tail (and may have more: gluttony's belly)
                 if (circleSkin && r && !["tail", "wing_left", "wing_right"].every(k => !!r.parts[k]))
                     rigSeen.push(name + " FAIL: missing animated wing or tail");
                 for (let i = 0; i < 16; i++) {
@@ -1215,7 +1215,7 @@ Scope {
                         "workspace_id": i
                     }));
             AltTab.index = 1;
-            altTabStyles = ["paradise", "ngo", "y2k", "hell"];
+            altTabStyles = ["paradise", "ngo", "y2k", "underworld"];
             altTabSeen = [];
             phase = "alttab";
             started = Date.now();
@@ -1344,10 +1344,10 @@ Scope {
                 if (startSeen.length < startStyles.length)
                     return;
                 report("start-styles", startSeen.every(x => x.indexOf("FAIL") < 0), startSeen.join(", "));
-                console.log("TEST-PAGE hell-widgets");
+                console.log("TEST-PAGE underworld-widgets");
                 hellSteps = [];
                 for (const k of ["Clock", "Sysmon", "Music", "Picture", "Note", "Disks", "Hellwheel", "frame"])
-                    for (const r of ["heaven", "hell"])
+                    for (const r of ["heaven", "underworld"])
                         for (const z of (k === "Hellwheel" || k === "frame" ? [""] : ["s", "m", "l"]))
                             hellSteps.push([k, r, z]);
                 hellSeen = [];
@@ -1540,10 +1540,10 @@ Scope {
                 o.destroy();
             stage.destroy();
             report("heaven-menus", heavenBad.length === 0 && Object.keys(built).length === DeskMenu.heavenly.length, heavenBad.slice(0, 6).join("; ") || DeskMenu.heavenly.join(", ") + ": 16 entries fit and stay apart on " + screens.length + " screens × 3 sizes × middle/corner; ink ≥ 4.5:1 in " + palettes + " palettes (" + layoutMs + " + " + (Date.now() - heavenT0 - layoutMs) + " ms)");
-            phase = "hell";
+            phase = "underworld";
             return;
         }
-        if (phase === "hell") {
+        if (phase === "underworld") {
             // one widget and realm per tick: load it, next tick measure it
             const st = hellSteps[hellSeen.length];
             if (!hellLoaded) {
@@ -1561,8 +1561,8 @@ Scope {
             if (hellSeen.length < hellSteps.length)
                 return;
             Theme.realm = "heaven";
-            report("hell-widgets", hellSeen.every(x => x.indexOf("FAIL") < 0), hellSeen.filter(x => x.indexOf("FAIL") >= 0).join(", ") || hellSeen.length + " loads");
-            // every look of hell (story/circles.json): what the hell bar draws, on what it draws it
+            report("underworld-widgets", hellSeen.every(x => x.indexOf("FAIL") < 0), hellSeen.filter(x => x.indexOf("FAIL") >= 0).join(", ") || hellSeen.length + " loads");
+            // every look of underworld (story/circles.json): what the underworld bar draws, on what it draws it
             // (HellLook.barRoles) — text, dim text, the icons and the accent on the plate and on the
             // hover plate, the accent (an open or switched-on widget) and the text on the active
             // plate: WCAG 4.5:1; a sprite's body and its lighter parts (the Cerberus, app icons'
@@ -1579,7 +1579,7 @@ Scope {
                         weak.push(id + ": " + what + " on " + gname + " " + c.toFixed(2));
                 }
             }
-            report("hell-contrast", HellLook.ids.length > 0 && weak.length === 0, weak.join(", ") || lookIds.length + " looks: text, dim, icons and the accent on the plates ≥ 4.5:1, sprites ≥ 3:1");
+            report("underworld-contrast", HellLook.ids.length > 0 && weak.length === 0, weak.join(", ") || lookIds.length + " looks: text, dim, icons and the accent on the plates ≥ 4.5:1, sprites ≥ 3:1");
             // each circle's dress (item 13, story/circles.json → dress): its own Settings and
             // right-click menu, all nine different; every menu look lays out round a pointer,
             // every dress builds and its page reads (ink ≥ 7:1, red ink ≥ 4.5:1 on its paper);
@@ -1640,7 +1640,7 @@ Scope {
             if (!follows || !picked || !usual || !before)
                 dressBad.push("pick: circle " + follows + ", one look " + picked + ", usual " + usual + ", before a circle " + before);
             report("circle-dress", dressBad.length === 0, dressBad.join("; ") || circleIds.length + " circles: " + HellLook.dressSettingsIds.length + " Settings dresses, " + HellLook.dressMenuIds.length + " menus, distinct, built, readable");
-            // hell's menu toys (circles/CircleToy): each look plays and its entries stay as they were
+            // underworld's menu toys (circles/CircleToy): each look plays and its entries stay as they were
             const toyBad = [];
             const toyMenu = Qt.createQmlObject('import QtQuick; QtObject { signal opened; property real k: 1; property var slots: ' + JSON.stringify(fakeMenu.slots) + '; property bool labels: true; property real cx: 400; property real cy: 300; property real reveal: 1; property int current: -1; property string fly: ""; property int flyIndex: -1; property int subCurrent: -1; property var flyItems: []; property var hoveredEntry: null; property var zone: ({"top": 0, "bottom": 0, "left": 0, "right": 0}); property string look: "test"; property bool visible: true; function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); } function hoverEntry(i) {} function activate(i) {} function activateSub(j) {} function walk(e) { return false; } function close() {} }', win.contentItem, "toyMenu");
             const toyPlay = {
@@ -1731,20 +1731,20 @@ Scope {
             toyMenu.destroy();
             report("circle-toys", toyBad.length === 0, toyBad.join("; ") || Object.keys(toyPlay).length + " looks: the wheel lands, the food is eaten, a sullen soul swears, a mask lies, the ice breaks an entry, a soul is summoned");
             // a burn there and back (DesktopWidgets.burnPreview) must land in heaven again
-            DesktopWidgets.burnPreview("hell");
+            DesktopWidgets.burnPreview("underworld");
             started = Date.now();
-            phase = "hell-burn";
+            phase = "underworld-burn";
             return;
         }
-        if (phase === "hell-burn") {
+        if (phase === "underworld-burn") {
             if ((DesktopWidgets.burning || Theme.realm !== "heaven") && Date.now() - started < DesktopWidgets.burnMs * 2 + 2500)
                 return;
-            // six hell cursors and one for each circle (story/circles.json → cursor), their mood
+            // six underworld cursors and one for each circle (story/circles.json → cursor), their mood
             // variations hidden from the lists
             const hellCursors = Cursors.hellish.length;
             const circleCursors = Cursors.catalog.filter(c => !!c.circle && !c.hidden).length;
             const moods = Cursors.catalog.filter(c => !!c.circle && c.hidden).length;
-            report("hell-burn", !DesktopWidgets.burning && Theme.realm === "heaven" && hellCursors === 6 + circleCursors && circleCursors === 9 && moods === 18, "burnt over and back in " + (Date.now() - started) + " ms, " + hellCursors + " hell cursors (" + circleCursors + " circles', " + moods + " mood variations)");
+            report("underworld-burn", !DesktopWidgets.burning && Theme.realm === "heaven" && hellCursors === 6 + circleCursors && circleCursors === 9 && moods === 18, "burnt over and back in " + (Date.now() - started) + " ms, " + hellCursors + " underworld cursors (" + circleCursors + " circles', " + moods + " mood variations)");
             phase = "game";
             started = Date.now();
             return;
@@ -1752,7 +1752,7 @@ Scope {
         if (phase === "game") {
             if (!Novel.loaded && Date.now() - started < 120000)
                 return;
-            report("game-save", Story.ready && Story.player.character === "angel" && Story.enabled, "save " + Story.file + (Story.ready ? "" : " not loaded"));
+            report("game-save", Story.ready && Story.player.character === "guardian" && Story.enabled, "save " + Story.file + (Story.ready ? "" : " not loaded"));
             const missing = Story.order.filter(id => !HellLook.looks[id] || HellLook.looks[id].n !== Story.order.indexOf(id) + 1);
             report("game-circles", Story.order.length === 9 && missing.length === 0, missing.length ? "missing or misnumbered: " + missing.join(", ") : "9 circles in order");
             const bad = [];
@@ -1774,32 +1774,32 @@ Scope {
                 "wrath": "+1"
             });
             const first = Story.circleForFall();
-            Story.hell.fallCircles = ["greed"];
+            Story.underworld.fallCircles = ["greed"];
             const second = Story.circleForFall();
-            Story.hell.fallCircles = [];
+            Story.underworld.fallCircles = [];
             report("game-fall", first === "greed" && second === "wrath", "greed 2, wrath 1 → " + first + ", then " + second);
-            // into hell without the show: greed, then a circle deeper, then the pact
-            Story.player.character = "demon";
+            // into underworld without the show: greed, then a circle deeper, then the pact
+            Story.player.character = "demoness";
             Story.fell("greed");
             const inGreed = Story.circle === "greed" && HellLook.circle === "greed" && Theme.hellAccent.toString() === Qt.color(HellLook.looks.greed.palette.accent).toString();
             Story.deeper();
-            report("game-deeper", inGreed && Story.circle === "wrath" && Story.depth === 2, "greed (" + inGreed + ") → " + Story.circle + ", path " + JSON.stringify(Story.hell.path));
+            report("game-deeper", inGreed && Story.circle === "wrath" && Story.depth === 2, "greed (" + inGreed + ") → " + Story.circle + ", path " + JSON.stringify(Story.underworld.path));
             Story.outcome("pact");
             started = Date.now();
             phase = "game-out";
             return;
         }
         if (phase === "game-out") {
-            if ((Story.inHell || Angel.transition) && Date.now() - started < 60000)
+            if ((Story.inHell || Guardian.transition) && Date.now() - started < 60000)
                 return;
-            report("game-pact", !Story.inHell && Story.marked && Story.circle === "" && HellLook.circle === "base" && Story.hell.outcomes.length === 1, "out by " + (Story.hell.outcomes[0] || {}).kind + " in " + (Date.now() - started) + " ms, marked " + Story.marked);
+            report("game-pact", !Story.inHell && Story.marked && Story.circle === "" && HellLook.circle === "base" && Story.underworld.outcomes.length === 1, "out by " + (Story.underworld.outcomes[0] || {}).kind + " in " + (Date.now() - started) + " ms, marked " + Story.marked);
             Story.setEnabled(false);
-            const off = !Story.enabled && !Angel.demon && !Angel.shown && !Novel.enabled && !Diary.atHand;
+            const off = !Story.enabled && !Guardian.demoness && !Guardian.shown && !Novel.enabled && !Diary.atHand;
             Story.setEnabled(true);
-            report("game-off", off && Story.enabled, "off: no angel, demon, novel or diary bookmark; on again");
+            report("game-off", off && Story.enabled, "off: no guardian, demoness, novel or diary bookmark; on again");
             Story.reset();
-            report("game-reset", Object.keys(Story.vars).length === 0 && !Story.hell.pact && (Story.hell.outcomes || []).length === 0 && Story.chill === 0 && !Story.player.coldRoute, "the save starts over");
-            // the angel's warmth (item 11): a throw cools her a step, a day without one warms
+            report("game-reset", Object.keys(Story.vars).length === 0 && !Story.underworld.pact && (Story.underworld.outcomes || []).length === 0 && Story.frost === 0 && !Story.player.coldRoute, "the save starts over");
+            // the guardian's warmth (item 11): a throw cools her a step, a day without one warms
             // her back a step, the cold route stays; her step's words replace the warm ones
             const steps = [Story.angelStep];
             Story.act("throw.fling");
@@ -1818,19 +1818,19 @@ Scope {
             steps.push(Story.angelStep);
             const coldLine = Story.angelLine("love");
             const heartless = (() => {
-                Angel.say("тест ♡");
-                const t = Angel.text;
-                Angel.hush();
+                Guardian.say("тест ♡");
+                const t = Guardian.text;
+                Guardian.hush();
                 return t.indexOf("♡") < 0;
             })();
-            report("angel-chill", JSON.stringify(steps) === "[0,1,0,3,3]" && !!reservedLine && !!coldLine && Story.player.coldRoute && heartless, "steps " + JSON.stringify(steps) + " (warm → a throw → a day → three more → three days), lines " + !!reservedLine + "/" + !!coldLine + ", no hearts when cold " + heartless);
-            // past cold (story/game.json → angel.fallen): the fall the cold route's own throw
+            report("guardian-frost", JSON.stringify(steps) === "[0,1,0,3,3]" && !!reservedLine && !!coldLine && Story.player.coldRoute && heartless, "steps " + JSON.stringify(steps) + " (warm → a throw → a day → three more → three days), lines " + !!reservedLine + "/" + !!coldLine + ", no hearts when cold " + heartless);
+            // past cold (story/game.json → guardian.cast_down): the fall the cold route's own throw
             // starts doesn't change her; the next trip down does, by the return — a return that
             // counts (the game switched off is none); more than five betrayals, then a trip
             // down, too. She then shows as the story's look whatever is picked (the pick kept),
             // her lines never twice running; a reset undoes it all
             const ride = () => {
-                Story.player.character = "demon";
+                Story.player.character = "demoness";
                 // the throw starts the fall (Story.markDescent: within 15 s, the swap's show);
                 // the character's switch above is no show, but on a slow runner it alone took
                 // up to a minute: the throw's moment is now
@@ -1840,7 +1840,7 @@ Scope {
                     });
                 Story.fell("limbo");
                 const due = !!Story.player.fallenDue;
-                Story.player.character = "angel";
+                Story.player.character = "guardian";
                 Story.rose();
                 return due;
             };
@@ -1850,15 +1850,15 @@ Scope {
             Story.act("throw.fling");
             Story.act("throw.fling");
             const coldTrip = ride();
-            const coldStill = Story.angelStep === 3 && !Story.angelFallen && Angel.angelLook !== Story.fallenLook;
-            Story.player.character = "demon";
+            const coldStill = Story.angelStep === 3 && !Story.angelFallen && Guardian.angelLook !== Story.fallenLook;
+            Story.player.character = "demoness";
             Story.fell("lust");
             const offTrip = !!Story.player.fallenDue;
-            Story.player.character = "angel";
+            Story.player.character = "guardian";
             Story.rose(false);
             const waits = !Story.angelFallen && Story.player.fallenDue;
             Story.rose();
-            const changed = Story.angelFallen && Story.angelStep === 4 && Story.angelStepName === "fallen" && Angel.angelLook === Story.fallenLook && Config.y2k.angelLook === picked;
+            const changed = Story.angelFallen && Story.angelStep === 4 && Story.angelStepName === "cast_down" && Guardian.angelLook === Story.fallenLook && Config.y2k.angelLook === picked;
             const said = [];
             for (let i = 0; i < 12; i++)
                 said.push(Story.angelLine("chatter"));
@@ -1867,23 +1867,23 @@ Scope {
             Story.reset();
             const undone = !Story.angelFallen && !Story.player.fallenDue && (Story.player.betrayals || 0) === 0;
             for (let i = 0; i < 6; i++) {
-                Story.player.chill = 0;
+                Story.player.frost = 0;
                 Story.act(i % 2 ? "throw.push" : "throw.fling");
             }
             const sixthTrip = ride();
-            Story.player.chill = 0;
+            Story.player.frost = 0;
             const seventhTrip = ride();
             const betrayed = Story.angelFallen && !Story.player.coldRoute && Story.player.betrayals === 6;
-            report("angel-fallen", !coldTrip && coldStill && offTrip && waits && changed && !repeats && !!first && !!said[0] && undone && !sixthTrip && seventhTrip && betrayed, "the cold route's own trip " + coldTrip + ", cold " + coldStill + "; next trip marked " + offTrip + ", waits for a counted return " + waits + ", changed " + changed + " (look " + Angel.angelLook + ", pick kept), chatter twice running " + repeats + "; reset " + undone + "; 6th betrayal's trip " + sixthTrip + ", the next " + seventhTrip + " → changed " + betrayed);
+            report("guardian-cast_down", !coldTrip && coldStill && offTrip && waits && changed && !repeats && !!first && !!said[0] && undone && !sixthTrip && seventhTrip && betrayed, "the cold route's own trip " + coldTrip + ", cold " + coldStill + "; next trip marked " + offTrip + ", waits for a counted return " + waits + ", changed " + changed + " (look " + Guardian.angelLook + ", pick kept), chatter twice running " + repeats + "; reset " + undone + "; 6th betrayal's trip " + sixthTrip + ", the next " + seventhTrip + " → changed " + betrayed);
             Story.reset();
             phase = "game-exit";
             return;
         }
         if (phase === "game-exit") {
-            // in hell without the show; the clock is moved, never waited for
-            Story.player.character = "demon";
+            // in underworld without the show; the clock is moved, never waited for
+            Story.player.character = "demoness";
             Story.fell("limbo");
-            // the circle's demon and the player (item 12): a word, then too soon; a gift
+            // the circle's demoness and the player (item 12): a word, then too soon; a gift
             // (+2 and her sin) makes them acquainted and has its scene; staying puts the next
             // try off; your own, she has her words and the cursor its animation
             const sinBefore = Story.vars.limbo || 0;
@@ -1894,15 +1894,15 @@ Scope {
             Story.player.lastPlea = 0;
             const stay = Story.demonAct("stay");
             const putOff = Story.nextTry > Story.now();
-            Story.hell.close = {
+            Story.underworld.close = {
                 "limbo": {
                     "points": 15
                 }
             };
             const own = Story.demonStep === 3 && Cursors.mood === "alive";
             const ownLine = Story.demonLine("talk", 3);
-            Story.hell.close = ({});
-            report("demon-close", talk.ok && talk.step === 0 && !again.ok && again.wait === 30 && gift.stepUp && gift.step === 1 && stepScene === "close-limbo-1" && stay.ok && putOff && own && !!ownLine && (Story.vars.limbo || 0) === sinBefore + 1, "talk " + JSON.stringify(talk) + ", again " + JSON.stringify(again) + ", gift " + JSON.stringify(gift) + " → " + stepScene + ", stay puts the try off " + putOff + ", your own " + own + " (mood " + Cursors.mood + ")");
+            Story.underworld.close = ({});
+            report("demoness-close", talk.ok && talk.step === 0 && !again.ok && again.wait === 30 && gift.stepUp && gift.step === 1 && stepScene === "close-limbo-1" && stay.ok && putOff && own && !!ownLine && (Story.vars.limbo || 0) === sinBefore + 1, "talk " + JSON.stringify(talk) + ", again " + JSON.stringify(again) + ", gift " + JSON.stringify(gift) + " → " + stepScene + ", stay puts the try off " + putOff + ", your own " + own + " (mood " + Cursors.mood + ")");
             Story.player.lastPlea = Story.now();
             const early = Story.attempt(false);
             Story.clockShift += 11 * 60000;
@@ -1929,11 +1929,11 @@ Scope {
             Novel.stopScene();
             report("exit-stale", stale === "trial", "a scene that is gone → " + stale);
             // any wording of "let me out", typos and the wrong keyboard layout too
-            const pleas = ["верни ангела", "как вернуться", "хочу в рай", "отпусти меня", "умоляю", "привет, верни ангела", "как отсюда выбраться", "вирни ангила", "dthyb fyutkf", "хочу домой", "let me out", "bring the angel back", "I want to go back to heaven", "please"];
+            const pleas = ["верни ангела", "как вернуться", "хочу в рай", "отпусти меня", "умоляю", "привет, верни ангела", "как отсюда выбраться", "вирни ангила", "dthyb fyutkf", "хочу домой", "let me out", "bring the guardian back", "I want to go back to heaven", "please"];
             const notPleas = ["расскажи шутку", "как сделать крупнее", "это верно", "поменяй обои"];
             const missed = pleas.filter(s => !Intents.weak(s, "plea")).concat(notPleas.filter(s => Intents.weak(s, "plea")).map(s => "not: " + s));
             Story.clockShift += 11 * 60000;
-            Angel.answer("привет, верни ангела");
+            Guardian.answer("привет, верни ангела");
             const typed = Novel.sceneBusy;
             Novel.stopScene();
             report("exit-words", missed.length === 0 && typed, missed.length ? "misread: " + missed.join("; ") : pleas.length + " pleas and " + notPleas.length + " other questions read right; typed → the trial " + typed);
@@ -1943,59 +1943,59 @@ Scope {
             const notAsks = ["расскажи шутку", "сделай громче", "как сделать обои", "sing me a song", "подписка на youtube", "верни ангела, я ничего не подписывал", "отпусти, я не подписывал"];
             const misreadSign = asks.filter(s => !Intents.stronger(s, "signed", "plea")).concat(notAsks.filter(s => Intents.stronger(s, "signed", "plea")).map(s => "not: " + s));
             Novel.stopScene();
-            Angel.answer("Что я подписал?");
+            Guardian.answer("Что я подписал?");
             const p0 = Novel.paper;
             const terms = !!p0 && Novel.noteOpen && p0.text.indexOf(I18n.t("Условия выхода", "The way out")) >= 0 && p0.text.indexOf(Story.circleName(Story.circle)) >= 0 && Story.pactState() === "none";
             Novel.noteRead();
-            Story.hell.outcomes = (Story.hell.outcomes || []).concat([{
+            Story.underworld.outcomes = (Story.underworld.outcomes || []).concat([{
                         "kind": "pact",
                         "circle": "greed",
                         "at": Story.now()
                     }]);
-            Story.hell.pact = true;
-            Angel.answer("what did i sign");
+            Story.underworld.pact = true;
+            Guardian.answer("what did i sign");
             const p1 = Novel.paper;
             const signedPaper = !!p1 && p1.text.indexOf(Story.circleName("greed")) >= 0 && p1.text.indexOf(Story.dateText(Story.now())) >= 0;
             Novel.noteRead();
-            Story.hell.pact = false;
-            Story.hell.outcomes = Story.hell.outcomes.filter(o => o.kind !== "pact");
+            Story.underworld.pact = false;
+            Story.underworld.outcomes = Story.underworld.outcomes.filter(o => o.kind !== "pact");
             Story.clockShift += 11 * 60000;
-            Angel.answer("отпусти, я не подписывал");
+            Guardian.answer("отпусти, я не подписывал");
             const stillPlea = Novel.sceneBusy && !Novel.paper;
             Novel.stopScene();
             report("contract", misreadSign.length === 0 && terms && signedPaper && stillPlea, misreadSign.length ? "misread: " + misreadSign.join("; ") : asks.length + " questions and " + notAsks.length + " others read right; the paper with the way out " + terms + ", a signed pact with its circle and date " + signedPaper + ", a plea about signing stays a plea " + stillPlea);
-            // limbo across a restart: the angel finds the player once enough time has passed
+            // limbo across a restart: the guardian finds the player once enough time has passed
             Story.outcome("limbo");
-            Story.hell.limboSince = Story.now() - 11 * 60000;
+            Story.underworld.limboSince = Story.now() - 11 * 60000;
             Story.freeIfDue(true);
             started = Date.now();
             phase = "exit-limbo";
             return;
         }
         if (phase === "exit-limbo") {
-            if ((Story.inHell || Angel.transition) && Date.now() - started < 60000)
+            if ((Story.inHell || Guardian.transition) && Date.now() - started < 60000)
                 return;
-            report("exit-limbo", !Story.inHell && !Story.hell.limbo, "limbo of 11 min at a start → " + (Story.inHell ? "still in hell" : "out") + " in " + (Date.now() - started) + " ms");
+            report("exit-limbo", !Story.inHell && !Story.underworld.limbo, "limbo of 11 min at a start → " + (Story.inHell ? "still in underworld" : "out") + " in " + (Date.now() - started) + " ms");
             // a player stuck under the old rules: settings.json's y2k with a broken counter
             Story.reset();
             Story.migrateFrom({
-                "character": "demon",
+                "character": "demoness",
                 "pleas": "garbage",
                 "lastPlea": 99999999999999,
                 "returns": "x"
             }, null);
             Story.repairClock();
-            const stuck = Story.inHell && Story.hell.amnesty && Story.player.lastPlea === 0;
+            const stuck = Story.inHell && Story.underworld.amnesty && Story.player.lastPlea === 0;
             Story.freeIfDue(true);
             started = Date.now();
             phase = "exit-amnesty";
-            report("exit-migrate", stuck, "old save in hell: amnesty " + Story.hell.amnesty + ", last try " + Story.player.lastPlea);
+            report("exit-migrate", stuck, "old save in underworld: amnesty " + Story.underworld.amnesty + ", last try " + Story.player.lastPlea);
             return;
         }
         if (phase === "exit-amnesty") {
-            if ((Story.inHell || Angel.transition) && Date.now() - started < 60000)
+            if ((Story.inHell || Guardian.transition) && Date.now() - started < 60000)
                 return;
-            report("exit-amnesty", !Story.inHell && !Story.hell.amnesty && Story.player.returns === 1 && (Story.hell.outcomes || []).some(o => o.kind === "amnesty"), "let out in " + (Date.now() - started) + " ms, returns " + Story.player.returns);
+            report("exit-amnesty", !Story.inHell && !Story.underworld.amnesty && Story.player.returns === 1 && (Story.underworld.outcomes || []).some(o => o.kind === "amnesty"), "let out in " + (Date.now() - started) + " ms, returns " + Story.player.returns);
             Story.clockShift = 0;
             Story.reset();
             phase = "debug";
@@ -2040,42 +2040,42 @@ Scope {
                 report("debug-panel", GameDebug.allowed && bad.length === 0 && wrote && looked && HellLook.circle === "base" && punched && said.startsWith("{"), (bad.length ? "tabs failed: " + bad.join("; ") : "8 tabs build") + ", writes " + wrote + ", a circle's look " + looked + ", frost on demand " + punched + ", the IPC " + said.slice(0, 20));
             }
             Story.reset();
-            // C1: into hell through the portal, with the show and the circle's splash
+            // C1: into underworld through the portal, with the show and the circle's splash
             paceRuns = CircleFx.runs;
-            Angel.lastSwitchAt = 0;
-            Angel._portal = true;
-            Angel.startSwap("toHell");
+            Guardian.lastSwitchAt = 0;
+            Guardian._portal = true;
+            Guardian.startSwap("toHell");
             started = Date.now();
             phase = "pace";
             return;
         }
         if (phase === "pace") {
             // the shows take longer on a slow machine (GitHub's): wait for them, not a clock
-            if (Angel.transition && Date.now() - started < 60000)
+            if (Guardian.transition && Date.now() - started < 60000)
                 return;
-            const shown = Angel.demon && CircleFx.runs === paceRuns + 1;
+            const shown = Guardian.demoness && CircleFx.runs === paceRuns + 1;
             // back and forth right after: at once, no splash, no burn
-            Angel.startSwap("ascend");
-            const out = !Angel.demon && !Angel.transition;
-            Angel.startSwap("toHell");
-            const back = Angel.demon && !Angel.transition && CircleFx.runs === paceRuns + 1;
+            Guardian.startSwap("ascend");
+            const out = !Guardian.demoness && !Guardian.transition;
+            Guardian.startSwap("toHell");
+            const back = Guardian.demoness && !Guardian.transition && CircleFx.runs === paceRuns + 1;
             report("pace-quick", shown && out && back, "portal → the circle's splash " + shown + "; out and in again within " + Story.quickSwitchMs / 1000 + " s: at once " + (out && back) + ", splashes " + (CircleFx.runs - paceRuns));
             // later than the threshold: the whole show again
-            Angel.lastSwitchAt = Date.now() - Story.quickSwitchMs - 1000;
-            Angel.startSwap("ascend");
-            paceSlow = Angel.transition === "ascend";
+            Guardian.lastSwitchAt = Date.now() - Story.quickSwitchMs - 1000;
+            Guardian.startSwap("ascend");
+            paceSlow = Guardian.transition === "ascend";
             started = Date.now();
             phase = "pace-slow";
             return;
         }
         if (phase === "pace-slow") {
-            if ((Angel.transition || DesktopWidgets.burning) && Date.now() - started < 60000)
+            if ((Guardian.transition || DesktopWidgets.burning) && Date.now() - started < 60000)
                 return;
-            report("pace-slow", paceSlow && !Angel.demon && Theme.realm === "heaven", "a switch " + (Story.quickSwitchMs / 1000 + 1) + " s after the last: the full show " + paceSlow + ", heaven again " + (Theme.realm === "heaven"));
-            // D2 in heaven: the angel shows the paper, no way out to list
-            Angel.answer("покажи договор");
+            report("pace-slow", paceSlow && !Guardian.demoness && Theme.realm === "heaven", "a switch " + (Story.quickSwitchMs / 1000 + 1) + " s after the last: the full show " + paceSlow + ", heaven again " + (Theme.realm === "heaven"));
+            // D2 in heaven: the guardian shows the paper, no way out to list
+            Guardian.answer("покажи договор");
             const hp = Novel.paper;
-            report("contract-heaven", !!hp && Novel.noteOpen && hp.text.indexOf(I18n.t("Условия выхода", "The way out")) < 0 && Story.exitTerms().length === 0, "the angel's paper: " + (hp ? hp.title : "none"));
+            report("contract-heaven", !!hp && Novel.noteOpen && hp.text.indexOf(I18n.t("Условия выхода", "The way out")) < 0 && Story.exitTerms().length === 0, "the guardian's paper: " + (hp ? hp.title : "none"));
             Novel.noteRead();
             // D3: the other icon styles — only names of ours, whole families, theirs in the
             // box of ours (a third larger at most), ours when the box is too small for them
@@ -2106,15 +2106,15 @@ Scope {
             phase = "walls";
             return;
         }
-        // C2: heaven's wallpaper is never touched in hell; a pick in hell lasts for its circle
+        // C2: heaven's wallpaper is never touched in underworld; a pick in underworld lasts for its circle
         if (phase === "walls") {
-            const heaven = "/tmp/selftest-heaven.png", hellPic = "/tmp/selftest-hell.png", pickPic = "/tmp/selftest-pick.png";
+            const heaven = "/tmp/selftest-heaven.png", hellPic = "/tmp/selftest-underworld.png", pickPic = "/tmp/selftest-pick.png";
             const keep = [Config.wallpaper.fallback, Config.wallpaper.outputs, Config.wallpaper.workspaces, Config.y2k.hellPicture, Config.appearance.customAccent];
             Wallpapers.setEverywhere(heaven);
             Config.y2k.hellPicture = hellPic;
-            Story.player.character = "demon";
+            Story.player.character = "demoness";
             Story.fell("greed");
-            Angel.hellLook(true);
+            Guardian.hellLook(true);
             const inHell = Wallpapers.resolve("S", 1) === hellPic && Config.wallpaper.fallback === heaven;
             Wallpapers.setForOutput("S", pickPic);
             const picked = Wallpapers.resolve("S", 1) === pickPic && Config.wallpaper.fallback === heaven && !(Config.wallpaper.outputs || {}).S;
@@ -2124,24 +2124,24 @@ Scope {
             PaletteGenerator.apply("#123456", false);
             const hellAccent = Theme.accent.toString();
             const accents = Config.appearance.customAccent === accent0 && Theme.accent.toString() === hellAccent;
-            Angel.hellLook(false);
-            Story.player.character = "angel";
+            Guardian.hellLook(false);
+            Story.player.character = "guardian";
             const back = Wallpapers.resolve("S", 1) === heaven && !Story.player.hellWall;
-            report("walls-apart", inHell && picked && nextCircle && back, "in hell " + inHell + ", a pick changes hell only " + picked + ", the next circle puts its own " + nextCircle + ", heaven's back " + back);
-            report("walls-accent", accents, "hell's picture recolours neither heaven nor hell (the circle's own colours) " + accents);
-            // an older save: hell sat in Config.wallpaper, heaven's in angelSaved
-            Story.player.character = "demon";
+            report("walls-apart", inHell && picked && nextCircle && back, "in underworld " + inHell + ", a pick changes underworld only " + picked + ", the next circle puts its own " + nextCircle + ", heaven's back " + back);
+            report("walls-accent", accents, "underworld's picture recolours neither heaven nor underworld (the circle's own colours) " + accents);
+            // an older save: underworld sat in Config.wallpaper, heaven's in angelSaved
+            Story.player.character = "demoness";
             Story.player.angelSaved = {
                 "fallback": heaven,
                 "outputs": {},
                 "workspaces": {},
                 "mode": "light"
             };
-            Config.wallpaper.fallback = "/tmp/selftest-old-hell.png";
-            Angel.untangleWall();
-            const untangled = Config.wallpaper.fallback === heaven && !!Story.player.hellWall && Story.player.hellWall.fallback === "/tmp/selftest-old-hell.png" && Story.player.angelSaved.mode === "light" && Story.player.angelSaved.fallback === undefined;
-            report("walls-old-save", untangled, "heaven's wallpaper given back " + (Config.wallpaper.fallback === heaven) + ", the old hell kept as hell's " + !!Story.player.hellWall);
-            Story.player.character = "angel";
+            Config.wallpaper.fallback = "/tmp/selftest-old-underworld.png";
+            Guardian.untangleWall();
+            const untangled = Config.wallpaper.fallback === heaven && !!Story.player.hellWall && Story.player.hellWall.fallback === "/tmp/selftest-old-underworld.png" && Story.player.angelSaved.mode === "light" && Story.player.angelSaved.fallback === undefined;
+            report("walls-old-save", untangled, "heaven's wallpaper given back " + (Config.wallpaper.fallback === heaven) + ", the old underworld kept as underworld's " + !!Story.player.hellWall);
+            Story.player.character = "guardian";
             Story.player.hellWall = null;
             Story.player.angelSaved = null;
             Config.wallpaper.fallback = keep[0];
@@ -2179,7 +2179,7 @@ Scope {
                 report("walls-variants", one && day && night && wide && tall && lone && tags && off, "one card " + one + ", day " + day + ", night " + night + ", 21:9 " + wide + ", a tall screen takes the tall file " + tall + ", a lone picture stays " + lone + ", marks " + tags + ", off: every file " + off);
             }
             // pixel wallpapers: a screen shows the copy made for it, which still stands for its
-            // picture (the same wallpaper, its corrections); off, and in hell, the picture itself
+            // picture (the same wallpaper, its corrections); off, and in underworld, the picture itself
             {
                 const pic = "/tmp/selftest-pix/lake.png", copy = "/tmp/selftest-pix/cache/lake-1920x1080.png";
                 const keepWall = [Config.wallpaper.fallback, Config.wallpaper.outputs, Config.wallpaper.workspaces, Config.wallpaper.liveOverrides, Wallpapers.settled];
@@ -2232,7 +2232,7 @@ Scope {
             phase = "motion";
             return;
         }
-        // C4: one motion setting; off = no animations (heaven ⇄ hell at once, no splash, no burn)
+        // C4: one motion setting; off = no animations (heaven ⇄ underworld at once, no splash, no burn)
         if (phase === "motion") {
             Motion.set("off");
             const zero = Motion.still && Motion.calm && Motion.ms(300) === 0;
@@ -2242,11 +2242,11 @@ Scope {
             preview.frame = 3;
             const stillPreview = preview.still && preview.t === 1;
             const runs = CircleFx.runs;
-            Angel.lastSwitchAt = 0;
-            Angel.startSwap("toHell");
-            const atOnce = Angel.demon && !Angel.transition && !CircleFx.active && !DesktopWidgets.burning;
+            Guardian.lastSwitchAt = 0;
+            Guardian.startSwap("toHell");
+            const atOnce = Guardian.demoness && !Guardian.transition && !CircleFx.active && !DesktopWidgets.burning;
             // heaven's own menus (wings, harp) never come down: chosen as the usual menu, or even
-            // written in as hell's by hand, hell puts its own look in their place
+            // written in as underworld's by hand, underworld puts its own look in their place
             const keepStyle = Config.desktop.menuStyle, keepHellMenu = Config.y2k.hellMenu;
             // heaven's own are earned (services/Heaven): earned here, so heaven has them to give back
             Achievements.grant("love", true);
@@ -2261,8 +2261,8 @@ Scope {
                 if (!DeskMenu.hellish || DeskMenu.heavenly.includes(usual) || DeskMenu.heavenly.includes(forced))
                     apart.push(h + " → " + usual + " / " + forced);
             }
-            Angel.startSwap("ascend");
-            const back = !Angel.demon && !Angel.transition;
+            Guardian.startSwap("ascend");
+            const back = !Guardian.demoness && !Guardian.transition;
             Config.y2k.hellMenu = keepHellMenu;
             for (const h of DeskMenu.heavenly) {
                 Config.desktop.menuStyle = h;
@@ -2270,7 +2270,7 @@ Scope {
                     apart.push("heaven lost " + h + " (" + DeskMenu.style + ")");
             }
             Config.desktop.menuStyle = keepStyle;
-            report("heaven-apart", apart.length === 0, apart.join("; ") || "in hell " + DeskMenu.heavenly.join(" and ") + " give way to hell's own (as the usual menu or set as hell's), in heaven they are back");
+            report("heaven-apart", apart.length === 0, apart.join("; ") || "in underworld " + DeskMenu.heavenly.join(" and ") + " give way to underworld's own (as the usual menu or set as underworld's), in heaven they are back");
             Motion.set("calm");
             const calm = Story.calm && !Motion.still && Motion.ms(300) === 300;
             Motion.set("full");
@@ -2281,7 +2281,7 @@ Scope {
             Motion.set("full");
             const movingAgain = !preview.still && preview.t < 1;
             preview.scene = "";
-            report("motion-off", zero && atOnce && back && stillPreview && movingAgain, "off: durations 0 " + zero + ", into hell and out at once " + (atOnce && back) + " (splashes asked " + (CircleFx.runs - runs) + ", none shown), a preview is one still frame " + stillPreview + " and moves again after " + movingAgain);
+            report("motion-off", zero && atOnce && back && stillPreview && movingAgain, "off: durations 0 " + zero + ", into underworld and out at once " + (atOnce && back) + " (splashes asked " + (CircleFx.runs - runs) + ", none shown), a preview is one still frame " + stillPreview + " and moves again after " + movingAgain);
             report("motion-calm", calm && migrated, "calm: the game's calm " + calm + "; the old game.calm became motion calm " + migrated);
             Story.reset();
             phase = "achievements";
@@ -2290,7 +2290,7 @@ Scope {
         // the achievements and heaven's things (services/Achievements, services/Heaven): the list
         // is valid, every thing has its achievement; the game off opens all of heaven and counts
         // nothing; on again, all that isn't earned is locked again (a locked pick is kept, the
-        // usual shows); an earned one opens its thing, taken back it locks; the demon's pranks
+        // usual shows); an earned one opens its thing, taken back it locks; the demoness's pranks
         // count for nothing
         if (phase === "achievements") {
             const bad = Achievements.problems(Achievements.doc);
@@ -2302,16 +2302,16 @@ Scope {
             Story.reset();
             Config.desktop.menuStyle = "harp";
             Config.y2k.angelLook = "chibi";
-            const locked = !Heaven.has("menu.harp") && !Heaven.has("look.chibi") && DeskMenu.chosen === "list" && Angel.angelLook === "glitch" && Config.desktop.menuStyle === "harp";
+            const locked = !Heaven.has("menu.harp") && !Heaven.has("look.chibi") && DeskMenu.chosen === "list" && Guardian.angelLook === "glitch" && Config.desktop.menuStyle === "harp";
             // the game off: all of heaven, nothing counted
             Story.setEnabled(false);
             const before = Achievements.count("settings.open");
             Achievements.note("settings.open");
             Achievements.check();
-            const allOpen = Heaven.ids.every(i => Heaven.has(i)) && DeskMenu.chosen === "harp" && Angel.angelLook === "chibi" && Achievements.count("settings.open") === before && Achievements.earned === 0 && !Achievements.current;
+            const allOpen = Heaven.ids.every(i => Heaven.has(i)) && DeskMenu.chosen === "harp" && Guardian.angelLook === "chibi" && Achievements.count("settings.open") === before && Achievements.earned === 0 && !Achievements.current;
             // on again: locked again
             Story.setEnabled(true);
-            const relocked = !Heaven.has("menu.harp") && DeskMenu.chosen === "list" && Angel.angelLook === "glitch";
+            const relocked = !Heaven.has("menu.harp") && DeskMenu.chosen === "list" && Guardian.angelLook === "glitch";
             report("ach-no-game", locked && allOpen && relocked, "game on, fresh save: harp and chibi locked, the usual shows " + locked + "; game off: all open, nothing counted " + allOpen + "; on again: locked again " + relocked);
             // earning: Settings opened → its achievement and the mini look
             Achievements.note("settings.open");
@@ -2338,7 +2338,7 @@ Scope {
             Achievements.note("start.open", "spotlight");
             Achievements.check();
             const five = four && Achievements.has("all-starts");
-            // the demon's pranks: muted
+            // the demoness's pranks: muted
             const w = Achievements.count("widget.add");
             Achievements.mute++;
             Achievements.note("widget.add", "clock");
@@ -2373,11 +2373,11 @@ Scope {
             const read = !!Diary.readMarks["found"] && Achievements.kinds("diary.page") === 1;
             // her diary: read while she is away
             Diary.leave(1);
-            const awayNow = Angel.away && !Diary.watching;
+            const awayNow = Guardian.away && !Diary.watching;
             const opened = Diary.open("found") && Shell.diaryOpen && Diary.startAt === "found" && Achievements.count("diary.open") === 1 && Achievements.count("diary.sneak") === 1;
             Diary.close();
-            Angel.awayUntil = 0;
-            const backFine = !Angel.away && Diary.watching && Diary.caughtTimes === 0;
+            Guardian.awayUntil = 0;
+            const backFine = !Guardian.away && Diary.watching && Diary.caughtTimes === 0;
             const sideOk = Diary.side === "right";
             Config.game.diarySide = "left";
             const sideLeft = Diary.side === "left";
@@ -2385,29 +2385,29 @@ Scope {
             report("diary", Diary.loaded && dBad.length === 0 && Diary.pages.length >= 10 && first && secretHidden && read && awayNow && opened && backFine && sideOk && sideLeft && !Shell.diaryOpen, (dBad.join("; ") || Diary.pages.length + " pages, valid") + "; written from the start " + first + ", a secret page hidden " + secretHidden + ", read marks " + read + ", she walks off " + awayNow + ", opens at a page while she's away " + opened + ", back to a shut book: nothing " + backFine + ", side right → left " + (sideOk && sideLeft));
             // caught: in front of her the first time she takes it and hides it (trust −1); then it
             // opens but costs −2; open when she comes back: shut, −3, the mark 6 crossed chills her
-            const chill0 = Story.chill;
+            const chill0 = Story.frost;
             const firstTry = !Diary.open() && !Shell.diaryOpen && Diary.hidden && Diary.trust === 9 && Diary.caughtTimes === 1;
             const againTry = Diary.open() && Shell.diaryOpen && Diary.trust === 7 && Diary.caughtTimes === 2;
             Diary.close();
             Diary.leave(1);
             Diary.open();
             const sneaking = Shell.diaryOpen && Diary.trust === 7;
-            Angel.awayUntil = 0;
-            const backCaught = !Shell.diaryOpen && Diary.trust === 4 && Diary.caughtTimes === 3 && Story.chill === chill0 + 1 && Diary.isOpen("caught") === true;
-            const backWhy = "away " + Angel.away + " watching " + Diary.watching + " open " + Shell.diaryOpen + " trust " + Diary.trust + " caught " + Diary.caughtTimes + " chill " + chill0 + "→" + Story.chill + " page " + Diary.isOpen("caught");
+            Guardian.awayUntil = 0;
+            const backCaught = !Shell.diaryOpen && Diary.trust === 4 && Diary.caughtTimes === 3 && Story.frost === chill0 + 1 && Diary.isOpen("caught") === true;
+            const backWhy = "away " + Guardian.away + " watching " + Diary.watching + " open " + Shell.diaryOpen + " trust " + Diary.trust + " caught " + Diary.caughtTimes + " frost " + chill0 + "→" + Story.frost + " page " + Diary.isOpen("caught");
             Diary.resetTrust();
-            Story.player.chill = chill0;
+            Story.player.frost = chill0;
             const reset = Diary.trust === Diary.trustStart && !Diary.hidden;
             report("diary-caught", firstTry && againTry && sneaking && backCaught && reset, "in front of her: taken and hidden, trust 9 " + firstTry + "; again: opens, trust 7 " + againTry + "; while she's away: free " + sneaking + "; open when she's back: shut, trust 4, chilled, her page about it " + backCaught + (backCaught ? "" : " (" + backWhy + ")") + "; reset " + reset);
-            // hell's card: an achievement marked hell, or any card asked so
+            // underworld's card: an achievement marked underworld, or any card asked so
             Achievements.queue = [];
             Achievements.current = null;
             Achievements.announce(Achievements.find("fall"), null);
-            const hellCard = !!Achievements.current && Achievements.current.hell === true;
+            const hellCard = !!Achievements.current && Achievements.current.underworld === true;
             Achievements.queue = [];
             Achievements.current = null;
             Achievements.announce(Achievements.find("start"), true);
-            const askedHell = !!Achievements.current && Achievements.current.hell === true;
+            const askedHell = !!Achievements.current && Achievements.current.underworld === true;
             Achievements.queue = [];
             Achievements.current = null;
             Achievements.announceDiary([Diary.page("found")], null);
@@ -2424,7 +2424,7 @@ Scope {
             const countsGone = Achievements.count("lock") === 0 && Achievements.has("lock");
             Achievements.resetAll();
             const allGone = Achievements.earned === 0 && !Heaven.has("item.diary-key") && Object.keys(Diary.readMarks).length === 0;
-            report("ach-hell-test", hellCard && askedHell && diaryCard && sim && lockGot && countsGone && allGone, "hell's card for «fall» " + hellCard + ", asked " + askedHell + "; a diary card " + diaryCard + "; simulate past the mute " + sim + " → «lock» " + lockGot + "; reset counts " + countsGone + ", reset all " + allGone);
+            report("ach-underworld-test", hellCard && askedHell && diaryCard && sim && lockGot && countsGone && allGone, "underworld's card for «fall» " + hellCard + ", asked " + askedHell + "; a diary card " + diaryCard + "; simulate past the mute " + sim + " → «lock» " + lockGot + "; reset counts " + countsGone + ", reset all " + allGone);
             report("ach-earn", earned && harp && harpGone && jokes && five && muted && condBad.length === 0, "Settings → «settings» + mini " + earned + "; harp granted " + harp + ", taken back " + harpGone + "; 9/10 jokes then «jokes» + chibi " + jokes + "; five Start looks " + five + "; pranks muted " + muted + (condBad.length ? "; bad conditions: " + condBad.join(", ") : ""));
             Story.reset();
             Config.desktop.menuStyle = keepStyle;

@@ -353,7 +353,7 @@ Singleton {
         applyOverview();
         applyStacking();
     }
-    readonly property string desktop10ButtonLook: ["win10", "win11", "angel"].includes(Config.desktop10Appearance.titleButtons) ? Config.desktop10Appearance.titleButtons : "win10"
+    readonly property string desktop10ButtonLook: ["win10", "win11", "guardian"].includes(Config.desktop10Appearance.titleButtons) ? Config.desktop10Appearance.titleButtons : "win10"
     // Sent once the bindings of the same change have settled: right away, the skin's change read
     // floatAll before it followed Theme.desktop10 and sent "off" then "on" on every shell restart,
     // which took windows out of full screen and un-maximized them (13.12).
@@ -370,7 +370,7 @@ Singleton {
                 "gather": !Theme.desktop10,
                 "title_font": Theme.desktop10 ? Theme.fontTitle + " 12" : overviewFont,
                 // the pixel bars: "light" in a light heaven, the inactive ones pale instead of dark
-                "title_style": GoldenGate.on ? "mac" : Theme.desktop10 ? (Theme.dark ? "desktop10-dark" : "desktop10-light") : !Theme.dark && !Angel.demon ? "light" : "win98",
+                "title_style": GoldenGate.on ? "mac" : Theme.desktop10 ? (Theme.dark ? "desktop10-dark" : "desktop10-light") : !Theme.dark && !Guardian.demoness ? "light" : "win98",
                 // one side for every window, by the skin (GTK's follows it, gtk-live.py): Desktop
                 // as Windows 11, the Golden Gate as macOS — the owner, 26.10
                 "title_buttons": GoldenGate.on ? "left" : Theme.desktop10 && Config.desktop10Appearance.buttonsSide === "left" ? "left" : "right",
@@ -406,7 +406,7 @@ Singleton {
         }
     }
     Connections {
-        target: Angel
+        target: Guardian
         function onDemonChanged() {
             root.applyStacking();
         }

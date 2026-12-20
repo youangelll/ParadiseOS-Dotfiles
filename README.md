@@ -97,7 +97,7 @@ cd ParadiseOS-Dotfiles
 
 <br>
 
-The installer is a small show right in the terminal: a hard disk spins up, the angel flaps its wings
+The installer is a small show right in the terminal: a hard disk spins up, the guardian flaps its wings
 ([chafa](https://hpjansson.org/chafa/) draws real pictures in kitty, foot, Konsole, WezTerm; coloured blocks in any
 other terminal and in the bare Linux console), menus by [gum](https://github.com/charmbracelet/gum), a progress bar
 of hearts, a chat commenting on it, quiet music while it works (`NO_MUSIC=1` mutes it, `NO_ANIM=1` stills it). It
@@ -164,7 +164,7 @@ cursor, niri's keys) comes back when you leave it.
 | Keys | ParadiseOS's (`Mod`+`Space`, `Mod`+`Q`…) | optional **⌘ keys**: ⌘Q ⌘W ⌘M ⌘Space ⌘Tab, tiling on `Super`+`Alt` |
 | Font, cursor | pixel fonts, pixel cursors | Inter, the `macOS` cursor |
 
-Lyrics are synced, from [lrclib.net](https://lrclib.net) over MPRIS. Palettes: `bubblegum`, `overdose`, `cyber angel`,
+Lyrics are synced, from [lrclib.net](https://lrclib.net) over MPRIS. Palettes: `bubblegum`, `overdose`, `cyber guardian`,
 Gruvbox, Rosé Pine, Catppuccin, or colours pulled out of the wallpaper.
 
 </details>
@@ -239,7 +239,7 @@ just don't hang photos. ***quickly*** just a tip.
 
 The standard menu has a row of quick actions over a short list. The entries depend on what you right-click.
 Choose the entries and their order in *Settings → Personalization → Right-click menu*. Wings and Harp unlock through achievements.
-Pentagram is available while the demon rules in the game.
+Pentagram is available while the demoness rules in the game.
 
 Widgets (`clock.exe`, `sysmon.exe` with CPU/GPU/RAM/VRAM/net, `cava.exe`, `music.exe` and the plugins' own) live on the
 wallpaper and are dragged by the title bar; double-click the title for edit mode. Around each one: a pixel window, a
@@ -279,7 +279,7 @@ if you don't touch a window for a long time, a cobweb grows on it. i've got one 
   CRT, realm, instant; a `workspace_N.exe` popup and a row of hearts.
 - **The login screen** (SDDM): five looks, a live preview, the same wallpaper as the desktop. **The lock screen:** two —
   a stream with a chat, or a gate in the sky.
-- **fastfetch:** seven styles (compact, angel, helper, receipt, stream, window, mini), each with its own sigil.
+- **fastfetch:** seven styles (compact, guardian, helper, receipt, stream, window, mini), each with its own sigil.
 - **Fonts** by preset, pixel or not. **Cursors** pixel or `macOS`. **Sounds** in packs (Y2K, Overdose, macOS), on
   every event or never, quieter under music.
 - **Windows:** width presets, a width per app, where new ones open; a cobweb on a window nobody has touched for hours.
@@ -441,7 +441,7 @@ listen. how do you see me? fine, tell me later.
 
 <br>
 
-The angel on the bar talks rarely and to the point; there are achievements, chests, and her diary with a key you have
+The guardian on the bar talks rarely and to the point; there are achievements, chests, and her diary with a key you have
 to earn. Y2K sounds: a disc spins up at boot, a chime, her lines in an Undertale-style voice. The lock screen can be an
 NGO stream with a chat that answers. In stream mode she sits in the frame and reads the chat. About the lower floor we
 will only say that the Dock and the menu bar know about it too.
@@ -501,7 +501,7 @@ install ([guide](.config/quickshell/paradise/docs/PLUGIN_STUDIO.md)).
 
 > **▶ RECORDING** · 28.12.2002 09:15\
 > morning. ***shows a strand of hair*** the box said "ripe cherry". came out boiled beetroot.\
-> **looking after myself**. what the hell difference does it make.
+> **looking after myself**. what the underworld difference does it make.
 
 **◉ NOW**\
 updates. settings check by themselves whether there's something new and pull it in on a click. before that they copy everything, so there's a button at the bottom: "restore the state before the update". **restore**. press it, and it's how it was.\

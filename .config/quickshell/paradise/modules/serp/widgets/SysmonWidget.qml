@@ -16,7 +16,7 @@ import "."
 //      the name and the temperature / size under; the network ↓ ↑ as two pills
 //   L  bigger circles, the last minute of CPU and GPU in columns, the three busiest programs
 //      (scripts/top-procs.py, running only while an L is on show) with a thin bar each
-// In hell the roles are hell's colours and the names are HellLook's (Heat, Inferno, Souls…).
+// In underworld the roles are underworld's colours and the names are HellLook's (Heat, Inferno, Souls…).
 Item {
     // the usage ring (inline, as the pill bar)
     component SerpRing: Item {
@@ -304,8 +304,8 @@ Item {
         "c": Serp.green
     }]
     function labelOf(r) {
-        // hell: the reading's plain name first, the circle's word after it (HellLook.label)
-        return Theme.hell && r.id !== "net" ? HellLook.label(r.id, r.k) : r.k;
+        // underworld: the reading's plain name first, the circle's word after it (HellLook.label)
+        return Theme.underworld && r.id !== "net" ? HellLook.label(r.id, r.k) : r.k;
     }
 
     // ---- S: four little cards, two by two ----

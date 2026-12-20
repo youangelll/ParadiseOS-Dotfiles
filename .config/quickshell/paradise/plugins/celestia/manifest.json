@@ -15,7 +15,7 @@
   ],
   "realms": [
     "heaven",
-    "hell"
+    "underworld"
   ],
   "main": "Main.qml",
   "barWidget": "BarWidget.qml",

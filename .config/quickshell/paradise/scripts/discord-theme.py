@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discord and Vesktop in ParadiseOS's pixels and colours, heaven and hell (Settings → Window
+"""Discord and Vesktop in ParadiseOS's pixels and colours, heaven and underworld (Settings → Window
 behavior → Apps follow the theme; entry "discord" of templates/templates.json).
 
   discord-theme.py build PALETTE.json   write the theme for the palette (realm, circle, mode,
@@ -18,7 +18,7 @@ With Vencord (Vesktop has it built in; Equibop and Equicord are its forks): the 
 ~/.local/share/paradise/discord/ParadiseOS.theme.css, copied into <client>/themes/. Vencord
 watches that folder (its patcher.js: watch(THEMES_DIR) → "VencordThemeUpdate") and reloads
 the themes when a file there changes, so an open Discord follows every palette, light or
-dark, heaven or the demon's hell, on the fly. A file of that name ParadiseOS did not write (no
+dark, heaven or the demoness's underworld, on the fly. A file of that name ParadiseOS did not write (no
 "written by ParadiseOS" in its head) is left alone. Vencord does not watch its settings.json and
 writes it back from memory while it runs: `apply` only touches it with the client closed;
 with it open, Vencord → Themes → ParadiseOS is one click.
@@ -35,7 +35,7 @@ the theme active is started as it is, no port.
 The look (data/discord/paradise.css on the --ao-* variables written here): corners a little
 round everywhere (--ao-r), squared-off avatars and server icons, Win98 bevels, hard pixel shadows, the window's top
 strip like an ParadiseOS title bar, pixel fonts, faint pixel hearts behind the chat (embers and
-a pentagram in hell).
+a pentagram in underworld).
 """
 import base64
 import hashlib
@@ -132,11 +132,11 @@ def apart(c, ground, toward, need, most=1.0):
 
 def scheme(pal):
     """The --ao-* colours: the surfaces from the rail to the chat, the bevel, the text, the
-    accents. Heaven from ParadiseOS's palette (its light or dark mode, not Discord's); hell from
-    the circle the demon rules (pal["hell"]), like scripts/steam-theme.py."""
-    hell = pal.get("realm") == "hell" and pal.get("hell")
-    if hell:
-        h = {k: rgb(v) for k, v in hell.items() if isinstance(v, str) and v.startswith("#")}
+    accents. Heaven from ParadiseOS's palette (its light or dark mode, not Discord's); underworld from
+    the circle the demoness rules (pal["underworld"]), like scripts/steam-theme.py."""
+    underworld = pal.get("realm") == "underworld" and pal.get("underworld")
+    if underworld:
+        h = {k: rgb(v) for k, v in underworld.items() if isinstance(v, str) and v.startswith("#")}
         dark = True
         s = {
             "deep": h["edge"], "desk": h["body"], "face": h["face"], "faceAlt": h["faceAlt"],
@@ -185,19 +185,19 @@ def scheme(pal):
     s["lo"] = apart(s["lo"], s["face"], black, 1.35, 0.6)
     s["edge"] = apart(s["edge"], s["face"], black if dark else s["text"], 1.8)
     s["dark"] = dark
-    s["hell"] = bool(hell)
+    s["underworld"] = bool(underworld)
     s["hover"] = mix(s["faceAlt"], s["accent"], 0.14)
     s["active"] = mix(s["faceAlt"], s["accent"], 0.28)
     s["muted"] = mix(s["textDim"], s["face"], 0.4)
     s["strong"] = mix(s["text"], white if dark else black, 0.35)
     s["accentHover"] = mix(s["accent"], white if dark else black, 0.12)
     s["accentActive"] = mix(s["accent"], black, 0.18)
-    s["onAccent"] = (s["text"] if hell else rgb("#ffffff")) if lum(s["accent"]) < 0.62 else s["desk"]
+    s["onAccent"] = (s["text"] if underworld else rgb("#ffffff")) if lum(s["accent"]) < 0.62 else s["desk"]
     return s
 
 
 def pattern(s):
-    """The chat's ground: a 48 px tile of faint pixel hearts (in hell embers and a pentagram),
+    """The chat's ground: a 48 px tile of faint pixel hearts (in underworld embers and a pentagram),
     its colours baked in, as an SVG data URL."""
     bg = s["sunken"]
     ink = hexa(mix(bg, s["pattern"], 0.16 if s["dark"] else 0.2))
@@ -210,7 +210,7 @@ def pattern(s):
                 if ch == "#":
                     rects.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x0 + x * px, y0 + y * px, px, px, col))
 
-    if s["hell"]:
+    if s["underworld"]:
         star = ["..#..", "#####", ".#.#.", "#...#"]
         blit(star, 6, 8, ink)
         blit(star, 30, 36, ink2)
@@ -234,11 +234,11 @@ def font_stack(name, *fallback):
 
 
 def variables(pal, s):
-    hell = s["hell"]
+    underworld = s["underworld"]
     title = pal.get("fontTitle") or "Pixeloid Sans"
-    if hell:
-        # hell's own gothic Jacquard for the headings
-        title_stack = font_stack("Jacquard 12 Hell", "Pixeloid Sans", title)
+    if underworld:
+        # underworld's own gothic Jacquard for the headings
+        title_stack = font_stack("Jacquard 12 Underworld", "Pixeloid Sans", title)
     else:
         title_stack = font_stack(title, "Pixeloid Sans")
     # what is read and typed stays a plain sans at Discord's own size: pixel fonts are too
@@ -256,32 +256,32 @@ def variables(pal, s):
         "    --ao-font-body: %s;" % body_stack,
         "    --ao-font-mono: %s;" % mono_stack,
         "    --ao-pattern: %s;" % pattern(s),
-        "    --ao-realm: %s;" % ("hell" if hell else "heaven"),
+        "    --ao-realm: %s;" % ("underworld" if underworld else "heaven"),
         "    --ao-scheme: %s;" % ("dark" if s["dark"] else "light"),
     ]
     return ":root {\n" + "\n".join(out) + "\n}\n"
 
 
 def hell_font():
-    """Jacquard 12 Hell is ParadiseOS's own (loaded by the shell, not installed): in the theme
+    """Jacquard 12 Underworld is ParadiseOS's own (loaded by the shell, not installed): in the theme
     itself, as a data: URL (Vencord lets data: fonts through Discord's CSP; without Vencord the
     font falls back to Pixeloid)."""
     try:
         data = base64.b64encode(HELL_FONT.read_bytes()).decode()
     except OSError:
         return ""
-    return ('@font-face {\n    font-family: "Jacquard 12 Hell";\n    src: local("Jacquard 12 Hell"), '
+    return ('@font-face {\n    font-family: "Jacquard 12 Underworld";\n    src: local("Jacquard 12 Underworld"), '
             'url(data:font/ttf;base64,%s) format("truetype");\n    font-display: swap;\n}\n' % data)
 
 
 def theme(pal):
     s = scheme(pal)
-    realm = "hell (%s)" % pal["hell"].get("circle", "") if s["hell"] else "heaven, %s" % ("dark" if s["dark"] else "light")
+    realm = "underworld (%s)" % pal["underworld"].get("circle", "") if s["underworld"] else "heaven, %s" % ("dark" if s["dark"] else "light")
     head = ("/**\n * @name ParadiseOS\n * @author ParadiseOS\n"
-            " * @description Discord in ParadiseOS's pixels: heaven and hell, light and dark — it follows the desktop on the fly.\n"
+            " * @description Discord in ParadiseOS's pixels: heaven and underworld, light and dark — it follows the desktop on the fly.\n"
             " * @version 1.0.0\n */\n"
             "/* %s (scripts/discord-theme.py) for %s: rewritten on every theme change, edits here are lost */\n" % (MARK, realm))
-    return head + variables(pal, s) + (hell_font() if s["hell"] else "") + SRC.read_text()
+    return head + variables(pal, s) + (hell_font() if s["underworld"] else "") + SRC.read_text()
 
 
 # ---- files ----

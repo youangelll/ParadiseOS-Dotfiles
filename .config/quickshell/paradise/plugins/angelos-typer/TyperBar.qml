@@ -29,7 +29,7 @@ Item {
         checked: popup.visible
         // Let the shell draw the pixel icon, its palette and alternative icon sets.
         icon: Skin.mac ? "" : root.icon
-        hell: Theme.hell
+        underworld: Theme.underworld
         barInk: root.barInk || root.hellBar
         hpad: root.hpad
         onClicked: popup.toggle()

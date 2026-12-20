@@ -9,15 +9,15 @@ import qs.widgets
 import qs.modules.settings.kit
 
 // Wellbeing (2026-10-08; services/Wellbeing), like GNOME's and Noctalia's: today's screen time,
-// the week as bars, the day by the hour and by app; the breaks the angel reminds you of (the
+// the week as bars, the day by the hour and by app; the breaks the guardian reminds you of (the
 // eyes, a stretch, water — with the day's glasses), a daily limit, when to keep quiet.
 CatPage {
     id: page
     heading: I18n.t("Благополучие", "Wellbeing")
-    subtitle: I18n.t("Сколько ты за компьютером, и перерывы, о которых напомнит ангел.", "How long you're at the computer, and the breaks the angel reminds you of.")
+    subtitle: I18n.t("Сколько ты за компьютером, и перерывы, о которых напомнит ангел.", "How long you're at the computer, and the breaks the guardian reminds you of.")
     readonly property var w: Config.wellbeing
-    readonly property bool hell: Angel.demon
-    readonly property string who: hell ? I18n.t("демоница", "the demon") : I18n.t("ангел", "the angel")
+    readonly property bool underworld: Guardian.demoness
+    readonly property string who: underworld ? I18n.t("демоница", "the demoness") : I18n.t("ангел", "the guardian")
     readonly property var wd: I18n.english ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["вс", "пн", "вт", "ср", "чт", "пт", "сб"]
     readonly property var week: Wellbeing.lastDays(7)
     readonly property int avg: Wellbeing.average(7)
@@ -251,11 +251,11 @@ CatPage {
         CatChoice {
             present: page.w.breaks
             label: I18n.t("Кто напоминает", "Who reminds")
-            hint: I18n.t("когда ангела нет на экране — всё равно уведомлением", "When the angel isn't on screen, a notification anyway")
+            hint: I18n.t("когда ангела нет на экране — всё равно уведомлением", "When the guardian isn't on screen, a notification anyway")
             model: [
                 {
-                    "label": page.hell ? I18n.t("Демоница", "The demon") : I18n.t("Ангел", "The angel"),
-                    "value": "angel"
+                    "label": page.underworld ? I18n.t("Демоница", "The demoness") : I18n.t("Ангел", "The guardian"),
+                    "value": "guardian"
                 },
                 {
                     "label": I18n.t("Уведомление", "Notification"),

@@ -22,7 +22,7 @@ PxButton {
     icon: Audio.muted || Audio.volume <= 0.001 ? "speakerMute" : Theme.desktop10 ? (Audio.volume < 0.34 ? "speaker0" : Audio.volume < 0.67 ? "speaker1" : "speaker2") : "speaker"
     // the number only for a moment after the volume changes (the wheel, the keys, the mixer): it
     // slides out of the key and back in, the icon alone the rest of the time
-    // (the hell bar keeps the number always)
+    // (the underworld bar keeps the number always)
     text: showPercent && !Theme.desktop10 && (told.running || barInk) ? Math.round(Audio.volume * 100) + "%" : ""
     checked: pop.visible
     clip: true

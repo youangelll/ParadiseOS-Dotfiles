@@ -8,7 +8,7 @@ import qs.services
 
 // serp skin (after frostpix's pc-kit): the Serpantinum skin of ParadiseOS — Config.settingsUi.skin "serp".
 // Its own chrome (modules/serp: islands bar, dock, panels, settings) over ParadiseOS's own Strip,
-// windows, Halo, angel and hell. Everything the skin keeps for itself lives in serp.json (not in
+// windows, Halo, guardian and underworld. Everything the skin keeps for itself lives in serp.json (not in
 // settings.json): the palette, the font, the radius, the bar and the dock. Here: the switch, the
 // settings, the colour roles (Serpantinum's: base / mantle / surface0-2 / text / subtext / accent…)
 // from a preset or from the wallpaper, the measures, and which panel is open where.
@@ -31,7 +31,7 @@ Singleton {
     // there, and its services would start work (and sockets) in that second process
     readonly property bool isCircle: Quickshell.shellDir.indexOf("circle-root") >= 0
     readonly property bool on: Config.ready && Config.settingsUi.skin === "serp" && !isCircle
-    readonly property bool hell: on && Theme.hell
+    readonly property bool underworld: on && Theme.underworld
     function setSkin(s) {
         GoldenGate.setSkin(s);   // the skin-morph plugin animates only Classic <-> Golden Gate
     }
@@ -108,7 +108,7 @@ Singleton {
     // Serpantinum's roles (Catppuccin names): base mantle crust / text subtext0 subtext1 /
     // surface0-2 overlay0 / mauve (the accent) blue red green yellow peach teal pink. Its 94
     // presets come along in data/palettes.json; "wallpaper" is its matugen idea done with
-    // ParadiseOS's own quantizer; "angel" is ours.
+    // ParadiseOS's own quantizer; "guardian" is ours.
     property var palettes: ({})
     FileView {
         path: Quickshell.shellDir + "/modules/serp/data/palettes.json"
@@ -116,7 +116,7 @@ Singleton {
         onLoaded: {
             try {
                 const p = JSON.parse(text());
-                p["angel"] = root.angelPalette;
+                p["guardian"] = root.angelPalette;
                 root.palettes = p;
             } catch (e) {}
         }
@@ -175,7 +175,7 @@ Singleton {
             "mauve": Theme.hellAccent, "blue": Theme.hellEmber, "red": Theme.hellBlood, "green": Theme.hellGold,
             "yellow": Theme.hellGold, "peach": Theme.hellFlame, "teal": Theme.hellFlame, "pink": Theme.hellEmber
         })
-    readonly property var pal: hell ? hellPalette : cfg.palette === "wallpaper" ? wallPalette : palettes[cfg.palette] || (cfg.palette === "angel" ? angelPalette : wallPalette)
+    readonly property var pal: underworld ? hellPalette : cfg.palette === "wallpaper" ? wallPalette : palettes[cfg.palette] || (cfg.palette === "guardian" ? angelPalette : wallPalette)
     function paletteOf(id) {
         return id === "wallpaper" ? wallPalette : palettes[id] || angelPalette;
     }
@@ -206,8 +206,8 @@ Singleton {
     readonly property color selected: Qt.alpha(accent, 0.2)
     readonly property color line: Qt.alpha(text, 0.08)
     readonly property bool blurOn: cfg.blur && Config.appearance.blur && !glassOn   // the liquid glass replaces niri's blur
-    // liquid glass: on, not in hell, not while a game runs (niri-game-mode turns effects off)
-    readonly property bool glassOn: on && cfg.glass && !hell && !GoldenGate.gameMode
+    // liquid glass: on, not in underworld, not while a game runs (niri-game-mode turns effects off)
+    readonly property bool glassOn: on && cfg.glass && !underworld && !GoldenGate.gameMode
     // a plate that stays readable whatever the glass (menus over windows: the plugins' popovers)
     readonly property color solid: Qt.alpha(base, Math.max(0.9, cfg.opacity))
     // the desktop widgets' card: no refraction there (the wallpaper itself is behind), a frosted
@@ -370,7 +370,7 @@ Singleton {
         function status(): string {
             return JSON.stringify({
                 "on": root.on,
-                "hell": root.hell,
+                "underworld": root.underworld,
                 "palette": root.cfg.palette,
                 "accent": root.accent.toString(),
                 "palettes": root.paletteIds.length,

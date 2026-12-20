@@ -11,7 +11,7 @@ Item {
     property string iconName: ""
     property int size: Theme.u * 8
     property string tint: "off"   // off | mono | accent
-    // on the hell bar: the circle's sprite ramp instead (HellBarTint), so no app icon turns
+    // on the underworld bar: the circle's sprite ramp instead (HellBarTint), so no app icon turns
     // into a blot or sinks into the plate
     property bool hellBar: false
     layer.enabled: hellBar

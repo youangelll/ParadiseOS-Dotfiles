@@ -13,8 +13,8 @@ import "../../services/CobwebLayout.js" as Lay
 //   the ring (RingLook) — the middle button: eight fixed directions around the pointer
 //   (DeskMenu.ring); hold the button, flick towards one, let go: it runs. Let go where it
 //   opened: it stays, a click picks.
-//   the right-click menu in heaven's and hell's own looks (services/DeskMenu.overlayLook):
-//   heaven's wings and harp (WingsLook, HarpLook), hell's pentagram (PentagramLook) and each
+//   the right-click menu in heaven's and underworld's own looks (services/DeskMenu.overlayLook):
+//   heaven's wings and harp (WingsLook, HarpLook), underworld's pentagram (PentagramLook) and each
 //   circle's own (modules/background/circles: QueueLook … ShardsLook, story/circles.json →
 //   dress), with the desktop's entries (DeskMenu.layout).
 // This host keeps what they share: the entries (slots), the keyboard selection, opening at
@@ -30,7 +30,7 @@ PopupWindow {
     property bool ringMode: false           // opened by the middle button: the ring
     property bool armed: false              // …and the button is still held: a flick picks
     readonly property string look: ringMode ? "ring" : DeskMenu.overlayLook
-    // hell's looks open slower, over a darker veil
+    // underworld's looks open slower, over a darker veil
     readonly property bool hellLook: look === "pentagram" || HellLook.dressMenuIds.includes(look)
     // …heaven's own over a little light instead
     readonly property bool heavenLook: DeskMenu.heavenly.includes(look)
@@ -253,7 +253,7 @@ PopupWindow {
         item: lookLoader.item ? lookLoader.item.blurItem : null
     }
 
-    // a light veil (hell: darker, red; heaven's own: a little light)
+    // a light veil (underworld: darker, red; heaven's own: a little light)
     Rectangle {
         anchors.fill: parent
         color: root.look === "pentagram" ? Qt.alpha("#1a0508", 0.35 * root.reveal) : root.hellLook ? Qt.alpha(Theme.hellBody, 0.4 * root.reveal) : root.heavenLook ? Qt.alpha(Theme.face, 0.16 * root.reveal) : Qt.alpha(Theme.shadow, 0.1 * root.reveal)

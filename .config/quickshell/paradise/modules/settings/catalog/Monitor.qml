@@ -398,7 +398,7 @@ CatPage {
         icon: "star"
         CatCustom {
             label: I18n.t("Главный экран", "Main screen")
-            hint: Angel.hellShown ? I18n.t("здесь виджеты, ангел и её эффекты, заставка, пароль на замке. «Авто» — самый широкий экран", "The widgets, the angel and her effects, the idle screen and the lock's password live here. Auto: the widest screen") : I18n.t("здесь виджеты, ангел, заставка, пароль на замке. «Авто» — самый широкий экран", "The widgets, the angel, the idle screen and the lock's password live here. Auto: the widest screen")
+            hint: Guardian.hellShown ? I18n.t("здесь виджеты, ангел и её эффекты, заставка, пароль на замке. «Авто» — самый широкий экран", "The widgets, the guardian and her effects, the idle screen and the lock's password live here. Auto: the widest screen") : I18n.t("здесь виджеты, ангел, заставка, пароль на замке. «Авто» — самый широкий экран", "The widgets, the guardian, the idle screen and the lock's password live here. Auto: the widest screen")
             CatBox {
                 Flow {
                     width: parent.width
@@ -447,10 +447,10 @@ CatPage {
         // her screen and the sidebar's are set on their own pages: links there
         CatLink {
             present: page.angelOwn !== ""
-            label: I18n.t("У ангела свой экран: ", "The angel has her own screen: ") + page.angelOwn
+            label: I18n.t("У ангела свой экран: ", "The guardian has her own screen: ") + page.angelOwn
             hint: I18n.t("«На каком экране»; пусто — главный, и её трещины и лучи тоже уйдут туда", "“Screen”; empty is the main one, and her cracks and rays move there too")
             page: "helper"
-            group: "demon-corner"
+            group: "demoness-corner"
         }
         CatLink {
             present: !!Config.sidebar.screen && Config.sidebar.screen !== Shell.primaryName
@@ -467,7 +467,7 @@ CatPage {
             textKind: "tiny"
             dim: true
             present: StreamMode.active && Config.stream.hideAngel && StreamMode.onStream(Shell.primaryName)
-            text: I18n.t("Сейчас идёт эфир: ангел и её эффекты ушли с этого экрана (Стрим → Стрим-режим)", "You're live: the angel and her effects have left this screen (Streaming → Stream mode)")
+            text: I18n.t("Сейчас идёт эфир: ангел и её эффекты ушли с этого экрана (Стрим → Стрим-режим)", "You're live: the guardian and her effects have left this screen (Streaming → Stream mode)")
         }
     }
     // a turned / re-moded screen comes back by itself unless kept

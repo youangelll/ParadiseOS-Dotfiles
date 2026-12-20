@@ -1,7 +1,7 @@
 import QtQuick
 import qs.config
 
-// What the demon broke, drawn: glass — pixel cracks spreading from the impact (a Canvas);
+// What the demoness broke, drawn: glass — pixel cracks spreading from the impact (a Canvas);
 // the rest (HellLook.breakageKinds: tv, burn, claws, sigil and the circles' own fog, whirl,
 // ooze, coin, ripple, spatter, pitch, frost) — shaders/breakage.frag. One drawing for the
 // desktop (ScreenCracks) and the settings' preview of "What she breaks" (previews/Breakage).
@@ -10,7 +10,7 @@ Item {
 
     property string kind: "glass"
     property real grow: 0                    // 0..1 how far the cracks have spread
-    property real fall: 0                    // 0..1 of the drop (the angel is back)
+    property real fall: 0                    // 0..1 of the drop (the guardian is back)
     property int seed: 1
     property bool weak: false
     property point impact: Qt.point(0.14, 0.92)

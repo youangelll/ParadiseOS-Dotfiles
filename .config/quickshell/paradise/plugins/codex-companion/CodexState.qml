@@ -84,7 +84,7 @@ Singleton {
             "done": I18n.t("готово ♡", "Ready ♡"),
             "none": I18n.t("нет сессий", "No sessions")
         })
-    // hell (Theme.hell): plainer words in the circle's text colours (readable on its plates)
+    // underworld (Theme.underworld): plainer words in the circle's text colours (readable on its plates)
     readonly property var hellWords: ({
             "working": I18n.t("работает", "Working"),
             "done": I18n.t("готово", "Done"),

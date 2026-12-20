@@ -16,8 +16,8 @@ Singleton {
     readonly property string paletteFile: Config.cacheDir + "/palette.json"
     // the palette itself, as it would be written: everything it depends on is in it, so any
     // change re-renders — also the ones that come late: Theme.realm turns midway through the
-    // widgets' burn, after Angel.demon (a return "as in the game" used to render heaven's
-    // file with hell's accent and stay so); hell's wallpaper accent lands a beat after the circle
+    // widgets' burn, after Guardian.demoness (a return "as in the game" used to render heaven's
+    // file with underworld's accent and stay so); underworld's wallpaper accent lands a beat after the circle
     readonly property string paletteText: JSON.stringify(Object.assign(Theme.exportPalette(), decorPalette(), terminalPalette(), appsPalette(), hellPalette(), macPalette(), windowsPalette(), fontPalette(), folderPalette()), null, 2)
     readonly property string disabled: (Config.appearance.disabledTemplates || []).join(",")
     readonly property string signature: Config.appearance.themeApps + "|" + disabled + "|" + paletteText
@@ -66,14 +66,14 @@ Singleton {
         render.running = true;
     }
 
-    // the Golden Gate skin (services/GoldenGate) while the demon doesn't rule: "skin" picks the
+    // the Golden Gate skin (services/GoldenGate) while the demoness doesn't rule: "skin" picks the
     // templates' Mac variants (templates.json "variants": gtk3-mac.css, gtk4-mac.css,
     // niri-mac.kdl), the GTK and Qt Mac looks (gtk-live.py, qt-theme.py) and the system font,
     // icons and GTK 3 module (goldengate.py); the mac* colours are macOS 27's
     function macPalette() {
         if (Theme.desktop10)
             return desktop10Palette();
-        if (!GoldenGate.on || Angel.demon)
+        if (!GoldenGate.on || Guardian.demoness)
             return {
                 "skin": ""
             };
@@ -186,48 +186,48 @@ Singleton {
     }
 
     // window decorations (templates gtk3-decor/gtk4-decor, scripts/gtk-live.py, Helium):
-    // heaven's title bars like ParadiseOS's own windows, hell's in obsidian and blood
+    // heaven's title bars like ParadiseOS's own windows, underworld's in obsidian and blood
     // the browsers' bar when Settings → Windows picks no colour: a step brighter than the
     // title bars, so the open tab (the bar's colour) stands out from the dark ones
     readonly property color browserBarAuto: Theme.mix(Theme.faceAlt, Theme.accent, Theme.dark ? 0.30 : 0.16)
     function decorPalette() {
-        const hell = Angel.demon;
+        const underworld = Guardian.demoness;
         const h = c => Theme.hex(c);
         // the browsers' bar (Settings → Windows → Title bars): a colour of its own in heaven, its
-        // text light or dark by how bright it is; hell keeps obsidian and blood
-        const own = !hell && /^#[0-9a-f]{6}$/i.test(Config.decor.browserBar || "") ? Qt.color(Config.decor.browserBar) : null;
-        const bar = own || (hell ? Theme.mix(Theme.hellFaceAlt, Theme.hellBlood, 0.35) : browserBarAuto);
-        const barText = own ? (0.299 * own.r + 0.587 * own.g + 0.114 * own.b < 0.58 ? "#fafafa" : "#16181d") : h(hell ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge));
+        // text light or dark by how bright it is; underworld keeps obsidian and blood
+        const own = !underworld && /^#[0-9a-f]{6}$/i.test(Config.decor.browserBar || "") ? Qt.color(Config.decor.browserBar) : null;
+        const bar = own || (underworld ? Theme.mix(Theme.hellFaceAlt, Theme.hellBlood, 0.35) : browserBarAuto);
+        const barText = own ? (0.299 * own.r + 0.587 * own.g + 0.114 * own.b < 0.58 ? "#fafafa" : "#16181d") : h(underworld ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge));
         return {
             "browserBar": h(bar),
             "browserBarText": barText,
-            "realm": hell ? "hell" : "heaven",
+            "realm": underworld ? "underworld" : "heaven",
             "decorGtk": Config.decor.gtkButtons ? "1" : "",
             // Settings → Windows → «Window buttons»: keys instead of bare glyphs, as niri's
             "decorKeys": Config.windows.buttonLook === "keys" ? "1" : "",
             // Desktop: all three, as niri's lights and any usual desktop; the Strip: as set
             "decorButtons": WindowConfig.floatAll && !GoldenGate.on ? "minimize,maximize,close" : /^[a-z,]*$/.test(Config.decor.gtkLayout || "") ? Config.decor.gtkLayout : "maximize,close",
-            "decorHeader": h(hell ? Theme.mix(Theme.hellFaceAlt, Theme.hellBlood, 0.35) : Theme.menuHeader),
-            "decorFace": h(hell ? Theme.hellFace : Theme.face),
-            "decorFaceAlt": h(hell ? Theme.hellFace : Theme.faceAlt),
-            "decorHover": h(hell ? Theme.hellFaceAlt : Theme.mix(Theme.face, Theme.accent, 0.25)),
-            "decorHi": h(hell ? Theme.hellHi : Theme.hi),
-            "decorLo": h(hell ? Theme.hellLo : Theme.lo),
-            "decorEdge": h(hell ? Theme.hellEdge : Theme.edge),
-            "decorText": h(hell ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge)),
-            "decorTextDim": h(hell ? Theme.hellTextDim : Theme.textDim),
-            "decorTitle": h(hell ? Theme.hellFlame : Theme.text),
-            "decorDanger": h(hell ? Theme.hellBlood : Theme.danger)
+            "decorHeader": h(underworld ? Theme.mix(Theme.hellFaceAlt, Theme.hellBlood, 0.35) : Theme.menuHeader),
+            "decorFace": h(underworld ? Theme.hellFace : Theme.face),
+            "decorFaceAlt": h(underworld ? Theme.hellFace : Theme.faceAlt),
+            "decorHover": h(underworld ? Theme.hellFaceAlt : Theme.mix(Theme.face, Theme.accent, 0.25)),
+            "decorHi": h(underworld ? Theme.hellHi : Theme.hi),
+            "decorLo": h(underworld ? Theme.hellLo : Theme.lo),
+            "decorEdge": h(underworld ? Theme.hellEdge : Theme.edge),
+            "decorText": h(underworld ? Theme.hellText : (Theme.dark ? Theme.text : Theme.edge)),
+            "decorTextDim": h(underworld ? Theme.hellTextDim : Theme.textDim),
+            "decorTitle": h(underworld ? Theme.hellFlame : Theme.text),
+            "decorDanger": h(underworld ? Theme.hellBlood : Theme.danger)
         };
     }
 
-    // the terminals (kitty, foot, Alacritty: templates with "terminal": true) while the demon
-    // rules (Y2K → Terminal in hell): `term` overrides their colours with the circle's
-    // (HellLook via Theme.hell*): its dark, its bone text, its one accent; the 16 colours keep
+    // the terminals (kitty, foot, Alacritty: templates with "terminal": true) while the demoness
+    // rules (Y2K → Terminal in underworld): `term` overrides their colours with the circle's
+    // (HellLook via Theme.underworld*): its dark, its bone text, its one accent; the 16 colours keep
     // their hues (red still means an error) but dulled into the ash. `kittyExtra` lays a
-    // scorched background behind kitty (scripts/terminal-hell.py paints it, writes the realm
-    // for the fish greeting). No cursor trail and no blinking: in hell things keep still.
-    readonly property bool terminalHell: Angel.demon && Config.y2k.hellTerminal
+    // scorched background behind kitty (scripts/terminal-underworld.py paints it, writes the realm
+    // for the fish greeting). No cursor trail and no blinking: in underworld things keep still.
+    readonly property bool terminalHell: Guardian.demoness && Config.y2k.hellTerminal
     function h(c) {
         return Theme.hex(c);
     }
@@ -236,7 +236,7 @@ Singleton {
         return h(Theme.mix(Qt.color(c), Theme.hellTextDim, k));
     }
     function terminalPalette() {
-        const bgImage = Config.home + "/.local/share/paradise/terminal/hell.png";
+        const bgImage = Config.home + "/.local/share/paradise/terminal/underworld.png";
         if (!terminalHell)
             return {
                 "termRealm": "heaven",
@@ -245,7 +245,7 @@ Singleton {
                 "kittyExtra": (Theme.desktop10 ? "font_family " + Theme.fontMono + "\nfont_size 14\n" : "") + "# heaven: kitty's own defaults\ncursor_trail 0\ncursor_blink_interval -1\nbackground_image none\nbackground_tint 0.0"
             };
         return {
-            "termRealm": "hell",
+            "termRealm": "underworld",
             "term": {
                 "mode": "dark",
                 "bg": h(Theme.hellBody),
@@ -275,11 +275,11 @@ Singleton {
             },
             "hellLines": Lines.demonTerminal.map(l => I18n.english ? l[1] : l[0]),
             "fastfetch": fastfetchHell(),
-            "kittyExtra": "# hell (Settings → The angel → Hell → Terminal in hell): a scorched background, nothing moving\ncursor_trail 0\ncursor_blink_interval -1\nbackground_image " + bgImage + "\nbackground_image_layout scaled\nbackground_tint 0.7"
+            "kittyExtra": "# underworld (Settings → The guardian → Underworld → Terminal in underworld): a scorched background, nothing moving\ncursor_trail 0\ncursor_blink_interval -1\nbackground_image " + bgImage + "\nbackground_image_layout scaled\nbackground_tint 0.7"
         };
     }
 
-    // fastfetch in hell (scripts/terminal-hell.py writes its config from the user's own): the
+    // fastfetch in underworld (scripts/terminal-underworld.py writes its config from the user's own): the
     // circle — its number and name, its one line, the words for the readings ("CPU · жар") —
     // its colours, and the emblem with horns in them (unless the logo is left to the user)
     function fastfetchHell() {
@@ -322,12 +322,12 @@ Singleton {
         };
     }
 
-    // GTK and Qt apps (templates with "apps": true, scripts/qt-theme.py) while the demon
-    // rules (Y2K → Apps in hell): the whole app in the circle's colours, not only its title bar
-    readonly property bool appsHell: Angel.demon && Config.y2k.hellApps
+    // GTK and Qt apps (templates with "apps": true, scripts/qt-theme.py) while the demoness
+    // rules (Y2K → Apps in underworld): the whole app in the circle's colours, not only its title bar
+    readonly property bool appsHell: Guardian.demoness && Config.y2k.hellApps
     function appsPalette() {
         return {
-            "appsRealm": appsHell ? "hell" : "heaven",
+            "appsRealm": appsHell ? "underworld" : "heaven",
             "qtStyle": Config.appearance.qtStyle ? "1" : "",
             "apps": !appsHell ? ({}) : {
                 "mode": "dark",
@@ -354,8 +354,8 @@ Singleton {
 
     // the fonts, for apps that take a stylesheet (scripts/discord-theme.py): the user's own
     // choice and the body size on its pixel grid (13 px at ×1)
-    // Pixora's folders (scripts/folder-tint.py): their body and shade in the accent (hell's in
-    // hell), in one of the fixed colours, or as Pixora draws them
+    // Pixora's folders (scripts/folder-tint.py): their body and shade in the accent (underworld's in
+    // underworld), in one of the fixed colours, or as Pixora draws them
     readonly property var folderColors: ({
             "pink": ["#ff9ec7", "#c2668f"],
             "lavender": ["#c9b0ff", "#8f74c9"],
@@ -370,7 +370,7 @@ Singleton {
                 "folderTint": "pixora"
             };
         const fixed = folderColors[mode];
-        const accent = Angel.demon ? Theme.hellAccent : Theme.accent;
+        const accent = Guardian.demoness ? Theme.hellAccent : Theme.accent;
         return {
             "folderTint": mode,
             "folderFill": fixed ? fixed[0] : h(Theme.mix(accent, "#ffffff", 0.35)),
@@ -387,15 +387,15 @@ Singleton {
         };
     }
 
-    // the circle's whole palette while the demon rules (scripts/steam-theme.py): the apps that
-    // follow the realm on their own, whatever Y2K → Apps in hell says
+    // the circle's whole palette while the demoness rules (scripts/steam-theme.py): the apps that
+    // follow the realm on their own, whatever Y2K → Apps in underworld says
     function hellPalette() {
-        if (!Angel.demon)
+        if (!Guardian.demoness)
             return {
-                "hell": ({})
+                "underworld": ({})
             };
         return {
-            "hell": {
+            "underworld": {
                 "circle": HellLook.circle,
                 "body": h(Theme.hellBody),
                 "face": h(Theme.hellFace),

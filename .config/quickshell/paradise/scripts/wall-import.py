@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import wallpaper files without replacing a user's pictures or edit hints.
 
-A video keeps an adjacent <clip>.angel.jpg. The shell selects the JPEG, so existing
+A video keeps an adjacent <clip>.guardian.jpg. The shell selects the JPEG, so existing
 still-only consumers (palette, previews, lock and login) never open a movie.
 """
 import filecmp
@@ -42,7 +42,7 @@ def import_one(src, folder, second):
     index = 1
     while True:
         target = folder / (stem + (f"-{index}" if index > 1 else "") + src.suffix)
-        poster = target.with_name(target.name + ".angel.jpg")
+        poster = target.with_name(target.name + ".guardian.jpg")
         if not target.exists() and not (movie and poster.exists()):
             break
         if target.is_file() and filecmp.cmp(src, target, shallow=False):

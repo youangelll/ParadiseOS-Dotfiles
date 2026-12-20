@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The ParadiseOS Y2K sound pack, synthesised on the spot (no samples, no licences).
 
-  y2k-sounds.py <dir> [name…]  writes startup notify error click shutdown angel
+  y2k-sounds.py <dir> [name…]  writes startup notify error click shutdown guardian
                                wallpaper open toggle screenshot volume windowClose
-                               demon crack choir rocks shatter voice, the input and
+                               demoness crack choir rocks shatter voice, the input and
                                system ones clickRight key (+ key2 key3, typing
                                variety) windowOpen workspace lock unlock usbIn
                                usbOut bark harp, the cobwebs' webSnap webSwipe
@@ -99,7 +99,7 @@ def level(x, peak_db=-6.0, rms_db=-20.0):
 
 
 # RMS ceilings, dBFS: the helper speaks under everything else
-LOUDNESS = {"bark": -24.0, "voiceAngel": -25.0, "voiceDemon": -26.0, "voice": -25.0, "angel": -24.0, "demon": -25.0,
+LOUDNESS = {"bark": -24.0, "voiceAngel": -25.0, "voiceDemon": -26.0, "voice": -25.0, "guardian": -24.0, "demoness": -25.0,
             "voiceFallen1": -27.0, "voiceFallen2": -27.0, "voiceFallen3": -27.0, "voiceFallen4": -27.0, "voiceFallen5": -27.0,
             "choir": -23.0, "crack": -25.0, "rocks": -23.0, "shatter": -23.0,
             "key": -27.0, "key2": -27.0, "key3": -27.0, "clickRight": -22.0, "workspace": -24.0,
@@ -161,7 +161,7 @@ def shutdown():
     return echo(buf + pad, 0.22, 0.28)
 
 
-def angel():
+def guardian():
     sec = 0.8
     buf = np.zeros(int(sec * RATE))
     for i, n in enumerate((91, 95, 98)):
@@ -320,7 +320,7 @@ def unlock():
 
 
 def bark():
-    # Cerberus (the Wheel of Hell): three quick puppy barks, one a head — noisy little
+    # Cerberus (the Wheel of Underworld): three quick puppy barks, one a head — noisy little
     # 8-bit yaps dropping in pitch, the last one the deepest
     sec = 0.75
     buf = np.zeros(int(sec * RATE))
@@ -423,8 +423,8 @@ def chest_legend():
     return echo(buf, 0.14, 0.3, 3)
 
 
-def demon():
-    # the demon's "heh": two wobbly low squares, a minor second apart
+def demoness():
+    # the demoness's "heh": two wobbly low squares, a minor second apart
     sec = 0.55
     buf = np.zeros(int(sec * RATE))
     for i, n in enumerate((50, 49)):
@@ -546,7 +546,7 @@ def shatter():
 
 
 def circle(soft=False):
-    # hell's next circle, in the dark (modules/y2k/CircleTransition): one low, heavy hit —
+    # underworld's next circle, in the dark (modules/y2k/CircleTransition): one low, heavy hit —
     # a sub thump falling from 70 to 30 Hz, a dull body of filtered noise, a deep iron
     # resonance under it and a long dark tail, as if a door the size of a wall shut far
     # below. `soft` (Settings → Game → calm): a slow swell instead of the blow, quieter
@@ -578,16 +578,16 @@ def pip(freq, duty, sec, drop, grit=0.0, seed=1):
 
 
 def voice_angel():
-    # Undertale-style pip for the angel: a bright, short 1/4-duty square
+    # Undertale-style pip for the guardian: a bright, short 1/4-duty square
     return pip(880, 0.25, 0.045, 0.97)
 
 
 def voice_demon():
-    # the demon's: lower, half-duty, dropping, with a little noise in it
+    # the demoness's: lower, half-duty, dropping, with a little noise in it
     return pip(300, 0.5, 0.055, 0.85, grit=0.18, seed=5)
 
 
-# her broken voice past cold (story/game.json → angel.fallen; AngelHelper plays one on each
+# her broken voice past cold (story/game.json → guardian.cast_down; AngelHelper plays one on each
 # vowel she types): a short syllable — a consonant's onset, then a sung vowel with a whining
 # pitch that trembles and sags, as in the choir (formant-shaped harmonics) — driven through a
 # hard waveshaper and an 8-bit crush, ring-modulated a little (the wrong, metallic edge), then
@@ -850,9 +850,9 @@ def desk_drop():
     return y * np.sin(np.pi * np.minimum(1, t / sec)) ** 1.5
 
 
-SOUNDS = {"startup": startup, "notify": notify, "error": error, "click": click, "shutdown": shutdown, "angel": angel,
+SOUNDS = {"startup": startup, "notify": notify, "error": error, "click": click, "shutdown": shutdown, "guardian": guardian,
           "wallpaper": wallpaper, "open": open_, "toggle": toggle, "screenshot": screenshot, "volume": volume,
-          "windowClose": window_close, "demon": demon, "crack": crack, "choir": choir, "rocks": rocks,
+          "windowClose": window_close, "demoness": demoness, "crack": crack, "choir": choir, "rocks": rocks,
           "shatter": shatter, "voice": voice, "voiceAngel": voice_angel, "voiceDemon": voice_demon,
           "voiceFallen1": lambda: voice_fallen(0), "voiceFallen2": lambda: voice_fallen(1),
           "voiceFallen3": lambda: voice_fallen(2), "voiceFallen4": lambda: voice_fallen(3),

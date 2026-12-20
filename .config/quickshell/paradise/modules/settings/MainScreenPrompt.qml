@@ -10,7 +10,7 @@ import qs.modules.serp  // serp-skin
 
 // Two screens or more and nobody ever said which one is the main one: asked once, the first
 // time this version runs (an update brings it). The login (SDDM) and the lock put the
-// password field and the pointer there, the widgets and the angel live there. Somebody who
+// password field and the pointer there, the widgets and the guardian live there. Somebody who
 // picked one already (Settings → Monitor, the wizard, the installer) is not asked: the
 // login screen just learns it (sddm-theme.py primary).
 PanelWindow {
@@ -91,7 +91,7 @@ PanelWindow {
             PxText {
                 width: parent.width
                 wrapMode: Text.Wrap
-                text: I18n.t("Там при входе в систему и на блокировке появятся поле пароля и курсор, там же живут виджеты и ангел. Потом: Настройки → Монитор → Главный экран.", "The password field and the pointer of the login and the lock show there, the widgets and the angel live there. Later: Settings → Monitor → Main screen.")
+                text: I18n.t("Там при входе в систему и на блокировке появятся поле пароля и курсор, там же живут виджеты и ангел. Потом: Настройки → Монитор → Главный экран.", "The password field and the pointer of the login and the lock show there, the widgets and the guardian live there. Later: Settings → Monitor → Main screen.")
             }
             Flow {
                 width: parent.width

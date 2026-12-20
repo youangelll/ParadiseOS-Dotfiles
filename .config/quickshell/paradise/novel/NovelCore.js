@@ -6,7 +6,7 @@
 // does exactly what the shell does.
 //
 // A story (one chapter) is JSON:
-//   { id, title, with: "angel"|"demon"|"any", start: nodeId, vars: {name: default},
+//   { id, title, with: "guardian"|"demoness"|"any", start: nodeId, vars: {name: default},
 //     nodes: { id: node }, pools: { questions: [nodeId…], drops: [{who, text, cond, once}…] },
 //     ambient: { questions: [minMin, maxMin], drops: [minMin, maxMin] } }
 // Node types (every node may have `when`: now | click | resume | "minutes:N", the moment
@@ -16,8 +16,8 @@
 //   say     who + sprite say text; → next
 //   choice  who asks text, `choices`: [{text, tone, set, reply: {who, sprite, text}, next}];
 //           `shuffle`: the answers come in another order every time (silent ones last)
-//   note    a crumpled paper: from "desk" (on the wallpaper) or "angel" (she drops it); title,
-//           text, `who` whose hand (a demon writes in red); read it → next
+//   note    a crumpled paper: from "desk" (on the wallpaper) or "guardian" (she drops it); title,
+//           text, `who` whose hand (a demoness writes in red); read it → next
 //   set     vars changed (`set`: {trust: "+1", gender: "f"}); → next
 //   if      `cond` (trust >= 2 and gender == "f"; seen(nodeId); not …) → then | else
 //   random  one of `next` (a list) at random
@@ -30,15 +30,15 @@
 // The game's scenes (story/scenes/*.json in the shell, services/Game) are stories too, with
 // three more nodes and a `cond` on their event (the scene plays only when it holds; of
 // several, the highest `priority`, then the first by id):
-//   circle  hell: `to` deeper (the next circle down) | stay (the try failed) | a circle's id;
+//   circle  underworld: `to` deeper (the next circle down) | stay (the try failed) | a circle's id;
 //           → next (optional)
-//   exit    the way out of hell: `outcome` stars | pact | limbo (the scene ends)
+//   exit    the way out of underworld: `outcome` stars | pact | limbo (the scene ends)
 //   scene   go on in another scene: `to` its id
 // Text templates: {name} · {g:male|female|unknown} (the unknown part may be left out:
 // "male/female") · {app} · {song} · {time} · {daypart} · {year} · {uptime} · {var:name}. A text
 // may also be {ru, en}: the shell's language picks.
-// Who speaks: the angel, the narrator, the demon (the desktop's demoness) — and the nine demons
-// of the circles by the circle's id (DEMONS): their sprites are sprites/<circle>/, else demon/.
+// Who speaks: the guardian, the narrator, the demoness (the desktop's demoness) — and the nine demons
+// of the circles by the circle's id (DEMONS): their sprites are sprites/<circle>/, else demoness/.
 
 var TYPES = ["event", "say", "choice", "note", "set", "if", "random", "free", "end", "circle", "exit", "scene"];
 var OUTCOMES = ["stars", "pact", "limbo"];
@@ -53,27 +53,27 @@ var DEMONS = {
     fraud: { n: 8, ru: "Лиса", en: "Lisa", circle: "Обман" },
     treachery: { n: 9, ru: "Ева", en: "Eva", circle: "Предательство" }
 };
-var WHO = ["angel", "narrator", "demon"].concat(Object.keys(DEMONS));
+var WHO = ["guardian", "narrator", "demoness"].concat(Object.keys(DEMONS));
 var ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 function isDemon(who) {
-    return who === "demon" || DEMONS.hasOwnProperty(who);
+    return who === "demoness" || DEMONS.hasOwnProperty(who);
 }
-// the name over a line; `angel`: what she is called now (the player named her)
-function whoName(who, english, angel) {
+// the name over a line; `guardian`: what she is called now (the player named her)
+function whoName(who, english, guardian) {
     if (DEMONS.hasOwnProperty(who))
         return english ? DEMONS[who].en : DEMONS[who].ru;
-    if (who === "demon")
-        return english ? "Demon" : "Демоница";
+    if (who === "demoness")
+        return english ? "Demoness" : "Демоница";
     if (who === "narrator")
         return "";
-    return angel || (english ? "Angel" : "Ангел");
+    return guardian || (english ? "Guardian" : "Ангел");
 }
 // the editor's label: "II · Мария (Похоть)"
 function whoLabel(who) {
     var d = DEMONS[who];
     if (d)
         return ROMAN[d.n] + " · " + d.ru + " (" + d.circle + ")";
-    return { angel: "Ангел", demon: "Демоница (общая)", narrator: "Рассказчик" }[who] || String(who || "");
+    return { guardian: "Ангел", demoness: "Демоница (общая)", narrator: "Рассказчик" }[who] || String(who || "");
 }
 var TONES = ["positive", "negative", "silent", "neutral"];
 
@@ -423,9 +423,9 @@ function validate(story) {
 function blank(type) {
     switch (type) {
     case "say":
-        return { type: "say", who: "angel", sprite: "neutral", text: "" , next: "" };
+        return { type: "say", who: "guardian", sprite: "neutral", text: "" , next: "" };
     case "choice":
-        return { type: "choice", who: "angel", sprite: "neutral", text: "", choices: [
+        return { type: "choice", who: "guardian", sprite: "neutral", text: "", choices: [
                 { text: "", tone: "positive", next: "" }, { text: "", tone: "negative", next: "" }, { text: "Промолчать", tone: "silent", next: "" }] };
     case "note":
         return { type: "note", from: "desk", title: "", text: "", next: "" };

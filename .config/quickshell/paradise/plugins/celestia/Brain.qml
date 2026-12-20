@@ -13,7 +13,7 @@ import qs.services
 Singleton {
     id: root
 
-    // for looking at her in another skin without switching it: "", mac or hell
+    // for looking at her in another skin without switching it: "", mac or underworld
     property string forceLook: ""
     property var pluginRef: null
 
@@ -295,12 +295,12 @@ Singleton {
             root.pip(root.typed.charAt(root.typed.length - 1));
         }
     }
-    // in a talk every other letter gets the angel's voice, the demon's in hell
+    // in a talk every other letter gets the guardian's voice, the demoness's in underworld
     property int _pips: 0
     function pip(c) {
         if (!chatting || !Sounds.ready || !/\S/.test(c) || (_pips++ % 2))
             return;
-        const name = Theme.hell ? "voiceDemon" : "voiceAngel";
+        const name = Theme.underworld ? "voiceDemon" : "voiceAngel";
         Sounds.playFile(Sounds.dir + "/" + name + ".wav", Sounds.volumeOf(name));
     }
     onSpokenChanged: typed = ""

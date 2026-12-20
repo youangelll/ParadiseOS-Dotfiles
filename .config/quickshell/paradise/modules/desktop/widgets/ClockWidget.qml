@@ -11,7 +11,7 @@ import qs.widgets
 //   M  the time and the date, the weather in the corner
 //   L  a big time, the date, and the weather in words: feels like, wind, the day's ↑ ↓
 // The weather (services/Weather, Open-Meteo) is on unless its right-click toggle says no.
-// In hell (Theme.realm): Roman numerals in blackletter over a pentagram, the degrees Roman
+// In underworld (Theme.realm): Roman numerals in blackletter over a pentagram, the degrees Roman
 // too, and between three and four in the night the date gives way to "hora diaboli".
 // macOS look (DesktopWidgets.macLook): the time large in SF Pro, the date under it.
 Item {
@@ -29,8 +29,8 @@ Item {
     readonly property var wx: Weather.now || ({})
 
     readonly property bool mac: DesktopWidgets.macLook
-    readonly property bool hell: Theme.hell
-    readonly property var body: mac ? macCol : hell ? hellBody : heavenBody
+    readonly property bool underworld: Theme.underworld
+    readonly property var body: mac ? macCol : underworld ? hellBody : heavenBody
     implicitWidth: mac ? Math.max(DesktopWidgets.mpx(150), macCol.implicitWidth) : body.implicitWidth + (size === "s" ? 0 : Theme.u * 8)
     implicitHeight: body.implicitHeight
     readonly property var locale: Qt.locale(I18n.english ? "en_US" : "ru_RU")
@@ -86,7 +86,7 @@ Item {
     }
     Item {
         id: heavenBody
-        visible: !root.mac && !root.hell
+        visible: !root.mac && !root.underworld
         implicitWidth: root.size === "s" ? sCol.implicitWidth : root.size === "l" ? lCol.implicitWidth : mRow.implicitWidth
         implicitHeight: root.size === "s" ? sCol.implicitHeight : root.size === "l" ? lCol.implicitHeight : mRow.implicitHeight
         anchors.horizontalCenter: parent.horizontalCenter
@@ -237,7 +237,7 @@ Item {
         }
     }
 
-    // ---- hell ----
+    // ---- underworld ----
     // the degrees in Roman too ("nulla" for zero, as the Romans had no numeral for it)
     function hellDeg(t) {
         if (t === undefined || t === null || isNaN(t))
@@ -247,7 +247,7 @@ Item {
     }
     Column {
         id: hellBody
-        visible: root.hell && !root.mac
+        visible: root.underworld && !root.mac
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: Theme.u * (root.size === "l" ? 3 : 1)
         PxText {

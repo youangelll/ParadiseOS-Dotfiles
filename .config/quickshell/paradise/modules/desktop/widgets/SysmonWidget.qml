@@ -13,7 +13,7 @@ import qs.widgets
 //   M  pixel meters
 //   L  the meters, the last minute of CPU and GPU in columns, the three busiest programs
 //      (scripts/top-procs.py, running only while an L is on show)
-// In hell (Theme.realm) the same numbers as Heat, Inferno, Souls and Cauldron, in meters of fire.
+// In underworld (Theme.realm) the same numbers as Heat, Inferno, Souls and Cauldron, in meters of fire.
 // macOS look (DesktopWidgets.macLook): four rings with the load in the middle, the network
 // on a line of its own under them.
 Item {
@@ -294,7 +294,7 @@ Item {
         }
     }
 
-    // ---- pixel and hell ----
+    // ---- pixel and underworld ----
     function vramOf() {
         return root.vramText ? parseFloat(root.vramText) / Math.max(1, parseFloat(root.vramText.split("/")[1])) : 0;
     }
@@ -330,11 +330,11 @@ Item {
             "c": Theme.accent3
         }
     ]
-    readonly property string labelFont: Theme.hell ? Theme.fontHellText : Theme.fontBody
-    readonly property int labelPx: Theme.hell ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
+    readonly property string labelFont: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+    readonly property int labelPx: Theme.underworld ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
     function labelOf(r) {
-        // hell: the reading's plain name first, the circle's word after it (HellLook.label)
-        return Theme.hell ? HellLook.label(r.id, r.k) : r.k;
+        // underworld: the reading's plain name first, the circle's word after it (HellLook.label)
+        return Theme.underworld ? HellLook.label(r.id, r.k) : r.k;
     }
 
     // S: four numbers, two by two
@@ -352,16 +352,16 @@ Item {
                 readonly property var modelData: root.sReadings[index]
                 spacing: 0
                 PxText {
-                    text: Theme.hell && cell.modelData.id !== "net" ? root.labelOf(cell.modelData) : cell.modelData.k
+                    text: Theme.underworld && cell.modelData.id !== "net" ? root.labelOf(cell.modelData) : cell.modelData.k
                     kind: "tiny"
                     font.family: root.labelFont
-                    color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+                    color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
                 }
                 PxText {
                     text: cell.modelData.big || (cell.modelData.id === "gpu" && root.gpu < 0 ? "—" : Math.round(cell.modelData.v * 100) + "%")
-                    font.family: Theme.hell ? Theme.fontHellText : Theme.fontTitle
-                    font.pixelSize: Theme.hell ? Theme.hellTextPx(Theme.fs * 1.6) : Theme.fontPx(20, Theme.fontTitle)
-                    color: Theme.hell ? Theme.hellText : cell.modelData.c
+                    font.family: Theme.underworld ? Theme.fontHellText : Theme.fontTitle
+                    font.pixelSize: Theme.underworld ? Theme.hellTextPx(Theme.fs * 1.6) : Theme.fontPx(20, Theme.fontTitle)
+                    color: Theme.underworld ? Theme.hellText : cell.modelData.c
                 }
             }
         }
@@ -387,10 +387,10 @@ Item {
                     PxText {
                         width: parent.width / 2
                         text: root.labelOf(r.modelData)
-                        font.bold: !Theme.hell
+                        font.bold: !Theme.underworld
                         font.family: root.labelFont
                         font.pixelSize: root.labelPx
-                        color: Theme.hell ? Theme.hellTextDim : Theme.text
+                        color: Theme.underworld ? Theme.hellTextDim : Theme.text
                         elide: Text.ElideRight
                     }
                     PxText {
@@ -400,15 +400,15 @@ Item {
                         text: r.modelData.t
                         font.family: root.labelFont
                         font.pixelSize: root.labelPx
-                        color: Theme.hell ? Theme.hellText : Theme.textDim
+                        color: Theme.underworld ? Theme.hellText : Theme.textDim
                     }
                 }
                 PxBox {
                     width: parent.width
                     height: Theme.u * 6
                     sunken: true
-                    hell: Theme.hell
-                    color: Theme.hell ? Theme.hellSunken : Theme.sunken
+                    underworld: Theme.underworld
+                    color: Theme.underworld ? Theme.hellSunken : Theme.sunken
                     Row {
                         anchors.fill: parent
                         spacing: Math.max(1, Theme.u / 2)
@@ -419,8 +419,8 @@ Item {
                                 readonly property bool lit: index < Math.round(r.modelData.v * 16)
                                 width: parent ? (parent.width - 15 * parent.spacing) / 16 : 0
                                 height: parent ? parent.height : 0
-                                // hell: dried blood along the meter; past 80 % its last block is the one accent
-                                color: !lit ? "transparent" : !Theme.hell ? r.modelData.c : index === Math.round(r.modelData.v * 16) - 1 && r.modelData.v > 0.8 ? Theme.hellAccent : Theme.hellBlood
+                                // underworld: dried blood along the meter; past 80 % its last block is the one accent
+                                color: !lit ? "transparent" : !Theme.underworld ? r.modelData.c : index === Math.round(r.modelData.v * 16) - 1 && r.modelData.v > 0.8 ? Theme.hellAccent : Theme.hellBlood
                             }
                         }
                     }
@@ -443,7 +443,7 @@ Item {
                             // whole art pixels, at least one so a quiet minute still shows
                             height: Math.max(Theme.u, Math.round(v * hist.height / Theme.u) * Theme.u)
                             y: hist.height - height
-                            color: Theme.hell ? (v > 0.8 ? Theme.hellAccent : Theme.hellBlood) : Qt.alpha(r.modelData.c, 0.45 + v * 0.55)
+                            color: Theme.underworld ? (v > 0.8 ? Theme.hellAccent : Theme.hellBlood) : Qt.alpha(r.modelData.c, 0.45 + v * 0.55)
                         }
                     }
                 }
@@ -455,13 +455,13 @@ Item {
                 text: "↓ " + root.human(root.rx)
                 font.family: root.labelFont
                 font.pixelSize: root.labelPx
-                color: Theme.hell ? Theme.hellTextDim : Theme.ok
+                color: Theme.underworld ? Theme.hellTextDim : Theme.ok
             }
             PxText {
                 text: "↑ " + root.human(root.tx)
                 font.family: root.labelFont
                 font.pixelSize: root.labelPx
-                color: Theme.hell ? Theme.hellTextDim : Theme.accent2
+                color: Theme.underworld ? Theme.hellTextDim : Theme.accent2
             }
         }
         // L: the three busiest programs
@@ -469,7 +469,7 @@ Item {
             visible: root.size === "l"
             width: parent.width
             height: Math.max(1, Theme.u / 2)
-            color: Theme.hell ? Theme.hellRim : Qt.alpha(Theme.text, 0.2)
+            color: Theme.underworld ? Theme.hellRim : Qt.alpha(Theme.text, 0.2)
         }
         Repeater {
             model: root.size === "l" ? root.busiest : []
@@ -484,7 +484,7 @@ Item {
                     elide: Text.ElideRight
                     font.family: root.labelFont
                     font.pixelSize: root.labelPx
-                    color: Theme.hell ? Theme.hellText : Theme.text
+                    color: Theme.underworld ? Theme.hellText : Theme.text
                 }
                 PxText {
                     width: parent.width * 0.3
@@ -492,7 +492,7 @@ Item {
                     text: (proc.modelData.cpu >= 10 ? Math.round(proc.modelData.cpu) : proc.modelData.cpu.toFixed(1)) + "%"
                     font.family: root.labelFont
                     font.pixelSize: root.labelPx
-                    color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+                    color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
                 }
             }
         }
@@ -501,7 +501,7 @@ Item {
             text: I18n.t("считаю, кто занят…", "seeing who is busy…")
             kind: "tiny"
             font.family: root.labelFont
-            color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+            color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
         }
     }
 }

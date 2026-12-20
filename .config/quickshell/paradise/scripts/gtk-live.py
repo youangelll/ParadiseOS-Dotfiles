@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GTK in ParadiseOS's colours and window decorations — live, heaven and hell.
+"""GTK in ParadiseOS's colours and window decorations — live, heaven and underworld.
 
 usage: gtk-live.py PALETTE.json      (run by render-templates.py, entry "gtk-live")
 
@@ -10,7 +10,7 @@ ParadiseOS colours (~/.config/gtk-3.0/paradise.css, rendered just before) and th
 decorations (templates/gtk3-decor.css: the buttons as angel-niri draws its title bars — the
 glyphs × _ □ over a shadow, a plate under the pointer, red under ×, or keys
 (templates/gtk-decor-keys.css after it, palette key decorKeys); the header in the menu
-colour; obsidian and blood in hell) on top. Two copies, ParadiseOS-a and ParadiseOS-b, take
+colour; obsidian and blood in underworld) on top. Two copies, ParadiseOS-a and ParadiseOS-b, take
 turns: the new look goes into the one not in use and gtk-theme switches to it, so open
 GTK 3 apps — and Helium/Chromium set to the "GTK" theme, its title bar buttons
 included — change at once. The user's own gtk-3.0/paradise.css becomes a stub then (it
@@ -333,7 +333,7 @@ def live(pal):
     d10 = pal.get("skin") == "desktop10"
     if d10:
         # Match angel-niri's stacking_title.rs for both GTK versions.
-        size, hover, close = {"win11": (10, 0.06, "#c42b1c"), "angel": (9, 0.18, "#e84038")}.get(
+        size, hover, close = {"win11": (10, 0.06, "#c42b1c"), "guardian": (9, 0.18, "#e84038")}.get(
             pal.get("d10ButtonLook"), (10, 0.10, "#e81123"))
         pal = dict(pal, d10GlyphSize=size, d10Hover=hover, d10Close=close,
                    d10ButtonEdge="left" if pal.get("d10ButtonsSide") == "left" else "right")
@@ -343,7 +343,7 @@ def live(pal):
     decor4_tpl = SHELL / ("templates/gtk4-decor%s.css" % tail)
     # Settings → Windows → «Window buttons» → Keys: their CSS after the decorations
     keys_css = "" if mac or d10 or not pal.get("decorKeys") else "\n" + (SHELL / "templates/gtk-decor-keys.css").read_text()
-    # the palette CSS's frames, next to it, in the apps' colours (hell's while the demon rules)
+    # the palette CSS's frames, next to it, in the apps' colours (underworld's while the demoness rules)
     apps = dict(pal, **(pal.get("apps") or {}))
     step("frames gtk-3.0", frames, GTK3, apps)
     step("frames gtk-4.0", frames, GTK4, apps)

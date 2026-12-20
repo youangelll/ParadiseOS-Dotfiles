@@ -29,7 +29,7 @@ Item {
     // the Golden Gate skin's System Settings: the rows in one rounded box, a shade off the page
     readonly property bool mac: settingsSkin === "goldengate"
     // the ParadiseOS look: the caption inside the card
-    readonly property bool angel: fluent && !mac
+    readonly property bool guardian: fluent && !mac
     property bool unfolded: false
     // only the Golden Gate skin folds a sub-page into a "Title ›" row; in the ParadiseOS look the
     // settings tree alone says what waits under «Ещё…» (tree.json "more"), a card never folds
@@ -87,17 +87,17 @@ Item {
     readonly property bool classic: (settingsSkin === "classic" || settingsSkin === "p5") && !fluent
     readonly property int b: Math.max(1, Theme.u / 2)
     implicitWidth: col.implicitWidth + Theme.pad * 2
-    implicitHeight: bare ? col.implicitHeight : fluent ? (foldable ? fold.y + fold.height + (folded ? 0 : col.implicitHeight + Theme.u * 4) : col.y + col.implicitHeight + Theme.u * (pixelLayout ? 5 : angel ? 4 : 3)) : classic ? card.y + col.implicitHeight + Theme.pad * 2 : col.y + col.implicitHeight + Theme.pad
+    implicitHeight: bare ? col.implicitHeight : fluent ? (foldable ? fold.y + fold.height + (folded ? 0 : col.implicitHeight + Theme.u * 4) : col.y + col.implicitHeight + Theme.u * (pixelLayout ? 5 : guardian ? 4 : 3)) : classic ? card.y + col.implicitHeight + Theme.pad * 2 : col.y + col.implicitHeight + Theme.pad
 
     // ---- the ParadiseOS look: one raised card, the caption inside ----
     PxBox {
-        visible: root.angel && !root.bare && root.outlined && root.page?.desktop10Settings !== true
+        visible: root.guardian && !root.bare && root.outlined && root.page?.desktop10Settings !== true
         width: root.width
         height: root.height
         color: Theme.mix(Theme.toneOf(root.settingsSkin, "face"), Theme.toneOf(root.settingsSkin, "faceAlt"), 0.6)
     }
     Rectangle {
-        visible: root.angel && !root.outlined && head.visible && root.page?.desktop10Settings !== true
+        visible: root.guardian && !root.outlined && head.visible && root.page?.desktop10Settings !== true
         x: col.x
         y: col.y - Theme.u
         width: col.width
@@ -238,8 +238,8 @@ Item {
         // open as a sub-page, its title is the page's heading already (the folding card says it)
         visible: root.openSub !== root.title && !root.foldable && root.title !== "" && !root.bare
         height: visible ? implicitHeight : 0
-        x: root.pixelLayout ? col.x : root.classic ? Theme.u * 2 : root.angel ? Theme.u * 3 : Theme.u * 6
-        y: root.classic ? 0 : Theme.u * (root.pixelLayout ? 5 : root.angel ? 4 : 3)
+        x: root.pixelLayout ? col.x : root.classic ? Theme.u * 2 : root.guardian ? Theme.u * 3 : Theme.u * 6
+        y: root.classic ? 0 : Theme.u * (root.pixelLayout ? 5 : root.guardian ? 4 : 3)
         spacing: Theme.u * 3
         leftPadding: root.classic || root.pixelLayout ? 0 : Theme.u * 2
         rightPadding: root.pixelLayout ? 0 : Theme.u * 2
@@ -249,8 +249,8 @@ Item {
             visible: root.icon !== "" && !root.mac && !root.d10
             name: root.icon || "heart"
             anchors.verticalCenter: parent.verticalCenter
-            pixel: root.classic || root.angel ? Math.max(1, Theme.u - 1) : Theme.u
-            ink: root.p5 ? Theme.p5AccentInk : root.angel ? Theme.accent2 : root.settingsSkin === "stream" ? Theme.streamLive : root.settingsSkin === "windose" ? Theme.windoseRose : Theme.toneOf(root.settingsSkin, "textDim")
+            pixel: root.classic || root.guardian ? Math.max(1, Theme.u - 1) : Theme.u
+            ink: root.p5 ? Theme.p5AccentInk : root.guardian ? Theme.accent2 : root.settingsSkin === "stream" ? Theme.streamLive : root.settingsSkin === "windose" ? Theme.windoseRose : Theme.toneOf(root.settingsSkin, "textDim")
         }
         PxText {
             width: root.pixelLayout ? Math.min(implicitWidth, Math.max(0, col.width
@@ -260,9 +260,9 @@ Item {
             text: root.title
             kind: root.classic || root.fluent ? "body" : "title"
             font.pixelSize: root.d10 ? 20 : script ? Theme.scriptPx(Math.max(basePx, Theme.sizeTiny + 2)) : p5Body ? Theme.p5BodyPx(basePx) : basePx
-            font.capitalization: root.angel && !root.d10 ? Font.AllUppercase : Font.MixedCase
-            font.letterSpacing: root.angel && !root.d10 ? Theme.u / 2 : 0
-            color: root.d10 ? Theme.text : root.p5 ? Theme.p5AccentInk : root.angel ? Theme.accent2 : root.settingsSkin === "stream" ? Theme.streamText : root.settingsSkin === "windose" ? Theme.windoseInk : Theme.toneOf(root.settingsSkin, "textDim")
+            font.capitalization: root.guardian && !root.d10 ? Font.AllUppercase : Font.MixedCase
+            font.letterSpacing: root.guardian && !root.d10 ? Theme.u / 2 : 0
+            color: root.d10 ? Theme.text : root.p5 ? Theme.p5AccentInk : root.guardian ? Theme.accent2 : root.settingsSkin === "stream" ? Theme.streamText : root.settingsSkin === "windose" ? Theme.windoseInk : Theme.toneOf(root.settingsSkin, "textDim")
             font.bold: !root.d10
             font.weight: root.d10 ? Font.DemiBold : Font.Bold
             anchors.verticalCenter: parent.verticalCenter
@@ -279,9 +279,9 @@ Item {
         id: col
         readonly property bool fixedWidth: true // PxToggle wraps its label to fit
         visible: !root.folded
-        x: root.bare ? 0 : root.angel ? root.cardPadding : root.fluent ? Theme.u * 3 : Theme.pad
-        y: root.bare ? 0 : root.fluent ? (root.foldable ? fold.y + fold.height + Theme.u * 3 : root.angel ? head.y + head.height + Theme.u * (root.pixelLayout ? 3 : 2) : container.y + Theme.u * 3) : root.classic ? card.y + Theme.pad : head.y + head.height + Theme.u * 4
-        width: root.bare ? root.width : root.width - (root.angel ? root.cardPadding * 2 : root.fluent ? Theme.u * 6 : Theme.pad * 2)
-        spacing: root.angel ? 0 : root.fluent ? Theme.u * 2 : root.spacing
+        x: root.bare ? 0 : root.guardian ? root.cardPadding : root.fluent ? Theme.u * 3 : Theme.pad
+        y: root.bare ? 0 : root.fluent ? (root.foldable ? fold.y + fold.height + Theme.u * 3 : root.guardian ? head.y + head.height + Theme.u * (root.pixelLayout ? 3 : 2) : container.y + Theme.u * 3) : root.classic ? card.y + Theme.pad : head.y + head.height + Theme.u * 4
+        width: root.bare ? root.width : root.width - (root.guardian ? root.cardPadding * 2 : root.fluent ? Theme.u * 6 : Theme.pad * 2)
+        spacing: root.guardian ? 0 : root.fluent ? Theme.u * 2 : root.spacing
     }
 }

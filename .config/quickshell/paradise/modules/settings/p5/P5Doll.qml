@@ -8,7 +8,7 @@ import "P5Lines.js" as Lines
 
 // The P5 window's character, part of the background like Joker in P5's menus, big and cut by the
 // window's edges: the owner's dynamic poses (dolls/, made by assets/settings-p5/dolls/import.py
-// from ~/Pictures/ParadiseOS_Dynamic_Poses) — the angel in the light theme, a sister of the circles
+// from ~/Pictures/ParadiseOS_Dynamic_Poses) — the guardian in the light theme, a sister of the circles
 // per section in the dark one. A pose is a little puppet: the arms and legs turn a few degrees
 // round their joints, the pupils follow the pointer, her head bobs as she talks; it all
 // moves in hard steps. Every section frames her its own way (`shots`) and every tab anew
@@ -19,7 +19,7 @@ Item {
     id: root
 
     // who can be in a shot (picked per section by its name)
-    property var cast: ["angel"]
+    property var cast: ["guardian"]
     property var shots: ({})
     property real zone: 0.24
     // wide: where her right edge and her top go (this item's coordinates); -1: by `zone` and the shot
@@ -59,7 +59,7 @@ Item {
     readonly property bool en: I18n.english
 
     // ---- the dolls ----
-    readonly property var everyone: ["angel", "limbo", "heresy", "fraud", "greed"]
+    readonly property var everyone: ["guardian", "limbo", "heresy", "fraud", "greed"]
     property var docs: ({})
     Instantiator {
         model: root.everyone
@@ -86,7 +86,7 @@ Item {
         return h;
     }
     // who sits in which section when they share (the dark): each sister where her sin is at
-    // home — Vera doubting the system (and the angel's own section), Lucky hoarding devices and
+    // home — Vera doubting the system (and the guardian's own section), Lucky hoarding devices and
     // programs, Lisa greeting and dressing up (the show, the fakes), the network and the stream,
     // Sola in the quiet of windows, search and accessibility
     readonly property var seats: ({
@@ -105,7 +105,7 @@ Item {
         })
     function whoFor(name) {
         if (cast.length < 2)
-            return cast[0] || "angel";
+            return cast[0] || "guardian";
         return cast.includes(seats[name]) ? seats[name] : cast[hash(name) % cast.length];
     }
     // her poses dealt out, never the same art twice while there are enough (the owner, 23.10:
@@ -132,7 +132,7 @@ Item {
     // ---- the shot on screen ----
     property string shot: ""
     property int variant: 0
-    property string who: "angel"
+    property string who: "guardian"
     property var pose: null
     readonly property var layers: pose ? pose.layers : []
     // a layer of the pose on screen
@@ -326,7 +326,7 @@ Item {
         shot = name;
         variant = v || 0;
         settle(name);
-        if (who !== "angel" && !sistersSeen.includes(who))
+        if (who !== "guardian" && !sistersSeen.includes(who))
             sistersSeen = sistersSeen.concat([who]);
         if (still || cut || !width)
             return;
@@ -374,7 +374,7 @@ Item {
         interval: 60000
         onTriggered: root.speak(Lines.react(root.who, "idle", root.en))
     }
-    // the sisters she has been in the dark this session (the angel remembers them, a few times)
+    // the sisters she has been in the dark this session (the guardian remembers them, a few times)
     property var sistersSeen: []
 
     // ---- the puppet ----
@@ -686,7 +686,7 @@ Item {
         Flat {
             x: 3
             y: 3
-            solid: root.resting ? "transparent" : root.who === "angel" ? root.black : root.paper
+            solid: root.resting ? "transparent" : root.who === "guardian" ? root.black : root.paper
         }
         ShaderEffectSource {
             id: tex
@@ -734,19 +734,19 @@ Item {
             }
         }
     }
-    // flat as P5 draws Joker: the angel black, accent and paper; a sister black, accent and a
+    // flat as P5 draws Joker: the guardian black, accent and paper; a sister black, accent and a
     // pale accent (the owner, 23.10: «плоские в стиле P5»); cut by brightness, her own way
     component Flat: ShaderEffect {
         width: 288
         height: 416
         property var source: tex
-        readonly property bool angel: root.who === "angel"
+        readonly property bool guardian: root.who === "guardian"
         property color dark: root.black
         property color mid: root.accent
-        property color light: angel ? root.paper : Theme.mix(root.accent, root.paper, 0.55)
+        property color light: guardian ? root.paper : Theme.mix(root.accent, root.paper, 0.55)
         property color solid: "transparent"
-        property real cut1: angel ? 0.5 : 0.2
-        property real cut2: angel ? 0.84 : 0.55
+        property real cut1: guardian ? 0.5 : 0.2
+        property real cut2: guardian ? 0.84 : 0.55
         property vector4d eyes: Qt.vector4d(0, 0, 0, 0)
         property size eyeR: Qt.size(0, 0)
         property color glow: root.paper

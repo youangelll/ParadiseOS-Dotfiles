@@ -30,12 +30,12 @@ Singleton {
 
     // ---- the look: ParadiseOS's pixel windows or macOS Golden Gate cards ----
     // Config.desktop.widgetStyle: "auto" follows the skin (Golden Gate → cards), "pixel", "mac".
-    // In hell (Theme.realm) the circle's look stays whatever the style: the built-in widgets
+    // In underworld (Theme.realm) the circle's look stays whatever the style: the built-in widgets
     // and the plugins that know it ("macLook") draw a card face of their own, the host draws
     // the card (widgets/MacWidgetCard) and drags it by the whole card in edit mode.
     readonly property string style: ["auto", "pixel", "mac"].includes(Config.desktop.widgetStyle) ? Config.desktop.widgetStyle : "auto"
     readonly property bool macStyle: Config.ready && (style === "mac" || (style === "auto" && (GoldenGate.on || Serp.on)))  // serp-skin
-    readonly property bool macLook: macStyle && !Theme.hell
+    readonly property bool macLook: macStyle && !Theme.underworld
     // macOS widget measures (points, grown with the font scale): 16 pt inside, 22 pt corners
     function mpx(v) {
         return Math.round(v * Theme.fs);
@@ -189,14 +189,14 @@ Singleton {
         onTriggered: root.advance()
     }
 
-    // ---- heaven ⇄ hell: the widgets burn over (DesktopWidgetHost draws it) ----
-    // While the demon rules (and Y2K → Widgets in hell is on) the widgets live in
-    // hell. A swap holds them until the glass breaks (Angel.holdWidgets); then they
+    // ---- heaven ⇄ underworld: the widgets burn over (DesktopWidgetHost draws it) ----
+    // While the demoness rules (and Y2K → Widgets in underworld is on) the widgets live in
+    // underworld. A swap holds them until the glass breaks (Guardian.holdWidgets); then they
     // burn over in burnMs — the old look goes, Theme.realm flips at the middle and
     // the new one shows. At start-up they are simply where they belong.
-    readonly property bool hellWanted: Config.ready && Angel.demon && Config.y2k.hellWidgets
+    readonly property bool hellWanted: Config.ready && Guardian.demoness && Config.y2k.hellWidgets
     property real burn: 1                    // 0 → 1 through a burn-over; 1 = settled
-    property string burnTo: ""               // "hell" | "heaven" while burning
+    property string burnTo: ""               // "underworld" | "heaven" while burning
     readonly property bool burning: burnTo !== ""
     readonly property int burnMs: 1500
     property bool _realmSet: false
@@ -213,16 +213,16 @@ Singleton {
         }
     }
     Connections {
-        target: Angel
+        target: Guardian
         function onHoldWidgetsChanged() {
-            if (!Angel.holdWidgets)
+            if (!Guardian.holdWidgets)
                 Qt.callLater(root.settleRealm);
         }
     }
     function settleRealm() {
-        if (!Config.ready || Angel.holdWidgets)
+        if (!Config.ready || Guardian.holdWidgets)
             return;
-        const want = hellWanted ? "hell" : "heaven";
+        const want = hellWanted ? "underworld" : "heaven";
         if (!_realmSet) {
             _realmSet = true;
             Theme.realm = want;
@@ -230,8 +230,8 @@ Singleton {
         }
         if (want === (burning ? burnTo : Theme.realm))
             return;
-        // the quiet switch (Angel.instant, C1): straight over, no burn
-        if (Angel.instant || Motion.still) {
+        // the quiet switch (Guardian.instant, C1): straight over, no burn
+        if (Guardian.instant || Motion.still) {
             burnAnim.stop();
             burnTo = "";
             burn = 1;
@@ -243,7 +243,7 @@ Singleton {
     }
     // dev/owner (`paradise helper realm`): burn over to the other side and back, for a look
     function burnPreview(to) {
-        burnTo = to === "hell" || to === "heaven" ? to : (Theme.hell ? "heaven" : "hell");
+        burnTo = to === "underworld" || to === "heaven" ? to : (Theme.underworld ? "heaven" : "underworld");
         burnAnim.restart();
         return burnTo;
     }
@@ -362,7 +362,7 @@ Singleton {
     }
 
     // `sizes`: the layouts it has (S/M/L in the right-click menu; L shows more). The pixel and
-    // hell looks follow them; the macOS cards keep one layout (DesktopWidgets.macLook)
+    // underworld looks follow them; the macOS cards keep one layout (DesktopWidgets.macLook)
     readonly property var builtin: [
         {
             "type": "clock",
@@ -426,12 +426,12 @@ Singleton {
             "sizes": ["s", "m", "l"]
         },
         {
-            // hell's own: offered, shown and spun only while the demon rules
+            // underworld's own: offered, shown and spun only while the demoness rules
             "type": "hellwheel",
-            "label": I18n.t("Колесо Ада", "Wheel of Hell"),
+            "label": I18n.t("Колесо Ада", "Wheel of Underworld"),
             "icon": "pentagram",
             "title": "wheel666",
-            "hell": true
+            "underworld": true
         }
     ]
     // the types that became others (2026-10-09): cava → music S, nowplaying → music M, gif → picture
@@ -480,9 +480,9 @@ Singleton {
                 "title": p.desktopTitle || p.id,
                 "plugin": p
             }))
-    // the demon's widgets (the Wheel of Hell) don't exist in heaven: not offered, not shown
+    // the demoness's widgets (the Wheel of Underworld) don't exist in heaven: not offered, not shown
     // (they stay in the settings and come back with her)
-    readonly property var types: builtin.filter(t => !t.hell || Angel.hellShown).concat(pluginTypes)
+    readonly property var types: builtin.filter(t => !t.underworld || Guardian.hellShown).concat(pluginTypes)
     readonly property var widgets: (Config.desktop.widgets || []).filter(w => !!typeInfo(w.type))
 
     // "clock.exe" → "clock.sh": the ending picked in Settings → Appearance (I18n.exe)

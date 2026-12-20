@@ -38,7 +38,7 @@ Item {
             width: parent.width
             compact: true
             mac: Skin.macWidgets
-            hell: Theme.hell
+            underworld: Theme.underworld
         }
         PxText {
             width: parent.width
@@ -48,7 +48,7 @@ Item {
             maximumLineCount: 3
             kind: Brain.spoken ? "body" : "tiny"
             font.family: Serp.on ? Serp.font : Skin.macWidgets ? Skin.font : Theme.fontBody  // serp-skin
-            color: Theme.hell ? (Brain.spoken ? Theme.hellText : Theme.hellTextDim) : (Brain.spoken ? Skin.text : Skin.textDim)
+            color: Theme.underworld ? (Brain.spoken ? Theme.hellText : Theme.hellTextDim) : (Brain.spoken ? Skin.text : Skin.textDim)
         }
     }
 }

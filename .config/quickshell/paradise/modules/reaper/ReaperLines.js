@@ -21,8 +21,8 @@ function L(who, ru, en) {
 const days = {
     1: [
         L("boss", "Смерть. Наконец-то. Души копятся в коридоре уже третье тысячелетие.", "Death. At last. The souls have been piling up in the hall for three millennia."),
-        L("boss", "Работа простая: налево — Рай, направо — Ад.", "The job is simple: left is Heaven, right is Hell."),
-        L("boss", "С ножом — в Ад. Все остальные — в Рай. Справится даже скелет.", "Knife — Hell. Everyone else — Heaven. Even a skeleton could do it."),
+        L("boss", "Работа простая: налево — Рай, направо — Ад.", "The job is simple: left is Heaven, right is Underworld."),
+        L("boss", "С ножом — в Ад. Все остальные — в Рай. Справится даже скелет.", "Knife — Underworld. Everyone else — Heaven. Even a skeleton could do it."),
         L("death", "А премия будет?", "Is there a bonus?"),
         L("boss", "Премия — это вечность. Работай.", "The bonus is eternity. Get to work.")
     ],
@@ -33,7 +33,7 @@ const days = {
         L("plague", "Колбасу резал. Не задавай вопросов — их потом пишут в отчёт.", "Slicing sausage. Don't ask questions, they end up in a report.")
     ],
     3: [
-        L("boss", "Пошли рогатые. Рога — в Ад.", "Here come the horned ones. Horns go to Hell."),
+        L("boss", "Пошли рогатые. Рога — в Ад.", "Here come the horned ones. Horns go to Underworld."),
         L("boss", "Но нимб важнее рогов. Смотри в памятку: что выше, то и решает.", "But a halo beats horns. Check the memo: the higher rule decides."),
         L("death", "Кто вообще носит нимб и рога сразу?", "Who wears a halo and horns at once?"),
         L("boss", "Менеджеры среднего звена.", "Middle management.")
@@ -41,7 +41,7 @@ const days = {
     4: [
         L("famine", "Привет... У тебя не найдётся чего-нибудь поесть?", "Hi... You wouldn't have anything to eat?"),
         L("death", "Я Смерть. У меня только коса.", "I'm Death. All I have is a scythe."),
-        L("famine", "Жаль. Шеф сказал: с бутылкой — в Ад. Пить на том свете нельзя.", "Pity. The Boss says: a bottle goes to Hell. No drinking in the afterlife."),
+        L("famine", "Жаль. Шеф сказал: с бутылкой — в Ад. Пить на том свете нельзя.", "Pity. The Boss says: a bottle goes to Underworld. No drinking in the afterlife."),
         L("famine", "А есть можно? Нет? Так я и думал.", "And eating? No? I thought so.")
     ],
     5: [
@@ -51,7 +51,7 @@ const days = {
         L("boss", "Там никак. В этом весь смысл.", "Down there is nothing. That's the whole point.")
     ],
     6: [
-        L("war", "СМЕРТЬ! Почему в Аду кошки?! Они дерут мне плащ!", "DEATH! Why are there cats in Hell?! They're shredding my cloak!"),
+        L("war", "СМЕРТЬ! Почему в Аду кошки?! Они дерут мне плащ!", "DEATH! Why are there cats in Underworld?! They're shredding my cloak!"),
         L("war", "Шеф решил: кто пришёл с котом — в Рай. Вместе с котом.", "The Boss decided: whoever comes with a cat goes to Heaven. Cat included."),
         L("death", "А если с котом и с бутылкой?", "And with a cat and a bottle?"),
         L("war", "Кот важнее. Кот всегда важнее.", "The cat wins. The cat always wins.")
@@ -90,7 +90,7 @@ const after = {
         L("boss", "Время вышло. У тебя, к счастью, его бесконечно много. Ещё раз.", "Time's up. Luckily you have an infinite amount of it. Again.")
     ],
     "mistakes": [
-        L("boss", "Ты отправила праведника в Ад. Он уже пишет жалобу.", "You sent a saint to Hell. He's already writing a complaint."),
+        L("boss", "Ты отправила праведника в Ад. Он уже пишет жалобу.", "You sent a saint to Underworld. He's already writing a complaint."),
         L("boss", "Три ошибки. Бухгалтерия плачет.", "Three mistakes. Accounting is crying."),
         L("boss", "Ещё одна такая смена — и пойдёшь сортировать носки в Чистилище.", "One more shift like that and you'll sort socks in Limbo.")
     ]

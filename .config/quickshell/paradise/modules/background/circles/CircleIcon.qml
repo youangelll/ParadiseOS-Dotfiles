@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 import qs.widgets
 
-// An entry's icon in a circle's menu look: hell's bone and dim ink, the accent on the one
+// An entry's icon in a circle's menu look: underworld's bone and dim ink, the accent on the one
 // you're on. `ink` is the outline (dark on the looks drawn on paper).
 PxIcon {
     property bool hot: false

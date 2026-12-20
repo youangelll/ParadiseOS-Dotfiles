@@ -262,7 +262,7 @@ Item {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             PxText {
-                                text: root.greeting + ", " + (Quickshell.env("USER") || "angel") + " ♡"
+                                text: root.greeting + ", " + (Quickshell.env("USER") || "guardian") + " ♡"
                                 kind: "title"
                             }
                             PxText {
@@ -623,7 +623,7 @@ Item {
                     }
                     PxText {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: !root.got ? "" : !root.lockScope.previewing ? I18n.t("капсула откроется на рабочем столе ✦", "the capsule opens on the desktop ✦") : (root.got.kind === "skin" ? I18n.t("скин ангела: ", "the angel's skin: ") : I18n.t("карточка: ", "card: ")) + root.got.name
+                        text: !root.got ? "" : !root.lockScope.previewing ? I18n.t("капсула откроется на рабочем столе ✦", "the capsule opens on the desktop ✦") : (root.got.kind === "skin" ? I18n.t("скин ангела: ", "the guardian's skin: ") : I18n.t("карточка: ", "card: ")) + root.got.name
                         kind: "title"
                         font.bold: true
                     }

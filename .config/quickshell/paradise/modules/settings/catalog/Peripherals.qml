@@ -322,7 +322,7 @@ CatPage {
                         model: [
                             {
                                 "value": "realm",
-                                "label": Theme.realm === "hell" ? I18n.t("Ад", "Hell") : I18n.t("Тема", "Theme")
+                                "label": Theme.realm === "underworld" ? I18n.t("Ад", "Underworld") : I18n.t("Тема", "Theme")
                             },
                             {
                                 "value": "traffic",
@@ -485,10 +485,10 @@ CatPage {
             onToggled: v => Config.peripherals.fullAlert = v
         }
         CatToggle {
-            label: Angel.demon ? I18n.t("Демоница замечает", "The demon notices") : I18n.t("Ангел замечает", "The angel notices")
+            label: Guardian.demoness ? I18n.t("Демоница замечает", "The demoness notices") : I18n.t("Ангел замечает", "The guardian notices")
             hint: I18n.t("говорит, какое устройство садится; молчит в играх и на стриме", "Says which device is running low; quiet in games and on stream")
-            checked: Config.peripherals.angel
-            onToggled: v => Config.peripherals.angel = v
+            checked: Config.peripherals.guardian
+            onToggled: v => Config.peripherals.guardian = v
         }
     }
     CatGroup {

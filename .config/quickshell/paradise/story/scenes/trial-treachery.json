@@ -5,7 +5,7 @@
     "en": "Trial: Treachery"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -27,7 +27,7 @@
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Ты бросил{g:|а|(а)} её. Скажи, почему.",
@@ -41,7 +41,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "…Иди. Там, наверху, светло.",
@@ -60,7 +60,7 @@
             "treachery": "+1"
           },
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Лёд стал толще.",
@@ -76,7 +76,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Лёд не слышит молчания.",

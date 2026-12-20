@@ -24,7 +24,7 @@ Item {
     readonly property int cell: s * 44
     readonly property int perRow: Math.max(1, Math.min(AltTab.items.length, Math.floor(((host.screen ? host.screen.width : 1920) * 0.78) / (cell + s * 4))))
     // Ame has something to say every time it opens
-    readonly property var lines: [[I18n.t("Какое окошко, P-chan? ♡", "Which one, P-chan? ♡"), "どれにする？"], [I18n.t("Выбирай быстрее, я жду~", "Pick faster, I'm waiting~"), "はやくはやく〜"], [I18n.t("Ame смотрит ✧", "Ame is watching ✧"), "みてるよ"], [I18n.t("Только не закрывай меня!", "Just don't close me!"), "しんどい…"], [I18n.t("Интернет-ангел одобряет ✧", "Internet Angel approves ✧"), "超てんちゃん"]]
+    readonly property var lines: [[I18n.t("Какое окошко, P-chan? ♡", "Which one, P-chan? ♡"), "どれにする？"], [I18n.t("Выбирай быстрее, я жду~", "Pick faster, I'm waiting~"), "はやくはやく〜"], [I18n.t("Ame смотрит ✧", "Ame is watching ✧"), "みてるよ"], [I18n.t("Только не закрывай меня!", "Just don't close me!"), "しんどい…"], [I18n.t("Интернет-ангел одобряет ✧", "Internet Guardian approves ✧"), "超てんちゃん"]]
     readonly property var line: lines[AltTab.serial % lines.length]
     implicitWidth: body.width + s * 4
     implicitHeight: titleBar.height + body.height + status.height + s * 6

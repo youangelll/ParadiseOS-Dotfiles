@@ -38,7 +38,7 @@ OpenAI и Claude, русский и английский интерфейс. [Р
   "menuComponent": "Menu.qml",
   "barWidget": "BarWidget.qml",
   "desktopWidget": "DesktopWidget.qml",
-  "realms": ["heaven", "hell"],
+  "realms": ["heaven", "underworld"],
   "settings": "Settings.qml",
   "settingsNear": "display",
   "main": "Main.qml",
@@ -48,7 +48,7 @@ OpenAI и Claude, русский и английский интерфейс. [Р
 
 `settingsNear` (optional): the settings page your plugin's own page goes right after, so it sits
 next to its topic (`display`, `network`, `sound`, `keyboard`, `windows`, `wallpaper`, `start`,
-`helper`, `stream-angel`, `game`…; the page ids are in `modules/settings/tree.json`). Without it
+`helper`, `stream-guardian`, `game`…; the page ids are in `modules/settings/tree.json`). Without it
 the page is listed under Apps.
 
 Все поля кроме `id`/`name` необязательны. `themes` — в каких темах плагин выглядит
@@ -131,7 +131,7 @@ QtObject {
 
 | что | токены |
 |---|---|
-| какая тема | `Skin.mac`, `Skin.pixel`, `Skin.name` (`"pixel"` / `"mac"` / `"hell"`), `Skin.macWidgets` — вид виджетов рабочего стола (у них свой стиль в Настройках → Виджеты; в `desktopWidget` проверяй его), `Skin.hell`, `Skin.dark` |
+| какая тема | `Skin.mac`, `Skin.pixel`, `Skin.name` (`"pixel"` / `"mac"` / `"underworld"`), `Skin.macWidgets` — вид виджетов рабочего стола (у них свой стиль в Настройках → Виджеты; в `desktopWidget` проверяй его), `Skin.underworld`, `Skin.dark` |
 | цвета | `accent`, `accentText`, `text`, `textDim`, `textFaint`, `surface` (тело карточки; в macOS — стекло), `surfaceAlt`, `sunken`, `separator`, `hover`, `danger`, `ok`, `warn`, `shadow`; `Skin.mix(a, b, t)` |
 | панель | `Skin.ink(screenName)` — цвет виджета панели: в macOS строка меню чёрная или белая по обоям под ней (с фоном строки и в «Островках» – цвета темы), виджет одноцветный, как «menu bar extra» |
 | шрифт | `font`, `titleFont`, `mono`, `fontSize("small" / "body" / "title" / "big" / "huge")`, `smallSize`, `textSize`, `titleSize`, `bigSize`, `renderType` (проще — `PxText { kind }`) |
@@ -150,7 +150,7 @@ Glass, с «Уменьшить прозрачность» — плотная; `s
 
 Правила:
 
-- ни `#rrggbb`, ни имён шрифтов, ни голых пикселей — только токены (`Theme.hell…` —
+- ни `#rrggbb`, ни имён шрифтов, ни голых пикселей — только токены (`Theme.underworld…` —
   внутри адского облика);
 - свою рамку, фаску, заголовок и «name.exe» не рисуй — это делает хост;
 - в macOS — без пиксель-арта: значки `MacIcon { name: "gauge" }` (Lucide, список в
@@ -177,7 +177,7 @@ Glass, с «Уменьшить прозрачность» — плотная; `s
   "id": "clicker", "name": "Кликер", "version": "0.1.0", "icon": "heart",
   "enabledByDefault": false,
   "themes": ["pixel", "mac"],
-  "realms": ["heaven", "hell"],
+  "realms": ["heaven", "underworld"],
   "barWidget": "BarWidget.qml",
   "desktopTitle": "clicker",
   "desktopWidget": "DesktopWidget.qml",
@@ -201,7 +201,7 @@ Item {
     property var widget
 
     readonly property int clicks: plugin ? plugin.get("clicks", 0) : 0
-    readonly property string countText: (Theme.hell ? I18n.t("душ: ", "souls: ") : I18n.t("кликов: ", "clicks: ")) + clicks
+    readonly property string countText: (Theme.underworld ? I18n.t("душ: ", "souls: ") : I18n.t("кликов: ", "clicks: ")) + clicks
 
     implicitWidth: Math.max(col.implicitWidth, Skin.px(150))
     implicitHeight: col.implicitHeight
@@ -219,12 +219,12 @@ Item {
         PxText {                                   // шрифт и размер темы выберет сам
             text: root.countText
             kind: Skin.macWidgets ? "big" : "body"
-            color: Theme.hell ? Theme.hellFlame : Skin.text
+            color: Theme.underworld ? Theme.hellFlame : Skin.text
         }
         PxButton {                                 // фаска в пикселе, капсула в macOS
             text: "+1"
             accent: true
-            hell: Theme.hell
+            underworld: Theme.underworld
             compact: true
             onClicked: if (root.plugin) root.plugin.set("clicks", root.clicks + 1)
         }
@@ -285,9 +285,9 @@ Companion, стрим-статы, веб-поиск (результаты и в 
 пиксельным адом, а виджеты рабочего стола сгорают и встают адскими (Y2K →
 Ангел или демон → «Виджеты в аду»). Виджет плагина должен уметь оба вида:
 
-- в манифесте `"realms": ["heaven", "hell"]` — «я рисую ад сам». Без этого
+- в манифесте `"realms": ["heaven", "underworld"]` — «я рисую ад сам». Без этого
   ParadiseOS в аду перекрашивает виджет шейдером (запасной вариант);
-- `Theme.realm` — `"heaven"` или `"hell"`, `Theme.hell` — `true` в аду. Просто
+- `Theme.realm` — `"heaven"` или `"underworld"`, `Theme.underworld` — `true` в аду. Просто
   привязывайся к ним: переключение идёт посреди сгорания, само сгорание и адскую
   рамку (обсидиан, пламя, капли) рисует хост — сам переход не анимируй;
 - ад — не перекраска, а своя версия с теми же данными и кнопками на тех же
@@ -300,12 +300,12 @@ Companion, стрим-статы, веб-поиск (результаты и в 
   акцент. Цвета задаёт текущий вид ада (`story/circles.json`, `HellLook`), они могут
   меняться на ходу — привязывайся к токенам, не копируй значения. `hellText`,
   `hellTextDim` и `hellAccent` всегда читаются на `hellPlate` (контраст ≥ 4.5:1);
-- шрифты ада: заголовки — `Theme.fontHell` (Jacquard 12 Hell, пиксельная готика с
+- шрифты ада: заголовки — `Theme.fontHell` (Jacquard 12 Underworld, пиксельная готика с
   латиницей и кириллицей), чётко в `Theme.hellPx(n)` = 21·n px; символы и эмодзи она не
   пишет — проверяй `Theme.hellCovers(text)` (старое имя `Theme.latin(text)` работает так же);
   текст — `Theme.fontHellText` (Departure Mono), чётко в `Theme.hellTextPx(n)` = 11·n px;
   `Theme.roman(n)` — римские цифры;
-- контролы: `PxBox { hell: Theme.hell }`, `PxButton { hell: Theme.hell }`;
+- контролы: `PxBox { underworld: Theme.underworld }`, `PxButton { underworld: Theme.underworld }`;
   иконки `skull`, `pentagram`, `fire`.
 
 Встроенные виджеты (часы, sysmon, cava, музыка) — живые примеры.
@@ -417,17 +417,17 @@ IDs must contain lowercase letters, digits or hyphens and be unique within the p
 
 `plugin-settings` updates primitive settings only in the contributing plugin's namespace. `settings` opens that plugin's own settings page. Choosing a built-in palette clears the last plugin selection; choosing a cursor or picker theme preserves the desktop color palette. Older ParadiseOS versions ignore the optional field, so plugins should retain their own settings controls.
 
-### Assistant panel in the angel/demon menu
+### Assistant panel in the guardian/demoness menu
 
 An enabled plugin service can register one optional helper panel:
 
 ```qml
-Angel.registerAssistant(plugin.id, provider)
+Guardian.registerAssistant(plugin.id, provider)
 // provider is a QObject with helperTitle (string) and helperUrl (QML URL).
 // On service destruction:
-Angel.unregisterAssistant(plugin.id, provider)
+Guardian.unregisterAssistant(plugin.id, provider)
 ```
 
-Registration returns false if another provider already owns the slot. Unregistration checks both ID and object identity. The helper adds a menu button and loads the plugin's panel only while its assistant menu is open; keyboard focus is enabled on demand. The panel supplies its own input, model requests and confirmation controls. The built-in Ask/settings search and story dialogue remain separate. Older shells have no hook: feature-detect `typeof Angel.registerAssistant === "function"` before registering.
+Registration returns false if another provider already owns the slot. Unregistration checks both ID and object identity. The helper adds a menu button and loads the plugin's panel only while its assistant menu is open; keyboard focus is enabled on demand. The panel supplies its own input, model requests and confirmation controls. The built-in Ask/settings search and story dialogue remain separate. Older shells have no hook: feature-detect `typeof Guardian.registerAssistant === "function"` before registering.
 
 Optional provider properties `helperBusy` (bool) and `helperMood` (string: thinking/waiting/happy/concerned, empty at rest) enable short character gestures. New gestures respect calm motion, dragging and story transitions; the plugin should clear a temporary mood after its reaction. These properties never initiate model requests.

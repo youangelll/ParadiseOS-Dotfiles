@@ -3,7 +3,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The way into a circle of hell (Settings → Appearance → Motion, D4): the real veil
+// The way into a circle of underworld (Settings → Appearance → Motion, D4): the real veil
 // (shaders/circle_veil, as modules/y2k/CircleTransition draws it) comes down over a little
 // desk, the circle's number and name come up out of the dark, the dark lifts on the circle's
 // own colours. variant: the motion level — full (the blow shakes the screen), calm (slower,

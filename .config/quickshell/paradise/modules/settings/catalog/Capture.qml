@@ -139,7 +139,7 @@ CatPage {
         CatCustom {
             present: Config.capture.shotPreview
             label: I18n.t("Где миниатюра", "Where the thumbnail goes")
-            hint: I18n.t("«Сама» — в свободное место, мимо ангела и виджетов; или клик по месту на мониторе", "«By itself»: a free place, clear of the angel and the widgets; or click a place on the display")
+            hint: I18n.t("«Сама» — в свободное место, мимо ангела и виджетов; или клик по месту на мониторе", "«By itself»: a free place, clear of the guardian and the widgets; or click a place on the display")
             CatBox {
                 Flow {
                     id: whereRow

@@ -7,13 +7,13 @@ import qs.config
 
 // Cursor theme: one theme everywhere (niri, GTK, Qt, X11/XWayland, Steam, Flatpak).
 // scripts/cursors.py downloads/builds the themes and writes every config.
-// Hell: while the demon rules the pointer is Config.cursor.hell — "circle" (the default): the
+// Underworld: while the demoness rules the pointer is Config.cursor.underworld — "circle" (the default): the
 // circle's own (story/circles.json → cursor, ParadiseOS-Circle-<Circle>), changing as she takes you
 // from circle to circle, in the variation of the mood (`mood`: "" | "tip" | "alive" — how close
-// the player is to this circle's demon, Story.demonStep: close is the accent tip, your own a
-// rare animation); or one hell theme always. Built on first use, put on only
+// the player is to this circle's demoness, Story.demonStep: close is the accent tip, your own a
+// rare animation); or one underworld theme always. Built on first use, put on only
 // when it changes (a new circle, a new mood step: cursors.py apply rewrites niri, GTK, X11…).
-// The angel brings yours back. Your own pick stays in Config.cursor.theme the whole time. If
+// The guardian brings yours back. Your own pick stays in Config.cursor.theme the whole time. If
 // you never picked one, the cursor that was there before (niri's) is kept in
 // Config.cursor.beforeHell.
 Singleton {
@@ -21,28 +21,28 @@ Singleton {
 
     readonly property string theme: Config.cursor.theme || Quickshell.env("XCURSOR_THEME") || ""
     readonly property int size: Config.cursor.theme || hellOn ? Config.cursor.size : (parseInt(Quickshell.env("XCURSOR_SIZE")) || 24)
-    // the theme on screen right now: the demon's while she rules
-    readonly property bool hellOn: Config.ready && Angel.demon && !!Config.cursor.hell
+    // the theme on screen right now: the demoness's while she rules
+    readonly property bool hellOn: Config.ready && Guardian.demoness && !!Config.cursor.underworld
     // the mood's variation of the circle's cursor: "" (as it is) | "tip" | "alive"
     readonly property int demonStep: Story.ready && Story.inHell ? Story.demonStep : 0
     readonly property string mood: demonStep >= 3 ? "alive" : demonStep >= 2 ? "tip" : ""
-    readonly property bool byCircle: Config.cursor.hell === "circle"
-    // the circle's own theme now (hell before any circle: ParadiseOS Hell)
+    readonly property bool byCircle: Config.cursor.underworld === "circle"
+    // the circle's own theme now (underworld before any circle: ParadiseOS Underworld)
     readonly property string circleTheme: {
         const c = HellLook.circle;
         if (!c || c === "base" || !catalog.some(e => e.circle === c))
-            return "ParadiseOS-Hell";
+            return "ParadiseOS-Underworld";
         const base = "ParadiseOS-Circle-" + c.charAt(0).toUpperCase() + c.slice(1);
         return base + (mood === "tip" ? "-Tip" : mood === "alive" ? "-Alive" : "");
     }
-    readonly property string hellTheme: byCircle ? circleTheme : Config.cursor.hell
-    // heaven's in the angel's mood (Story.angelStep): cooling, ParadiseOS Glitter loses its
+    readonly property string hellTheme: byCircle ? circleTheme : Config.cursor.underworld
+    // heaven's in the guardian's mood (Story.angelStep): cooling, ParadiseOS Glitter loses its
     // sparkle (ParadiseOS Pixel); cold for good, ParadiseOS's own arrow frosts over (ParadiseOS Frost).
     // Someone else's theme stays as it is.
     readonly property int angelStep: Story.ready ? Story.angelStep : 0
     // the Golden Gate skin: macOS's black arrow — "macOS" (ful1e5/apple_cursor, redrawn, GPL-3.0,
     // the catalog's "macos") when it is installed, else capitaine-cursors (drawn after macOS's
-    // cursors, LGPL-3.0, from the distribution) — while it is on and the demon doesn't rule; the
+    // cursors, LGPL-3.0, from the distribution) — while it is on and the demoness doesn't rule; the
     // cursor before it comes back when it goes (Config.cursor.beforeMac). Settings → Golden Gate →
     // «Pixel Mac cursor» (Config.mac.pixelCursor, off by default): ParadiseOS Mac Pixel instead, the
     // same cursors as 12×12 pixel art with a halo (frostpix's pc-kit, after apple_cursor, GPL-3.0)
@@ -108,9 +108,9 @@ Singleton {
         Qt.callLater(sync);
     }
     property var catalog: []
-    readonly property var heavenly: catalog.filter(c => c.realm !== "hell" && !c.hidden)
-    // the hell themes one can pick: the six and the circles' own (not their mood variations)
-    readonly property var hellish: catalog.filter(c => c.realm === "hell" && !c.hidden)
+    readonly property var heavenly: catalog.filter(c => c.realm !== "underworld" && !c.hidden)
+    // the underworld themes one can pick: the six and the circles' own (not their mood variations)
+    readonly property var hellish: catalog.filter(c => c.realm === "underworld" && !c.hidden)
     property var other: []              // cursor themes found on the system
     property var status: ({})           // where which theme is set
     property string log: ""
@@ -137,7 +137,7 @@ Singleton {
         worker.command = ["python3", script, "install", id].concat(colors());
         worker.running = true;
     }
-    // your pick (Settings → Cursor). In hell it waits for the angel.
+    // your pick (Settings → Cursor). In underworld it waits for the guardian.
     function apply(themeName, sz) {
         if (worker.running)
             return;
@@ -153,15 +153,15 @@ Singleton {
         if (hellOn) {
             _pending = true;
             Qt.callLater(sync);
-            log = I18n.t("Запомнила. Пока правит демоница, курсор адский — твой вернётся вместе с ангелом.", "Saved. While the demon rules the cursor is hers — yours comes back with the angel.");
+            log = I18n.t("Запомнила. Пока правит демоница, курсор адский — твой вернётся вместе с ангелом.", "Saved. While the demoness rules the cursor is hers — yours comes back with the guardian.");
             return;
         }
         put(themeName, sz);
     }
-    // the theme the demon puts on (Settings → Cursor → Hell): "circle" = the circle's own,
+    // the theme the demoness puts on (Settings → Cursor → Underworld): "circle" = the circle's own,
     // a theme = always that one, "" = she leaves the cursor alone
     function setHell(themeName) {
-        Config.cursor.hell = themeName;
+        Config.cursor.underworld = themeName;
         if (themeName && themeName !== "circle")
             Config.cursor.hellPick = themeName;
         _attempt = "";
@@ -187,12 +187,12 @@ Singleton {
         install("paradise", true);
     }
 
-    // ---- heaven ⇄ hell ----
-    // What should be on the system now: the demon's theme while she rules; back
-    // from hell yours, or what niri had before her if you never picked one. Runs
+    // ---- heaven ⇄ underworld ----
+    // What should be on the system now: the demoness's theme while she rules; back
+    // from underworld yours, or what niri had before her if you never picked one. Runs
     // after every listing, so it only ever acts on fresh status.
     property bool _listed: false
-    property bool _pending: false       // picked in hell: put on when the angel is back
+    property bool _pending: false       // picked in underworld: put on when the guardian is back
     property string _attempt: ""        // what sync last tried: never the same twice in a row
     onHellOnChanged: {
         _attempt = "";
@@ -211,7 +211,7 @@ Singleton {
         _attempt = "";
         Qt.callLater(sync);
     }
-    // older settings: "ParadiseOS-Hell" was the default before the circles had their own — it
+    // older settings: "ParadiseOS-Underworld" was the default before the circles had their own — it
     // becomes "circle" once (a later pick is the player's own and stays). A beat after Config
     // is ready: the file's values land just after `ready`
     Timer {
@@ -220,8 +220,8 @@ Singleton {
         onTriggered: {
             if (!Config.ready || Config.cursor.hellByCircle)
                 return;
-            if (Config.cursor.hell === "ParadiseOS-Hell")
-                Config.cursor.hell = "circle";
+            if (Config.cursor.underworld === "ParadiseOS-Underworld")
+                Config.cursor.underworld = "circle";
             Config.cursor.hellByCircle = true;
         }
     }
@@ -237,7 +237,7 @@ Singleton {
     }
     function isHell(themeName) {
         const e = entryOf(themeName);
-        return !!e && e.realm === "hell";
+        return !!e && e.realm === "underworld";
     }
     function wanted() {
         const sz = Config.cursor.size || 24;
@@ -355,14 +355,14 @@ Singleton {
                 else if (r.theme && worker.after) {
                     // freshly built: apply it (a size nudge makes niri reload the same theme name)
                     const t = r.theme, sz = Config.cursor.size || 24;
-                    // the demon's, or heaven's in the angel's mood (Frost): put on, never made the pick
-                    const hell = (root.hellOn && t === root.hellTheme) || (!root.hellOn && t === root.heavenTheme && t !== Config.cursor.theme);
+                    // the demoness's, or heaven's in the guardian's mood (Frost): put on, never made the pick
+                    const underworld = (root.hellOn && t === root.hellTheme) || (!root.hellOn && t === root.heavenTheme && t !== Config.cursor.theme);
                     Qt.callLater(() => {
                         if (Shell.dev)
                             return;
-                        if (!hell && root.allowed(t) !== t) {
+                        if (!underworld && root.allowed(t) !== t) {
                             Qt.callLater(root.sync);
-                        } else if (hell || (Config.cursor.theme === t && !root.hellOn)) {
+                        } else if (underworld || (Config.cursor.theme === t && !root.hellOn)) {
                             worker.command = ["python3", root.script, "apply", t, String(sz + 1)];
                             worker.after = "";
                             worker.nudgeBack = sz;

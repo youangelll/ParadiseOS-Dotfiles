@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Steam client in ParadiseOS's colours, heaven and hell and every circle (a Millennium
+"""The Steam client in ParadiseOS's colours, heaven and underworld and every circle (a Millennium
 theme; entry "steam" of templates/templates.json).
 
   steam-theme.py build PALETTE.json   write the theme for the palette (realm, circle, mode)
@@ -19,7 +19,7 @@ How it follows: data/steam/paradise.js (Millennium loads it into every Steam win
 recolours Steam's own stylesheets by what each colour is — greys onto ParadiseOS's surfaces and
 text by brightness, blues onto the accent, greens onto "ok", reds onto "danger" — as
 --ao-* variables, and fetches colors.json, the variables' values, every few seconds. So a new
-palette, the light or dark mode, the demon's hell and its circles reach an open Steam on the
+palette, the light or dark mode, the demoness's underworld and its circles reach an open Steam on the
 fly; the store and the community are other sites and only take the colours on their next
 page (webkit.css, written with them).
 """
@@ -62,9 +62,9 @@ def lum(c):
 def colours(pal):
     """The --ao-* variables: s0…s7 the ramp Steam's greys land on (dark to light as Steam
     sees them), the accent and its lighter text, ok and danger, and a few names for the CSS."""
-    hell = pal.get("realm") == "hell" and pal.get("hell")
-    if hell:
-        h = {k: rgb(v) for k, v in hell.items() if isinstance(v, str) and v.startswith("#")}
+    underworld = pal.get("realm") == "underworld" and pal.get("underworld")
+    if underworld:
+        h = {k: rgb(v) for k, v in underworld.items() if isinstance(v, str) and v.startswith("#")}
         ramp = [h["edge"], h["sunken"], h["body"], h["face"], h["faceAlt"], h["textDim"], h["text"],
                 mix(h["text"], (1, 1, 1), 0.35)]
         accent, accent_text = h["accent"], mix(h["accent"], h["text"], 0.35)
@@ -94,10 +94,10 @@ def colours(pal):
         "accent": hexa(accent), "accentText": hexa(accent_text), "onAccent": hexa(on_accent),
         "ok": hexa(ok), "danger": hexa(danger),
         "desk": out["s1"], "line": out["s4"], "text": out["s6"],
-        "realm": "hell" if hell else "heaven", "mode": "dark" if dark else "light",
+        "realm": "underworld" if underworld else "heaven", "mode": "dark" if dark else "light",
     })
-    if hell:
-        out["circle"] = pal["hell"].get("circle", "")
+    if underworld:
+        out["circle"] = pal["underworld"].get("circle", "")
     return out
 
 

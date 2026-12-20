@@ -8,8 +8,8 @@ import "../widgets/Logos.js" as Logos
 
 // fastfetch in ParadiseOS's style (Settings → System → fastfetch): scripts/fastfetch_style.py
 // writes ~/.config/fastfetch/config.jsonc and its picture in the theme's colours with the
-// emblem of Settings → Bar → Logo. Horns while the demon rules, like everywhere else; hell's
-// own fastfetch, one per circle, is scripts/terminal-hell.py's (ThemeExport.fastfetchHell).
+// emblem of Settings → Bar → Logo. Horns while the demoness rules, like everywhere else; underworld's
+// own fastfetch, one per circle, is scripts/terminal-underworld.py's (ThemeExport.fastfetchHell).
 // Style "own": the config is the user's; scripts/fastfetch-logo.py only draws the emblem
 // into logo.txt, as before.
 Singleton {
@@ -25,19 +25,19 @@ Singleton {
             "hint": I18n.t("значок с «Пуска» покрупнее, короткие строки, сетап с ценами", "the Start emblem, bigger; short lines and your gear with its prices")
         },
         {
-            "id": "angel",
-            "name": I18n.t("Ангелочек", "Angel"),
+            "id": "guardian",
+            "name": I18n.t("Ангелочек", "Guardian"),
             "hint": I18n.t("крылатое сердце с нимбом и таблеткой, все показания и сколько стоит сетап", "the winged heart with the halo and pill, every reading and what your gear cost")
         },
         {
             "id": "helper",
-            "name": I18n.t("Ангел говорит", "The angel talks"),
-            "hint": I18n.t("она сама: здоровается, показывает комп и комментирует цену сетапа (в аду — демоница)", "she does it herself: says hi, shows the computer and has a word on your gear's price (the demon in hell)")
+            "name": I18n.t("Ангел говорит", "The guardian talks"),
+            "hint": I18n.t("она сама: здоровается, показывает комп и комментирует цену сетапа (в аду — демоница)", "she does it herself: says hi, shows the computer and has a word on your gear's price (the demoness in underworld)")
         },
         {
             "id": "receipt",
             "name": I18n.t("Чек", "Receipt"),
-            "hint": I18n.t("чек магазина ParadiseOS: железо, сетап по ценам и ИТОГО (в аду — договор на душу)", "an ParadiseOS store receipt: the hardware, the gear priced and the TOTAL (in hell, a contract for your soul)")
+            "hint": I18n.t("чек магазина ParadiseOS: железо, сетап по ценам и ИТОГО (в аду — договор на душу)", "an ParadiseOS store receipt: the hardware, the gear priced and the TOTAL (in underworld, a contract for your soul)")
         },
         {
             "id": "passport",
@@ -90,12 +90,12 @@ Singleton {
         command: ["sh", "-c", "command -v fastfetch"]
         onExited: code => root.installed = code === 0
     }
-    readonly property bool demon: Angel.demon
+    readonly property bool demoness: Guardian.demoness
     readonly property var palette: ({
             "#": Theme.hex(Theme.dark ? Theme.mix(Theme.accent, Theme.edge, 0.55) : Theme.edge),
             "o": Theme.hex(Theme.accent),
-            "x": Theme.hex(demon && emblem === "star" ? Qt.color("#7a0a1e") : Theme.accent2),
-            "y": demon && emblem === "star" ? "#e0203a" : Theme.hex(Theme.mix(Theme.accent3, Qt.color("#ffd84a"), 0.6)),
+            "x": Theme.hex(demoness && emblem === "star" ? Qt.color("#7a0a1e") : Theme.accent2),
+            "y": demoness && emblem === "star" ? "#e0203a" : Theme.hex(Theme.mix(Theme.accent3, Qt.color("#ffd84a"), 0.6)),
             "w": "#ffffff",
             "f": Theme.hex(Theme.mix(Theme.accent2, "#ffffff", 0.55)),
             "r": "#e0203a",
@@ -113,10 +113,10 @@ Singleton {
             "lang": I18n.english ? "en" : "ru"      // the words in the pictures (the receipt, her lines)
         })
     function args(cmd, style) {
-        return ["python3", Quickshell.shellDir + "/scripts/fastfetch_style.py", cmd, "--style", style, "--emblem-rows", JSON.stringify(Logos.emblem(emblem, demon)), "--emblem-palette", JSON.stringify(palette), "--colors", JSON.stringify(colors), "--emblem", demon ? "" : emblem, "--anim", String(animSeconds)];
+        return ["python3", Quickshell.shellDir + "/scripts/fastfetch_style.py", cmd, "--style", style, "--emblem-rows", JSON.stringify(Logos.emblem(emblem, demoness)), "--emblem-palette", JSON.stringify(palette), "--colors", JSON.stringify(colors), "--emblem", demoness ? "" : emblem, "--anim", String(animSeconds)];
     }
     // what the files should show; empty = not ready yet
-    readonly property string signature: !Config.ready ? "" : JSON.stringify([style, Config.bar.logoFastfetch, emblem, demon, palette, colors, animSeconds])
+    readonly property string signature: !Config.ready ? "" : JSON.stringify([style, Config.bar.logoFastfetch, emblem, demoness, palette, colors, animSeconds])
     onSignatureChanged: debounce.restart()
 
     Timer {
@@ -132,7 +132,7 @@ Singleton {
             if (root.style !== "own")
                 writer.command = root.args("apply", root.style);
             else
-                writer.command = !Config.bar.logoFastfetch ? ["python3", Quickshell.shellDir + "/scripts/fastfetch-logo.py", "--restore"] : ["python3", Quickshell.shellDir + "/scripts/fastfetch-logo.py", "--emblem", root.emblem, "--rows", JSON.stringify(Logos.emblem(root.emblem, root.demon)), "--palette", JSON.stringify(root.palette)];
+                writer.command = !Config.bar.logoFastfetch ? ["python3", Quickshell.shellDir + "/scripts/fastfetch-logo.py", "--restore"] : ["python3", Quickshell.shellDir + "/scripts/fastfetch-logo.py", "--emblem", root.emblem, "--rows", JSON.stringify(Logos.emblem(root.emblem, root.demoness)), "--palette", JSON.stringify(root.palette)];
             writer.running = true;
         }
     }

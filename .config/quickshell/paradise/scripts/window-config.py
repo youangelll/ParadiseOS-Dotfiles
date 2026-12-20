@@ -18,7 +18,7 @@
               the lens at the pointer) | false (no block)
       quit:   true (Mod+Ctrl+Shift+Escape → `paradise game off`, out of the game at once,
               services/Game) | false (no block)
-      streamAngel: true (Mod+Alt+A → the angel on stream: on the bar ⇄ hidden, and the rule
+      streamAngel: true (Mod+Alt+A → the guardian on stream: on the bar ⇄ hidden, and the rule
               that makes her window for OBS see-through on the screens) | false (no block)
       chalk:  true (Mod+Alt+left button held → `paradise chalk on`, let go → `off`: the chalk, services/Chalk;
               press/release binds, angel-niri only — on another niri `niri validate` fails and
@@ -153,7 +153,7 @@ def render_keys(alttab, lens, quit=False, stream_angel=False, chalk=False, peek=
     if lens:
         out += [LS_BEGIN, "// the lens at the pointer: its keys are in the binds below", LS_END]
     if quit:
-        out += [QT_BEGIN, "// out of ParadiseOS's game at once: no angel, demon, novel or hell", QT_END]
+        out += [QT_BEGIN, "// out of ParadiseOS's game at once: no guardian, demoness, novel or underworld", QT_END]
     if chalk:
         out += [CH_BEGIN, "// the chalk: its key is in the binds below", CH_END]
     if peek:
@@ -237,8 +237,8 @@ def read_apps():
     return rules
 
 
-SA_BEGIN = "// >>> ParadiseOS stream angel (Настройки → Y2K → Ангел на стриме)"
-SA_END = "// <<< ParadiseOS stream angel"
+SA_BEGIN = "// >>> ParadiseOS stream guardian (Настройки → Y2K → Ангел на стриме)"
+SA_END = "// <<< ParadiseOS stream guardian"
 STREAM_VIEW = "paradise ipc call paradise streamer view"
 
 

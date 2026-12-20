@@ -156,12 +156,12 @@ Singleton {
     readonly property var dayLook: night || macLook || desktop10 || dayLookId === "scheme" ? null : dayLooks[dayLookId]
 
     function generated(isDark) {
-        // the accent "from the wallpaper" is heaven's only: hell wears hell's own, one for every
-        // circle (a new picture in hell used to recolour everything, 2026-10-08). Not the
+        // the accent "from the wallpaper" is heaven's only: underworld wears underworld's own, one for every
+        // circle (a new picture in underworld used to recolour everything, 2026-10-08). Not the
         // circle's: a new Theme.accent re-binds the whole shell, and following the circle made
         // the switch in the dark between circles freeze it for 170–440 ms (the circles' own
-        // colours come through Theme.hell*)
-        const seed = Qt.color(root.hell ? HellLook.fallback.palette.accent : Config.appearance.customAccent || "#f0b3ff");
+        // colours come through Theme.underworld*)
+        const seed = Qt.color(root.underworld ? HellLook.fallback.palette.accent : Config.appearance.customAccent || "#f0b3ff");
         if (!isDark) {
             // the paper and the ink stay; the wallpaper gives the spot colour (a grey one stays grey)
             const sat = seed.hslSaturation < 0.1 ? seed.hslSaturation : 0.95;
@@ -529,11 +529,11 @@ Singleton {
     readonly property var flavor: desktop10 ? desktop10Palette : dayLook || schemeFlavor
 
     // ---- the Golden Gate skin (Config.settingsUi.skin "goldengate"): macOS 27's colours ----
-    // While the skin is on and the demon doesn't rule, the palette is a Mac's — light or dark,
+    // While the skin is on and the demoness doesn't rule, the palette is a Mac's — light or dark,
     // the accent picked in its Appearance — so everything that follows ParadiseOS's colours (GTK,
     // Qt, the terminals, Telegram, Steam, the browsers, the shell's own pixel windows) looks like
     // a Mac too. services/GoldenGate takes its accent from here.
-    readonly property bool macLook: Config.ready && Config.settingsUi.skin === "goldengate" && realm !== "hell"
+    readonly property bool macLook: Config.ready && Config.settingsUi.skin === "goldengate" && realm !== "underworld"
     // a palette with its own paper (a named scheme, a day look) over the legacy roles: what it
     // doesn't say — the outline, the shadow, the 16 colours — comes from what it does
     function baseOf(fl, isDark, isNight) {
@@ -673,8 +673,8 @@ Singleton {
     readonly property real shadowAlpha: zine ? (dayLook && dayLook.shadowAlpha || 1) : dark ? 0.55 : 0.35
     // the Win10 skin (Config.settingsUi.skin "win10", the 2026-10-27 references): ParadiseOS classic
     // with RetroUI's bubbles, hard shadows, striped progress and Start tiles (StartTiles).
-    // The paradise only — hell and Golden Gate keep their own.
-    readonly property bool win10: Config.ready && Config.settingsUi.skin === "win10" && !hell && !macLook
+    // The paradise only — underworld and Golden Gate keep their own.
+    readonly property bool win10: Config.ready && Config.settingsUi.skin === "win10" && !underworld && !macLook
     readonly property bool desktop10: Config.ready && Config.settingsUi.skin === "desktop10"
         && (Config.desktop10Ready || Config.readOnly || Quickshell.env("PARADISE_DEV") === "1" || Quickshell.env("PARADISE_TEST") === "1")
     // the system icon theme changed under a running shell (ThemeExport counts it): image://icon/
@@ -806,15 +806,15 @@ Singleton {
         return false;
     }
 
-    // ---- the two dimensions: heaven and hell ----
-    // The desktop widgets live in one of them: heaven (the usual look) or hell while
-    // the demon rules (Y2K → Angel or demon → Widgets in hell). DesktopWidgets sets
+    // ---- the two dimensions: heaven and underworld ----
+    // The desktop widgets live in one of them: heaven (the usual look) or underworld while
+    // the demoness rules (Y2K → Guardian or demoness → Widgets in underworld). DesktopWidgets sets
     // `realm` midway through the widgets' burn, so a widget can simply bind to it:
-    //   color: Theme.hell ? Theme.hellEmber : Theme.accent
-    // Plugins declare that they draw both in manifest.json: "realms": ["heaven", "hell"].
+    //   color: Theme.underworld ? Theme.hellEmber : Theme.accent
+    // Plugins declare that they draw both in manifest.json: "realms": ["heaven", "underworld"].
     property string realm: "heaven"
-    readonly property bool hell: realm === "hell"
-    // hell's palette: the circle's (config/HellLook.qml, story/circles.json), not the flavour's
+    readonly property bool underworld: realm === "underworld"
+    // underworld's palette: the circle's (config/HellLook.qml, story/circles.json), not the flavour's
     readonly property color hellBody: HellLook.palette.body
     readonly property color hellFace: HellLook.palette.face
     readonly property color hellFaceAlt: HellLook.palette.faceAlt
@@ -828,27 +828,27 @@ Singleton {
     readonly property color hellGold: HellLook.palette.gold
     readonly property color hellText: HellLook.palette.text
     readonly property color hellTextDim: HellLook.palette.textDim
-    // calm ground under text and icons, the thin rim of hell's frames, the one accent
+    // calm ground under text and icons, the thin rim of underworld's frames, the one accent
     readonly property color hellPlate: HellLook.palette.plate
     readonly property color hellRim: HellLook.palette.rim
     readonly property color hellAccent: HellLook.palette.accent
     readonly property color hellPanel: Qt.alpha(hellBody, Math.max(0.82, panelAlpha))
-    // the hell bar's roles (HellLook.barRoles): icons, the hover and the active plate, a
+    // the underworld bar's roles (HellLook.barRoles): icons, the hover and the active plate, a
     // sprite's body and its lighter parts — the accent only for a state
     readonly property color hellBarIcon: HellLook.barRole.barIcon
     readonly property color hellBarHover: HellLook.barRole.barHover
     readonly property color hellBarActive: HellLook.barRole.barActive
     readonly property color hellSprite: HellLook.barRole.sprite
     readonly property color hellSpriteHi: HellLook.barRole.spriteHi
-    // Jacquard 12 Hell (OFL, data/fonts): Jacquard 12, a pixel blackletter, with the Cyrillic
-    // drawn for ParadiseOS on its own grid (sources and the build: data/fonts/src/jacquard12-hell).
-    // Hell's headings, crisp at 21 px and its multiples (Theme.hellPx).
+    // Jacquard 12 Underworld (OFL, data/fonts): Jacquard 12, a pixel blackletter, with the Cyrillic
+    // drawn for ParadiseOS on its own grid (sources and the build: data/fonts/src/jacquard12-underworld).
+    // Underworld's headings, crisp at 21 px and its multiples (Theme.hellPx).
     readonly property string fontHell: hellFont.status === FontLoader.Ready ? hellFont.name : fontTitle
     function hellPx(n) {
         return 21 * Math.max(1, Math.round(n || 1));
     }
     // what the blackletter can write: Latin, Cyrillic and the usual punctuation (symbols
-    // and emoji go in the hell text font). The old name stays for plugins: "latin" meant
+    // and emoji go in the underworld text font). The old name stays for plugins: "latin" meant
     // "Jacquard can draw it" when it had no Cyrillic.
     function hellCovers(text) {
         return /^[\x20-\x7E\u00A0-\u00FF\u0401\u0410-\u044F\u0451\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u2116]*$/.test(String(text));
@@ -873,7 +873,7 @@ Singleton {
         id: hellFont
         source: Qt.resolvedUrl("../data/fonts/Jacquard12Hell-Regular.ttf")
     }
-    // Departure Mono (OFL, data/fonts): hell's text — labels, values, her lines. 11 px grid.
+    // Departure Mono (OFL, data/fonts): underworld's text — labels, values, her lines. 11 px grid.
     readonly property string fontHellText: hellTextFont.status === FontLoader.Ready ? hellTextFont.name : fontBody
     function hellTextPx(n) {
         return 11 * Math.max(1, Math.round(n || 1));
@@ -902,11 +902,11 @@ Singleton {
     // the cut-out letters of its headings: a font per letter, each with Cyrillic (the last
     // four come with ParadiseOS's fonts, ~/.local/share/fonts/paradise)
     readonly property var p5Ransom: [fontTitle, fontHell, fontP5Body, fontMono, dotGothicFont.status === FontLoader.Ready ? dotGothicFont.name : fontBody, fontHellText, "Press Start 2P", "Monocraft", "Tiny5", fontBody]
-    // (hell's lyrics used to have a font of their own; now the headings' — kept for plugins)
+    // (underworld's lyrics used to have a font of their own; now the headings' — kept for plugins)
     readonly property string fontLyricsHell: fontHell
 
     // ---- the grimoire's handwriting ----
-    // Caveat (OFL, data/fonts; Latin and Cyrillic): while Settings are the demon's book
+    // Caveat (OFL, data/fonts; Latin and Cyrillic): while Settings are the demoness's book
     // (SettingsView puts its window in scriptWindows), every PxText and field in that window
     // writes by hand, a size larger — a script's small letters need it to read. Elsewhere
     // nothing changes and nothing is looked up (PxText checks scriptWindows first).
@@ -972,7 +972,7 @@ Singleton {
             "Monocraft": 9,
             "Departure Mono": 11,
             "Silkscreen": 8,
-            "Jacquard 12 Hell": 12,
+            "Jacquard 12 Underworld": 12,
             "DotGothic16": 16,
             "Handjet P5": 16
         })

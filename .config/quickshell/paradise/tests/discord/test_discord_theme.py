@@ -30,10 +30,10 @@ PALETTE = {
     "hi": "#191d33", "lo": "#141722", "edge": "#141722", "accent": "#6871b3", "accent2": "#9ba1cc",
     "title1": "#6871b3", "title2": "#6871b3", "danger": "#ff4f6d", "ok": "#57e3a2",
     "select": "#6871b3", "selectText": "#141722", "shadow": "#000000", "color3": "#d8b56b",
-    "realm": "heaven", "hell": {}, "fontTitle": "Pixeloid Sans", "fontBody": "CozetteVector",
+    "realm": "heaven", "underworld": {}, "fontTitle": "Pixeloid Sans", "fontBody": "CozetteVector",
     "fontMono": "Pixeloid Mono", "sizeBody": 13,
 }
-HELL = dict(PALETTE, realm="hell", hell={
+HELL = dict(PALETTE, realm="underworld", underworld={
     "circle": "limbo", "body": "#160609", "face": "#2a0b10", "faceAlt": "#3d1016", "sunken": "#0c0305",
     "hi": "#6e1a21", "lo": "#0c0305", "edge": "#050102", "rim": "#3d1016", "text": "#f3d9c0",
     "textDim": "#a8857a", "accent": "#b3142b", "blood": "#b3142b", "flame": "#ffb02e",
@@ -159,8 +159,8 @@ class Build(Base):
         self.pal.write_text(json.dumps(HELL))
         self.run_script("build", str(self.pal))
         text = (self.home / ".local/share/paradise/discord/ParadiseOS.theme.css").read_text()
-        self.assertIn("for hell (limbo)", text)
-        self.assertIn('"Jacquard 12 Hell"', text)
+        self.assertIn("for underworld (limbo)", text)
+        self.assertIn('"Jacquard 12 Underworld"', text)
         self.assertIn("@font-face", text)
         self.assertIn("--ao-accent: #b3142b;", text)
         light = dict(PALETTE, mode="light", desk="#f6e9f0", face="#fff4fa", faceAlt="#f3e1ec",

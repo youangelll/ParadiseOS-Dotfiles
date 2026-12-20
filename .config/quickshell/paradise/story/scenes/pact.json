@@ -5,18 +5,18 @@
     "en": "The pact"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
       "type": "event",
       "trigger": "pact",
       "next": "offer",
-      "note": "the portal in hell, or a trial after `pactAfter` failed tries"
+      "note": "the portal in underworld, or a trial after `pactAfter` failed tries"
     },
     "offer": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Есть короче путь. Подпиши — выйдешь сейчас. Но кое-что моё останется у тебя наверху.",
@@ -33,7 +33,7 @@
             "fraud": "+1"
           },
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Подписано. Не теряй.",
@@ -49,7 +49,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Как хочешь. Тогда пешком.",

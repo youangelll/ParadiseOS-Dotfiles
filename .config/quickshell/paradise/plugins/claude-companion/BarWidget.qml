@@ -16,7 +16,7 @@ Item {
     property var barWindow
 
     readonly property string limitMode: plugin ? plugin.get("barLimit", "off") : "off"   // five | week | both | off
-    // the hell bar draws the mask itself (Breath.barLook) instead of tinting it; the popup
+    // the underworld bar draws the mask itself (Breath.barLook) instead of tinting it; the popup
     // open is the state the bar shows
     property bool hellBar: false
     readonly property bool barOpen: popup.visible
@@ -44,7 +44,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: !Usage.ok ? "—" : root.limitMode === "week" ? Usage.weekLeft + "%" : root.limitMode === "both" ? Usage.fiveLeft + "% · " + Usage.weekLeft + "%" : Usage.fiveLeft + "%"
             readonly property real remaining: root.limitMode === "week" ? Usage.weekLeft : Math.min(Usage.fiveLeft, root.limitMode === "both" ? Usage.weekLeft : 100)
-            // the hell bar: the text colour, the accent once the limit runs low (a state)
+            // the underworld bar: the text colour, the accent once the limit runs low (a state)
             color: root.mac ? (Usage.ok && remaining < 20 ? Skin.danger : Skin.ink(root.screenName)) : root.hellBar ? (Usage.ok && remaining < 20 ? Theme.hellAccent : Theme.hellText) : Usage.colorFor(remaining, Theme)
             font.bold: !root.mac
         }

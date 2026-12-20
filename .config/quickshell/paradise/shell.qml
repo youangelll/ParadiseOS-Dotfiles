@@ -204,9 +204,9 @@ ShellRoot {
         StreamMode.active; // OBS watcher: stream mode while live
         QsVersion.state; // an outdated Quickshell: one notification per version (scripts/qs-version.sh)
         Care.rebar; // Resizable BAR off in the BIOS: one notification each time it goes off (scripts/game-doctor.py rebar)
-        Angel.demon; // the corner helper's schedule (tips, the demon's pranks)
+        Guardian.demoness; // the corner helper's schedule (tips, the demoness's pranks)
         Achievements.loaded; // the achievements: counting starts with the shell (the game on only)
-        Diary.loaded; // the Angel's diary: a page written later comes as a card (the game on only)
+        Diary.loaded; // the Guardian's diary: a page written later comes as a card (the game on only)
         AltTab.ours; // Alt+Tab: windows in MRU order, niri's binds follow the chosen style
         InputConfig.numlock; // NumLock on login: checked once per login (scripts/numlock.py)
         FastfetchLogo.signature; // fastfetch draws the chosen emblem (Settings → Bar → Logo)
@@ -220,7 +220,7 @@ ShellRoot {
         Power.percent; // a laptop's battery: alerts, eco mode, idle on battery (services/Power)
         Backlight.available; // the backlight keys and the dimming before idle
         Gestures.status; // the touchpad's own gestures (scripts/gesture-watch.py)
-        Wellbeing.loaded; // screen time and the breaks the angel reminds of (Settings → Wellbeing)
+        Wellbeing.loaded; // screen time and the breaks the guardian reminds of (Settings → Wellbeing)
         Timers.loaded; // timers and pomodoros: one that ended while the shell was off still rings
         Capture.sorting; // niri's screenshots into month folders (scripts/screenshot-sort.py)
         Clipboard.history; // collect copies before the first opening of Win+V

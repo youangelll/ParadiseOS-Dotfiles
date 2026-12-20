@@ -6,7 +6,7 @@ import qs.widgets
 
 // The music widget's player (MusicWidget: M alone, L over the spectrum): cover, track and
 // controls of the current MPRIS player.
-// In hell (Theme.realm) the cover is the label of a burning record: a pixel disc
+// In underworld (Theme.realm) the cover is the label of a burning record: a pixel disc
 // that turns while the music plays, flames licking up from under it.
 // macOS look (DesktopWidgets.macLook): the cover with round corners, the track, a thin
 // progress line with the times and the controls in SF-like glyphs.
@@ -218,8 +218,8 @@ Item {
     PxText {
         visible: !root.mac && (!root.p || !Lyrics.title)
         anchors.centerIn: parent
-        text: Theme.hell ? I18n.t("тишина", "silence") : I18n.t("ничего не играет ♡", "nothing is playing ♡")
-        color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+        text: Theme.underworld ? I18n.t("тишина", "silence") : I18n.t("ничего не играет ♡", "nothing is playing ♡")
+        color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
     }
 
     Row {
@@ -233,13 +233,13 @@ Item {
 
             PxBox {
                 anchors.fill: parent
-                visible: !Theme.hell
+                visible: !Theme.underworld
                 sunken: true
                 color: Theme.sunken
             }
             Image {
-                // heaven: the whole box; hell: the record's label in the middle
-                readonly property int side: Theme.hell ? vinyl.labelPx * 2 : parent.width
+                // heaven: the whole box; underworld: the record's label in the middle
+                readonly property int side: Theme.underworld ? vinyl.labelPx * 2 : parent.width
                 anchors.centerIn: parent
                 width: side
                 height: side
@@ -250,13 +250,13 @@ Item {
                 asynchronous: true
             }
 
-            // ---- hell: the record ----
+            // ---- underworld: the record ----
             // Drawn art pixel by art pixel in the circle's palette: grooves, a dull glint that
-            // moves an eighth of a turn every few seconds while it plays (hell is slow), and a
+            // moves an eighth of a turn every few seconds while it plays (underworld is slow), and a
             // clear hole where the cover shows through as the label.
             Canvas {
                 id: vinyl
-                visible: Theme.hell
+                visible: Theme.underworld
                 anchors.fill: parent
                 readonly property int n: Math.max(8, Math.floor(width / Theme.u))   // art pixels across
                 readonly property int labelPx: Math.round(n * 0.22) * Theme.u
@@ -307,51 +307,51 @@ Item {
             PxText {
                 width: parent.width
                 text: Lyrics.title
-                font.bold: !Theme.hell
-                font.family: Theme.hell ? Theme.fontHellText : Theme.fontBody
-                font.pixelSize: Theme.hell ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
-                color: Theme.hell ? Theme.hellText : Theme.text
+                font.bold: !Theme.underworld
+                font.family: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+                font.pixelSize: Theme.underworld ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
+                color: Theme.underworld ? Theme.hellText : Theme.text
                 elide: Text.ElideRight
             }
             PxText {
                 width: parent.width
                 text: Lyrics.artist
-                font.family: Theme.hell ? Theme.fontHellText : Theme.fontBody
-                font.pixelSize: Theme.hell ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
-                color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+                font.family: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+                font.pixelSize: Theme.underworld ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
+                color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
                 elide: Text.ElideRight
             }
             PxBox {
                 width: parent.width
                 height: Theme.u * 4
                 sunken: true
-                hell: Theme.hell
-                color: Theme.hell ? Theme.hellSunken : Theme.sunken
+                underworld: Theme.underworld
+                color: Theme.underworld ? Theme.hellSunken : Theme.sunken
                 Rectangle {
                     height: parent.height
                     width: root.p && root.p.length > 0 ? parent.width * Math.min(1, root.pos / root.p.length) : 0
-                    color: Theme.hell ? Theme.hellBlood : Theme.accent
+                    color: Theme.underworld ? Theme.hellBlood : Theme.accent
                 }
             }
             Row {
                 spacing: Theme.u * 2
                 PxButton {
                     compact: true
-                    hell: Theme.hell
+                    underworld: Theme.underworld
                     icon: "prev"
                     iconPixel: Math.max(1, Theme.u - 1)
                     onClicked: root.p.previous()
                 }
                 PxButton {
                     compact: true
-                    hell: Theme.hell
+                    underworld: Theme.underworld
                     icon: root.playing ? "pause" : "play"
                     iconPixel: Math.max(1, Theme.u - 1)
                     onClicked: root.p.togglePlaying()
                 }
                 PxButton {
                     compact: true
-                    hell: Theme.hell
+                    underworld: Theme.underworld
                     icon: "next"
                     iconPixel: Math.max(1, Theme.u - 1)
                     onClicked: root.p.next()

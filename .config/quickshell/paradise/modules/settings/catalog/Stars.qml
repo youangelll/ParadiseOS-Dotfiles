@@ -8,7 +8,7 @@ import qs.widgets
 import qs.modules.y2k
 import qs.modules.settings.kit
 
-// Heaven's stars (services/HeavenStars): the prayers and what they give — the angel's
+// Heaven's stars (services/HeavenStars): the prayers and what they give — the guardian's
 // skins and the album of cards — the day's tasks and the heavenly pass. The stars come from
 // the time at the computer, the daily login reward on the heaven lock, the tasks and the pass.
 CatPage {
@@ -142,10 +142,10 @@ CatPage {
             }
         }
     }
-    // ---- the angel's skins ----
+    // ---- the guardian's skins ----
     CatGroup {
         name: "stars-skins"
-        title: I18n.t("Скины ангела", "The angel's skins")
+        title: I18n.t("Скины ангела", "The guardian's skins")
         icon: "heart"
         CatNote {
             dim: true
@@ -178,8 +178,8 @@ CatPage {
                                 clip: true
                                 SpriteRig {
                                     id: rigPic
-                                    who: "angel"
-                                    angelVariant: Angel.angelLook === "glitch" || Angel.angelLook === "ophanim" ? Angel.angelLook : ""
+                                    who: "guardian"
+                                    angelVariant: Guardian.angelLook === "glitch" || Guardian.angelLook === "ophanim" ? Guardian.angelLook : ""
                                     px: ready ? Math.min(fit.width / rig.size[0], fit.height / rig.size[1]) : 1
                                     width: implicitWidth
                                     height: implicitHeight

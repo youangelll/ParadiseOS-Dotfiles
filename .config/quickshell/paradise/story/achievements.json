@@ -3,7 +3,7 @@
     "The achievements (services/Achievements). Edit here or on the owner's Settings page «Достижения: редактор»; «Опубликовать» ships the file.",
     "tier: one of `tiers` (easy first). icon: a pixel icon (widgets/Icons.js). secret: shown as ??? until earned.",
     "on: an event (services/Achievements → events, or act:<story/game.json action>), \"event:key\" for one kind; count: how many times (1); kinds: how many different keys instead.",
-    "within: seconds — the `count` events must come in a row, each at most this long after the one before (\"Six windows in a row\"). hell: true — hell's own card (also any card while the demon rules).",
+    "within: seconds — the `count` events must come in a row, each at most this long after the one before (\"Six windows in a row\"). underworld: true — underworld's own card (also any card while the demoness rules).",
     "cond: a condition like the scenes' (docs/STORY.md) over the game's variables + days hour calmDays closeOwn mac earned chapters, count(\"event\") kinds(\"event\") got(\"id\"). With `on` both must hold.",
     "reward: a heaven thing it opens (or a thing of story/items.json: it lies in the card, e.g. the diary key) (services/Heaven → items); a thing no achievement gives is open to everyone. The game off: all of heaven is open, no achievements."
   ],
@@ -41,13 +41,13 @@
       "icon": "heart",
       "name": {
         "ru": "Привет, ангел",
-        "en": "Hello, angel"
+        "en": "Hello, guardian"
       },
       "desc": {
         "ru": "Кликнуть по ангелу в углу",
-        "en": "Click the angel in the corner"
+        "en": "Click the guardian in the corner"
       },
-      "on": "angel.menu:angel",
+      "on": "guardian.menu:guardian",
       "reward": "fx.sparkles"
     },
     {
@@ -257,7 +257,7 @@
       },
       "desc": {
         "ru": "Попросить у ангела десять шуток",
-        "en": "Ask the angel for ten jokes"
+        "en": "Ask the guardian for ten jokes"
       },
       "on": "act:joke.more",
       "count": 10,
@@ -273,7 +273,7 @@
       },
       "desc": {
         "ru": "Сказать ангелу «люблю»",
-        "en": "Tell the angel “I love you”"
+        "en": "Tell the guardian “I love you”"
       },
       "on": "act:ask.love",
       "reward": "menu.wings"
@@ -394,7 +394,7 @@
       },
       "desc": {
         "ru": "Открыть дневник Ангела",
-        "en": "Open the Angel's diary"
+        "en": "Open the Guardian's diary"
       },
       "on": "diary.open"
     },
@@ -554,7 +554,7 @@
       },
       "desc": {
         "ru": "Заглянуть к ангелу в воскресенье",
-        "en": "Drop in on the angel on a Sunday"
+        "en": "Drop in on the guardian on a Sunday"
       },
       "cond": "weekday == 0 and days >= 1"
     },
@@ -583,7 +583,7 @@
       },
       "desc": {
         "ru": "Открыть дневник, пока ангел отошла",
-        "en": "Open the diary while the angel is away"
+        "en": "Open the diary while the guardian is away"
       },
       "on": "diary.sneak"
     },
@@ -655,7 +655,7 @@
       },
       "desc": {
         "ru": "Четырнадцать дней с тёплым ангелом: ни одного броска вниз",
-        "en": "Fourteen days with a warm angel: not one throw down"
+        "en": "Fourteen days with a warm guardian: not one throw down"
       },
       "cond": "warmth == 0 and calmDays >= 14",
       "reward": "menu.harp"
@@ -714,9 +714,9 @@
       },
       "desc": {
         "ru": "Кликнуть по ангелу сто раз",
-        "en": "Click the angel a hundred times"
+        "en": "Click the guardian a hundred times"
       },
-      "on": "angel.menu:angel",
+      "on": "guardian.menu:guardian",
       "count": 100
     },
     {
@@ -729,9 +729,9 @@
       },
       "desc": {
         "ru": "Погладить ангела по голове: поводить мышкой туда-сюда",
-        "en": "Pet the angel's head: move the mouse to and fro over it"
+        "en": "Pet the guardian's head: move the mouse to and fro over it"
       },
-      "on": "angel.pet:angel"
+      "on": "guardian.pet:guardian"
     },
     {
       "id": "tender",
@@ -743,12 +743,12 @@
       },
       "desc": {
         "ru": "Гладить ангела изо дня в день, пока нежность не дойдёт до самого верха",
-        "en": "Pet the angel day after day until her tenderness is at its very top"
+        "en": "Pet the guardian day after day until her tenderness is at its very top"
       },
-      "on": "angel.pet.top:angel"
+      "on": "guardian.pet.top:guardian"
     },
     {
-      "id": "tender-demon",
+      "id": "tender-demoness",
       "tier": 5,
       "icon": "heartHorns",
       "name": {
@@ -757,11 +757,11 @@
       },
       "desc": {
         "ru": "Догладить демоницу до самой большой нежности",
-        "en": "Pet the demon until her tenderness is at its very top"
+        "en": "Pet the demoness until her tenderness is at its very top"
       },
-      "on": "angel.pet.top:demon",
+      "on": "guardian.pet.top:demoness",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "phone-hello",
@@ -932,11 +932,11 @@
       },
       "desc": {
         "ru": "Скинуть ангела вниз",
-        "en": "Throw the angel down"
+        "en": "Throw the guardian down"
       },
       "on": "fall",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "wheel",
@@ -948,11 +948,11 @@
       },
       "desc": {
         "ru": "Крутануть Колесо Ада",
-        "en": "Spin the Wheel of Hell"
+        "en": "Spin the Wheel of Underworld"
       },
       "on": "act:wheel.spin",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "own",
@@ -964,11 +964,11 @@
       },
       "desc": {
         "ru": "Стать своей для демоницы круга",
-        "en": "Become one of her own for a circle's demon"
+        "en": "Become one of her own for a circle's demoness"
       },
       "cond": "closeOwn >= 1",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "pact",
@@ -984,7 +984,7 @@
       },
       "on": "outcome:pact",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "limbo",
@@ -1000,7 +1000,7 @@
       },
       "on": "outcome:limbo",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "nine",
@@ -1017,7 +1017,7 @@
       "on": "circle",
       "kinds": 9,
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "stars",
@@ -1029,11 +1029,11 @@
       },
       "desc": {
         "ru": "Выйти из ада через дно",
-        "en": "Get out of hell through the bottom"
+        "en": "Get out of underworld through the bottom"
       },
       "on": "outcome:stars",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "cold",
@@ -1045,11 +1045,11 @@
       },
       "desc": {
         "ru": "Ангел остыла навсегда",
-        "en": "The angel went cold for good"
+        "en": "The guardian went cold for good"
       },
       "cond": "coldRoute",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "caught",
@@ -1061,13 +1061,13 @@
       },
       "desc": {
         "ru": "Ангел застала тебя с её дневником",
-        "en": "The angel caught you with her diary"
+        "en": "The guardian caught you with her diary"
       },
       "on": "diary.caught",
       "secret": true
     },
     {
-      "id": "demon-hello",
+      "id": "demoness-hello",
       "tier": 5,
       "icon": "heartHorns",
       "name": {
@@ -1076,11 +1076,11 @@
       },
       "desc": {
         "ru": "Кликнуть по демонице",
-        "en": "Click the demon"
+        "en": "Click the demoness"
       },
-      "on": "angel.menu:demon",
+      "on": "guardian.menu:demoness",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "witching-hour",
@@ -1092,11 +1092,11 @@
       },
       "desc": {
         "ru": "Быть в аду ровно в полночь",
-        "en": "Be in hell at midnight"
+        "en": "Be in underworld at midnight"
       },
-      "cond": "realm == \"hell\" and hour == 0",
+      "cond": "realm == \"underworld\" and hour == 0",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "stolen-diary",
@@ -1108,14 +1108,14 @@
       },
       "desc": {
         "ru": "Открыть дневник Ангела в аду",
-        "en": "Open the Angel's diary in hell"
+        "en": "Open the Guardian's diary in underworld"
       },
-      "on": "diary.open:hell",
+      "on": "diary.open:underworld",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
-      "id": "hell-hurricane",
+      "id": "underworld-hurricane",
       "tier": 5,
       "icon": "fire",
       "name": {
@@ -1124,14 +1124,14 @@
       },
       "desc": {
         "ru": "Открыть шесть окон подряд в аду",
-        "en": "Open six windows in a row in hell"
+        "en": "Open six windows in a row in underworld"
       },
       "on": "window.open",
       "count": 6,
       "within": 10,
-      "cond": "realm == \"hell\"",
+      "cond": "realm == \"underworld\"",
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "streamer",
@@ -1164,12 +1164,12 @@
       "count": 10
     },
     {
-      "id": "hell-toys",
+      "id": "underworld-toys",
       "tier": 3,
       "icon": "fire",
       "name": {
         "ru": "Пальцем в небо… то есть в ад",
-        "en": "Poking at hell"
+        "en": "Poking at underworld"
       },
       "desc": {
         "ru": "Поиграть с меню по ПКМ в трёх разных кругах",
@@ -1177,10 +1177,10 @@
       },
       "on": "deskmenu.toy",
       "kinds": 3,
-      "hell": true
+      "underworld": true
     },
     {
-      "id": "hell-toys-all",
+      "id": "underworld-toys-all",
       "tier": 5,
       "icon": "star",
       "name": {
@@ -1194,7 +1194,7 @@
       "on": "deskmenu.toy",
       "kinds": 10,
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "summoner",
@@ -1208,10 +1208,10 @@
         "ru": "Призвать свечами пентаграммы пять разных душ",
         "en": "Summon five different souls with the pentagram's candles"
       },
-      "on": "hell.summon",
+      "on": "underworld.summon",
       "kinds": 5,
       "secret": true,
-      "hell": true
+      "underworld": true
     },
     {
       "id": "hydrated",
@@ -1223,7 +1223,7 @@
       },
       "desc": {
         "ru": "Выпить восемь стаканов воды — ангел считала",
-        "en": "Drink eight glasses of water — the angel was counting"
+        "en": "Drink eight glasses of water — the guardian was counting"
       },
       "on": "wellbeing.water",
       "count": 8
@@ -1238,7 +1238,7 @@
       },
       "desc": {
         "ru": "Десять раз дать глазам отдохнуть, когда ангел попросила",
-        "en": "Rest your eyes ten times when the angel asked"
+        "en": "Rest your eyes ten times when the guardian asked"
       },
       "on": "wellbeing.break:eyes",
       "count": 10
@@ -1340,7 +1340,7 @@
       },
       "desc": {
         "ru": "Ткнуть ангела в настройках десять раз",
-        "en": "Poke the angel in the settings ten times"
+        "en": "Poke the guardian in the settings ten times"
       },
       "on": "settings.poke",
       "count": 10
@@ -1695,9 +1695,9 @@
       },
       "desc": {
         "ru": "Поболтать с ангелом: кликни её → «Поболтаем»",
-        "en": "Chat with the angel: click her → “Let's chat”"
+        "en": "Chat with the guardian: click her → “Let's chat”"
       },
-      "on": "angel.talk:angel"
+      "on": "guardian.talk:guardian"
     },
     {
       "id": "heart-to-heart",
@@ -1709,9 +1709,9 @@
       },
       "desc": {
         "ru": "Поболтать с ангелом двадцать раз",
-        "en": "Chat with the angel twenty times"
+        "en": "Chat with the guardian twenty times"
       },
-      "on": "angel.talk:angel",
+      "on": "guardian.talk:guardian",
       "count": 20
     },
     {
@@ -1724,9 +1724,9 @@
       },
       "desc": {
         "ru": "Выслушать тридцать советов ангела",
-        "en": "Hear thirty of the angel's tips"
+        "en": "Hear thirty of the guardian's tips"
       },
-      "on": "angel.tip",
+      "on": "guardian.tip",
       "count": 30
     }
   ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Telegram Desktop in ParadiseOS's colours, heaven and hell (Settings → Window behavior →
+"""Telegram Desktop in ParadiseOS's colours, heaven and underworld (Settings → Window behavior →
 Apps follow the theme; entry "telegram" of templates/templates.json).
 
   telegram-theme.py build PALETTE.json   write the theme for the palette (and realm)
@@ -23,12 +23,12 @@ window_theme.cpp) and applies it again whenever the file changes. So the theme i
 once — Telegram → Settings → Chat Settings → ⋮ → "Choose from file" → this file (`apply`
 puts its path on the clipboard: Ctrl+L, Ctrl+V in the file dialog) — and from then on ParadiseOS rewrites
 ~/.local/share/paradise/telegram/ParadiseOS.tdesktop-theme for every new palette, the dark
-or light mode, the demon's hell, and Telegram follows on the fly.
+or light mode, the demoness's underworld, and Telegram follows on the fly.
 
 The colours: Telegram's own day or night palette (data/telegram/*.palette, every key
 resolved) recoloured — its greys onto ParadiseOS's surfaces and text by brightness, its blues
 onto the accent, the rest (names, file icons, red and green) left alone. The chat
-background is a tile of faint pixel hearts on the desk colour; in hell, embers and
+background is a tile of faint pixel hearts on the desk colour; in underworld, embers and
 pentagrams on obsidian.
 
 Telegram draws its own text fields with these keys (historyComposeArea*, inputBorderFg,
@@ -54,7 +54,7 @@ BASE = HOME / ".local/share/paradise/telegram"
 THEME = BASE / "ParadiseOS.tdesktop-theme"
 STATE = BASE / "applied.json"
 
-# hell's colours, the same as scripts/browser-theme.py and Theme.hell*
+# underworld's colours, the same as scripts/browser-theme.py and Theme.underworld*
 HELL = {
     "body": "#160609", "face": "#2a0b10", "faceAlt": "#3d1016", "sunken": "#0c0305",
     "edge": "#050102", "hi": "#6e1a21", "blood": "#b3142b", "ember": "#ff6a1a",
@@ -94,7 +94,7 @@ def load_palette(name):
 
 def scheme(pal):
     """The surfaces, the text and the accents the theme is made of."""
-    if pal.get("realm") == "hell":
+    if pal.get("realm") == "underworld":
         h = {k: rgb(v) for k, v in HELL.items()}
         return {
             "dark": True,
@@ -183,7 +183,7 @@ def recolour(base, s):
 def tile(s):
     """The chat background: a 48 px tile, faint pixel hearts (or embers and a pentagram)."""
     from PIL import Image, ImageDraw
-    hell = s["pattern"] == rgb(HELL["blood"])
+    underworld = s["pattern"] == rgb(HELL["blood"])
     size = 48
     bg = s["bg"]
     img = Image.new("RGB", (size, size), hexa(bg))
@@ -198,7 +198,7 @@ def tile(s):
                 if ch == "#":
                     d.rectangle([x0 + x * px, y0 + y * px, x0 + x * px + px - 1, y0 + y * px + px - 1], fill=hexa(col))
 
-    if hell:
+    if underworld:
         star = ["..#..", "#####", ".#.#.", "#...#"]           # a tiny pentagram-ish star
         blit(star, 6, 8, ink)
         for (x, y) in ((34, 30), (38, 6), (14, 38), (26, 20)):
@@ -220,7 +220,7 @@ def build(pal):
     base = load_palette("night" if s["dark"] else "day")
     colours = recolour(base, s)
     head = "// ParadiseOS — %s (rewritten by ParadiseOS on every theme change; Telegram follows the file)\n" % (
-        "hell, while the demon rules" if pal.get("realm") == "hell" else "heaven, the ParadiseOS palette")
+        "underworld, while the demoness rules" if pal.get("realm") == "underworld" else "heaven, the ParadiseOS palette")
     text = head + "".join("%s: %s;\n" % kv for kv in colours.items())
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:

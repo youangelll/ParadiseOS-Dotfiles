@@ -32,7 +32,7 @@ Item {
         property string digit: ""
         property string letters: ""
         property string label: ""
-        property color cap: Theme.mix(root.phone.shellColor, "#ffffff", root.phone.hell ? 0.06 : 0.45)
+        property color cap: Theme.mix(root.phone.shellColor, "#ffffff", root.phone.underworld ? 0.06 : 0.45)
         property color mark: root.phone.trim
         signal hit()
         readonly property bool down: mouse.pressed
@@ -77,7 +77,7 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: key.digit
                         kind: "title"
-                        color: root.phone.hell ? Theme.hellText : Theme.mix(root.phone.ink, "#000000", 0.35)
+                        color: root.phone.underworld ? Theme.hellText : Theme.mix(root.phone.ink, "#000000", 0.35)
                     }
                     PxText {
                         anchors.horizontalCenter: parent.horizontalCenter

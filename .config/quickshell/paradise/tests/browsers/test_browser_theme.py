@@ -319,12 +319,12 @@ class BrowserTheme(unittest.TestCase):
         self.assertTrue(self.run_bt("build", str(f))["changed"])
         self.assertFalse(self.run_bt("build", str(f))["changed"])
         d = json.loads(f.read_text())
-        d["realm"] = "hell"
+        d["realm"] = "underworld"
         f.write_text(json.dumps(d))
         r = self.run_bt("build", str(f))
-        self.assertTrue(r["changed"] and r["realm"] == "hell")
+        self.assertTrue(r["changed"] and r["realm"] == "underworld")
         css = (self.home / ".local/share/paradise/browsers/firefox/paradise-theme.css").read_text()
-        self.assertIn("hell", css.splitlines()[0])
+        self.assertIn("underworld", css.splitlines()[0])
 
 
 if __name__ == "__main__":

@@ -49,7 +49,7 @@ BACKGROUND = ("Discord", "helium")
 BACKGROUND_NICE = 5
 # the focused window's processes, this many nice steps up (not past the user's limit)
 FOCUS_BOOST = 3
-# games that draw into a corner of their window (a 4:3 borderless CS2): stretched by angel-satellite
+# games that draw into a corner of their window (a 4:3 borderless CS2): stretched by guardian-satellite
 # through this helper, one per game while its window is open (its GAMES names the same)
 STRETCH = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "quickshell/paradise/scripts/game-stretch.py"
 STRETCH_GAMES = ("cs2",)

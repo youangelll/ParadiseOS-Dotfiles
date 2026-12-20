@@ -28,7 +28,7 @@ by `scripts/intro-sounds.py`.
 | whisper.ogg | Ghostly whispers | dimbark1 | https://freesound.org/people/dimbark1/sounds/316797/ |
 | whisper-2.ogg | Four voices whispering | geoneo0 | https://freesound.org/people/geoneo0/sounds/143902/ |
 | choir.ogg | Short choir | Breviceps | https://freesound.org/people/Breviceps/sounds/444491/ |
-| choir-swell.ogg | Angel reveal (the silence before it trimmed) | MarknKris1996 | https://freesound.org/people/MarknKris1996/sounds/608892/ |
+| choir-swell.ogg | Guardian reveal (the silence before it trimmed) | MarknKris1996 | https://freesound.org/people/MarknKris1996/sounds/608892/ |
 | bell.ogg | Toll bell | daytripper | https://freesound.org/people/daytripper/sounds/73678/ |
 | plink.ogg | 8-bit coin | timgormly | https://freesound.org/people/timgormly/sounds/162805/ |
 | music.ogg | Happy clappy loop (seamless) | OwlishMedia | https://opengameart.org/content/happy-clappy-loop |

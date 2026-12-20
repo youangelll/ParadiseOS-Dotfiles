@@ -5,7 +5,7 @@
     "en": "Trial: Greed"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -27,7 +27,7 @@
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Колесо остановилось на тебе. Крутанёшь ещё раз — может, выпадет выход.",
@@ -41,7 +41,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Отпустил{g:|а|(а)}. Золото стало легче. Ниже.",
@@ -60,7 +60,7 @@
             "greed": "+1"
           },
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Крутится. Всегда крутится. Ничего не выпадает.",
@@ -76,7 +76,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Камень тоже молчит. Камень тяжёлый.",

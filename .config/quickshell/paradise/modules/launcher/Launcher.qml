@@ -809,7 +809,7 @@ PanelWindow {
                         text: I18n.t("Ctrl+Enter — показать в папке", "Ctrl+Enter — show in folder")
                     }
                 }
-                // nothing picked: the angel waits
+                // nothing picked: the guardian waits
                 Column {
                     visible: !details.row
                     anchors.centerIn: parent

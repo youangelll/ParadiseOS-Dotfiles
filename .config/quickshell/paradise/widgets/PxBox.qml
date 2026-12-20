@@ -4,27 +4,27 @@ import qs.config
 
 // Win98-style bevelled box. raised by default, `sunken` for inputs/pressed.
 // By day (Theme.zine) it is flat: the outline alone, no bevels.
-// `hell: Theme.hell` gives it hell's obsidian bevels (Theme.realm).
+// `underworld: Theme.underworld` gives it underworld's obsidian bevels (Theme.realm).
 Item {
     id: root
 
-    property bool hell: false
-    readonly property string settingsSkin: hell ? "classic" : Theme.settingsSkinFor(root.parent)
+    property bool underworld: false
+    readonly property string settingsSkin: underworld ? "classic" : Theme.settingsSkinFor(root.parent)
     // the P5 settings window: a flat paper plate with a black outline
     readonly property bool p5: settingsSkin === "p5"
-    property color color: hell ? Theme.hellFace : p5 ? Theme.p5Paper2 : Theme.face
+    property color color: underworld ? Theme.hellFace : p5 ? Theme.p5Paper2 : Theme.face
     property int bevel: Theme.desktop10 ? 1 : settingsSkin === "windose" ? Math.max(1, Math.floor(Theme.u / 2)) : Theme.u
     property bool sunken: false
     property bool outline: true
     property int cornerStep: 0           // optional two-step pixel corners
     // (Desktop 10: Windows 10's one flat pixel of outline, no bevel)
-    property bool flat: settingsSkin === "windose" || p5 || (Theme.zine && !hell) || Theme.desktop10
+    property bool flat: settingsSkin === "windose" || p5 || (Theme.zine && !underworld) || Theme.desktop10
     property bool shadow: false
     property int shadowSize: Theme.u * 2
     property color shadowColor: Qt.alpha(Theme.shadow, Theme.shadowAlpha)
-    property color hiColor: hell ? Theme.hellHi : settingsSkin === "windose" ? Theme.windoseLine : Theme.hi
-    property color loColor: hell ? Theme.hellLo : settingsSkin === "windose" ? Theme.windoseLine : Theme.lo
-    property color edgeColor: hell ? Theme.hellEdge : settingsSkin === "windose" ? Theme.windoseLine : p5 ? Theme.p5Black : Theme.edge
+    property color hiColor: underworld ? Theme.hellHi : settingsSkin === "windose" ? Theme.windoseLine : Theme.hi
+    property color loColor: underworld ? Theme.hellLo : settingsSkin === "windose" ? Theme.windoseLine : Theme.lo
+    property color edgeColor: underworld ? Theme.hellEdge : settingsSkin === "windose" ? Theme.windoseLine : p5 ? Theme.p5Black : Theme.edge
     readonly property int ob: outline ? bevel : 0
     readonly property int inset: ob + (flat ? 0 : bevel)
     default property alias content: inner.data

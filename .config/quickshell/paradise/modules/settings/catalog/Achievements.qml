@@ -11,7 +11,7 @@ import qs.modules.settings.kit
 // what is earned, how far along the rest are, what each of heaven's things waits for.
 // The game off ("Just the desktop"): no achievements, all of heaven open — the page says so.
 // Things (story/items.json) are listed with their pictures and open from here (the diary key →
-// the Angel's diary, with the side its cover opens from). Hell's achievements wear a pentagram.
+// the Guardian's diary, with the side its cover opens from). Underworld's achievements wear a pentagram.
 CatPage {
     id: page
     heading: I18n.t("Достижения", "Achievements")
@@ -26,7 +26,7 @@ CatPage {
         CatNote {
             present: !Story.enabled
             dim: true
-            text: I18n.t("Включи игру (Ангелочек → Игра), чтобы получать достижения.", "Turn the game on (The angel → The game) to earn achievements.")
+            text: I18n.t("Включи игру (Ангелочек → Игра), чтобы получать достижения.", "Turn the game on (The guardian → The game) to earn achievements.")
         }
         CatCustom {
             wide: true
@@ -54,13 +54,13 @@ CatPage {
                                 readonly property bool done: Achievements.has(modelData.id)
                                 readonly property var prog: done ? null : Achievements.progress(modelData)
                                 width: parent.width
-                                label: (done ? (row.modelData.hell ? "✠ " : "✓ ") : "") + Achievements.nameOf(modelData)
+                                label: (done ? (row.modelData.underworld ? "✠ " : "✓ ") : "") + Achievements.nameOf(modelData)
                                 hint: Achievements.descOf(modelData) + (prog ? " · " + prog.n + "/" + prog.of : "") + (modelData.reward && (done || !modelData.secret) ? I18n.t(" · открывает: ", " · opens: ") + Heaven.label(modelData.reward) : "") + (modelData.pluginName ? I18n.t(" · плагин ", " · plugin ") + I18n.label(modelData.pluginName) : "") + (done ? " · " + page.dateText(Achievements.got[modelData.id]) : "")
                                 PxIcon {
-                                    name: row.done ? (row.modelData.icon || "star") : row.modelData.hell ? "pentagram" : "lock"
+                                    name: row.done ? (row.modelData.icon || "star") : row.modelData.underworld ? "pentagram" : "lock"
                                     pixel: Theme.u * 2
                                     opacity: row.done ? 1 : 0.45
-                                    fill: row.modelData.hell ? Theme.hellBlood : Theme.accent
+                                    fill: row.modelData.underworld ? Theme.hellBlood : Theme.accent
                                 }
                             }
                         }
@@ -128,7 +128,7 @@ CatPage {
         CatToggle {
             present: !!Diary.thing
             label: I18n.t("Закладка дневника на краю экрана", "The diary's bookmark on a screen edge")
-            hint: Diary.hidden ? I18n.t("её больше нет: ангел застала тебя и спрятала дневник сюда — открыть можно только кнопкой выше", "gone: the angel caught you and hid the diary here — only the button above opens it now") : Diary.owned ? I18n.t("клик — открыть дневник, перетащить — на другой край; цифра — непрочитанные страницы. Это её дневник: читай, пока она отошла", "click: open the diary; drag: to another edge; the number: pages not read yet. It's her diary: read it while she's away") : I18n.t("появится, когда будет ключ", "shows once the key is had")
+            hint: Diary.hidden ? I18n.t("её больше нет: ангел застала тебя и спрятала дневник сюда — открыть можно только кнопкой выше", "gone: the guardian caught you and hid the diary here — only the button above opens it now") : Diary.owned ? I18n.t("клик — открыть дневник, перетащить — на другой край; цифра — непрочитанные страницы. Это её дневник: читай, пока она отошла", "click: open the diary; drag: to another edge; the number: pages not read yet. It's her diary: read it while she's away") : I18n.t("появится, когда будет ключ", "shows once the key is had")
             checked: Config.game.diaryTab !== false
             onToggled: c => Config.game.diaryTab = c
         }

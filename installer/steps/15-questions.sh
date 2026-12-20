@@ -74,7 +74,7 @@ ask_profile() {
 # ── The main screen ───────────────────────────────────────────────────────────
 
 # With two screens or more: which one is the main one. The login (SDDM) puts its password field
-# and the pointer there, so does the lock, the widgets and the angel live there
+# and the pointer there, so does the lock, the widgets and the guardian live there
 # (settings.json system.primaryScreen; Settings → Monitor → Main screen later). Asked only
 # inside niri, which knows the screens; elsewhere the setup wizard asks. MAIN_SCREEN=DP-1 says
 # it without asking.

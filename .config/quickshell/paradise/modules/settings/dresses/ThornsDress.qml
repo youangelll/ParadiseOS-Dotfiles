@@ -8,7 +8,7 @@ import qs.modules.settings.dresses
 
 // Settings in the circle of violence: the wood of the suicides. The view is written on a strip
 // of linen bandage caught in black thorny branches that grow round its edges; a few drops have
-// fallen on it from above. Break no branches.
+// cast_down on it from above. Break no branches.
 HellDress {
     id: dress
 
@@ -65,7 +65,7 @@ HellDress {
             branch(x1, y0 - u * 6, x1 - u * 2, y1 + u * 2, 2);
         }
     }
-    // drops fallen on the bandage's lower edge
+    // drops cast_down on the bandage's lower edge
     Repeater {
         model: 3
         Rectangle {

@@ -49,27 +49,27 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 
 ### Ангел помнит (холодный рут)
 
-Каждый бросок в ад (`throw.fling`, `throw.push` — их `chill` в `story/game.json → actions`) делает
+Каждый бросок в ад (`throw.fling`, `throw.push` — их `frost` в `story/game.json → actions`) делает
 ангела на ступень холоднее, и это видно, когда она возвращается: **тёплая → сдержанная → прохладная
-→ холодная**. Пороги — `story/game.json → angel.steps` (по умолчанию 1, 2, 3), счётчик — в сохранении
-(`player.chill`). Сутки без бросков (`angel.thawHours`) возвращают одну ступень — но не с холодной:
+→ холодная**. Пороги — `story/game.json → guardian.steps` (по умолчанию 1, 2, 3), счётчик — в сохранении
+(`player.frost`). Сутки без бросков (`guardian.thawHours`) возвращают одну ступень — но не с холодной:
 холодная — это **холодный рут**, навсегда (до `paradise game reset`).
 
 - Игрок не видит ни цифр, ни шкалы: только её поведение. Сдержанная отвечает суше и вспоминает
   падение; прохладная — коротко, без ♡, шутит реже; холодная почти молчит, «Ещё!» больше не
-  предлагает, на «люблю» отвечает «Нет.» Реплики по ступеням — `story/angel.json` (черновик): ситуация,
+  предлагает, на «люблю» отвечает «Нет.» Реплики по ступеням — `story/guardian.json` (черновик): ситуация,
   которой у ступени нет, остаётся тёплой.
-- Первое возвращение на холодном руте — сцена `story/scenes/angel-cold.json` (триггер `cold`): «Я
+- Первое возвращение на холодном руте — сцена `story/scenes/guardian-cold.json` (триггер `cold`): «Я
   вернулась. Опять… Я считала. Больше не буду». Дальше рут — это её холод во всём остальном.
 - Курсор в раю следует за ней: остывая, ParadiseOS Glitter теряет блеск (ParadiseOS Pixel), на холодном
   руте стрелка ParadiseOS покрывается инеем (ParadiseOS Frost); чужая тема курсора не меняется.
-- В условиях сцен: `chill`, `warmth` (0 тёплая … 3 холодная), `coldRoute`.
+- В условиях сцен: `frost`, `warmth` (0 тёплая … 3 холодная), `coldRoute`.
 
 ### Демоница каждого круга (близость)
 
 У каждого круга своя демоница, и с каждой — своя близость: она копится в сохранении
-(`hell.close` → круг → `points`) и не пропадает, когда игрок падает в другой круг или выходит.
-В меню демоницы в круге три действия (`story/game.json → actions`, `demon.*`):
+(`underworld.close` → круг → `points`) и не пропадает, когда игрок падает в другой круг или выходит.
+В меню демоницы в круге три действия (`story/game.json → actions`, `demoness.*`):
 
 | Действие | Близость | Как часто | Ещё |
 |---|---|---|---|
@@ -146,9 +146,9 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 `modules/background/circles` (общее — `CircleEntry`, `CircleHub`, `CircleFly`). Проверка — фаза
 `circle-dress` в `scripts/test-ui.sh`: все девять разные, собираются, чернила читаются на бумаге.
 
-Картины — пак Hell (общественное достояние, `~/Pictures/Hell/CREDITS.md`): у каждого круга своя пара
+Картины — пак Underworld (общественное достояние, `~/Pictures/Underworld/CREDITS.md`): у каждого круга своя пара
 (альбомная и портретная) из гравюр Доре в цветах круга, `backdrop.pictures`; ещё семь общих картин
-Мартина, Доре и Босха. Картину круга, которой нет в старом паке, `scripts/hell-wallpaper.py` докачивает
+Мартина, Доре и Босха. Картину круга, которой нет в старом паке, `scripts/underworld-wallpaper.py` докачивает
 одну в кэш.
 Между кругами: экран гаснет дизером, в темноте низкий удар (`circle`, синтез в
 `scripts/y2k-sounds.py`; в спокойном режиме — мягкий `circleSoft`), проступают номер, название и
@@ -200,14 +200,14 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 **подряд**, каждое не позже `within` после предыдущего) и/или выражение (`cond`) на языке
 сцен: переменные игры плюс `days hour weekday calmDays closeOwn mac earned chapters` и функции
 `count("событие")`, `kinds("событие")`, `got("id")`. События — `paradise ach events`. Проверка —
-`paradise ach validate`, на себе — `paradise ach grant|revoke|toast <id> [hell]`, событие как будто
+`paradise ach validate`, на себе — `paradise ach grant|revoke|toast <id> [underworld]`, событие как будто
 случилось — `paradise ach note <событие> [ключ] [раз]`, серия — `paradise ach streak window.open 10`,
 сброс — `paradise ach reset [counts]` (владелец или режим разработчика; на странице редактора — группа
 **«Тест и сброс»**), фаза `achievements` в `scripts/test-ui.sh`. Плагины объявляют свои — `docs/PLUGINS.md`.
 
 **Адские карточки.** В аду (правит демоница) любая карточка — адская: обугленный обсидиан, кровавая
 рамка, золотая пентаграмма вращается на печати, готический заголовок, пиксельное пламя и искры снизу,
-«Грех засчитан». Достижение с `"hell": true` приходит адским и в раю (все тайные из ада помечены).
+«Грех засчитан». Достижение с `"underworld": true` приходит адским и в раю (все тайные из ада помечены).
 
 ## Как это устроено
 
@@ -218,9 +218,9 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 | предметы и дневник Ангела | `story/items.json`, `story/diary.json` — `services/Diary.qml`, `modules/diary/` (`docs/DIARY.md`) |
 | механика: грехи, падение, испытания, исходы, вкл/выкл | `services/Story.qml` |
 | правила (числа, действия → грехи) | `story/game.json` |
-| вид кругов | `story/circles.json` → `config/HellLook.qml` → `Theme.hell*` |
+| вид кругов | `story/circles.json` → `config/HellLook.qml` → `Theme.underworld*` |
 | голоса демоницы по кругам | `story/voices.json` |
-| ангел, остывая (сдержанная, прохладная, холодная) | `story/angel.json` (черновик), пороги — `story/game.json → angel` |
+| ангел, остывая (сдержанная, прохладная, холодная) | `story/guardian.json` (черновик), пороги — `story/game.json → guardian` |
 | «Что я подписал?» — договор на бумаге и «Условия выхода» | `story/contract.json` (черновик) — `Story.contractPaper`, вопрос — `services/Intents.js → signed` |
 | сцены | `story/scenes/*.json` — движок новеллы (`services/Novel.qml`, поток `game`) |
 | переход между кругами | `services/CircleFx.qml` + `modules/y2k/CircleTransition.qml` |
@@ -233,10 +233,10 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 
 ```json
 {
-  "id": "trial-greed-2", "with": "demon", "start": "in", "draft": true,
+  "id": "trial-greed-2", "with": "demoness", "start": "in", "draft": true,
   "nodes": {
     "in":   {"type": "event", "trigger": "trial", "cond": "circle == \"greed\" and greed >= 3", "priority": 1, "next": "ask"},
-    "ask":  {"type": "choice", "who": "demon", "shuffle": true,
+    "ask":  {"type": "choice", "who": "demoness", "shuffle": true,
              "text": {"ru": "…", "en": "…"},
              "choices": [
                {"text": {"ru": "…", "en": "…"}, "tone": "positive", "next": "down"},
@@ -254,7 +254,7 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
   `greed >= 3` и `priority: 1` заменит обычное испытание Жадности тем, кто много крутил колесо.
 - **Условия видят:** грехи (`limbo lust gluttony greed wrath heresy violence fraud treachery`),
   флаги сцен (`set`), `circle`, `n` (номер круга), `depth`, `attempts`, `silences`, `falls`,
-  `returns`, `pact`, `pactAfter`, `limboAfter`, `realm` (`heaven`/`hell`), `gender`.
+  `returns`, `pact`, `pactAfter`, `limboAfter`, `realm` (`heaven`/`underworld`), `gender`.
 - **Новые узлы:** `circle` (`to`: `deeper` | `stay` | id круга), `exit` (`outcome`: `stars` |
   `pact` | `limbo`), `scene` (`to`: id другой сцены). Остальное — как в новелле: `say`,
   `choice`, `note`, `set`, `if`, `random`, `end`. Тексты — строкой или `{"ru", "en"}`; шаблоны
@@ -266,7 +266,7 @@ IX Коцит, верный ответ → «И вышли мы вновь уз�
 ### Добавить или поменять круг — без кода
 
 Запись в `story/circles.json` перекрывает `base` только тем, что указано: `palette` (токены
-`Theme.hell*`; текст, приглушённый текст и акцент должны читаться на `plate` — тест требует
+`Theme.underworld*`; текст, приглушённый текст и акцент должны читаться на `plate` — тест требует
 4.5:1; роли панели `barIcon`, `barHover`, `barActive`, `sprite`, `spriteHi` можно задать, иначе
 они выводятся из палитры — `HellLook.barRoles`, тест проверяет и их), `bar` (`texture`: stone ash water ice iron sand pitch whirl), `edge` (`kind`: scorch frost
 tarnish wet ash wind grime iron blood pitch), `backdrop` (`dim`, `desat`, `vignette`, `tint`,
@@ -293,9 +293,9 @@ paradise game ambient           # редкое событие сейчас
 
 - все сцены в `story/scenes/` (`"draft": true`);
 - голоса демоницы по кругам — `story/voices.json`;
-- ангел по ступеням холода — `story/angel.json`, сцена холодного рута `story/scenes/angel-cold.json`;
+- ангел по ступеням холода — `story/guardian.json`, сцена холодного рута `story/scenes/guardian-cold.json`;
 - демоницы по ступеням близости — `story/voices.json → demons`, сцены ступеней `story/scenes/close-*.json`, подарки `story/game.json → closeness.gifts`;
-- реплики ангела после исходов (и амнистии) и демоницы на выходе (`services/Angel.qml`, помечены);
+- реплики ангела после исходов (и амнистии) и демоницы на выходе (`services/Guardian.qml`, помечены);
 - подсказка в Лимбе (уведомление, `Story.attempt`).
 - переписанные реплики без «я читала» в `services/AngelLines.js` (помечены `ЧЕРНОВИК`);
 - подписи показателей по кругам (`labels` в `story/circles.json`);

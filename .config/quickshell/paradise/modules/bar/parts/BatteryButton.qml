@@ -6,7 +6,7 @@ import qs.services
 import qs.widgets
 import qs.modules.bar
 
-// The laptop's battery on the bar as hit points: five hearts (coals while the demon rules,
+// The laptop's battery on the bar as hit points: five hearts (coals while the demoness rules,
 // Theme.realm), pulsing while it charges, red and blinking low. The percentage next to them
 // when asked (Settings → Battery), always in the tooltip and the panel. The panel: the charge,
 // the time left, the battery's wear, the power profile, the eco mode and the charge limit.
@@ -19,7 +19,7 @@ PxButton {
     Accessible.description: Power.percent + "%" + (Power.charging ? I18n.t(", заряжается", ", charging") : "")
 
     property bool above: true
-    readonly property bool hell: Theme.realm === "hell"
+    readonly property bool underworld: Theme.realm === "underworld"
     readonly property bool low: Power.discharging && Power.percent <= Config.power.lowAt
     readonly property bool blink: Power.discharging && Power.percent <= Config.power.veryLowAt && !Motion.calm
 
@@ -43,8 +43,8 @@ PxButton {
             count: 5
             pixel: Theme.desktop10 ? Theme.u : Math.max(1, Theme.u - 1)
             value: Power.percent / 100
-            icon: root.hell ? "coal" : "heart"
-            fill: root.low ? Theme.danger : root.hell ? Theme.hellAccent : root.barInk ? Theme.hellBarIcon : Theme.accent
+            icon: root.underworld ? "coal" : "heart"
+            fill: root.low ? Theme.danger : root.underworld ? Theme.hellAccent : root.barInk ? Theme.hellBarIcon : Theme.accent
             opacity: root.blink ? blinker.value : 1
             scale: Power.charging && !Motion.still ? pulse.value : 1
         }
@@ -146,8 +146,8 @@ PxButton {
                         count: 10
                         pixel: Theme.u
                         value: Power.percent / 100
-                        icon: root.hell ? "coal" : "heart"
-                        fill: root.low ? Theme.danger : root.hell ? Theme.hellAccent : Theme.accent
+                        icon: root.underworld ? "coal" : "heart"
+                        fill: root.low ? Theme.danger : root.underworld ? Theme.hellAccent : Theme.accent
                     }
                     PxText {
                         anchors.verticalCenter: parent.verticalCenter

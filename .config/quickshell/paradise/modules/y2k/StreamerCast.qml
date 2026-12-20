@@ -10,7 +10,7 @@ import "DemonSprite.js" as DemonArt
 import "AngelSpriteMini.js" as AngelMini
 import "DemonSpriteMini.js" as DemonMini
 
-// The angel on stream for OBS alone (services/StreamAngel, view "obs"): a window of her own,
+// The guardian on stream for OBS alone (services/StreamAngel, view "obs"): a window of her own,
 // "ParadiseOS · ангел для OBS", that OBS takes with "Window capture (PipeWire)" and its
 // transparency. niri casts a window wherever it is, but one on a workspace nobody looks at
 // gets a frame a second, so it stays on the active workspace of a screen nobody streams,
@@ -19,7 +19,7 @@ import "DemonSpriteMini.js" as DemonMini
 // It is open and draws her the whole time OBS runs (or she is shown), so OBS is pointed at it
 // once and always has her; Mod+Alt+A only takes her off your own screen. Here she is cut off
 // at the waist like on the bar, the mouth on the mic, her words in a bubble, the fall into
-// hell and the climb out.
+// underworld and the climb out.
 Scope {
     id: root
 
@@ -111,7 +111,7 @@ Scope {
             maximumSize: fixed
 
             // her, all the time OBS runs: live or not, on your screen too or not
-            readonly property bool drawn: Angel.shown
+            readonly property bool drawn: Guardian.shown
 
             // ---- the clock, the mouth (the mic, or her own words), the bob ----
             property int tick: 0
@@ -121,8 +121,8 @@ Scope {
                 repeat: true
                 onTriggered: win.tick++
             }
-            readonly property bool voiceOn: StreamAngel.talking && !Angel.transition
-            readonly property bool speaking: Angel.talking && !Angel.menuOpen && typed < Angel.text.length
+            readonly property bool voiceOn: StreamAngel.talking && !Guardian.transition
+            readonly property bool speaking: Guardian.talking && !Guardian.menuOpen && typed < Guardian.text.length
             readonly property bool mouthOpen: (speaking && tick % 2 === 0) || (voiceOn && (StreamAngel.level > StreamAngel.threshold * 1.5 || tick % 2 === 0))
             readonly property bool blinking: !mouthOpen && tick % 29 === 0
             property real bounce: voiceOn && !Motion.still ? StreamAngel.level : 0
@@ -133,18 +133,18 @@ Scope {
             }
             readonly property real voiceLift: Math.round(bounce * 4) * artPx + (Motion.still ? 0 : [0, 0, 1, 1][Math.floor(tick / 4) % 4] * artPx)
             // the swap: the one leaving sinks below the bar, the one coming climbs up out of it
-            readonly property real swapDrop: !Angel.transition ? 0 : (Angel.swap < 0.5 ? Angel.swap / 0.5 : 1 - (Angel.swap - 0.5) / 0.5) * (cut + lift)
+            readonly property real swapDrop: !Guardian.transition ? 0 : (Guardian.swap < 0.5 ? Guardian.swap / 0.5 : 1 - (Guardian.swap - 0.5) / 0.5) * (cut + lift)
 
             // her words typed out like on the screen
             property int typed: 0
             Timer {
                 interval: 32
-                running: win.drawn && Angel.talking && win.typed < Angel.text.length
+                running: win.drawn && Guardian.talking && win.typed < Guardian.text.length
                 repeat: true
-                onTriggered: win.typed = Math.min(Angel.text.length, win.typed + 1)
+                onTriggered: win.typed = Math.min(Guardian.text.length, win.typed + 1)
             }
             Connections {
-                target: Angel
+                target: Guardian
                 function onTextChanged() {
                     win.typed = 0;
                 }
@@ -156,8 +156,8 @@ Scope {
                 visible: win.drawn
                 clip: true
 
-                readonly property bool demonArt: Angel.demon
-                readonly property string angelLook: Angel.angelLook
+                readonly property bool demonArt: Guardian.demoness
+                readonly property string angelLook: Guardian.angelLook
                 readonly property string demonLook: ["glitch", "mini"].includes(Config.y2k.demonLook) ? Config.y2k.demonLook : "glitch"
                 readonly property string look: demonArt ? demonLook : angelLook
                 readonly property bool mini: look === "mini"
@@ -166,23 +166,23 @@ Scope {
 
                 PxBox {
                     id: bubble
-                    visible: Angel.talking && !Angel.menuOpen && !Angel.transition
+                    visible: Guardian.talking && !Guardian.menuOpen && !Guardian.transition
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: Math.max(0, win.bubbleRoom - height - Theme.u * 2)
                     width: Math.min(parent.width, Theme.u * 150)
                     height: words.implicitHeight + Theme.u * 8
-                    hell: Angel.demon
-                    color: Angel.demon ? Theme.hellPanel : Theme.menuSurface
+                    underworld: Guardian.demoness
+                    color: Guardian.demoness ? Theme.hellPanel : Theme.menuSurface
                     ShakyText {
                         id: words
                         x: Theme.u * 4
                         y: Theme.u * 4
                         width: parent.width - Theme.u * 8
-                        text: Angel.text
+                        text: Guardian.text
                         shown: win.typed
                         tick: win.tick
-                        color: Angel.demon ? Theme.hellText : Theme.text
-                        twitch: Config.y2k.textShake === "off" || Motion.calm ? 0 : (Config.y2k.textShake === "strong" ? 0.18 : 0.05) * (Angel.demon ? 0.5 : 1)
+                        color: Guardian.demoness ? Theme.hellText : Theme.text
+                        twitch: Config.y2k.textShake === "off" || Motion.calm ? 0 : (Config.y2k.textShake === "strong" ? 0.18 : 0.05) * (Guardian.demoness ? 0.5 : 1)
                     }
                 }
 
@@ -193,7 +193,7 @@ Scope {
                     y: parent.height - win.cut - win.voiceLift + win.swapDrop
                     width: ready ? implicitWidth : pixelArt.width
                     height: ready ? implicitHeight : pixelArt.height
-                    who: stage.demonArt ? "demon" : "angel"
+                    who: stage.demonArt ? "demoness" : "guardian"
                     tick: win.tick
                     blink: win.blinking
                     talk: win.mouthOpen

@@ -13,7 +13,7 @@ import qs.widgets
 //   L  the disks, then the folders (Home, Downloads, Documents…) — a click opens one
 // `df` once a minute while the desk is in sight. A btrfs volume mounted many times (/, /home,
 // /var/log…) is one disk; the boot partition and the system's own mounts are left out.
-// In hell (Theme.realm) the meters are dried blood, a nearly full one ends in the accent.
+// In underworld (Theme.realm) the meters are dried blood, a nearly full one ends in the accent.
 Item {
     id: root
 
@@ -29,8 +29,8 @@ Item {
     // [{name, used, size, target}]
     property var disks: []
     readonly property var shown: size === "s" ? disks.slice(0, 1) : disks.slice(0, 5)
-    readonly property string labelFont: Theme.hell ? Theme.fontHellText : Theme.fontBody
-    readonly property int labelPx: Theme.hell ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
+    readonly property string labelFont: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+    readonly property int labelPx: Theme.underworld ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
 
     implicitWidth: Theme.u * (size === "s" ? 96 : size === "l" ? 140 : 124)
     implicitHeight: col.implicitHeight
@@ -142,20 +142,20 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         name: "hdd"
                         pixel: Math.max(1, Theme.u - 1)
-                        ink: Theme.hell ? Theme.hellEdge : Theme.edge
-                        fill: Theme.hell ? Theme.hellBlood : Theme.accent
-                        fill2: Theme.hell ? Theme.hellRim : Theme.accent2
-                        body: Theme.hell ? Theme.hellFace : Theme.face
+                        ink: Theme.underworld ? Theme.hellEdge : Theme.edge
+                        fill: Theme.underworld ? Theme.hellBlood : Theme.accent
+                        fill2: Theme.underworld ? Theme.hellRim : Theme.accent2
+                        body: Theme.underworld ? Theme.hellFace : Theme.face
                     }
                     PxText {
                         width: parent.width / 2 - hdd.width - Theme.u * 2
                         anchors.verticalCenter: parent.verticalCenter
                         text: d.modelData.name
                         elide: Text.ElideRight
-                        font.bold: !Theme.hell
+                        font.bold: !Theme.underworld
                         font.family: root.labelFont
                         font.pixelSize: root.labelPx
-                        color: Theme.hell ? Theme.hellTextDim : Theme.text
+                        color: Theme.underworld ? Theme.hellTextDim : Theme.text
                     }
                     PxText {
                         width: parent.width / 2
@@ -164,15 +164,15 @@ Item {
                         text: root.gb(d.modelData.used) + " / " + root.gb(d.modelData.size)
                         font.family: root.labelFont
                         font.pixelSize: root.labelPx
-                        color: Theme.hell ? Theme.hellText : Theme.textDim
+                        color: Theme.underworld ? Theme.hellText : Theme.textDim
                     }
                 }
                 PxBox {
                     width: parent.width
                     height: Theme.u * 5
                     sunken: true
-                    hell: Theme.hell
-                    color: Theme.hell ? Theme.hellSunken : Theme.sunken
+                    underworld: Theme.underworld
+                    color: Theme.underworld ? Theme.hellSunken : Theme.sunken
                     Row {
                         anchors.fill: parent
                         spacing: Math.max(1, Theme.u / 2)
@@ -183,8 +183,8 @@ Item {
                                 readonly property int lit: Math.round(d.v * 16)
                                 width: parent ? (parent.width - 15 * parent.spacing) / 16 : 0
                                 height: parent ? parent.height : 0
-                                // nearly full: the last block warns (hell: the one accent)
-                                color: index >= lit ? "transparent" : Theme.hell ? (d.v > 0.9 && index === lit - 1 ? Theme.hellAccent : Theme.hellBlood) : d.v > 0.9 ? Theme.danger : Theme.mix(Theme.accent4, Theme.accent, index / 16)
+                                // nearly full: the last block warns (underworld: the one accent)
+                                color: index >= lit ? "transparent" : Theme.underworld ? (d.v > 0.9 && index === lit - 1 ? Theme.hellAccent : Theme.hellBlood) : d.v > 0.9 ? Theme.danger : Theme.mix(Theme.accent4, Theme.accent, index / 16)
                             }
                         }
                     }
@@ -196,7 +196,7 @@ Item {
             text: I18n.t("смотрю диски…", "looking at the disks…")
             kind: "tiny"
             font.family: root.labelFont
-            color: Theme.hell ? Theme.hellTextDim : Theme.textDim
+            color: Theme.underworld ? Theme.hellTextDim : Theme.textDim
         }
 
         // ---- L: the folders, two to a row ----
@@ -204,7 +204,7 @@ Item {
             visible: root.size === "l"
             width: parent.width
             height: Math.max(1, Theme.u / 2)
-            color: Theme.hell ? Theme.hellRim : Qt.alpha(Theme.text, 0.2)
+            color: Theme.underworld ? Theme.hellRim : Qt.alpha(Theme.text, 0.2)
         }
         Grid {
             visible: root.size === "l"
@@ -222,10 +222,10 @@ Item {
                     PxBox {
                         anchors.fill: parent
                         visible: fMouse.containsMouse
-                        hell: Theme.hell
+                        underworld: Theme.underworld
                         sunken: fMouse.pressed
                         flat: true
-                        color: Theme.hell ? Theme.hellFaceAlt : Theme.mix(Theme.face, Theme.accent, 0.18)
+                        color: Theme.underworld ? Theme.hellFaceAlt : Theme.mix(Theme.face, Theme.accent, 0.18)
                     }
                     Row {
                         id: fRow
@@ -244,7 +244,7 @@ Item {
                             text: f.modelData.label
                             font.family: root.labelFont
                             font.pixelSize: root.labelPx
-                            color: Theme.hell ? Theme.hellText : Theme.text
+                            color: Theme.underworld ? Theme.hellText : Theme.text
                         }
                     }
                     MouseArea {

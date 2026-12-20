@@ -11,8 +11,8 @@ import qs.config
 // Control Center, System Settings, windows with traffic lights (modules/mac). This is its switch,
 // its measures and its colours. The measures are Apple's (Human Interface Guidelines; the
 // reference shots behind them: docs/GOLDEN-GATE.md) in logical pixels, grown with the font
-// scale (Theme.fs). While the demon rules the skin stays, in a hell version of its own
-// (`hell`): obsidian glass and blood — like every bar style has one.
+// scale (Theme.fs). While the demoness rules the skin stays, in a underworld version of its own
+// (`underworld`): obsidian glass and blood — like every bar style has one.
 Singleton {
     id: root
 
@@ -31,8 +31,8 @@ Singleton {
         Config.settingsUi.skin = s;
         return "ok";
     }
-    readonly property bool hell: on && Angel.demon
-    readonly property bool dark: hell || (Serp.on ? Serp.base.hslLightness < 0.5 : Theme.dark)  // serp-skin
+    readonly property bool underworld: on && Guardian.demoness
+    readonly property bool dark: underworld || (Serp.on ? Serp.base.hslLightness < 0.5 : Theme.dark)  // serp-skin
 
     // ---- measures (HIG: menu bar 24 pt, body text 13 pt, menus 13 pt on 22 pt rows) ----
     readonly property real s: Theme.fs
@@ -66,17 +66,17 @@ Singleton {
     readonly property string monoFont: Theme.macMono
 
     // ---- colours ----
-    // the accent of Appearance (macOS 26/27 values, Theme.macAccents); hell's own in hell
-    readonly property color accent: hell ? Theme.hellAccent : Serp.on ? Serp.accent : Theme.macAccent  // serp-skin
+    // the accent of Appearance (macOS 26/27 values, Theme.macAccents); underworld's own in underworld
+    readonly property color accent: underworld ? Theme.hellAccent : Serp.on ? Serp.accent : Theme.macAccent  // serp-skin
     readonly property color accentText: "#ffffff"
-    readonly property color label: hell ? Theme.hellText : Serp.on ? Serp.text : dark ? Qt.rgba(1, 1, 1, 0.88) : Qt.rgba(0, 0, 0, 0.86)  // serp-skin
-    readonly property color secondaryLabel: hell ? Theme.hellTextDim : Serp.on ? Serp.subtext1 : dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.5)  // serp-skin
+    readonly property color label: underworld ? Theme.hellText : Serp.on ? Serp.text : dark ? Qt.rgba(1, 1, 1, 0.88) : Qt.rgba(0, 0, 0, 0.86)  // serp-skin
+    readonly property color secondaryLabel: underworld ? Theme.hellTextDim : Serp.on ? Serp.subtext1 : dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.5)  // serp-skin
     readonly property color tertiaryLabel: Serp.on ? Serp.overlay : dark ? Qt.rgba(1, 1, 1, 0.3) : Qt.rgba(0, 0, 0, 0.26)  // serp-skin
     readonly property color separator: Serp.on ? Qt.alpha(Serp.text, 0.1) : dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(0, 0, 0, 0.1)  // serp-skin
-    readonly property color windowBg: hell ? Theme.hellBody : Theme.macTinted(dark ? "#1e1e1e" : "#f5f5f5")
-    readonly property color contentBg: hell ? Theme.hellFace : Theme.macTinted(dark ? "#232323" : "#ffffff")
-    readonly property color sidebarBg: hell ? Theme.hellSunken : Theme.macTinted(dark ? "#2a2a2a" : "#e9e9e9")
-    readonly property color groupBg: hell ? Theme.hellFaceAlt : Serp.on ? Qt.alpha(Serp.surface0, 0.55) : dark ? Qt.rgba(1, 1, 1, 0.05) : Qt.rgba(0, 0, 0, 0.035)  // serp-skin
+    readonly property color windowBg: underworld ? Theme.hellBody : Theme.macTinted(dark ? "#1e1e1e" : "#f5f5f5")
+    readonly property color contentBg: underworld ? Theme.hellFace : Theme.macTinted(dark ? "#232323" : "#ffffff")
+    readonly property color sidebarBg: underworld ? Theme.hellSunken : Theme.macTinted(dark ? "#2a2a2a" : "#e9e9e9")
+    readonly property color groupBg: underworld ? Theme.hellFaceAlt : Serp.on ? Qt.alpha(Serp.surface0, 0.55) : dark ? Qt.rgba(1, 1, 1, 0.05) : Qt.rgba(0, 0, 0, 0.035)  // serp-skin
     readonly property color controlBg: Serp.on ? Qt.alpha(Serp.surface1, 0.8) : dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.06)  // serp-skin
     readonly property color hoverBg: Serp.on ? Serp.hover : dark ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.07)  // serp-skin
     // Liquid Glass: the material of the menu bar's menus, the Dock, Control Center, Spotlight, the
@@ -100,18 +100,18 @@ Singleton {
         onLoadFailed: root.gameMode = false
     }
     // the glass itself (clear, rim, saturation) — else the solid fallback
-    readonly property bool glassFx: on && !reduceTransparency && !gameMode && !hell
+    readonly property bool glassFx: on && !reduceTransparency && !gameMode && !underworld
     // ask niri for blur behind Golden Gate's surfaces
     readonly property bool blurOn: Config.appearance.blur && !reduceTransparency && !gameMode
     function glass(extra) {
         // no blur behind it (Settings → blur off, Reduce transparency, game mode): nearly opaque, as
         // macOS's Reduce Transparency — clear glass over unblurred windows can't be read
         const a = (blurOn ? 0.26 + tint * 0.62 : 0.94) + (extra || 0);
-        if (!hell && Theme.macTint) {  // the glass leans toward the wallpaper too
+        if (!underworld && Theme.macTint) {  // the glass leans toward the wallpaper too
             const g = Theme.mix(dark ? Qt.rgba(0.12, 0.12, 0.13, 1) : Qt.rgba(0.97, 0.97, 0.975, 1), Theme.macSeed, dark ? 0.12 : 0.08);
             return Qt.rgba(g.r, g.g, g.b, Math.min(0.97, a));
         }
-        return hell ? Qt.rgba(0.07, 0.03, 0.03, Math.min(0.97, a + 0.1)) : dark ? Qt.rgba(0.12, 0.12, 0.13, Math.min(0.97, a)) : Qt.rgba(0.97, 0.97, 0.975, Math.min(0.97, a));
+        return underworld ? Qt.rgba(0.07, 0.03, 0.03, Math.min(0.97, a + 0.1)) : dark ? Qt.rgba(0.12, 0.12, 0.13, Math.min(0.97, a)) : Qt.rgba(0.97, 0.97, 0.975, Math.min(0.97, a));
     }
     readonly property color glassFill: glass(0)
     // the menu bar's own glass: its band, the islands, the Halo in it
@@ -235,8 +235,8 @@ Singleton {
         }
     }
     // a darker edge and a brighter highlight (Golden Gate's "more depth and separation")
-    readonly property color glassEdge: hell ? Qt.alpha(Theme.hellBlood, 0.55) : dark ? Qt.rgba(0, 0, 0, 0.55) : Qt.rgba(0, 0, 0, 0.14)
-    readonly property color glassHighlight: hell ? Qt.alpha(Theme.hellEmber, 0.35) : dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.75)
+    readonly property color glassEdge: underworld ? Qt.alpha(Theme.hellBlood, 0.55) : dark ? Qt.rgba(0, 0, 0, 0.55) : Qt.rgba(0, 0, 0, 0.14)
+    readonly property color glassHighlight: underworld ? Qt.alpha(Theme.hellEmber, 0.35) : dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.75)
     readonly property color shadow: Qt.rgba(0, 0, 0, dark ? 0.5 : 0.22)
 
     // the traffic lights (close, minimize, zoom) and their rims
@@ -298,7 +298,7 @@ Singleton {
     // saves them into that theme's slot and puts the other theme's back, so a picture chosen in one
     // never moves into the other. Golden Gate without a set of its own yet gets its wallpaper
     // (scripts/goldengate.py wallpapers, light and dark, Config.mac.wallpaper); that one follows
-    // light and dark as long as you keep it. Hell's wallpaper is the save's (services/Wallpapers),
+    // light and dark as long as you keep it. Underworld's wallpaper is the save's (services/Wallpapers),
     // untouched here.
     readonly property string wallTheme: chosen ? "mac" : "pixel"
     readonly property string _wallKey: live ? wallTheme : ""
@@ -364,7 +364,7 @@ Singleton {
     // Golden Gate's own picture: on a theme without a set of its own (or when the switch is turned
     // on), else only the light one and the dark one swap with the theme while it is still in place
     function putWallpaper() {
-        if (!on || !live || !Config.mac.wallpaper || hell)
+        if (!on || !live || !Config.mac.wallpaper || underworld)
             return;
         const want = Theme.dark ? walls.dark : walls.light;
         if (!want)
@@ -438,7 +438,7 @@ Singleton {
     // (it has no background of its own unless Config.mac.barBackground)
     property var barLight: ({})                  // screen name -> 0…1, from wallpaper-color.py --bar
     function barInk(screenName) {
-        if (hell)
+        if (underworld)
             return Theme.hellText;
         if (Config.mac.barBackground || islands)
             return label;

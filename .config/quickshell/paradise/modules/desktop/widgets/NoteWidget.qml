@@ -16,7 +16,7 @@ import qs.widgets
 // writes as you type; Enter after "[ ] …" starts the next box (on an empty box: ends the list),
 // Ctrl+Enter / Esc / a click outside close it.
 //   S / M / L: its width and how many lines show (the rest fades into "…")
-// The paper takes one of the theme's accents (right-click → Colour). In hell: scorched paper.
+// The paper takes one of the theme's accents (right-click → Colour). In underworld: scorched paper.
 // The text lives in DesktopWidgets.notes, so the face shows a tick the moment the input copy (the
 // clicks, the editor) makes it; the input copy writes the file, both read it (an edit by hand).
 Item {
@@ -33,10 +33,10 @@ Item {
     readonly property string uid: widget ? widget.uid : "note"
     readonly property string path: Config.dir + "/notes/" + uid.replace(/[^\w-]/g, "_") + ".md"
     readonly property color tint: [Theme.accent, Theme.accent2, Theme.accent3, Theme.accent4][Math.max(0, Math.min(3, st.tint || 0))]
-    readonly property color paper: Theme.hell ? Theme.mix(Theme.hellSunken, Theme.hellBlood, 0.18) : Theme.mix(Theme.face, tint, Theme.dark ? 0.22 : 0.35)
-    readonly property color ink: Theme.hell ? Theme.hellText : Theme.text
-    readonly property string noteFont: Theme.hell ? Theme.fontHellText : Theme.fontBody
-    readonly property int px: Theme.hell ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
+    readonly property color paper: Theme.underworld ? Theme.mix(Theme.hellSunken, Theme.hellBlood, 0.18) : Theme.mix(Theme.face, tint, Theme.dark ? 0.22 : 0.35)
+    readonly property color ink: Theme.underworld ? Theme.hellText : Theme.text
+    readonly property string noteFont: Theme.underworld ? Theme.fontHellText : Theme.fontBody
+    readonly property int px: Theme.underworld ? Theme.hellTextPx(Theme.fs) : Theme.sizeBody
     readonly property int maxLines: ({
             "s": 5,
             "m": 10,
@@ -130,7 +130,7 @@ Item {
         color: root.paper
         radius: DesktopWidgets.macLook ? DesktopWidgets.mpx(10) : 0
         border.width: DesktopWidgets.macLook ? 0 : Math.max(1, Theme.u / 2)
-        border.color: Theme.hell ? Theme.hellEdge : Qt.alpha(Theme.edge, 0.35)
+        border.color: Theme.underworld ? Theme.hellEdge : Qt.alpha(Theme.edge, 0.35)
         // the folded corner
         Rectangle {
             visible: !DesktopWidgets.macLook
@@ -138,7 +138,7 @@ Item {
             anchors.bottom: parent.bottom
             width: Theme.u * 5
             height: width
-            color: Theme.hell ? Theme.hellFaceAlt : Theme.mix(root.paper, Theme.edge, 0.2)
+            color: Theme.underworld ? Theme.hellFaceAlt : Theme.mix(root.paper, Theme.edge, 0.2)
         }
         // a click on the text opens the editor (in edit mode the press is the frame's: a drag)
         MouseArea {
@@ -170,8 +170,8 @@ Item {
                     width: Theme.u * 5
                     height: width
                     sunken: true
-                    hell: Theme.hell
-                    color: Theme.hell ? Theme.hellSunken : Theme.sunken
+                    underworld: Theme.underworld
+                    color: Theme.underworld ? Theme.hellSunken : Theme.sunken
                     PxIcon {
                         visible: !!line.modelData.done
                         anchors.centerIn: parent
@@ -189,7 +189,7 @@ Item {
                     elide: Text.ElideRight
                     font.family: root.noteFont
                     font.pixelSize: line.modelData.kind === "head" ? Math.round(root.px * 1.15) : root.px
-                    font.bold: line.modelData.kind === "head" && !Theme.hell
+                    font.bold: line.modelData.kind === "head" && !Theme.underworld
                     font.strikeout: line.modelData.kind === "box" && line.modelData.done
                     color: root.ink
                     opacity: line.modelData.kind === "box" && line.modelData.done ? 0.55 : 1

@@ -10,12 +10,12 @@ import qs.widgets
 //   none   nothing at all: the content stands on the wallpaper with a hard pixel shadow under
 //          it so it reads on any picture; the tab the same as above
 // The whole frame is the handle (under the content: buttons in it still take their clicks).
-// In hell (Theme.realm) the plate is the circle's obsidian with its rim, like PxWindow.
+// In underworld (Theme.realm) the plate is the circle's obsidian with its rim, like PxWindow.
 Item {
     id: root
 
     property bool bare: false               // "none"
-    property bool hell: false
+    property bool underworld: false
     property bool fill: true                // false: an input copy over its face draws only what's on top
     property bool shadow: Config.appearance.shadows
     property bool showName: false
@@ -32,9 +32,9 @@ Item {
         id: plate
         visible: !root.bare
         anchors.fill: parent
-        hell: root.hell
+        underworld: root.underworld
         flat: true
-        color: !root.fill ? "transparent" : root.hell ? Theme.hellPanel : Theme.panel
+        color: !root.fill ? "transparent" : root.underworld ? Theme.hellPanel : Theme.panel
         shadow: root.shadow && root.fill
         shadowSize: Theme.u * 3
     }
@@ -71,13 +71,13 @@ Item {
         source: ink
         brightness: -1
         colorization: 1
-        colorizationColor: Theme.dark || root.hell ? "#000000" : Theme.shadow
-        opacity: Theme.dark || root.hell ? 0.8 : 0.45
+        colorizationColor: Theme.dark || root.underworld ? "#000000" : Theme.shadow
+        opacity: Theme.dark || root.underworld ? 0.8 : 0.45
     }
 
-    // ---- hell's rim over the plate ----
+    // ---- underworld's rim over the plate ----
     HellEdge {
-        visible: root.hell && !root.bare && root.fill
+        visible: root.underworld && !root.bare && root.fill
         anchors.fill: parent
         z: 3
         seed: (root.title.length * 7 + root.title.charCodeAt(0)) || 1
@@ -92,9 +92,9 @@ Item {
         z: 4
         width: tabRow.implicitWidth + Theme.u * 6
         height: tabRow.implicitHeight + Theme.u * 3
-        hell: root.hell
+        underworld: root.underworld
         flat: true
-        color: root.hell ? Theme.mix(Theme.hellFaceAlt, Theme.hellRim, 0.25) : Theme.menuHeader
+        color: root.underworld ? Theme.mix(Theme.hellFaceAlt, Theme.hellRim, 0.25) : Theme.menuHeader
         Row {
             id: tabRow
             anchors.centerIn: parent
@@ -103,18 +103,18 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 name: root.icon
                 pixel: Math.max(1, Theme.u - 1)
-                ink: root.hell ? Theme.hellEdge : Theme.edge
-                fill: root.hell ? Theme.hellTextDim : "#ffffff"
-                body: root.hell ? Theme.hellFace : "#ffffff"
+                ink: root.underworld ? Theme.hellEdge : Theme.edge
+                fill: root.underworld ? Theme.hellTextDim : "#ffffff"
+                body: root.underworld ? Theme.hellFace : "#ffffff"
             }
             PxText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.title
                 kind: "tiny"
-                font.bold: !root.hell
-                font.family: root.hell && Theme.latin(root.title) ? Theme.fontHell : Theme.fontBody
-                font.pixelSize: root.hell && Theme.latin(root.title) ? Theme.hellPx(Theme.fs) : Theme.sizeTiny
-                color: root.hell ? Theme.hellText : Theme.text
+                font.bold: !root.underworld
+                font.family: root.underworld && Theme.latin(root.title) ? Theme.fontHell : Theme.fontBody
+                font.pixelSize: root.underworld && Theme.latin(root.title) ? Theme.hellPx(Theme.fs) : Theme.sizeTiny
+                color: root.underworld ? Theme.hellText : Theme.text
             }
         }
     }
@@ -126,7 +126,7 @@ Item {
         y: -height / 2 + Theme.u * 2
         z: 5
         compact: true
-        hell: root.hell
+        underworld: root.underworld
         icon: "close"
         iconPixel: Math.max(1, Theme.u - 1)
         onClicked: root.closeClicked()

@@ -29,7 +29,7 @@ Singleton {
             "edgeLeft": "none",
             "edgeRight": "sidebar",
             "tap3": "none",
-            "tap4": "angel",
+            "tap4": "guardian",
             "hold3": "none"
         })
     function label(g) {
@@ -100,8 +100,8 @@ Singleton {
             "value": "lock"
         },
         {
-            "label": I18n.t("ангел ♡", "the angel ♡"),
-            "value": "angel"
+            "label": I18n.t("ангел ♡", "the guardian ♡"),
+            "value": "guardian"
         }
     ]
     function actionOf(g) {
@@ -176,9 +176,9 @@ Singleton {
         case "lock":
             Shell.lock();
             break;
-        case "angel":
-            if (Angel.shown && !Angel.transition)
-                Angel.say(Angel.line(Angel.demon ? Lines.demon.hello : [Lines.angel.hello, ["♡ ♡ ♡", "♡ ♡ ♡"], ["Щекотно! ♡", "That tickles! ♡"]], "gesture"), null, 3000);
+        case "guardian":
+            if (Guardian.shown && !Guardian.transition)
+                Guardian.say(Guardian.line(Guardian.demoness ? Lines.demoness.hello : [Lines.guardian.hello, ["♡ ♡ ♡", "♡ ♡ ♡"], ["Щекотно! ♡", "That tickles! ♡"]], "gesture"), null, 3000);
             break;
         }
     }

@@ -17,7 +17,7 @@ Singleton {
     // the Golden Gate skin has a tree of its own (tree.json "mac"): its look-and-feel pages and the
     // system pages without the pixel skins' groups; the pixel tree is not shown meanwhile
     readonly property bool mac: GoldenGate.on && !!data.mac
-    readonly property bool desktop10: Theme.desktop10 && !(Angel.demon && HellLook.settingsPick !== "")
+    readonly property bool desktop10: Theme.desktop10 && !(Guardian.demoness && HellLook.settingsPick !== "")
     readonly property var tree: mac ? data.mac : data
     FileView {
         id: file
@@ -64,7 +64,7 @@ Singleton {
     function label(o) {
         if (!o)
             return "";
-        if (Angel.demon && o.ruHell)
+        if (Guardian.demoness && o.ruHell)
             return I18n.t(o.ruHell, o.enHell || o.en);
         return I18n.t(o.ru, o.en);
     }
@@ -109,7 +109,7 @@ Singleton {
             };
         for (const c of tree.categories || []) {
             for (const p of c.pages || []) {
-                // in hell the wallpaper page stays hell's
+                // in underworld the wallpaper page stays underworld's
                 const ov = (d10.pages || {})[p.id] && !(p.id === "wallpaper" && Wallpapers.hellOn) ? d10.pages[p.id] : null;
                 const q = ov ? Object.assign({}, p, ov) : p;
                 const keep = b => !desktop10Drop.includes(b);
@@ -124,7 +124,7 @@ Singleton {
                     "blocks": top.concat(more),
                     "top": top,
                     "more": more,
-                    // pages next door ("lens", "game:y2k/hell" — a page, and a group on it)
+                    // pages next door ("lens", "game:y2k/underworld" — a page, and a group on it)
                     "links": p.links || [],
                     // a live preview over the page: {scene (widgets/previews), key: "section.key" its variant}
                     "preview": ov && "preview" in ov ? ov.preview : p.preview || null,
@@ -176,8 +176,8 @@ Singleton {
             out.push({
                 "id": c.id,
                 "label": label(c),
-                "icon": Angel.demon && c.iconHell ? c.iconHell : c.icon,
-                "tint": Angel.demon && c.tintHell ? c.tintHell : c.tint,
+                "icon": Guardian.demoness && c.iconHell ? c.iconHell : c.icon,
+                "tint": Guardian.demoness && c.tintHell ? c.tintHell : c.tint,
                 "hint": hint(c),
                 "pages": ids
             });
@@ -231,7 +231,7 @@ Singleton {
                 "to": ""
             };
         // a category's own page in the Windows 11 look ("cat:<id>") is a place of the tree too:
-        // in hell the Golden Gate tree is shown in that look (the grimoire, a circle's dress), and
+        // in underworld the Golden Gate tree is shown in that look (the grimoire, a circle's dress), and
         // its categories fell through to the fallback below — every click on one opened
         // Appearance (#59)
         if (String(id).startsWith("cat:") && categories.some(c => c.id === id.slice(4)))

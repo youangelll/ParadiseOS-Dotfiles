@@ -43,7 +43,7 @@ def paper_polygon(w, h, rnd, step=4, depth=10):
 
 WORDS = {
     "en": ("for whoever finds this:", "one command. it asks you the rest.",
-           "CachyOS or Arch, niri. it backs up what it touches.", "~ welcome back, internet angel ~", "re-run = safe"),
+           "CachyOS or Arch, niri. it backs up what it touches.", "~ welcome back, internet guardian ~", "re-run = safe"),
     "ru": ("тому, кто это найдёт:", "одна команда. остальное она спросит сама.",
            "CachyOS или Arch, niri. всё, что трогает, бэкапит.", "~ с возвращением, интернет-ангел ~", "повторно = безопасно"),
 }

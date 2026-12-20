@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 
 // ParadiseOS for Strata, the file manager ParadiseOS installs (scripts/strata-setup.py): «Open in
-// terminal», mediafix and «Send nearby» in its menu, and the ParadiseOS theme (heaven, hell, on the
+// terminal», mediafix and «Send nearby» in its menu, and the ParadiseOS theme (heaven, underworld, on the
 // fly: scripts/strata-theme.py). Applied once, when Strata is there; Settings → Default apps
 // → Files · Strata re-applies or removes them, and turns its Open/Save dialogs on for every app.
 Singleton {

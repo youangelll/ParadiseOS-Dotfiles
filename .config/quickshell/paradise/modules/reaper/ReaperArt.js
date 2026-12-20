@@ -1,7 +1,7 @@
 .pragma library
 
 // The pictures of «Смерть на смене» (ReaperWindow): Death's office on a 200×112 art-pixel grid —
-// Heaven's door on the left, Hell's on the right, the hatch to Limbo in the floor, the door the
+// Heaven's door on the left, Underworld's on the right, the hatch to Limbo in the floor, the door the
 // queue comes through, the Boss's eye on the monitor — and everyone in it. Rows in the Icons.js
 // alphabet for PxIcon, each char a colour of `colors` ('.' nothing); the room is built in code,
 // the people drawn by hand. tests/reaper/run.sh checks the sizes.
@@ -31,7 +31,7 @@ const tints = ["#d6e0f5", "#d8f0da", "#eadcf7"];
 // where things stand, [x, y(, w, h)] in art pixels
 const at = {
     "heaven": [12, 8, 31, 56],
-    "hell": [157, 8, 31, 56],
+    "underworld": [157, 8, 31, 56],
     "back": [88, 26, 25, 38],
     "screen": [85, 5, 31, 15],
     "clock": [62, 10],
@@ -108,13 +108,13 @@ function room() {
         for (let x = n * 7; x < W; x += 22)
             fill(g, x, y + 1, 1, [7, 9, 8][n], "e");
     });
-    // Heaven: gold frame, light inside (its rays: heavenLight); Hell: iron frame, embers
+    // Heaven: gold frame, light inside (its rays: heavenLight); Underworld: iron frame, embers
     const [hx, hy, hw, hh] = at.heaven;
     arch(g, hx - 1, hy - 1, hw + 2, hh + 1, "#");
     arch(g, hx, hy, hw, hh, "g");
     arch(g, hx + 2, hy + 2, hw - 4, hh - 2, "G");
     arch(g, hx + 3, hy + 3, hw - 6, hh - 3, "h");
-    const [fx, fy, fw, fh] = at.hell;
+    const [fx, fy, fw, fh] = at.underworld;
     arch(g, fx - 1, fy - 1, fw + 2, fh + 1, "#");
     arch(g, fx, fy, fw, fh, "k");
     for (let j = 0; j < fh; j += 4)
@@ -178,7 +178,7 @@ function heavenLight(phase) {
     stamp(g, 0, g.length - 6, ["...ww......ww....ww..ww.", ".wwwww...wwwwww.wwwwwww..", "wwwwwwwwwwwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwwwwwwwwwwww"]);
     return rows(g);
 }
-// the doors themselves, shut: Heaven's pale with a gold cross, Hell's planks and iron bands
+// the doors themselves, shut: Heaven's pale with a gold cross, Underworld's planks and iron bands
 let _doors = null;
 function doors() {
     if (_doors)
@@ -206,7 +206,7 @@ function doors() {
     fill(fire, 3, 34, 2, 2, "y");
     _doors = {
         "heaven": rows(sky),
-        "hell": rows(fire)
+        "underworld": rows(fire)
     };
     return _doors;
 }
@@ -220,9 +220,9 @@ function spill(c, w, h) {
     return rows(g);
 }
 
-// Hell behind its open door: flames licking up, a new shape each `phase`
+// Underworld behind its open door: flames licking up, a new shape each `phase`
 function fire(phase) {
-    const [, , w, h] = at.hell;
+    const [, , w, h] = at.underworld;
     const g = grid(w - 6, h - 3, ".");
     const W2 = w - 6, H2 = h - 3;
     for (let i = 0; i < W2; i++) {

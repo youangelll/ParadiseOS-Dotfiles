@@ -33,10 +33,10 @@ import qs.widgets
 // macOS look (DesktopWidgets.macLook, Settings → Widgets → Style): a Golden Gate card
 // (MacWidgetCard) with no title bar — in edit mode the whole card is the handle, a double
 // click on a bare spot of it toggles edit mode, its face blurs the wallpaper (`backdrop`).
-// Heaven and hell (Theme.realm): in hell the frame is the circle's, with its rim
-// (PxWindow.hell, HellEdge) and the built-in widgets draw their own hell look; a plugin
+// Heaven and underworld (Theme.realm): in underworld the frame is the circle's, with its rim
+// (PxWindow.underworld, HellEdge) and the built-in widgets draw their own underworld look; a plugin
 // that doesn't ("realms" in its manifest) is re-inked by shaders/hell_widget.
-// Going over, the widget burns (into hell) or turns to ash (back to heaven) —
+// Going over, the widget burns (into underworld) or turns to ash (back to heaven) —
 // not on streamed screens, where it simply changes.
 Item {
     id: host
@@ -46,7 +46,7 @@ Item {
     required property Item area
     // the face's wallpaper (Background: WallpaperView), blurred under a macOS card
     property Item backdrop: null
-    // a macOS card instead of the pixel window (not in hell: the circle's look stays)
+    // a macOS card instead of the pixel window (not in underworld: the circle's look stays)
     readonly property bool mac: DesktopWidgets.macLook
     property string role: "input"            // input | face
     readonly property bool face: role === "face"
@@ -78,11 +78,11 @@ Item {
     readonly property string size: DesktopWidgets.sizeOf(widget)
     // the plate's name tab: the pointer on it (its input copy says so), edit mode, a drag
     readonly property bool nameShown: DesktopWidgets.hoverUid === uid || DesktopWidgets.editMode || dragging
-    // ---- heaven / hell ----
-    readonly property bool selfHell: !info || !info.plugin || (info.plugin.realms || []).includes("hell")
+    // ---- heaven / underworld ----
+    readonly property bool selfHell: !info || !info.plugin || (info.plugin.realms || []).includes("underworld")
     readonly property bool fxOn: StreamMode.effectsOn(screenName)
     readonly property bool burningHere: DesktopWidgets.burning && fxOn
-    readonly property real recolor: Theme.hell && !selfHell ? 1 : 0
+    readonly property real recolor: Theme.underworld && !selfHell ? 1 : 0
     // 70–130 %: the frame is drawn scaled, the host takes the scaled size
     readonly property real zoom: DesktopWidgets.scaleOf(widget)
     signal contextMenu(real x, real y)
@@ -446,7 +446,7 @@ Item {
             visible: host.windowed
             x: canvas.pad
             y: canvas.pad
-            hell: Theme.hell
+            underworld: Theme.underworld
             flamesLive: host.windowed && (host.face ? !Shell.stillScreen(host.screenName) : host.shown)
             trim: !host.overFace
             scale: host.zoom
@@ -568,7 +568,7 @@ Item {
                 width: DesktopWidgets.fit(host.contentW + padding * 2, host.zoom)
                 height: DesktopWidgets.fit(host.contentH + padding * 2, host.zoom)
                 bare: host.frameKind === "none"
-                hell: Theme.hell
+                underworld: Theme.underworld
                 fill: !host.overFace
                 shadow: Config.appearance.shadows && !host.overFace
                 showName: host.nameShown

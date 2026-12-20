@@ -4,21 +4,21 @@ import Quickshell.Io
 
 // The helper drawn from pictures in parts (sprites/<who>/, cut from the
 // artist's sheets by the sprite-rig tool): the body with blink and talk
-// overlays on top, the wings (and the demon's tail) under it as strips of
+// overlays on top, the wings (and the demoness's tail) under it as strips of
 // pre-rendered swing frames, played back and forth on the helper's 8 fps
 // clock. rig.json holds the layout in art pixels; `px` screen pixels each.
 // `variant`: which pictures — "" the chibi ones (sprites/<who>/), "glitch" the
-// cracked-halo angel and the sleepless neon demon (sprites/<who>-glitch/), "ophanim" the
-// many-eyed golden wheels (the angel's only: sprites/angel-ophanim/). `angelVariant` and
-// `demonVariant` set it apart for each figure (the helper: the angel's look and the demon's).
-// `skin`: the demon of a circle of hell (sprites/demon-<skin>/, cut by
+// cracked-halo guardian and the sleepless neon demoness (sprites/<who>-glitch/), "ophanim" the
+// many-eyed golden wheels (the guardian's only: sprites/guardian-ophanim/). `angelVariant` and
+// `demonVariant` set it apart for each figure (the helper: the guardian's look and the demoness's).
+// `skin`: the demoness of a circle of underworld (sprites/demoness-<skin>/, cut by
 // scripts/sprite-rig.py skins from the author's sheets) — until a circle has one, the
-// demon of `variant` stands in.
+// demoness of `variant` stands in.
 // `ready` stays false without the pictures: the helper keeps her pixel sprite.
 Item {
     id: root
 
-    property string who: "angel"
+    property string who: "guardian"
     property string variant: ""
     property string angelVariant: variant
     property string demonVariant: variant
@@ -34,7 +34,7 @@ Item {
     // she cries: pixel drops run from under her closed eyes (rig.json → tears, found by
     // sprite-rig.py on the blink overlay) and fall, on the same clock as the rest of her
     property bool tears: false
-    // petted (services/Angel → petting): pink ovals under her closed eyes, 0…1 (rig.json →
+    // petted (services/Guardian → petting): pink ovals under her closed eyes, 0…1 (rig.json →
     // cheeks, found by sprite-rig.py on the blink overlay; a figure whose eye is its face has none)
     property real blush: 0
     // where she looks: -1 left, 0 ahead, 1 right — each eye of rig.json → look.eyes (body
@@ -45,11 +45,11 @@ Item {
     property bool use: true
 
     // both figures are read up front: the swap flips between them at once; the circle's
-    // demon when her pictures are there
-    readonly property RigFile file: who === "demon" ? (skin && skinRig.rig ? skinRig : demonRig) : angelRig
+    // demoness when her pictures are there
+    readonly property RigFile file: who === "demoness" ? (skin && skinRig.rig ? skinRig : demonRig) : angelRig
     readonly property var rig: file.rig
     readonly property bool ready: use && !!rig
-    readonly property bool circleSkin: ready && who === "demon" && file === skinRig
+    readonly property bool circleSkin: ready && who === "demoness" && file === skinRig
     // the talk overlay is shown; a figure whose eye is its face (rig.json blinkCoversTalk):
     // the blink wins
     readonly property bool talking: talk && !(blink && !!rig && !!rig.blinkCoversTalk)
@@ -91,15 +91,15 @@ Item {
     }
     RigFile {
         id: angelRig
-        name: root.angelVariant === "glitch" || root.angelVariant === "ophanim" ? "angel-" + root.angelVariant : "angel"
+        name: root.angelVariant === "glitch" || root.angelVariant === "ophanim" ? "guardian-" + root.angelVariant : "guardian"
     }
     RigFile {
         id: demonRig
-        name: root.demonVariant === "glitch" ? "demon-glitch" : "demon"
+        name: root.demonVariant === "glitch" ? "demoness-glitch" : "demoness"
     }
     RigFile {
         id: skinRig
-        name: root.skin ? "demon-" + root.skin : ""
+        name: root.skin ? "demoness-" + root.skin : ""
     }
     // the parts of one layer; each carries its own picture, so the old figure's
     // parts never look into the new one's folder while the swap swaps them

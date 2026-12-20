@@ -26,7 +26,7 @@ import qs.modules.settings.p5
 // view's navigation (arrows, Enter; typing searches again), Ctrl+PgUp/PgDn the sections,
 // Ctrl+Tab the pages of a section, Alt+↑ goes up, Alt+←/→ through the history.
 // The desktop skins (Config.settingsUi.skin: Windose, Stream) leave it in its own look. While the
-// demon rules it is her grimoire (GrimoireBook): the sidebar becomes the book's spread, any
+// demoness rules it is her grimoire (GrimoireBook): the sidebar becomes the book's spread, any
 // other view is written on one parchment page inside the same leather cover — or the
 // circle's own dress (story/circles.json → dress, modules/settings/dresses: the case file,
 // the letter, the bill of fare…), the view written on its page the same way.
@@ -113,9 +113,9 @@ Item {
     readonly property var pageItem: atHome ? null : shownPage.item
     // the page in front is up: its loaded page, or P5's own rows for it (P5 draws the catalog itself)
     readonly property bool pageUp: atHome ? false : p5 ? !!p5Loader.item && p5Loader.item.pageId === win.settingsNav.settingsPage && p5Loader.item.pageReady : !!shownPage.item
-    // while the demon rules (Y2K → Angel or demon → Settings in hell): a grimoire (GrimoireBook)
+    // while the demoness rules (Y2K → Guardian or demoness → Settings in underworld): a grimoire (GrimoireBook)
     // or a circle's own dress (HellLook.settingsPick)
-    readonly property string dressId: Angel.demon ? HellLook.settingsPick : ""
+    readonly property string dressId: Guardian.demoness ? HellLook.settingsPick : ""
     readonly property bool grimoire: dressId === "grimoire"
     readonly property bool dressed: dressId !== "" && !grimoire
     readonly property bool hellDress: grimoire || dressed
@@ -131,7 +131,7 @@ Item {
     readonly property string settingsSkin: hellDress ? "classic" : mac ? "goldengate" : fluent ? "classic" : skin
     readonly property var macHost: mac ? win.Window.window : null
     // the P5 window (modules/settings/p5) when it is the look picked (services/SettingsLook): its own
-    // frame, sections, card and search, the settings straight from the catalog; hell's dresses
+    // frame, sections, card and search, the settings straight from the catalog; underworld's dresses
     // and Golden Gate keep theirs
     readonly property bool desktop10: Theme.desktop10 && !hellDress
     readonly property bool p5: !hellDress && !mac && !desktop10 && SettingsLook.p5
@@ -1293,21 +1293,21 @@ Item {
                     visible: win.results.length === 0 && win.query.trim() !== ""
                     width: parent.width
                     wrapMode: Text.Wrap
-                    text: SettingsSearch.loaded ? I18n.t("Ничего не нашлось. Попробуй другое слово — «экран», «прозрачность», «хоткеи»… или спроси ангела.", "Nothing found. Try another word — “display”, “transparency”, “hotkeys”… or ask the angel.") : "…"
+                    text: SettingsSearch.loaded ? I18n.t("Ничего не нашлось. Попробуй другое слово — «экран», «прозрачность», «хоткеи»… или спроси ангела.", "Nothing found. Try another word — “display”, “transparency”, “hotkeys”… or ask the guardian.") : "…"
                     dim: true
                     leftPadding: Theme.u * 3
                 }
                 // nothing found: ask her (she knows the settings and more), and the miss is noted
                 PxButton {
-                    visible: win.results.length === 0 && win.query.trim() !== "" && SettingsSearch.loaded && Angel.shown
+                    visible: win.results.length === 0 && win.query.trim() !== "" && SettingsSearch.loaded && Guardian.shown
                     x: Theme.u * 3
                     compact: true
                     icon: "chat"
-                    text: (Angel.demon ? I18n.t("Спросить демоницу: «", "Ask the demon: “") : I18n.t("Спросить ангела: «", "Ask the angel: “")) + win.query.trim() + I18n.t("»", "”")
+                    text: (Guardian.demoness ? I18n.t("Спросить демоницу: «", "Ask the demoness: “") : I18n.t("Спросить ангела: «", "Ask the guardian: “")) + win.query.trim() + I18n.t("»", "”")
                     onClicked: {
                         const q = win.query.trim();
                         win.setQuery("");
-                        Angel.answer(q);
+                        Guardian.answer(q);
                     }
                 }
                 Timer {

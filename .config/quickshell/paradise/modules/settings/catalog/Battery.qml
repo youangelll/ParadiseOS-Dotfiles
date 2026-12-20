@@ -31,8 +31,8 @@ CatPage {
                         count: 10
                         pixel: Theme.u + 1
                         value: Power.percent / 100
-                        icon: Theme.realm === "hell" ? "coal" : "heart"
-                        fill: Power.discharging && Power.percent <= Config.power.lowAt ? Theme.danger : Theme.realm === "hell" ? Theme.hellAccent : Theme.accent
+                        icon: Theme.realm === "underworld" ? "coal" : "heart"
+                        fill: Power.discharging && Power.percent <= Config.power.lowAt ? Theme.danger : Theme.realm === "underworld" ? Theme.hellAccent : Theme.accent
                     }
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
@@ -203,10 +203,10 @@ CatPage {
             onActivated: v => Config.power.criticalAction = v
         }
         CatToggle {
-            label: Angel.demon ? I18n.t("Демоница замечает", "The demon notices") : I18n.t("Ангел замечает", "The angel notices")
+            label: Guardian.demoness ? I18n.t("Демоница замечает", "The demoness notices") : I18n.t("Ангел замечает", "The guardian notices")
             hint: I18n.t("устаёт на 20 %, опускает крылья на 10 %, засыпает на 5 %, радуется зарядке; молчит в играх и на стриме", "Tired at 20%, wings down at 10%, asleep at 5%, glad of the charger; quiet in games and on stream")
-            checked: Config.power.angel
-            onToggled: v => Config.power.angel = v
+            checked: Config.power.guardian
+            onToggled: v => Config.power.guardian = v
         }
     }
     CatGroup {

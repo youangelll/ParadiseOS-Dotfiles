@@ -1,16 +1,16 @@
 .pragma library
 
 // What the figure of the P5 settings window says, in a plate at the bottom (P5View's speech): the
-// angel in the light theme, the sisters of the circles in the dark one (a section each). Their
+// guardian in the light theme, the sisters of the circles in the dark one (a section each). Their
 // voices are the phone's (her brackets and ^_^, Sola's «later», Vera's doubt, Lisa's «darling»,
 // Lucky's coins), but no story: the lore stays the phone's (the owner, 23.10). Every text is [ru, en].
 //   react    by event: poke (clicked), drag (carried off), drop (let go), flap (a value
 //            changed), back (opened again), idle (a long quiet)
 //   first    the first visit of a section (Achievements' kinds remember it while the game is on)
 //   all      every section seen: the reward line
-//   seen     the angel remembering a sister she saw in the dark ({name}), a couple of times
+//   seen     the guardian remembering a sister she saw in the dark ({name}), a couple of times
 
-const angel = {
+const guardian = {
     "react": {
         "poke": [
             ["Ай! Это не кнопка))", "Ow! I'm not a button))"],
@@ -117,8 +117,8 @@ function name(who, en) {
 }
 // a reaction of `who` to `event` ("" when she has none)
 function react(who, event, en) {
-    if (who === "angel")
-        return lang(pick(angel.react[event]), en);
+    if (who === "guardian")
+        return lang(pick(guardian.react[event]), en);
     const s = sisters[who];
     return s && s[event] ? lang(pick(s[event]), en) : "";
 }
@@ -137,11 +137,11 @@ const firstDark = {
     "paradise": ["Версии, обновления… Ты веришь, что новая лучше? Проверим.", "Versions, updates… You believe the new one's better? We'll see."]
 };
 function first(who, section, en) {
-    return lang(who === "angel" ? angel.first[section] : firstDark[section], en);
+    return lang(who === "guardian" ? guardian.first[section] : firstDark[section], en);
 }
 function all(en) {
-    return lang(pick(angel.all), en);
+    return lang(pick(guardian.all), en);
 }
 function seen(who, en) {
-    return lang(pick(angel.seen), en).replace("{name}", name(who, en));
+    return lang(pick(guardian.seen), en).replace("{name}", name(who, en));
 }

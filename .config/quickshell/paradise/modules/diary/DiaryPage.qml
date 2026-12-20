@@ -5,9 +5,9 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// One page of the Angel's diary (story/diary.json, services/Diary): parchment, the date and
+// One page of the Guardian's diary (story/diary.json, services/Diary): parchment, the date and
 // the title over the text in her hand (Theme.fontScript, Caveat), a sketch in the corner, the
-// page's number at the foot. The demon's pages are in red, slanted; a page not yet written is
+// page's number at the foot. The demoness's pages are in red, slanted; a page not yet written is
 // torn out (what it waits for in faint pencil). `page` null: an empty sheet (the end papers).
 Item {
     id: root
@@ -16,16 +16,16 @@ Item {
     property int number: 0                  // 1-based; 0: none
     property bool leftSide: false           // the spine on the right (the shadow goes there)
     readonly property bool written: !!page && Diary.isOpen(page.id)
-    readonly property bool demon: written && page.hand === "demon"
+    readonly property bool demoness: written && page.hand === "demoness"
     readonly property bool unread: written && !Diary.readMarks[page.id]
     readonly property real s: height / 600  // the page's scale: drawn for 600 px high
 
-    readonly property color paper: Theme.hell ? "#d9c193" : "#efe2bf"
-    readonly property color paperEdge: Theme.hell ? "#9a7347" : "#cbb27c"
+    readonly property color paper: Theme.underworld ? "#d9c193" : "#efe2bf"
+    readonly property color paperEdge: Theme.underworld ? "#9a7347" : "#cbb27c"
     readonly property color ink: {
         if (!page)
             return "#3b2415";
-        if (demon || page.ink === "red")
+        if (demoness || page.ink === "red")
             return "#9b1022";
         if (page.ink === "blue")
             return "#22406e";
@@ -77,9 +77,9 @@ Item {
             }
         }
     }
-    // hell scorches the edges
+    // underworld scorches the edges
     Rectangle {
-        visible: Theme.hell
+        visible: Theme.underworld
         anchors.fill: parent
         color: "transparent"
         border.width: 10 * root.s
@@ -91,7 +91,7 @@ Item {
         visible: root.written
         anchors.fill: parent
         anchors.margins: 34 * root.s
-        rotation: root.demon ? -1.5 : 0
+        rotation: root.demoness ? -1.5 : 0
 
         Text {
             id: date
@@ -108,8 +108,8 @@ Item {
             width: parent.width - (sketch.visible ? sketch.width + 8 * root.s : 0)
             text: root.written ? Diary.text(root.page, "title") : ""
             color: root.ink
-            font.family: root.demon ? Theme.fontHell : Theme.fontScript
-            font.pixelSize: (root.demon ? 30 : 38) * root.s
+            font.family: root.demoness ? Theme.fontHell : Theme.fontScript
+            font.pixelSize: (root.demoness ? 30 : 38) * root.s
             font.bold: true
             wrapMode: Text.Wrap
         }
@@ -127,8 +127,8 @@ Item {
                 width: flick.width
                 text: root.written ? Diary.text(root.page, "text") : ""
                 color: root.ink
-                font.family: root.demon ? Theme.fontHellText : Theme.fontScript
-                font.pixelSize: (root.demon ? 22 : 27) * root.s
+                font.family: root.demoness ? Theme.fontHellText : Theme.fontScript
+                font.pixelSize: (root.demoness ? 22 : 27) * root.s
                 lineHeightMode: Text.FixedHeight
                 lineHeight: 32 * root.s
                 wrapMode: Text.Wrap
@@ -150,7 +150,7 @@ Item {
             palette: tex ? tex.palette : ({})
             pixel: Math.max(1, Math.round(3 * root.s))
             ink: root.ink
-            fill: root.demon ? "#c4182c" : "#d4708f"
+            fill: root.demoness ? "#c4182c" : "#d4708f"
             opacity: 0.85
             rotation: 8
         }

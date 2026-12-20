@@ -7,8 +7,8 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// The angel shows up: sun rays pour in from the top-right corner of her screen
-// for 1.5 s and a little choir sings (Settings → Y2K → Angel or demon). Soft
+// The guardian shows up: sun rays pour in from the top-right corner of her screen
+// for 1.5 s and a little choir sings (Settings → Y2K → Guardian or demoness). Soft
 // rays: each one fades out towards its end and the whole fan fades before the
 // window's edge, they sway a little, no flicker. Drawn at 1/4 resolution for
 // a light pixel feel; never takes input.
@@ -19,7 +19,7 @@ Scope {
     property real t: 0                       // 0..1 through the show
 
     Connections {
-        target: Angel
+        target: Guardian
         function onHeaven(name) {
             root.screenName = name;
             root.t = 0;

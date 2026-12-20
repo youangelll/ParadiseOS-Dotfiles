@@ -6,11 +6,11 @@ import qs.services
 import qs.widgets
 import qs.modules.background.circles
 
-// Hell's look of RadialMenu (while the demon rules, or picked by hand): a pentagram that
-// draws itself around the pointer in the circle's colours (HellLook via Theme.hell*). The
+// Underworld's look of RadialMenu (while the demoness rules, or picked by hand): a pentagram that
+// draws itself around the pointer in the circle's colours (HellLook via Theme.underworld*). The
 // first five entries sit on its points, the rest are runes on the outer circle between
-// them; an unlit candle stands at each point; flyouts open as a FlyColumn in hell's
-// colours. The middle (horned logo) closes. Only the drawing moves — hell is still.
+// them; an unlit candle stands at each point; flyouts open as a FlyColumn in underworld's
+// colours. The middle (horned logo) closes. Only the drawing moves — underworld is still.
 // The toy (Settings → Right-click menu → toys): click a candle to light it, again to blow it
 // out; light all five and the pentagram wakes and pulls a soul up out of the circles — a
 // sinner from one of them (story/toys.json → summon) to ask who it is and why it's here, then
@@ -61,7 +61,7 @@ Item {
         soul = list[HellToys.summoned % list.length];
         HellToys.summoned++;
         asked = [];
-        Achievements.note("hell.summon", soul.circle);
+        Achievements.note("underworld.summon", soul.circle);
         riseAnim.restart();
         smoke.burst(menu.cx, menu.cy, {
             "n": 24,
@@ -128,7 +128,7 @@ Item {
         });
         if (c.every(x => x)) {
             wakeAnim.restart();
-            Sounds.play("demon");
+            Sounds.play("demoness");
             summonSoon.restart();
         } else {
             Sounds.playSoft("key", 0.7);
@@ -286,7 +286,7 @@ Item {
         AngelLogo {
             anchors.centerIn: parent
             emblemOnly: true
-            hell: true
+            underworld: true
             pixel: Math.max(1, Math.round(Theme.u * look.k * 0.75))
         }
         MouseArea {
@@ -495,7 +495,7 @@ Item {
 
     FlyColumn {
         menu: look.menu
-        hell: true
+        underworld: true
         radius: look.ring + look.runeSize / 2 + look.labelRoom + Theme.u * 10
         reach: look.reach + Theme.u * 2
         angle: look.angleOf(look.menu.flyIndex)

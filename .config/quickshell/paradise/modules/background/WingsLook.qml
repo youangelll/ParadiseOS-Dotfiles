@@ -530,7 +530,7 @@ Item {
     }
 
     CircleFly {
-        hell: false
+        underworld: false
         menu: look.menu
         reach: look.reachX
         at: {

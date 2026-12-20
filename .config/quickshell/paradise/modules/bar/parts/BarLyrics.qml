@@ -8,10 +8,10 @@ import qs.widgets
 // The box is as wide as the song's longest line (up to maxWidth), so it stays
 // put during a song; a line that still doesn't fit glides sideways instead of
 // being cut. Left click: Lyrics settings, right click: the song's menu, middle click: pause / play.
-// In hell (the demon rules, Y2K → Lyrics in hell): hell's blackletter (Theme.fontHell,
+// In underworld (the demoness rules, Y2K → Lyrics in underworld): underworld's blackletter (Theme.fontHell,
 // crisp at 21 px), no typewriter, no slide — the next line is simply there, the way
-// things are in hell; the bar's ink gives it the circle's text colour. The salute when a
-// song ends is gone with the old loud hell (HellFx.fireworks stays for the button).
+// things are in underworld; the bar's ink gives it the circle's text colour. The salute when a
+// song ends is gone with the old loud underworld (HellFx.fireworks stays for the button).
 Item {
     id: root
 
@@ -23,14 +23,14 @@ Item {
     readonly property bool active: Config.lyrics.enabled && Lyrics.visibleToggle && Lyrics.hasLyrics && onThisScreen
     readonly property string line: Lyrics.current !== "" ? Lyrics.current : "♪ ~ ♪"
     readonly property real chrome: note.width + Theme.u * 6
-    readonly property bool hell: Angel.demon && Config.y2k.hellLyrics
+    readonly property bool underworld: Guardian.demoness && Config.y2k.hellLyrics
     // Desktop 10's taskbar: as calm as Windows' own — the line whole, no typing and no caret, the
     // old one up and out and the new one up into its place after it, the cover still on the left
-    readonly property bool calm: Theme.desktop10 && place === "bar" && !hell
-    // the hell bar (BarItem): the circle's text colours even when the lyrics keep their own font
+    readonly property bool calm: Theme.desktop10 && place === "bar" && !underworld
+    // the underworld bar (BarItem): the circle's text colours even when the lyrics keep their own font
     property bool barInk: false
-    readonly property string fontFamily: hell ? Theme.fontHell : Theme.fontBody
-    readonly property int fontPx: hell ? Theme.hellPx(Theme.fs) : Theme.sizeBody
+    readonly property string fontFamily: underworld ? Theme.fontHell : Theme.fontBody
+    readonly property int fontPx: underworld ? Theme.hellPx(Theme.fs) : Theme.sizeBody
 
     // widest line of the current song, measured once per song
     property real songText: 0
@@ -146,7 +146,7 @@ Item {
             freshIn.stop();
             typed = Math.min(shown.length, Lyrics.wordChars);
             settled = typed;
-            if (hell) {
+            if (underworld) {
                 burnIn = 1;
                 burnOut = 1;
                 old.opacity = 0;
@@ -157,8 +157,8 @@ Item {
                 startGlide();
             return;
         }
-        if (hell) {
-            // no typewriter and no slide in hell: the line is just there
+        if (underworld) {
+            // no typewriter and no slide in underworld: the line is just there
             typer.stop();
             typed = shown.length;
             burnIn = 1;
@@ -197,16 +197,16 @@ Item {
         glide.restart();
     }
 
-    // ---- hell: the burning ----
+    // ---- underworld: the burning ----
     property real burnIn: 1                  // 0 → 1: the new line climbs out of the flames
     property real burnOut: 1                 // 0 → 1: the old one chars and crumbles
     property real fxTime: 0
     readonly property bool burning: burnIn < 1 || burnOut < 1
     Timer {
-        // only while something burns (nothing does in today's hell: the lines just change)
+        // only while something burns (nothing does in today's underworld: the lines just change)
         interval: 42
         repeat: true
-        running: root.hell && root.visible && root.burning
+        running: root.underworld && root.visible && root.burning
         onTriggered: root.fxTime += interval / 1000
     }
     ParallelAnimation {
@@ -258,7 +258,7 @@ Item {
         measureSong();
     }
 
-    // ---- the salute when a song ends (only in hell, only if the lyrics were up) ----
+    // ---- the salute when a song ends (only in underworld, only if the lyrics were up) ----
     // where this box is on its screen: its window's place from the layer-shell anchors
     function screenPoint() {
         const w = root.QsWindow.window;
@@ -281,15 +281,15 @@ Item {
     onVisibleChanged: if (!visible)
         hiddenAt = Date.now()
     function notePoint() {
-        if (hell && visible) {
+        if (underworld && visible) {
             const p = screenPoint();
             if (p)
                 lastPoint = p;
         }
     }
-    property bool saluteOnEnd: false        // the old loud hell fired a salute at a song's end
+    property bool saluteOnEnd: false        // the old loud underworld fired a salute at a song's end
     function salute() {
-        if (!saluteOnEnd || !hell || !(visible || Date.now() - hiddenAt < 2500))
+        if (!saluteOnEnd || !underworld || !(visible || Date.now() - hiddenAt < 2500))
             return;
         const pt = (visible ? screenPoint() : null) || lastPoint;
         if (pt)
@@ -394,22 +394,22 @@ Item {
         height: parent.height
         clip: true
 
-        // previous line sliding up and out (in hell: charring, crumbling to ash)
+        // previous line sliding up and out (in underworld: charring, crumbling to ash)
         PxText {
             id: old
             width: parent.width
-            height: root.hell ? parent.height : implicitHeight
+            height: root.underworld ? parent.height : implicitHeight
             anchors.verticalCenter: parent.verticalCenter
             text: root.previous
             elide: Text.ElideRight
-            visible: !root.hell || root.burnOut < 1
+            visible: !root.underworld || root.burnOut < 1
             // the burn (lyrics_burn.frag) takes the text in white; standing still, the circle's dim text
-            color: root.hell ? (root.burning ? "white" : Theme.hellTextDim) : root.barInk ? Theme.hellTextDim : Theme.textDim
+            color: root.underworld ? (root.burning ? "white" : Theme.hellTextDim) : root.barInk ? Theme.hellTextDim : Theme.textDim
             font.family: root.fontFamily
             font.pixelSize: root.fontPx
             renderType: Text.NativeRendering
             opacity: 0
-            layer.enabled: root.hell && root.burnOut < 1
+            layer.enabled: root.underworld && root.burnOut < 1
             layer.effect: ShaderEffect {
                 property real progress: root.burnOut
                 property real time: root.fxTime
@@ -427,11 +427,11 @@ Item {
             readonly property bool typing: root.clipChars < root.shown.length
             width: typing ? root.clipW + Theme.u * 3 : Math.max(parent.width, root.fullW + Theme.u * 4)
             clip: typing
-            height: root.hell ? parent.height : implicitHeight
+            height: root.underworld ? parent.height : implicitHeight
             font.family: root.fontFamily
             font.pixelSize: root.fontPx
             renderType: Text.NativeRendering
-            layer.enabled: root.hell && root.burnIn < 1
+            layer.enabled: root.underworld && root.burnIn < 1
             layer.effect: ShaderEffect {
                 property real progress: root.burnIn
                 property real time: root.fxTime
@@ -446,7 +446,7 @@ Item {
             x: typer.running || root.byWord && typing ? -Math.min(Math.max(0, root.typedW + Theme.u * 3 - textBox.width), root.byWord ? root.overflowW : Infinity) : -Math.min(root.scrollX, root.overflowW)
             anchors.verticalCenter: parent.verticalCenter
             textFormat: Text.StyledText
-            color: root.hell ? (Lyrics.current === "" || !Lyrics.playing ? (root.burning ? "#b0b0b0" : Theme.hellTextDim) : (root.burning ? "white" : Theme.hellText)) : root.barInk ? (Lyrics.current === "" || !Lyrics.playing ? Theme.hellTextDim : Theme.hellText) : Lyrics.current === "" || !Lyrics.playing ? Theme.textDim : Theme.text
+            color: root.underworld ? (Lyrics.current === "" || !Lyrics.playing ? (root.burning ? "#b0b0b0" : Theme.hellTextDim) : (root.burning ? "white" : Theme.hellText)) : root.barInk ? (Lyrics.current === "" || !Lyrics.playing ? Theme.hellTextDim : Theme.hellText) : Lyrics.current === "" || !Lyrics.playing ? Theme.textDim : Theme.text
             text: Qt.escapeHtml(root.shown)
             PxText {
                 visible: cur.typing

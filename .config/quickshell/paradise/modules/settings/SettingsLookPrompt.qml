@@ -11,11 +11,11 @@ import qs.modules.serp  // serp-skin
 // Asked once, over the Settings window the first time it opens: the familiar look (Windows 11)
 // or the new one (P5) — services/SettingsLook. The answer opens Settings again in the look picked;
 // Esc, a click beside the card or «Позже» ask again at the next opening. Never on a streamed
-// screen; not under Golden Gate or hell's dresses (a look of their own).
+// screen; not under Golden Gate or underworld's dresses (a look of their own).
 PanelWindow {
     id: win
 
-    readonly property bool wanted: Config.ready && Config.setup.complete && !Config.settingsUi.lookAsked && !Quickshell.env("PARADISE_TEST") && Quickshell.env("PARADISE_SETTINGS_OLD") !== "1" && Config.settingsUi.skin !== "goldengate" && !(Angel.demon && HellLook.settingsPick !== "")
+    readonly property bool wanted: Config.ready && Config.setup.complete && !Config.settingsUi.lookAsked && !Quickshell.env("PARADISE_TEST") && Quickshell.env("PARADISE_SETTINGS_OLD") !== "1" && Config.settingsUi.skin !== "goldengate" && !(Guardian.demoness && HellLook.settingsPick !== "")
     property bool later: false
     screen: Shell.focusedScreen
     visible: wanted && Shell.settingsOpen && !later && !StreamMode.active && !Shell.setupLocked && !Shell.locked

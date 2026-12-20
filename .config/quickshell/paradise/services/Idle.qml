@@ -22,7 +22,7 @@ Singleton {
         "██║  ██║██║ ╚████║╚██████╔╝███████╗███████╗╚██████╔╝███████║",
         "╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝ ╚══════╝",
         "",
-        "        ♡ ~ internet angel operating system ~ ♡"
+        "        ♡ ~ internet guardian operating system ~ ♡"
     ].join("\n")
     readonly property string text: (Config.idle.text || "").replace(/\t/g, "    ").trim() !== "" ? Config.idle.text.replace(/\t/g, "    ") : defaultArt
 

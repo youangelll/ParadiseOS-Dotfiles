@@ -362,7 +362,7 @@ Item {
         height: root.capH
         radius: height / 2
         // dark glass, clearer over niri's blur (solid without it)
-        fill: GoldenGate.hell ? GoldenGate.glass(0.25) : Qt.rgba(0.08, 0.08, 0.09, GoldenGate.blurOn ? 0.5 + GoldenGate.tint * 0.38 : 0.94)
+        fill: GoldenGate.underworld ? GoldenGate.glass(0.25) : Qt.rgba(0.08, 0.08, 0.09, GoldenGate.blurOn ? 0.5 + GoldenGate.tint * 0.38 : 0.94)
         shadowSize: GoldenGate.px(36)
         shadowY: GoldenGate.px(10)
         MacIcon {

@@ -10,7 +10,7 @@
   "main": "Main.qml",
   "desktopTitle": "stats",
   "desktopWidget": "DesktopWidget.qml",
-  "realms": ["heaven", "hell"],
+  "realms": ["heaven", "underworld"],
   "barWidget": "BarWidget.qml",
   "settings": "Settings.qml"
 }

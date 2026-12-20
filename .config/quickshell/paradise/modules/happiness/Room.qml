@@ -294,7 +294,7 @@ Item {
             return I18n.t("Ремонт монитора · %1 с", "Monitor repair · %1 s").arg(Math.max(1, monitorRepairSeconds));
         if (inClose && (hoverMouse || mouseHeld) && !E.S.broken)
             return I18n.t("Зажми и двигай мышь · щёлкни для выбора", "Drag the mouse · click to select");
-        if (hoverFigure && !holding) return I18n.t("Фигурка Ангела · вернуться", "Angel figurine · return");
+        if (hoverFigure && !holding) return I18n.t("Фигурка Ангела · вернуться", "Guardian figurine · return");
         if (socketHint) return I18n.t("Вставить в розетку", "Plug into socket");
         const i = holding ? dropHint : hover;
         if (i < 0) {

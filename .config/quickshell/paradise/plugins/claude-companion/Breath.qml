@@ -5,7 +5,7 @@ import qs.widgets
 import "."
 
 // The mascot: face tinted by state, breathing slowly and softly (a bit quicker when it needs you).
-// Mac look (Skin.mac, not on hell's desktop): the "bot" line icon instead of the pixel face —
+// Mac look (Skin.mac, not on underworld's desktop): the "bot" line icon instead of the pixel face —
 // tinted by the state, or with `mono` one colour (`monoColor`: the menu bar's ink) and the state
 // as a small dot when it is busy or wants you, like a macOS menu bar extra. 8 × pixel tall.
 Item {
@@ -49,12 +49,12 @@ Item {
         }
     }
 
-    // the demon rules: horns where the halo was (on the bar too); on the desktop in
-    // hell (Theme.hell) a mask in the circle's colours — the state shows only as a faint
+    // the demoness rules: horns where the halo was (on the bar too); on the desktop in
+    // underworld (Theme.underworld) a mask in the circle's colours — the state shows only as a faint
     // tint and in the two embers of its eyes
-    property bool horns: Angel.demon || Theme.hell
-    property bool hellLook: Theme.hell
-    // on the hell bar: the mask drawn like the bar's icons — its outline and horns in the
+    property bool horns: Guardian.demoness || Theme.underworld
+    property bool hellLook: Theme.underworld
+    // on the underworld bar: the mask drawn like the bar's icons — its outline and horns in the
     // icon colour, no fill — and its eyes tell the state: the accent only when it wants you
     property bool barLook: false
 

@@ -499,10 +499,10 @@ CatPage {
                 Flow {
                     width: parent.width
                     spacing: Theme.u * 3
-                    // a desktop widget that only knows heaven: the AI draws its hell (offered while the demon rules)
+                    // a desktop widget that only knows heaven: the AI draws its underworld (offered while the demoness rules)
                     PxButton {
-                        visible: Angel.hellShown && page.editing && !page.plan && PluginStudio.needsHell(Plugins.byId(PluginStudio.target))
-                        text: I18n.t("Сделать адскую версию", "Make the hell version")
+                        visible: Guardian.hellShown && page.editing && !page.plan && PluginStudio.needsHell(Plugins.byId(PluginStudio.target))
+                        text: I18n.t("Сделать адскую версию", "Make the underworld version")
                         icon: "fire"
                         accent: true
                         enabled: !PluginStudio.busy && PluginStudio.hasKey

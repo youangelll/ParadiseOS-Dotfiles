@@ -10,7 +10,7 @@ import qs.config
 //            pixel fonts, sizes on the art-pixel grid (Theme.u), window titles "name.exe"
 //   "mac"    Golden Gate (macOS 27, Liquid Glass): rounded glass, the system font (Inter or
 //            SF Pro), point sizes, titles without an ending
-// and hell over either while the demon rules ("hell": Theme.hell, the circle's palette).
+// and underworld over either while the demoness rules ("underworld": Theme.underworld, the circle's palette).
 // Bind to these, never copy their values: the look, light/dark, the accent, the font scale and
 // Reduce transparency change while the shell runs.
 //
@@ -25,16 +25,16 @@ Singleton {
     property string force: ""
 
     // ---- which look ----
-    readonly property bool hell: Theme.hell
-    // the Golden Gate skin is on (in hell too: it has a hell version of its own — check `hell` first)
+    readonly property bool underworld: Theme.underworld
+    // the Golden Gate skin is on (in underworld too: it has a underworld version of its own — check `underworld` first)
     readonly property bool mac: force !== "" ? force === "mac" : GoldenGate.on || Serp.on  // serp-skin
     readonly property bool pixel: !mac
-    readonly property string name: hell ? "hell" : mac ? "mac" : "pixel"
+    readonly property string name: underworld ? "underworld" : mac ? "mac" : "pixel"
     // desktop widgets have a style of their own (Settings → Widgets: auto, pixel, macOS cards); a
-    // desktopWidget checks this one, not `mac` (false in hell: hell's widgets are hell's)
-    readonly property bool macWidgets: force !== "" ? force === "mac" && !Theme.hell : DesktopWidgets.macLook
+    // desktopWidget checks this one, not `mac` (false in underworld: underworld's widgets are underworld's)
+    readonly property bool macWidgets: force !== "" ? force === "mac" && !Theme.underworld : DesktopWidgets.macLook
     // what the shared controls read (Theme.settingsSkinFor): hosts put it on plugin content
-    readonly property string settingsSkin: mac && !hell ? "goldengate" : "classic"
+    readonly property string settingsSkin: mac && !underworld ? "goldengate" : "classic"
     readonly property bool dark: Theme.dark
     // macOS's Accessibility → Reduce transparency (Golden Gate's Appearance), a fullscreen game or
     // the eco mode (niri-game-mode) or the blur switched off: solid surfaces, no glass effects
@@ -42,20 +42,20 @@ Singleton {
     // draw glass (translucent, rim): the Mac look with transparency allowed
     readonly property bool glass: mac && !reduceTransparency && !Serp.on  // serp-skin: flat
 
-    // ---- colours (premade for the look in use; hell's own while the demon rules) ----
-    readonly property color accent: hell ? Theme.hellAccent : Serp.on ? Serp.accent : Theme.accent  // serp-skin
-    readonly property color accentText: hell ? Theme.hellBody : Serp.on ? Serp.onAccent : mac ? "#ffffff" : Theme.selectText
-    readonly property color text: hell ? Theme.hellText : Serp.on ? Serp.text : mac ? GoldenGate.label : Theme.text
-    readonly property color textDim: hell ? Theme.hellTextDim : Serp.on ? Serp.subtext1 : mac ? GoldenGate.secondaryLabel : Theme.textDim
-    readonly property color textFaint: hell ? Qt.alpha(Theme.hellTextDim, 0.7) : Serp.on ? Serp.subtext0 : mac ? GoldenGate.tertiaryLabel : Theme.mix(Theme.textDim, Theme.face, 0.35)
+    // ---- colours (premade for the look in use; underworld's own while the demoness rules) ----
+    readonly property color accent: underworld ? Theme.hellAccent : Serp.on ? Serp.accent : Theme.accent  // serp-skin
+    readonly property color accentText: underworld ? Theme.hellBody : Serp.on ? Serp.onAccent : mac ? "#ffffff" : Theme.selectText
+    readonly property color text: underworld ? Theme.hellText : Serp.on ? Serp.text : mac ? GoldenGate.label : Theme.text
+    readonly property color textDim: underworld ? Theme.hellTextDim : Serp.on ? Serp.subtext1 : mac ? GoldenGate.secondaryLabel : Theme.textDim
+    readonly property color textFaint: underworld ? Qt.alpha(Theme.hellTextDim, 0.7) : Serp.on ? Serp.subtext0 : mac ? GoldenGate.tertiaryLabel : Theme.mix(Theme.textDim, Theme.face, 0.35)
     // a card's / popup's body: glass in the Mac look (solid with Reduce transparency), the face in pixel
-    readonly property color surface: hell ? Theme.hellFace : Serp.on ? Serp.ground : mac ? GoldenGate.glass(0) : Theme.face
+    readonly property color surface: underworld ? Theme.hellFace : Serp.on ? Serp.ground : mac ? GoldenGate.glass(0) : Theme.face
     // a group inside a card (a row of settings, a tile)
-    readonly property color surfaceAlt: hell ? Theme.hellFaceAlt : Serp.on ? Serp.surface0 : mac ? GoldenGate.groupBg : Theme.faceAlt
+    readonly property color surfaceAlt: underworld ? Theme.hellFaceAlt : Serp.on ? Serp.surface0 : mac ? GoldenGate.groupBg : Theme.faceAlt
     // wells: fields, tracks, sunken boxes
-    readonly property color sunken: hell ? Theme.hellSunken : Serp.on ? Serp.surface1 : mac ? GoldenGate.controlBg : Theme.sunken
-    readonly property color separator: hell ? Theme.hellEdge : Serp.on ? Serp.line : mac ? GoldenGate.separator : Theme.edge
-    readonly property color hover: hell ? Theme.mix(Theme.hellFace, Theme.hellAccent, 0.2) : Serp.on ? Serp.hover : mac ? GoldenGate.hoverBg : Theme.mix(Theme.face, Theme.accent, 0.2)
+    readonly property color sunken: underworld ? Theme.hellSunken : Serp.on ? Serp.surface1 : mac ? GoldenGate.controlBg : Theme.sunken
+    readonly property color separator: underworld ? Theme.hellEdge : Serp.on ? Serp.line : mac ? GoldenGate.separator : Theme.edge
+    readonly property color hover: underworld ? Theme.mix(Theme.hellFace, Theme.hellAccent, 0.2) : Serp.on ? Serp.hover : mac ? GoldenGate.hoverBg : Theme.mix(Theme.face, Theme.accent, 0.2)
     readonly property color danger: Theme.danger
     readonly property color ok: Theme.ok
     readonly property color warn: mac ? (dark ? "#ffd60a" : "#ff9f0a") : Theme.accent3
@@ -66,7 +66,7 @@ Singleton {
     // ink of a bar widget on the bar of `screenName`: the Golden Gate menu bar is black or white by
     // the wallpaper under it (monochrome, like macOS's menu bar extras), the pixel bar's is the text
     function ink(screenName) {
-        return hell ? Theme.hellText : Serp.on ? Serp.text : mac ? GoldenGate.barInk(screenName || "") : Theme.text;  // serp-skin
+        return underworld ? Theme.hellText : Serp.on ? Serp.text : mac ? GoldenGate.barInk(screenName || "") : Theme.text;  // serp-skin
     }
 
     // ---- type ----

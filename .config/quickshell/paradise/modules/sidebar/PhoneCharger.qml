@@ -170,8 +170,8 @@ Item {
     }
 
     // ---- drawn: the cable in pixels, the lead, the lights, the plug ----
-    readonly property color cableInk: phone.hell ? Theme.mix(Theme.hellFace, "#000000", 0.5) : "#2b2733"
-    readonly property color cableLit: phone.hell ? Theme.hellAccent : "#5c5470"
+    readonly property color cableInk: phone.underworld ? Theme.mix(Theme.hellFace, "#000000", 0.5) : "#2b2733"
+    readonly property color cableLit: phone.underworld ? Theme.hellAccent : "#5c5470"
     onPtsChanged: frame()
     onTurnsChanged: frame()
     // the canvas covers only the cable (and the phone while it is wound round it)

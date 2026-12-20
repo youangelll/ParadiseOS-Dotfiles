@@ -1,6 +1,6 @@
 #version 440
-// The demon's mark on her corner of the screen when it isn't glass (ScreenCracks,
-// Y2K → Angel or demon → What she breaks; by default the circle's own set, story/circles.json):
+// The demoness's mark on her corner of the screen when it isn't glass (ScreenCracks,
+// Y2K → Guardian or demoness → What she breaks; by default the circle's own set, story/circles.json):
 //   kind 1  a smashed TV: a hole through the screen with snow inside, dead LCD lines
 //           bleeding out of it, sparks at the rim, cracks around
 //   kind 2  a hole burnt through: hellfire inside, an ember rim, char and scorch, smoke
@@ -15,7 +15,7 @@
 //   kind 11 pitch (Fraud): a splash of tar, glossy, running; now and then eyes open in it
 //   kind 12 frost (Treachery): ice ferns grow out of the blow in six directions
 // All of it on a pixel grid (one cell = Theme.u·2 screen pixels) and stepped in time like
-// the sprites. grow 0 → 1: the mark appears; fall 0 → 1: the angel is back and it goes.
+// the sprites. grow 0 → 1: the mark appears; fall 0 → 1: the guardian is back and it goes.
 // Drawn in the circle's few colours at the end (cEdge → cRim → cDim by brightness, the
 // hottest pixels in its one accent): the mark belongs to the circle, not to a cartoon.
 // No constant arrays (the GL 1.20 variant of qsb has none).
@@ -576,7 +576,7 @@ vec4 frost(vec2 p, vec2 I, float st, float g, float size) {
 
 void main() {
     vec2 cell = floor(qt_TexCoord0 * cells);
-    // the angel is back: it slides down as it goes
+    // the guardian is back: it slides down as it goes
     vec2 p = cell + 0.5 - vec2(0.0, fall * fall * cells * 0.35);
     vec2 I = vec2(ix, iy) * cells;
     float st = floor(t * 10.0);

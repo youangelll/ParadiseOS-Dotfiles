@@ -77,7 +77,7 @@ CatPage {
         icon: "folder"
         CatNote {
             dim: true
-            text: StrataSetup.installed ? I18n.t("Файловый менеджер ParadiseOS: колонки, превью на пробел, поиск по Ctrl+K, тема следует за раем и адом.", "ParadiseOS's file manager: columns, preview on Space, search on Ctrl+K, its theme follows heaven and hell.") : I18n.t("Strata — файловый менеджер, который ставит ParadiseOS (колонки, превью на пробел, быстрый поиск). Его ещё нет: он ставится из релиза на GitHub, для твоего пользователя, а обновляется сам.", "Strata is the file manager ParadiseOS installs (columns, Space previews, fast search). It isn't here yet: it comes from its GitHub release, for your user, and updates itself.")
+            text: StrataSetup.installed ? I18n.t("Файловый менеджер ParadiseOS: колонки, превью на пробел, поиск по Ctrl+K, тема следует за раем и адом.", "ParadiseOS's file manager: columns, preview on Space, search on Ctrl+K, its theme follows heaven and underworld.") : I18n.t("Strata — файловый менеджер, который ставит ParadiseOS (колонки, превью на пробел, быстрый поиск). Его ещё нет: он ставится из релиза на GitHub, для твоего пользователя, а обновляется сам.", "Strata is the file manager ParadiseOS installs (columns, Space previews, fast search). It isn't here yet: it comes from its GitHub release, for your user, and updates itself.")
         }
         CatRepeat {
             model: !StrataSetup.installed ? [] : [
@@ -87,7 +87,7 @@ CatPage {
                 [I18n.t("Отправить рядом (LocalSend)", "Send nearby (LocalSend)"), !!StrataSetup.status.actions && StrataSetup.status.actions["paradise-share"], ""],
                 ["mediafix", !!StrataSetup.status.actions && StrataSetup.status.actions["paradise-mediafix"], ""],
                 ["ffmpeg (mediafix)", !!StrataSetup.status.ffmpeg, "sudo pacman -S ffmpeg"],
-                [I18n.t("Тема ParadiseOS (рай/ад на лету)", "The ParadiseOS theme (heaven/hell on the fly)"), !!StrataSetup.status.themeSelected, StrataSetup.themePending ? I18n.t("включится, когда Strata закроется", "switches on once Strata closes") : ""]
+                [I18n.t("Тема ParadiseOS (рай/ад на лету)", "The ParadiseOS theme (heaven/underworld on the fly)"), !!StrataSetup.status.themeSelected, StrataSetup.themePending ? I18n.t("включится, когда Strata закроется", "switches on once Strata closes") : ""]
             ]
             delegate: Component {
                 CatCustom {

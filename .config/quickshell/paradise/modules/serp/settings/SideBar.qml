@@ -21,7 +21,7 @@ Rectangle {
     readonly property var rows: [
         {
             "id": "welcome",
-            "icon": "angel",
+            "icon": "guardian",
             "label": "Добро пожаловать"
         },
         {

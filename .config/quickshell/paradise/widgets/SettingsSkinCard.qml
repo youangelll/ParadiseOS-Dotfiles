@@ -104,7 +104,7 @@ Item {
                 PxIcon {
                     x: 4
                     anchors.verticalCenter: parent.verticalCenter
-                    name: "angel"
+                    name: "guardian"
                     pixel: 1
                     ink: "#ecf2fa"
                 }

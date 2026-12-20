@@ -91,8 +91,8 @@ Singleton {
             "niri": "instant",
             "fx": 5,
             "ms": 560,
-            "label": I18n.t("Рай / Ад", "Heaven / Hell"),
-            "hint": Theme.hell ? I18n.t("в аду старый стол прогорает от краёв, кромка тлеет углями", "in hell the old desk burns away from the edges on a smouldering rim") : I18n.t("в раю старый стол засвечивается и рассеивается светом; в аду — прогорает", "in heaven the old desk overexposes and scatters into light; in hell it burns away")
+            "label": I18n.t("Рай / Ад", "Heaven / Underworld"),
+            "hint": Theme.underworld ? I18n.t("в аду старый стол прогорает от краёв, кромка тлеет углями", "in underworld the old desk burns away from the edges on a smouldering rim") : I18n.t("в раю старый стол засвечивается и рассеивается светом; в аду — прогорает", "in heaven the old desk overexposes and scatters into light; in underworld it burns away")
         },
         {
             "id": "glitch",

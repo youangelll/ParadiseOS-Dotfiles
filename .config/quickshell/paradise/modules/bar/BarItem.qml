@@ -17,13 +17,13 @@ Loader {
     property real lyricsMax: Theme.u * 150
     // the dense right side: narrower buttons (widgets built on PxButton)
     property bool dense: false
-    // the hell bar (BarContent.hellInk): every widget in the circle's own colours — the ones
+    // the underworld bar (BarContent.hellInk): every widget in the circle's own colours — the ones
     // that can (barInk: PxButton and the bar's parts, hellBar: plugins that draw it) are told
     // so, the rest goes through HellBarTint
     readonly property bool hellBar: !!bar && bar.hellInk
     // a taskbar on the left or the right edge (BarContent.vertical): the widgets in a column
     readonly property bool vertical: !!bar && bar.vertical === true
-    // the bar's grid (not on the hell bar, which keeps its own): every button in a cell as tall
+    // the bar's grid (not on the underworld bar, which keeps its own): every button in a cell as tall
     // as the bar's, square for an icon alone, its icon in the middle — one step for all of them.
     // The hearts, the lyrics, the runner and the player aren't buttons, and "show desktop" is the
     // bar's end strip: they keep their own sizes.
@@ -44,7 +44,7 @@ Loader {
         if (item && item.barGrid !== undefined)
             item.barGrid = Qt.binding(() => root.gridded);
     }
-    // an icon without words takes a square cell on the hell bar: one grid, equal steps
+    // an icon without words takes a square cell on the underworld bar: one grid, equal steps
     // (a plugin drawn as one square — the eye — is an icon too: one cell, its margin may spill into the gap)
     readonly property bool iconOnly: !!item && (item.barInk !== undefined && item.icon !== undefined && item.icon !== "" && item.text === "" || item.square === true)
 
@@ -64,7 +64,7 @@ Loader {
     Layout.maximumWidth: d10Narrow ? d10NarrowW : _maxWidth
     Layout.preferredWidth: d10Narrow ? d10NarrowW : vertical ? (gridded && wid !== "tasks" && !!bar ? bar.itemHeight : -1) : wid === "tasks" ? (centered && item ? Math.max(Theme.u * 16, item.naturalWidth) : fillTasks ? Theme.u * 16 : Theme.u * 120) : hellBar && iconOnly ? bar.itemHeight : gridded && iconOnly && !!section ? section.cell : -1
     Layout.minimumHeight: vertical && wid === "tasks" ? Theme.u * 16 : vertical && gridded && !!section ? section.cell : -1
-    // the hell bar: every widget as tall as the bar's cell, so the state plates are one height
+    // the underworld bar: every widget as tall as the bar's cell, so the state plates are one height
     Layout.preferredHeight: vertical ? (wid === "tasks" ? ((fillTasks && Config.bar.tasksWidth !== "compact") || !item ? Theme.u * 16 : Math.max(Theme.u * 16, item.naturalHeight)) : -1) : tall || hellBar || gridded ? bar.itemHeight : -1
     Layout.alignment: vertical ? Qt.AlignHCenter : Qt.AlignVCenter
     // Never bind a parent's visibility to its child's effective visibility:
@@ -99,7 +99,7 @@ Loader {
         return true;
     }
 
-    // the hell bar's one rule for the plates of a state, for widgets that don't draw it
+    // the underworld bar's one rule for the plates of a state, for widgets that don't draw it
     // themselves (PxButton does, barInk): the pointer on it → hellBarHover, open or on (the
     // widget's `barOpen`) → hellBarActive; as tall as the cell
     readonly property bool itemOpen: !!item && item.barOpen === true
@@ -384,7 +384,7 @@ Loader {
                 width: parent.square ? parent.implicitWidth : implicitWidth
                 height: parent.square ? parent.implicitHeight : implicitHeight
                 readonly property var p: Plugins.byId(root.wid.slice(7))
-                // the hell bar: a plugin with `hellBar` draws it itself; any other goes through the
+                // the underworld bar: a plugin with `hellBar` draws it itself; any other goes through the
                 // tint, so its sprite keeps its shape and its darks don't sink into the plate
                 readonly property bool own: !!item && item.hellBar !== undefined
                 readonly property bool barOpen: !!item && item.barOpen === true

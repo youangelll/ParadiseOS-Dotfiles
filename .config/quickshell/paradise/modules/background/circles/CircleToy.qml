@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 import qs.services
 
-// The toy in a circle's menu look (Settings → Right-click menu → "Toys in hell's menus"): the
+// The toy in a circle's menu look (Settings → Right-click menu → "Toys in underworld's menus"): the
 // look's drawing you can play with — the wheel spins, the fork pokes, the water splashes. It
 // lies under the entries, so hovering and clicking them works as before; it takes the clicks
 // that would have closed the menu only inside its zone (`radius` round `center`, or `zone`

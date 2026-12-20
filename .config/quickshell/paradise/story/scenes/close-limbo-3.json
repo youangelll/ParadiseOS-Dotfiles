@@ -5,7 +5,7 @@
     "en": "Limbo: your own"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -13,11 +13,11 @@
       "trigger": "close",
       "cond": "circle == \"limbo\" and closeness == 3",
       "next": "ask",
-      "note": "the demon of limbo and the player: closeness own (story/game.json → closeness)"
+      "note": "the demoness of limbo and the player: closeness own (story/game.json → closeness)"
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Я больше не веду ваше дело. Я его закрыла. Вы останетесь — просто так?",
@@ -31,7 +31,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Тогда туман — наш.",
@@ -47,7 +47,7 @@
           },
           "tone": "negative",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Идите. Я подожду. Я умею.",
@@ -66,7 +66,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Я поняла.",

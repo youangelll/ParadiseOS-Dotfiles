@@ -98,7 +98,7 @@ class Vault(unittest.TestCase):
     def test_states(self):
         b = self.backends()
         self.assertEqual([b[i]["state"] for i in ("bw", "rbw", "op")], ["locked", "locked", "locked"])
-        self.assertEqual(b["bw"]["account"], "angel@example.com")
+        self.assertEqual(b["bw"]["account"], "guardian@example.com")
         self.assertEqual((b["bw"]["ask"], b["rbw"]["ask"]), ("password", "own"))
         self.state(bw="out", rbw="unset", op="out")
         b = self.backends()
@@ -120,7 +120,7 @@ class Vault(unittest.TestCase):
         listed = self.run_vault("list", "bw", PARADISE_BW_SESSION=key)
         self.assertEqual([i["name"] for i in listed["items"]], ["GitHub", "Wi-Fi дома", "Почта"])   # logins only, by name
         github = listed["items"][0]
-        self.assertEqual((github["backend"], github["user"], github["url"], github["totp"]), ("bw", "angel@example.com", "https://github.com/login", True))
+        self.assertEqual((github["backend"], github["user"], github["url"], github["totp"]), ("bw", "guardian@example.com", "https://github.com/login", True))
         for secret in SECRETS + ("123456",):
             self.assertNotIn(secret, self.last.stdout)
         ok = self.run_vault("copy", "bw", github["id"], "password", "--clear", "0", PARADISE_BW_SESSION=key)
@@ -173,7 +173,7 @@ class Vault(unittest.TestCase):
         self.run_vault("copy", "rbw", "11111111-aaaa", "totp", "--clear", "0")
         self.assertEqual((self.dir / "clipboard").read_text(), "123456")
         self.run_vault("copy", "rbw", "11111111-aaaa", "username", "--clear", "0")
-        self.assertEqual((self.dir / "clipboard").read_text(), "angel@example.com")
+        self.assertEqual((self.dir / "clipboard").read_text(), "guardian@example.com")
 
     def test_op_app_and_token(self):
         # with the desktop app: it answers by itself
@@ -213,7 +213,7 @@ class Vault(unittest.TestCase):
         spec.loader.exec_module(vault)
         for typed, want in (("", ""), ("  ", ""), ("eu", "https://vault.bitwarden.eu"), ("vault.example.org", "https://vault.example.org"),
                             ("https://vw.home.lan:8443/", "https://vw.home.lan:8443"), ("http://localhost:8080", "http://localhost:8080"),
-                            ("angel@example.com", None), ("my password", None), ("да", None), ("vaultwarden", None)):
+                            ("guardian@example.com", None), ("my password", None), ("да", None), ("vaultwarden", None)):
             self.assertEqual(vault.server_url(typed), want, typed)
         # Enter: the usual Bitwarden, nothing set
         self.state(bw="out")
@@ -222,14 +222,14 @@ class Vault(unittest.TestCase):
         # the e-mail typed where the server was asked (what happened to the author): told so, asked
         # again, never set as the server
         self.state(bw="out")
-        code, said, st = self.login("bw", "angel@example.com\n\n")
+        code, said, st = self.login("bw", "guardian@example.com\n\n")
         self.assertEqual((code, st.get("bw_server")), (0, None), said)
         self.assertIn("looks like an e-mail", said)
         # …and one already set that way by an earlier try is put right by a plain Enter
-        self.state(bw="out", bw_server="https://angel@example.com")
+        self.state(bw="out", bw_server="https://guardian@example.com")
         code, said, st = self.login("bw", "\n")
         self.assertEqual((code, st["bw"], st.get("bw_server")), (0, "locked", None), said)
-        self.assertIn("angel@example.com", said)
+        self.assertIn("guardian@example.com", said)
         # a server of one's own: set; kept by Enter the next time; "no" goes back to bitwarden.com
         self.state(bw="out")
         self.assertEqual(self.login("bw", "vw.example.org\n")[2].get("bw_server"), "https://vw.example.org")
@@ -239,8 +239,8 @@ class Vault(unittest.TestCase):
         self.assertEqual(self.login("bw", "no\n")[2].get("bw_server"), None)
         # rbw: the e-mail first, then the same question
         self.state(rbw="unset")
-        code, said, st = self.login("rbw", "angel@example.com\nangel@example.com\n\n")
-        self.assertEqual((code, st.get("rbw_email"), st.get("rbw_url")), (0, "angel@example.com", None), said)
+        code, said, st = self.login("rbw", "guardian@example.com\nangel@example.com\n\n")
+        self.assertEqual((code, st.get("rbw_email"), st.get("rbw_url")), (0, "guardian@example.com", None), said)
         self.state(rbw="unset")
         self.assertEqual(self.login("rbw", "not-a-mail\n")[0], 1)
 

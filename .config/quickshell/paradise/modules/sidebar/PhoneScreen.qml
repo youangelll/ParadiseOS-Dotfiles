@@ -29,7 +29,7 @@ Item {
 
     required property var phone
     readonly property int k: Theme.u
-    readonly property bool hell: phone.hell
+    readonly property bool underworld: phone.underworld
     readonly property color ink: phone.screenInk
     readonly property color dimInk: phone.screenDim
     readonly property color trim: phone.trim
@@ -366,7 +366,7 @@ Item {
                 anchors.fill: parent
                 spacing: root.k * 2
                 PxText {
-                    text: root.hell ? I18n.t("АД GSM", "HELL GSM") : I18n.t("НЕБО ♡", "HEAVEN ♡")
+                    text: root.underworld ? I18n.t("АД GSM", "HELL GSM") : I18n.t("НЕБО ♡", "HEAVEN ♡")
                     kind: "tiny"
                     color: root.trim
                 }
@@ -647,7 +647,7 @@ Item {
             }
             delegate: PickRow {
                 required property var modelData
-                icon: modelData.who === "demon" ? "heartHorns" : modelData.who === "angel" ? "heart" : "phone"
+                icon: modelData.who === "demoness" ? "heartHorns" : modelData.who === "guardian" ? "heart" : "phone"
                 title: modelData.name
                 sub: modelData.number
                 onHit: list.key("call")
@@ -760,7 +760,7 @@ Item {
         Item {
             readonly property var msg: root.cur.msg || ({})
             // her messages are answered from a choice (replyApp); the voicemail's says to call 1
-            readonly property bool her: msg.from === "angel" || msg.from === "demon"
+            readonly property bool her: msg.from === "guardian" || msg.from === "demoness"
             readonly property var soft: msg.from === "voicemail" ? [I18n.t("Вызов", "Call"), "", I18n.t("Назад", "Back")] : msg.from ? [I18n.t("Ответ", "Reply"), "", I18n.t("Назад", "Back")] : ["", "", I18n.t("Назад", "Back")]
             Component.onCompleted: if (msg.from)
                 PhoneLine.readAll(msg.from)
@@ -1069,7 +1069,7 @@ Item {
                             spacing: root.k * 2
                             PxButton {
                                 compact: true
-                                hell: root.hell
+                                underworld: root.underworld
                                 icon: vol.modelData.icon
                                 anchors.verticalCenter: parent.verticalCenter
                                 onClicked: vol.modelData.mute()
@@ -1233,7 +1233,7 @@ Item {
                 required property var modelData
                 icon: modelData.id === "compose" ? "pen" : "music"
                 title: modelData.name + ((modelData.id === "hers" ? !tunes.own : modelData.spec && modelData.spec === tunes.own) ? "  ♪" : "")
-                sub: modelData.id === "compose" ? I18n.t("композитор", "the composer") : modelData.who === "demon" ? I18n.t("от демоницы", "from the demon") : modelData.who === "angel" ? I18n.t("от ангела", "from the angel") : ""
+                sub: modelData.id === "compose" ? I18n.t("композитор", "the composer") : modelData.who === "demoness" ? I18n.t("от демоницы", "from the demoness") : modelData.who === "guardian" ? I18n.t("от ангела", "from the guardian") : ""
                 onHit: tunes.key("ok")
             }
         }

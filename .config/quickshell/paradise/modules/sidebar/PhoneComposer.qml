@@ -228,6 +228,6 @@ Item {
         wrapMode: Text.Wrap
         text: I18n.t("1–7 ноты · 0 пауза · 8 9 длина · * октава · # диез · ◀ стереть", "1–7 notes · 0 rest · 8 9 length · * octave · # sharp · ◀ delete")
         kind: "tiny"
-        color: phone.hell ? Theme.hellTextDim : Theme.textDim
+        color: phone.underworld ? Theme.hellTextDim : Theme.textDim
     }
 }

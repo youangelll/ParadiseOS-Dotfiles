@@ -11,7 +11,7 @@
   "barWidget": "BarWidget.qml",
   "desktopTitle": "codex",
   "desktopWidget": "Orb.qml",
-  "realms": ["heaven", "hell"],
+  "realms": ["heaven", "underworld"],
   "sidebarWidget": "SidebarBlock.qml",
   "launcher": "Launcher.qml",
   "settings": "Settings.qml",

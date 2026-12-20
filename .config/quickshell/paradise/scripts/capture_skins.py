@@ -316,7 +316,7 @@ class StreamSkin(Skin):
     def __init__(self, colors):
         super().__init__(colors)
         self.viewers = random.randint(900, 2400)
-        self.phrase = random.choice(["OMG kawaii ♡", "ангел, снимай!", "лайк за кадр ♡", "internet angel ✧",
+        self.phrase = random.choice(["OMG kawaii ♡", "ангел, снимай!", "лайк за кадр ♡", "internet guardian ✧",
                                      "чат, смотрите!", "кадр века ✧"])
 
     def scanlines(self, cr, W, H):
@@ -380,7 +380,7 @@ class StreamSkin(Skin):
         self.px(cr, 0, 0, W, H, rgb(self.c["accent"], 0.06))
         self.scanlines(cr, W, H)
         if sel is None:
-            self.hint(cr, W, H, "♡ angel stream ♡", "выдели кадр или кликни по окну  ·  Esc — отмена")
+            self.hint(cr, W, H, "♡ guardian stream ♡", "выдели кадр или кликни по окну  ·  Esc — отмена")
             return
         x, y, w, h = sel
         self.hole(cr, x, y, w, h)

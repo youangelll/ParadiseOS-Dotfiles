@@ -31,7 +31,7 @@ Singleton {
             "idle": I18n.t("отдыхает", "Resting"),
             "none": I18n.t("нет сессий", "No sessions")
         })
-    // hell (Theme.hell, the demon's realm): the same states, plainer and colder — what it
+    // underworld (Theme.underworld, the demoness's realm): the same states, plainer and colder — what it
     // does must still be clear at a glance
     readonly property var hellWords: ({
             "needs_attention": I18n.t("ждёт тебя", "Waiting for you"),
@@ -100,8 +100,8 @@ Singleton {
     property bool asking: false
     readonly property string runtimeDir: (Quickshell.env("XDG_RUNTIME_DIR") || Quickshell.env("HOME") + "/.cache/paradise") + "/claude-companion"
 
-    function wordFor(hell) {
-        return (hell ? hellWords[state] : words[state]) || state;
+    function wordFor(underworld) {
+        return (underworld ? hellWords[state] : words[state]) || state;
     }
     function hellColorFor(s, theme) {
         // the circle's text roles only (readable on its plates); the one accent when it wants you

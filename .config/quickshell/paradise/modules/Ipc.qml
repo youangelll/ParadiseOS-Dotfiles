@@ -190,7 +190,7 @@ IpcHandler {
             "fullscreen": Awake.fullscreenWindow ? Awake.fullscreenWindow.app_id || "" : ""
         });
     }
-    // the angel on stream (services/StreamAngel): on | off | toggle | drop (her menu's
+    // the guardian on stream (services/StreamAngel): on | off | toggle | drop (her menu's
     // "stop being a streamer": off, and her menu offers it back) | test (show her now,
     // without a stream; again hides her) | view (Mod+Alt+A: on the bar ⇄ hidden) |
     // screen | obs (on your screen too, or only in her window for OBS) | status
@@ -249,12 +249,12 @@ IpcHandler {
                 return JSON.stringify(Story.vars);
             }
         case "outcome":
-            return Story.inHell ? (Story.outcome(a[1] || "stars") ? "ok" : "no") : "not in hell";
+            return Story.inHell ? (Story.outcome(a[1] || "stars") ? "ok" : "no") : "not in underworld";
         case "try":
             return Story.attempt(true);
         case "ambient":
             if (!Story.inHell)
-                return "not in hell";
+                return "not in underworld";
             HellAmbient.now();
             return "ok";
         }
@@ -297,8 +297,8 @@ IpcHandler {
                 const x = Achievements.find(a[1] || "") || Achievements.list[0];
                 if (!x)
                     return "no achievements";
-                // `toast <id> hell` | `heaven`: that card's look whatever the realm
-                Achievements.announce(x, a[2] === "hell" ? true : a[2] === "heaven" ? false : null);
+                // `toast <id> underworld` | `heaven`: that card's look whatever the realm
+                Achievements.announce(x, a[2] === "underworld" ? true : a[2] === "heaven" ? false : null);
                 return "ok";
             }
         case "note":
@@ -308,9 +308,9 @@ IpcHandler {
             // reset: everything earned, counted and read in the diary; reset counts: only the counters
             return a[1] === "counts" ? (Achievements.resetCounts() ? "counters reset" : "no save") : Achievements.resetAll() ? "achievements, counters and the diary's marks reset" : "no save";
         }
-        return "status | list | events | check | validate | streak <event> [s] | grant <id|all> | revoke <id|all> | toast <id> [hell|heaven] | note <event> [key|-] [n] | reset [counts]";
+        return "status | list | events | check | validate | streak <event> [s] | grant <id|all> | revoke <id|all> | toast <id> [underworld|heaven] | note <event> [key|-] [n] | reset [counts]";
     }
-    // the Angel's diary (services/Diary): `paradise diary` open [page] | close | list | validate |
+    // the Guardian's diary (services/Diary): `paradise diary` open [page] | close | list | validate |
     // read-reset | preview on|off (the owner or developer mode: every page written)
     function diary(line: string): string {
         const a = String(line || "").trim().split(/\s+/);
@@ -325,13 +325,13 @@ IpcHandler {
             return Diary.listText();
         case "watch-status":
         case "status":
-            return "trust " + Diary.trust + " / " + Diary.trustStart + ", caught " + Diary.caughtTimes + (Diary.hidden ? ", hidden" : "") + (Angel.away ? ", she is away" : Diary.watching ? ", she is watching" : "");
+            return "trust " + Diary.trust + " / " + Diary.trustStart + ", caught " + Diary.caughtTimes + (Diary.hidden ? ", hidden" : "") + (Guardian.away ? ", she is away" : Diary.watching ? ", she is watching" : "");
         case "watch":
             return JSON.stringify({
                 "watching": Diary.watching,
-                "away": Angel.away,
-                "backIn": Angel.away ? Math.round((Angel.awayUntil - Date.now()) / 1000) + " s" : "",
-                "nextWalk": Diary.walks ? "planned" : "no walks (" + (Diary.owned ? "hell, limbo or the game off" : "no key") + ")",
+                "away": Guardian.away,
+                "backIn": Guardian.away ? Math.round((Guardian.awayUntil - Date.now()) / 1000) + " s" : "",
+                "nextWalk": Diary.walks ? "planned" : "no walks (" + (Diary.owned ? "underworld, limbo or the game off" : "no key") + ")",
                 "trust": Diary.trust + " / " + Diary.trustStart,
                 "caught": Diary.caughtTimes,
                 "hidden": Diary.hidden
@@ -353,9 +353,9 @@ IpcHandler {
             return "preview " + (Diary.preview ? "on: every page written" : "off");
         case "away":
             // she goes now for N minutes (default: one of the rules')
-            return Diary.leave(Number(a[1]) || Diary.awayMinutes()) ? "she is leaving" : "she can't leave now (the demon, the game off, already away)";
+            return Diary.leave(Number(a[1]) || Diary.awayMinutes()) ? "she is leaving" : "she can't leave now (the demoness, the game off, already away)";
         case "back":
-            Angel.awayUntil = 0;
+            Guardian.awayUntil = 0;
             return "she is back";
         case "trust":
             if (a[1] === "reset") {
@@ -381,8 +381,8 @@ IpcHandler {
         return WallStudio.command(line);
     }
     // the corner helper: `paradise helper "tip | joke | hint | ask <text> | plea | talk | gift | stay | status"`
-    // (owner: angel — the demon leaves at once; dev or owner: prank, ascend, fx,
-    // hell, throw; dev only: drag)
+    // (owner: guardian — the demoness leaves at once; dev or owner: prank, ascend, fx,
+    // underworld, throw; dev only: drag)
     // the novel (services/Novel, ~/ParadiseOs-Nov): start [chapter] | reset | reload | status |
     // question | drop | resume | click | next | choose N | open | fold | edit
     function novel(line: string): string {
@@ -431,67 +431,67 @@ IpcHandler {
         const cmd = String(line).trim().split(/\s+/)[0];
         const arg = String(line).trim().slice(cmd.length).trim();
         const debug = Shell.dev || Owner.enabled;
-        if (cmd === "angel")
-            return Angel.ownerAngel() ? "ok" : !Owner.enabled ? "owner only" : Angel.demon ? "not now" : "she is an angel already";
+        if (cmd === "guardian")
+            return Guardian.ownerAngel() ? "ok" : !Owner.enabled ? "owner only" : Guardian.demoness ? "not now" : "she is an guardian already";
         if (cmd === "summon")
-            return Angel.summon();
+            return Guardian.summon();
         if (cmd === "happiness")
-            return Happiness.invite() ? "ok" : "Angel is busy or unavailable";
-        // heaven ↔ hell at once, once the angel has come back three times (or for the owner)
+            return Happiness.invite() ? "ok" : "Guardian is busy or unavailable";
+        // heaven ↔ underworld at once, once the guardian has come back three times (or for the owner)
         if (cmd === "portal")
-            return Angel.portal() ? "ok" : Angel.transition ? "busy" : "closed: " + Angel.returns + "/" + Angel.returnsNeeded + " returns";
+            return Guardian.portal() ? "ok" : Guardian.transition ? "busy" : "closed: " + Guardian.returns + "/" + Guardian.returnsNeeded + " returns";
         if (cmd === "tip")
-            Angel.tip();
+            Guardian.tip();
         else if (cmd === "joke")
-            Angel.joke();
+            Guardian.joke();
         else if (cmd === "hint")
-            Angel.hint();
+            Guardian.hint();
         else if (cmd === "ask")
-            Angel.answer(arg);
+            Guardian.answer(arg);
         else if (cmd === "plea")
-            Angel.plea();
-        // the demon of a circle: a word, a gift her sin loves, staying (Story → closeness)
+            Guardian.plea();
+        // the demoness of a circle: a word, a gift her sin loves, staying (Story → closeness)
         else if (cmd === "talk" || cmd === "gift" || cmd === "stay")
-            Angel.demonDo(cmd);
+            Guardian.demonDo(cmd);
         else if (cmd === "menu")
-            Angel.openMenu(arg || "main");
+            Guardian.openMenu(arg || "main");
         else if (debug && cmd === "prank")
-            return Angel.prank() ? "ok" : "not now";
+            return Guardian.prank() ? "ok" : "not now";
         else if (debug && cmd === "ascend")
-            Angel.getOut("stars");
-        // the angel goes to hell only by being thrown down (AngelHelper); dev: pretend
-        else if (debug && cmd === "hell")
-            Angel.toHell();
+            Guardian.getOut("stars");
+        // the guardian goes to underworld only by being thrown down (AngelHelper); dev: pretend
+        else if (debug && cmd === "underworld")
+            Guardian.toHell();
         else if (debug && cmd === "throw")
-            Angel.released(true, -40, 30);
+            Guardian.released(true, -40, 30);
         // dev: a real drag on her by dx, dy pixels over ms (TestEvent): "drag 0 90 300"
         else if (Shell.dev && cmd === "drag") {
             const a = arg.split(/\s+/).map(Number);
-            Angel.devDrag(a[0] || 0, a[1] || 0, a[2] || 300);
+            Guardian.devDrag(a[0] || 0, a[1] || 0, a[2] || 300);
         }
         // dev: the pointer swung to and fro over her head N times, no button (TestEvent): "pet 8"
         else if (Shell.dev && cmd === "pet")
-            Angel.devPet(Number(arg) || 6);
+            Guardian.devPet(Number(arg) || 6);
         else if (debug && cmd === "fx")
-            Angel.effect();
+            Guardian.effect();
         else if (debug && cmd === "hellwall")
-            return Angel.newHell() ? "ok" : "not now (angel, off, or your own picture)";
-        // the widgets burn over to the other side and back: "realm [hell|heaven]"
+            return Guardian.newHell() ? "ok" : "not now (guardian, off, or your own picture)";
+        // the widgets burn over to the other side and back: "realm [underworld|heaven]"
         else if (debug && cmd === "realm")
             return "burning to " + DesktopWidgets.burnPreview(arg);
         else if (cmd !== "status")
-            return "summon | happiness | portal | tip | joke | hint | ask <text> | plea | talk | gift | stay | menu [main|ask] | status" + (Owner.enabled ? " | angel" : "");
+            return "summon | happiness | portal | tip | joke | hint | ask <text> | plea | talk | gift | stay | menu [main|ask] | status" + (Owner.enabled ? " | guardian" : "");
         return JSON.stringify({
             "character": Story.player.character,
-            "shown": Angel.shown,
-            "screen": Angel.screenName,
-            "transition": Angel.transition,
+            "shown": Guardian.shown,
+            "screen": Guardian.screenName,
+            "transition": Guardian.transition,
             "realm": Theme.realm + (DesktopWidgets.burning ? " → " + DesktopWidgets.burnTo : ""),
             "cursor": Cursors.active,
             "circle": Story.circle,
-            "returns": Angel.returns + "/" + Angel.returnsNeeded + (Angel.portalOpen ? " (portal open)" : ""),
+            "returns": Guardian.returns + "/" + Guardian.returnsNeeded + (Guardian.portalOpen ? " (portal open)" : ""),
             "pranks": (Story.player.pranks || []).map(p => p.id + (p.undone ? " (undone)" : "")),
-            "text": Angel.talking ? Angel.text : ""
+            "text": Guardian.talking ? Guardian.text : ""
         });
     }
     // dev only: run a shell command the way the shell starts apps (Shell.sh)

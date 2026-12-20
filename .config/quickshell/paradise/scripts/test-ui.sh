@@ -90,7 +90,7 @@ driver() { # NAME FROM UNTIL
   cp "$T/settings.json" "$h/home/.config/paradise/settings.json"
   # the releases' wallpapers, as an install leaves them (Desktop 10's default background, previews)
   [[ -d "$DIR/../../../Pictures/ParadiseOS" ]] && mkdir -p "$h/home/Pictures" && ln -s "$(cd "$DIR/../../../Pictures/ParadiseOS" && pwd)" "$h/home/Pictures/ParadiseOS"
-  env -i PATH="$T/bin:$PATH" LANG=C.UTF-8 HOME="$h/home" USER="${USER:-angel}" \
+  env -i PATH="$T/bin:$PATH" LANG=C.UTF-8 HOME="$h/home" USER="${USER:-guardian}" \
     XDG_CONFIG_HOME="$h/home/.config" XDG_STATE_HOME="$h/home/.local/state" \
     XDG_CACHE_HOME="$h/home/.cache" XDG_DATA_HOME="$h/home/.local/share" XDG_RUNTIME_DIR="$h/rt" \
     QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" \
@@ -199,9 +199,9 @@ result() {
     bad "$3 (tests/$1/run.sh):"; grep -v '✓' "$T/suite-$1.out" | head -"$4" | sed 's/^/      /'
   fi
 }
-# the theme export to the apps (tests/theme): heaven ⇄ hell in any order and timing, the last
-# state is the one on disk (window borders stayed hell's after a return "as in the game")
-result theme "theme export: the last state reaches the apps (late realm, toggles during a render, late hell accent)" "theme export" 20
+# the theme export to the apps (tests/theme): heaven ⇄ underworld in any order and timing, the last
+# state is the one on disk (window borders stayed underworld's after a return "as in the game")
+result theme "theme export: the last state reaches the apps (late realm, toggles during a render, late underworld accent)" "theme export" 20
 # the scale matrix (tests/scale): Settings, the Start looks, the bar and a notification at art
 # pixel 1–4 and fonts ×1, ×1.5 (the step between) and ×2 — nothing runs over, out of its box or off
 result scale "scale matrix: px 2 ×2, px 1, px 4, px 3 ×1.5, px 4 ×2 — no text over text, cut or overflowing" "scale matrix" 30

@@ -1135,8 +1135,8 @@ Item {
     }
     onWidthChanged: rebuild()
 
-    // ---- colours: a pearly shell in the accent; hell's in its own ----
-    readonly property bool hell: Theme.hell
+    // ---- colours: a pearly shell in the accent; underworld's in its own ----
+    readonly property bool underworld: Theme.underworld
     // the tuning (PhoneLine.wearing): the shell's colour, banded for the metal ones (pixel gloss)
     readonly property string shellLook: PhoneLine.wearing("shell")
     readonly property bool metal: shellLook === "chrome" || shellLook === "gold"
@@ -1144,10 +1144,10 @@ Item {
             "pearl": "#f2c4d6",
             "black": "#24212c",
             "chrome": "#c4c8d3",
-            "hell": Theme.mix(Theme.hellFace, Theme.hellAccent, 0.3),
+            "underworld": Theme.mix(Theme.hellFace, Theme.hellAccent, 0.3),
             "xray": Qt.rgba(0.62, 0.82, 0.95, 0.62),
             "gold": "#d6ad48"
-        })[shellLook] || (hell ? Theme.mix(Theme.hellFace, Theme.hellAccent, 0.18) : Theme.dark ? Theme.mix(Theme.mix(Theme.faceAlt, "#ffffff", 0.18), Theme.accent, 0.42) : Theme.mix(Theme.face, Theme.accent, 0.3))
+        })[shellLook] || (underworld ? Theme.mix(Theme.hellFace, Theme.hellAccent, 0.18) : Theme.dark ? Theme.mix(Theme.mix(Theme.faceAlt, "#ffffff", 0.18), Theme.accent, 0.42) : Theme.mix(Theme.face, Theme.accent, 0.3))
     readonly property string gems: PhoneLine.wearing("gems")
     readonly property string sticker: PhoneLine.wearing("sticker")
     readonly property string charm: PhoneLine.wearing("charm")
@@ -1160,14 +1160,14 @@ Item {
         repeat: true
         onTriggered: root.twinkle++
     }
-    readonly property color trim: hell ? Theme.hellAccent : Theme.accent
+    readonly property color trim: underworld ? Theme.hellAccent : Theme.accent
     // the screen's ink: the brick's LCD is a light one with dark pixels (then tinted green)
     readonly property bool lightLcd: model === "3310"
-    readonly property color screenInk: lightLcd ? "#1a2210" : hell ? Theme.hellText : Theme.text
-    readonly property color screenDim: lightLcd ? "#4d5a34" : hell ? Theme.hellTextDim : Theme.textDim
-    readonly property color ink: shellLook === "black" ? "#5a5466" : hell ? Theme.hellEdge : Theme.mix(Theme.edge, Theme.accent, 0.25)
-    readonly property color glass: hell ? "#140608" : Theme.mix("#100c18", Theme.accent, 0.1)
-    readonly property color lit: Theme.mix(shellColor, "#ffffff", shellLook === "black" ? 0.2 : hell ? 0.08 : 0.35)
+    readonly property color screenInk: lightLcd ? "#1a2210" : underworld ? Theme.hellText : Theme.text
+    readonly property color screenDim: lightLcd ? "#4d5a34" : underworld ? Theme.hellTextDim : Theme.textDim
+    readonly property color ink: shellLook === "black" ? "#5a5466" : underworld ? Theme.hellEdge : Theme.mix(Theme.edge, Theme.accent, 0.25)
+    readonly property color glass: underworld ? "#140608" : Theme.mix("#100c18", Theme.accent, 0.1)
+    readonly property color lit: Theme.mix(shellColor, "#ffffff", shellLook === "black" ? 0.2 : underworld ? 0.08 : 0.35)
     function shaded(c, s) {
         return Theme.mix(c, "#000000", 0.55 * (1 - s));
     }
@@ -1269,7 +1269,7 @@ Item {
             } else if (k.startsWith("ring:")) {
                 PhoneLine.ring(k.slice(5), "random");
             } else if (k === "sister") {
-                PhoneLine.receive("demon", PhoneLine.sisterText());
+                PhoneLine.receive("demoness", PhoneLine.sisterText());
             } else {
                 root.key(k);
             }
@@ -1419,7 +1419,7 @@ Item {
             visible: root.charm === "her" || root.charm === "other"
             x: -width / 2
             y: root.strapLen - root.k
-            who: (root.charm === "other") !== root.hell ? "demon" : "angel"
+            who: (root.charm === "other") !== root.underworld ? "demoness" : "guardian"
             pixel: Math.max(1, Math.round(root.k * 0.75))
             tick: Math.round(root.strapAngle * 10)
         }
@@ -1804,14 +1804,14 @@ Item {
                 spacing: root.k
                 PhoneCharm {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: PhoneLine.herCall || PhoneLine.call && PhoneLine.call.kind === "prank" && (PhoneLine.call.voice === "angel" || PhoneLine.call.voice === "demon")
-                    who: PhoneLine.call ? PhoneLine.call.who : "angel"
+                    visible: PhoneLine.herCall || PhoneLine.call && PhoneLine.call.kind === "prank" && (PhoneLine.call.voice === "guardian" || PhoneLine.call.voice === "demoness")
+                    who: PhoneLine.call ? PhoneLine.call.who : "guardian"
                     pixel: Math.max(1, Math.round(root.k * 0.75))
                     tick: Math.floor(root.buzzTick / 4)
                 }
                 PxIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: !PhoneLine.herCall && !(PhoneLine.call && PhoneLine.call.kind === "prank" && (PhoneLine.call.voice === "angel" || PhoneLine.call.voice === "demon"))
+                    visible: !PhoneLine.herCall && !(PhoneLine.call && PhoneLine.call.kind === "prank" && (PhoneLine.call.voice === "guardian" || PhoneLine.call.voice === "demoness"))
                     name: PhoneLine.call && PhoneLine.call.voice === "bark" ? "skull" : PhoneLine.call && PhoneLine.call.voice === "robot" ? "bot" : "bell"
                     fill: root.trim
                 }
@@ -1870,7 +1870,7 @@ Item {
         PxIcon {
             anchors.horizontalCenter: parent.horizontalCenter
             y: outer.y + outer.height + root.k * 8
-            name: root.sticker === "none" ? (root.hell ? "heartHorns" : "heart") : root.sticker
+            name: root.sticker === "none" ? (root.underworld ? "heartHorns" : "heart") : root.sticker
             pixel: root.k * 2
             fill: root.trim
         }
@@ -1923,7 +1923,7 @@ Item {
                 clip: true
                 Rectangle {
                     anchors.fill: parent
-                    color: root.lightLcd ? "#d2dca6" : root.hell ? Theme.hellBody : Theme.face
+                    color: root.lightLcd ? "#d2dca6" : root.underworld ? Theme.hellBody : Theme.face
                 }
                 // upright: the phone's pages; on its side: PhoneSide, turned to read upright
                 PhoneScreen {

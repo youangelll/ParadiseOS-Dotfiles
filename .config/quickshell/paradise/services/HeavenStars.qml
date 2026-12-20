@@ -11,14 +11,14 @@ import qs.config
 //   earn     1 ✦ for every 10 minutes at the computer (not idle, not locked), the daily
 //            login reward (LockStream.claim), the day's three tasks, the heavenly pass
 //   wish     160 ✦ (the first unlock of a day prays for free): 3★ / 4★ / 5★ with the pity of
-//            LockStream.wish; it gives a card for the album or one of the angel's skins —
+//            LockStream.wish; it gives a card for the album or one of the guardian's skins —
 //            Moon and Mint at 4★, Gold at 5★. A card she already has gives stars back.
 //   album    the cards; a whole row of a rarity gives stars
 //   tasks    three a day from what you really do (time at the computer, songs, windows,
 //            breaks, the first try at the password, a prayer)
 //   pass     a 30-day season: experience from the minutes, tasks and unlocks; a reward on
 //            every level — stars, two frames for the login plate, the season's halo card
-//   skins    the angel's recolours (shaders/angel_skin): Config.y2k.angelSkin, the helper on
+//   skins    the guardian's recolours (shaders/angel_skin): Config.y2k.angelSkin, the helper on
 //            the desktop and the lock wear it
 // ~/.local/state/paradise/heaven-stars.json. Nothing here leaves the computer.
 Singleton {
@@ -142,7 +142,7 @@ Singleton {
             "id": "selfie",
             "icon": "camera",
             "ru": "Селфи ангела",
-            "en": "The angel's selfie",
+            "en": "The guardian's selfie",
             "rarity": 3
         },
         {

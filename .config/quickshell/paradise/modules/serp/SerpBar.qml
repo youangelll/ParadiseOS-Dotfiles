@@ -9,7 +9,7 @@ import qs.services
 import qs.widgets
 import qs.modules.bar
 
-// serp-skin: Serpantinum's top bar — floating islands over the wallpaper. Leading: the angel
+// serp-skin: Serpantinum's top bar — floating islands over the wallpaper. Leading: the guardian
 // (Start), the desks as pills, now playing. Centre: ParadiseOS's Halo when it is on, else the clock
 // island (hours big, minutes over seconds, the weather). Trailing: tray, input, network, sound,
 // battery, notifications, quick actions. The islands open the skin's panels (Serp.panel).
@@ -121,7 +121,7 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 active: Shell.startScreen === win.screenName
                 SIcon {
-                    name: Angel.demon || Story.marked ? "angel-horns" : "angel"
+                    name: Guardian.demoness || Story.marked ? "guardian-horns" : "guardian"
                     size: Serp.px(17)
                     color: Serp.accent
                 }

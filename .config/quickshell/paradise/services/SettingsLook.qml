@@ -11,16 +11,16 @@ import qs.config
 // PARADISE_SETTINGS_OLD=1 is the way out when P5 won't open: it wins over the setting.
 // Taken when the window opens, not bound live: switched inside an open P5 overlay, the overlay
 // would go and a window come up under the pointer — the new look comes with the next opening.
-// Golden Gate and hell's dresses keep a look of their own (SettingsView.mac / hellDress).
+// Golden Gate and underworld's dresses keep a look of their own (SettingsView.mac / hellDress).
 Singleton {
     id: root
 
     readonly property string picked: Quickshell.env("PARADISE_SETTINGS_OLD") === "1" ? "win11" : Config.settingsUi.look === "p5" ? "p5" : "win11"
     property string look: "win11"
     readonly property bool p5: look === "p5"
-    // the P5 look opens over the whole desktop (SettingsOverlay); Golden Gate and hell's dresses
+    // the P5 look opens over the whole desktop (SettingsOverlay); Golden Gate and underworld's dresses
     // keep a window (the same exceptions as SettingsView.p5)
-    readonly property bool overDesk: p5 && !Theme.desktop10 && Config.settingsUi.skin !== "goldengate" && !(Angel.demon && HellLook.settingsPick !== "")
+    readonly property bool overDesk: p5 && !Theme.desktop10 && Config.settingsUi.skin !== "goldengate" && !(Guardian.demoness && HellLook.settingsPick !== "")
 
     function take() {
         if (!Shell.settingsOpen)

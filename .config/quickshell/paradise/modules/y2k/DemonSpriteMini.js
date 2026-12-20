@@ -1,6 +1,6 @@
 .pragma library
 
-// The first demon of the Y2K corner (Settings → Y2K → Looks → "Mini"), 20×21 art pixels in
+// The first demoness of the Y2K corner (Settings → Y2K → Looks → "Mini"), 20×21 art pixels in
 // the Icons.js alphabet with the colours of that version (AngelHelper):
 //   '#' ink  'x' hair and bat wings  'f' skin  'o' eyes  'r' horns, bow and tail  'w' dress
 const up = [

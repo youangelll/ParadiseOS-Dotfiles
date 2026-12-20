@@ -4,14 +4,14 @@ import QtQuick
 import qs.config
 import qs.widgets
 
-// The streamer's webcam on the lock's stream: the angel in her room (LockAngel), framed
+// The streamer's webcam on the lock's stream: the guardian in her room (LockAngel), framed
 // from the waist up. She sleeps while nobody is there, wakes when you type, shuts her
 // eyes on the password, cries at a mistake and cheers at the unlock.
 PxWindow {
     id: root
 
     required property var lockScope
-    readonly property alias angel: angel
+    readonly property alias guardian: guardian
     title: I18n.exe("cam")
     icon: "eye"
     compact: true
@@ -81,7 +81,7 @@ PxWindow {
         }
 
         LockAngel {
-            id: angel
+            id: guardian
             lockScope: root.lockScope
             // waist up: her body a little taller than the frame
             px: Math.max(1, room.height * 1.35 / 120)
@@ -99,7 +99,7 @@ PxWindow {
                 height: width
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.danger
-                opacity: Math.floor(angel.tick / 5) % 2 ? 1 : 0.3
+                opacity: Math.floor(guardian.tick / 5) % 2 ? 1 : 0.3
             }
             PxText {
                 text: "REC"
@@ -111,7 +111,7 @@ PxWindow {
             }
         }
         PxBox {
-            visible: angel.say !== ""
+            visible: guardian.say !== ""
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: Theme.u * 3
@@ -123,7 +123,7 @@ PxWindow {
                 anchors.centerIn: parent
                 width: Math.min(implicitWidth, room.width - Theme.u * 16)
                 elide: Text.ElideRight
-                text: angel.say
+                text: guardian.say
                 kind: "tiny"
             }
         }

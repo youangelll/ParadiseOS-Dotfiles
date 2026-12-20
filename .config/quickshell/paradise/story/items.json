@@ -1,7 +1,7 @@
 {
   "_comment": [
     "Things the game hands out (services/Heaven → things): an achievement's \"reward\" can be one, like heaven's looks.",
-    "A thing lies in the achievement's card and in Settings → Achievements → Things; \"opens\" says what it opens: diary (the Angel's diary, story/diary.json) | settings:<page> | novel.",
+    "A thing lies in the achievement's card and in Settings → Achievements → Things; \"opens\" says what it opens: diary (the Guardian's diary, story/diary.json) | settings:<page> | novel.",
     "texture: the picture's id among `textures` (pixel art: rows of characters, each one a colour of `palette`, '.' is empty). Draw a new one beside them and pick it — the owner's page «Дневник: редактор» shows them all.",
     "The game off: every thing is open, like all of heaven."
   ],
@@ -56,7 +56,7 @@
         },
         "feather": {
           "ru": "Перо из крыла ангела, кончик в чернилах",
-          "en": "A feather from the angel's wing, its tip in ink",
+          "en": "A feather from the guardian's wing, its tip in ink",
           "palette": {
             "#": "#3a2a44",
             "w": "#ffffff",

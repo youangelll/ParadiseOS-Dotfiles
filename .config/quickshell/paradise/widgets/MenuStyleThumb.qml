@@ -142,7 +142,7 @@ Item {
         }
     }
 
-    // pentagram: hell's own
+    // pentagram: underworld's own
     Canvas {
         visible: root.style === "pentagram"
         anchors.fill: parent

@@ -268,7 +268,7 @@ Scope {
         active: WallStudio.open
     }
 
-    // the Angel's diary (services/Diary): its closing swing plays inside the window
+    // the Guardian's diary (services/Diary): its closing swing plays inside the window
     Linger {
         id: diaryKeep
         when: Shell.diaryOpen

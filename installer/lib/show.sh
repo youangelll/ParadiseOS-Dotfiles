@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# ParadiseOS installer — the show: pictures, the angel flapping, music and sounds (sourced by install.sh).
+# ParadiseOS installer — the show: pictures, the guardian flapping, music and sounds (sourced by install.sh).
 #
 # Pictures go straight to the terminal (/dev/tty), never into a log: chafa when it is there
 # (kitty graphics in kitty/ghostty/wezterm, sixel in foot/konsole, coloured blocks elsewhere), else
@@ -72,7 +72,7 @@ pic() {
   return 0
 }
 
-# anim NAME SECONDS [once]: the angel (or the demon) flapping, from installer/art; once = the
+# anim NAME SECONDS [once]: the guardian (or the demoness) flapping, from installer/art; once = the
 # frames one time, ending on the last (the chest opening)
 anim() {
   ((SHOW)) || return 0
@@ -119,7 +119,7 @@ billboard() {
   pic "${gifs[RANDOM % ${#gifs[@]}]}" 14
 }
 
-# the end: the chest opens (data/chest), the achievement sound — or the demon laughs at a failure
+# the end: the chest opens (data/chest), the achievement sound — or the demoness laughs at a failure
 show_finale() {
   ((SHOW)) || return 0
   music_stop
@@ -132,6 +132,6 @@ show_finale() {
 show_failure() {
   ((SHOW)) || return 0
   music_stop
-  sfx hell/src/fraud-laugh
-  anim demon 2
+  sfx underworld/src/fraud-laugh
+  anim demoness 2
 }

@@ -147,7 +147,7 @@ class Tree(unittest.TestCase):
                 continue
             for m in pattern.finditer(f.read_text(errors="ignore")):
                 pid = next(x for x in m.groups() if x is not None)
-                if m.group(3) is not None and f.name not in ("Angel.qml", "AngelLines.js", "Intents.js"):
+                if m.group(3) is not None and f.name not in ("Guardian.qml", "AngelLines.js", "Intents.js"):
                     continue          # "page": … elsewhere is not a settings page
                 if pid not in known and not pid.startswith("plugin"):
                     bad.append(f"{f.relative_to(ROOT)}: {pid}")

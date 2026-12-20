@@ -544,8 +544,8 @@ CatPage {
         // the phone's line (services/PhoneLine)
         CatToggle {
             present: Config.sidebar.enabled && Sidebar.phone
-            label: I18n.t("Звонки ангела", "The angel calls")
-            hint: I18n.t("иногда звонит и пишет SMS на раскладушку (демоница — из ада)", "Now and then she calls and texts the flip phone (the demon, from hell)")
+            label: I18n.t("Звонки ангела", "The guardian calls")
+            hint: I18n.t("иногда звонит и пишет SMS на раскладушку (демоница — из ада)", "Now and then she calls and texts the flip phone (the demoness, from underworld)")
             checked: Config.phone.calls
             onToggled: c => Config.phone.calls = c
         }
@@ -897,7 +897,7 @@ CatPage {
                     width: parent.width
                     spacing: Theme.u * 6
                     Repeater {
-                        // Hell is hell's own: offered only while the demon rules (or while it
+                        // Underworld is underworld's own: offered only while the demoness rules (or while it
                         // is the wordmark in use — the portal lets it stay in heaven)
                         model: [
                             {
@@ -905,22 +905,22 @@ CatPage {
                                 "label": "Classic 95"
                             },
                             {
-                                "value": "angel",
-                                "label": "Angel +"
+                                "value": "guardian",
+                                "label": "Guardian +"
                             },
                             {
                                 "value": "windose",
                                 "label": "Windose"
                             },
                             {
-                                "value": "hell",
-                                "label": "Hell"
+                                "value": "underworld",
+                                "label": "Underworld"
                             },
                             {
                                 "value": "chrome",
                                 "label": "Y2K Chrome"
                             }
-                        ].filter(v => v.value !== "hell" || Angel.hellShown || (Config.bar.logoStyle === "hell" && Angel.hellAllowed))
+                        ].filter(v => v.value !== "underworld" || Guardian.hellShown || (Config.bar.logoStyle === "underworld" && Guardian.hellAllowed))
                         PxButton {
                             id: logoCard
                             required property var modelData
@@ -950,7 +950,7 @@ CatPage {
         }
         CatCustom {
             label: I18n.t("Значок", "Emblem")
-            hint: Angel.hellShown ? I18n.t("пока правит демоница, нимб становится рожками", "while the demon rules, the halo turns into horns") : ""
+            hint: Guardian.hellShown ? I18n.t("пока правит демоница, нимб становится рожками", "while the demoness rules, the halo turns into horns") : ""
             CatBox {
                 Flow {
                     width: parent.width
@@ -1031,7 +1031,7 @@ CatPage {
         }
         CatNote {
             dim: true
-            text: Angel.hellShown ? I18n.t("Classic 95 и Angel + — шрифтом темы, Windose, Hell и Y2K Chrome — пиксельные буквы. Цвета следуют теме (Hell всегда кровавый). Этот же значок рисует fastfetch (Приложения → Приветствие терминала).", "Classic 95 and Angel + use the theme font; Windose, Hell and Y2K Chrome are pixel letters. Colours follow the theme (Hell is always blood red). fastfetch draws this emblem too (Apps → Terminal greeting).") : I18n.t("Classic 95 и Angel + — шрифтом темы, Windose и Y2K Chrome — пиксельные буквы. Цвета следуют теме. Этот же значок рисует fastfetch (Приложения → Приветствие терминала).", "Classic 95 and Angel + use the theme font; Windose and Y2K Chrome are pixel letters. Colours follow the theme. fastfetch draws this emblem too (Apps → Terminal greeting).")
+            text: Guardian.hellShown ? I18n.t("Classic 95 и Guardian + — шрифтом темы, Windose, Underworld и Y2K Chrome — пиксельные буквы. Цвета следуют теме (Underworld всегда кровавый). Этот же значок рисует fastfetch (Приложения → Приветствие терминала).", "Classic 95 and Guardian + use the theme font; Windose, Underworld and Y2K Chrome are pixel letters. Colours follow the theme (Underworld is always blood red). fastfetch draws this emblem too (Apps → Terminal greeting).") : I18n.t("Classic 95 и Guardian + — шрифтом темы, Windose и Y2K Chrome — пиксельные буквы. Цвета следуют теме. Этот же значок рисует fastfetch (Приложения → Приветствие терминала).", "Classic 95 and Guardian + use the theme font; Windose and Y2K Chrome are pixel letters. Colours follow the theme. fastfetch draws this emblem too (Apps → Terminal greeting).")
         }
     }
 }

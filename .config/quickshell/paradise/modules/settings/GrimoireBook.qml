@@ -6,7 +6,7 @@ import qs.config
 import qs.services
 import qs.widgets
 
-// Settings as a grimoire while the demon rules (Y2K → Angel or demon → Settings in hell):
+// Settings as a grimoire while the demoness rules (Y2K → Guardian or demoness → Settings in underworld):
 // a leather-bound book open on its spread — the contents on the left page (with the search),
 // the settings page on the right, re-inked on parchment by shaders/grimoire.frag and written
 // by hand (Theme.fontScript, set for this window by SettingsView). The spine sits in the
@@ -15,7 +15,7 @@ import qs.widgets
 // earlier. SettingsView puts its search field into `fieldSlot`, what it finds into
 // `resultsSlot` and its page into `pageSlot`.
 // Any other settings view (`spread: false`) is written whole on one parchment page inside
-// the same cover (`viewSlot`, re-inked by SettingsView): the grimoire is hell's dress for
+// the same cover (`viewSlot`, re-inked by SettingsView): the grimoire is underworld's dress for
 // whichever layout the user picked, the spread is the sidebar's.
 Item {
     id: book

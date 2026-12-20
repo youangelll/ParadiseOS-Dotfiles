@@ -11,7 +11,7 @@ installer/
   lib/show.sh       pictures (chafa → kitty / sixel / blocks; .ans frames without it), sounds, music
   lib/tui.sh        gum menus with plain-prompt fallbacks, frames, the hearts bar, the chat
   steps/NN-*.sh     the work, one topic a file: questions, packages, configs, SDDM, fish…
-  art/              angel.gif, demon.gif and their .ans frames, the chest — made by scripts/installer-art.py
+  art/              guardian.gif, demoness.gif and their .ans frames, the chest — made by scripts/installer-art.py
 ```
 
 ## A new step
@@ -35,7 +35,7 @@ stays plain text).
 
 ## The show
 
-- Pictures: `pic FILE ROWS`, `anim angel|demon SECONDS`, `anim chest 0 once`, `billboard` (a demo
+- Pictures: `pic FILE ROWS`, `anim guardian|demoness SECONDS`, `anim chest 0 once`, `billboard` (a demo
   of `docs/demo` while the packages download). They write to /dev/tty, never into a log.
 - Sounds: `sfx pc2k/startup` (any `.ogg` of `data/sounds`), `music_start` / `music_stop` (the
   intro's loop, from after the packages: a fresh system has no sound server before them). Silent

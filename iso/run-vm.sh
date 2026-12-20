@@ -31,7 +31,7 @@ AS_ANGEL='export XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1;'
 for ((t = STEP; t <= SECS; t += STEP)); do
   sleep "$STEP"
   kill -0 "$(cat "$D/qemu.pid")" 2>/dev/null || { echo "✕ QEMU is gone"; break; }
-  if g "runuser -u angel -- sh -c '$AS_ANGEL grim -'" >"$D/$(printf %03d "$t").png" 2>/dev/null; then
+  if g "runuser -u guardian -- sh -c '$AS_ANGEL grim -'" >"$D/$(printf %03d "$t").png" 2>/dev/null; then
     echo "$t s: picture"
   else
     rm -f "$D/$(printf %03d "$t").png"; echo "$t s: no picture (agent or session not up)"
@@ -40,7 +40,7 @@ for ((t = STEP; t <= SECS; t += STEP)); do
   { echo "== $t s"; g "free -m | sed -n 2p; ps -eo rss=,args= --sort=-rss | head -6 | cut -c1-200"; } >>"$D/memory.txt" 2>/dev/null || true
 done
 g "journalctl -b --no-pager -o short-monotonic" >"$D/journal.txt" 2>/dev/null || true
-g "runuser -u angel -- journalctl --user -b --no-pager" >"$D/user-journal.txt" 2>/dev/null || true
+g "runuser -u guardian -- journalctl --user -b --no-pager" >"$D/user-journal.txt" 2>/dev/null || true
 g "systemctl --failed --no-pager; pgrep -a quickshell; pgrep -a niri" >"$D/state.txt" 2>/dev/null || true
 g "systemctl poweroff" >/dev/null 2>&1 || true
 sleep 5; kill "$(cat "$D/qemu.pid")" 2>/dev/null || true

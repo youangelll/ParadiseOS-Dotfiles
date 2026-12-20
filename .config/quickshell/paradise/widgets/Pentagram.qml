@@ -1,7 +1,7 @@
 import QtQuick
 
-// A pentagram in a circle, drawn with lines: hell's achievement card (modules/y2k/AchievementToast)
-// and the Angel's diary cover (modules/diary/DiaryBook). `glow` breathes a soft halo behind the
+// A pentagram in a circle, drawn with lines: underworld's achievement card (modules/y2k/AchievementToast)
+// and the Guardian's diary cover (modules/diary/DiaryBook). `glow` breathes a soft halo behind the
 // lines, `spin` turns it slowly (both stop with Motion off: `animate`). `gilded` shades the lines
 // like cast metal — a stroke gradient (Qt 6.12 ShapePath.strokeGradient) in three hard bands,
 // light on top and dark below, never a smooth blur. Shapes on the GPU: nothing repaints on the CPU.
@@ -12,7 +12,7 @@ Item {
     property color glowColor: color
     property real line: Math.max(1.5, width / 40)
     property bool ring: true                // the circle round it (and a second, thin one)
-    property bool inverted: true            // a point down, as hell draws it
+    property bool inverted: true            // a point down, as underworld draws it
     property bool glow: true
     property bool spin: false
     property bool animate: true

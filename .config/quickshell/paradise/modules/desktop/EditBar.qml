@@ -15,8 +15,8 @@ PxBox {
     visible: DesktopWidgets.editMode
     width: row.implicitWidth + Theme.u * 10
     height: row.implicitHeight + Theme.u * 6
-    hell: Theme.hell
-    color: root.hell ? Theme.hellPanel : Qt.alpha(Theme.menuSurface, Theme.panelAlpha)
+    underworld: Theme.underworld
+    color: root.underworld ? Theme.hellPanel : Qt.alpha(Theme.menuSurface, Theme.panelAlpha)
     shadow: Config.appearance.shadows
 
     Row {
@@ -30,9 +30,9 @@ PxBox {
         PxText {
             anchors.verticalCenter: parent.verticalCenter
             text: I18n.t("Сетка", "Grid")
-            font.bold: !root.hell
-            font.family: root.hell ? Theme.fontHellText : Theme.fontBody
-            color: root.hell ? Theme.hellText : Theme.text
+            font.bold: !root.underworld
+            font.family: root.underworld ? Theme.fontHellText : Theme.fontBody
+            color: root.underworld ? Theme.hellText : Theme.text
         }
         PxSegmented {
             anchors.verticalCenter: parent.verticalCenter
@@ -43,7 +43,7 @@ PxBox {
         PxButton {
             anchors.verticalCenter: parent.verticalCenter
             compact: true
-            hell: root.hell
+            underworld: root.underworld
             icon: "layers"
             text: I18n.t("Выровнять всё", "Align all")
             onClicked: DesktopWidgets.alignAll(root.screenName)
@@ -51,7 +51,7 @@ PxBox {
         PxButton {
             anchors.verticalCenter: parent.verticalCenter
             compact: true
-            hell: root.hell
+            underworld: root.underworld
             accent: true
             icon: "check"
             text: I18n.t("Готово", "Done")

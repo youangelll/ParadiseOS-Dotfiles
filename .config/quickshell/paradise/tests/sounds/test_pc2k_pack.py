@@ -10,8 +10,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "data/sounds/pc2k"
-# the story's sounds and the effects stay Y2K's (services/Sounds.qml: effects, "angel", "demon")
-STORY = {"angel", "demon", "crack", "choir", "rocks", "shatter", "voice", "bark", "circle", "circleSoft",
+# the story's sounds and the effects stay Y2K's (services/Sounds.qml: effects, "guardian", "demoness")
+STORY = {"guardian", "demoness", "crack", "choir", "rocks", "shatter", "voice", "bark", "circle", "circleSoft",
          "circleSin", "harp", "webSnap", "webSwipe", "webClear"}
 
 

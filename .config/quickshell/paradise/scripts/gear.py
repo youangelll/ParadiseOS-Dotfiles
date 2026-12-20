@@ -10,7 +10,7 @@ that cost more than the threshold ($100 by default), from data/premium-gear.json
                               them on one line; exit 1 if none
   gear.py --nth N --fmt F  -> the Nth device (keyboards, then mice, then mics; dearest first)
                               in the template F; exit 1 if there are fewer
-  gear.py --total --fmt F  -> what they cost together, in F (the receipt's ИТОГО, the angel's
+  gear.py --total --fmt F  -> what they cost together, in F (the receipt's ИТОГО, the guardian's
                               word on it); exit 1 if there is nothing unless --zero
   gear.py --threshold N    -> another limit
   gear.py --save-mine JSON -> keep this list as the user's own gear (see below)
@@ -19,7 +19,7 @@ The prices are the point (people giggle at them): every way of printing shows th
 
 Templates (ParadiseOS's fastfetch styles, scripts/fastfetch_style.py): {name} {price} ("$499")
 {usd} {kind} {word} (клава / мышь / мик, --lang), {total} {count}, {tier} (a superchat
-chip's colours by the price), {say} (a word from the angel on the price, --voice angel|demon),
+chip's colours by the price), {say} (a word from the guardian on the price, --voice guardian|demoness),
 {field:N} pads it to N columns, {#SGR} a colour like fastfetch's own ({#} resets) and {fill}
 the dots (--fill-char) that make the line --width columns wide.
 
@@ -144,16 +144,16 @@ WORDS = {"keyboard": ("клава", "kbd"), "mouse": ("мышь", "mouse"), "mic
          "headphones": ("уши", "phones"), "other": ("ещё", "more")}
 # superchat colours by the price: (from $, chip background, chip text)
 TIERS = [(400, "#e62117", "#ffffff"), (200, "#e91e63", "#ffffff"), (0, "#f57c00", "#1a0f05")]
-# the angel's (and the demon's) word on what the gear cost together: (up to $, ru, en)
+# the guardian's (and the demoness's) word on what the gear cost together: (up to $, ru, en)
 SAYS = {
-    "angel": [
+    "guardian": [
         (0, ["ни копейки? берегла себя ♡", "ноль долларов. я горжусь тобой ♡"], ["not a cent? saving up ♡", "zero dollars. so proud of you ♡"]),
         (200, ["скромненько, но со вкусом ♡", "ну такое… но мило ♡"], ["modest, but tasteful ♡", "eh… but cute ♡"]),
         (500, ["неплохо так потратился ♡", "кто-то любит свой стол ♡"], ["that's quite a spend ♡", "someone loves their desk ♡"]),
         (1000, ["ого. ты что, миллионер?! ♡", "это же целая зарплата?! ♡", "мама знает, сколько это стоило? ♡"], ["whoa. are you a millionaire?! ♡", "that's a whole paycheck?! ♡", "does your mom know what this cost? ♡"]),
         (None, ["продай почку обратно, пожалуйста ♡", "я молюсь за твой кошелёк ♡"], ["please buy your kidney back ♡", "praying for your wallet ♡"]),
     ],
-    "demon": [
+    "demoness": [
         (0, ["пусто. продай душу — купим ⛧", "ноль. жалкое зрелище ⛧"], ["nothing. sell me your soul and we'll shop ⛧", "zero. pathetic ⛧"]),
         (200, ["мелочь. мне скучно ⛧", "и это всё? ⛧"], ["pocket change. i'm bored ⛧", "is that all? ⛧"]),
         (500, ["неплохо. но можно больше ⛧", "жадность — это хорошо ⛧"], ["not bad. but there's room for more ⛧", "greed is good ⛧"]),
@@ -194,7 +194,7 @@ def fill_in(template, values, width=0, fill_char="."):
 
 
 def say(total, voice, lang):
-    for top, ru, en in SAYS.get(voice, SAYS["angel"]):
+    for top, ru, en in SAYS.get(voice, SAYS["guardian"]):
         if top is None or total <= top:
             return random.choice(en if lang == "en" else ru)
     return ""
@@ -211,7 +211,7 @@ def main():
     parser.add_argument("--width", type=int, default=0)
     parser.add_argument("--fill-char", default=".")
     parser.add_argument("--lang", choices=["ru", "en"], default="ru")
-    parser.add_argument("--voice", choices=["angel", "demon"], default="angel")
+    parser.add_argument("--voice", choices=["guardian", "demoness"], default="guardian")
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--save-mine", metavar="JSON")
     args = parser.parse_args()

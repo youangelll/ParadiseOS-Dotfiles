@@ -5,7 +5,7 @@
     "en": "Lust: acquainted"
   },
   "draft": true,
-  "with": "demon",
+  "with": "demoness",
   "start": "in",
   "nodes": {
     "in": {
@@ -13,11 +13,11 @@
       "trigger": "close",
       "cond": "circle == \"lust\" and closeness == 1",
       "next": "ask",
-      "note": "the demon of lust and the player: closeness acquainted (story/game.json → closeness)"
+      "note": "the demoness of lust and the player: closeness acquainted (story/game.json → closeness)"
     },
     "ask": {
       "type": "choice",
-      "who": "demon",
+      "who": "demoness",
       "sprite": "neutral",
       "text": {
         "ru": "Ветер сегодня тянет нас друг к другу. Сопротивляться?",
@@ -31,7 +31,7 @@
           },
           "tone": "positive",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Вот и не надо.",
@@ -47,7 +47,7 @@
           },
           "tone": "negative",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Как хочешь. Ветер упрямее.",
@@ -66,7 +66,7 @@
           },
           "tone": "silent",
           "reply": {
-            "who": "demon",
+            "who": "demoness",
             "sprite": "neutral",
             "text": {
               "ru": "Ты краснеешь. Ветер видит.",

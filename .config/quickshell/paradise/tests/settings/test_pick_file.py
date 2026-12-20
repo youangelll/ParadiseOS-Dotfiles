@@ -88,11 +88,11 @@ def portal(code, *uris):
     return p
 
 
-p = portal(0, "file:///home/me/My%20Pictures/angel.png")
+p = portal(0, "file:///home/me/My%20Pictures/guardian.png")
 rc, out, err = pick()
 call = json.loads(p.stdout.readline())
 p.terminate()
-check("portal", rc == 0 and out == "/home/me/My Pictures/angel.png", f"rc={rc} out={out!r} {err}")
+check("portal", rc == 0 and out == "/home/me/My Pictures/guardian.png", f"rc={rc} out={out!r} {err}")
 check("portal: title and filters", call["title"] == "ParadiseOS — аватарка" and call["filters"] == [["Картинки", [[0, "*.png"], [0, "*.jpg"]]]], str(call))
 
 p = portal(1)

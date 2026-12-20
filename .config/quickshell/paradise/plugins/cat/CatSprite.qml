@@ -8,9 +8,9 @@ import "Frames.js" as Frames
 // Animated cat: idle below walk threshold, walks, then runs faster with load.
 // In the Mac look (Skin.mac, the Theme API) it is MacCat: a smooth one-colour silhouette, no
 // pixels — `ink` colours it (the menu bar's ink there), `pixel` still sets its size (8 × pixel tall).
-// While the demon rules it is a puppy Cerberus (Frames.cerberus*): three heads, ember
+// While the demoness rules it is a puppy Cerberus (Frames.cerberus*): three heads, ember
 // eyes, in the circle's colours — walking and running the same way; asleep he lies still
-// (no zzz blinking: in hell things move rarely).
+// (no zzz blinking: in underworld things move rarely).
 Item {
     id: root
 
@@ -22,7 +22,7 @@ Item {
     readonly property string pace: cpu < walkAt ? "idle" : cpu < runAt ? "walk" : "run"
     readonly property int frameMs: pace === "walk" ? 380 - (cpu - walkAt) / Math.max(1, runAt - walkAt) * 200 : 160 - (cpu - runAt) / Math.max(1, 100 - runAt) * 105
     readonly property color fur: plugin && plugin.get("colorMode", "theme") === "custom" ? plugin.get("color", "#e8a24c") : Theme.accent4
-    readonly property bool hell: Angel.demon
+    readonly property bool underworld: Guardian.demoness
     readonly property bool mac: Skin.mac
     // the Mac cat's one colour: the fur unless a host gives another (the menu bar's ink)
     property color ink: fur
@@ -32,8 +32,8 @@ Item {
     // shown on a screen: a cat in a closed popup (Quickshell keeps its items) stands still
     readonly property bool onScreen: visible && !!Window.window && Window.window.visible
 
-    implicitWidth: mac ? macCat.implicitWidth : hell ? cerberus.width : sprite.width
-    implicitHeight: mac ? macCat.implicitHeight : (hell ? cerberus.height : sprite.height) + pixel
+    implicitWidth: mac ? macCat.implicitWidth : underworld ? cerberus.width : sprite.width
+    implicitHeight: mac ? macCat.implicitHeight : (underworld ? cerberus.height : sprite.height) + pixel
 
     Timer {
         interval: Math.max(50, root.frameMs)
@@ -44,7 +44,7 @@ Item {
     Timer {
         // slow zzz blink while asleep (the Cerberus sleeps without it)
         interval: 700
-        running: root.pace === "idle" && root.onScreen && (!root.hell || root.mac) && !root.master
+        running: root.pace === "idle" && root.onScreen && (!root.underworld || root.mac) && !root.master
         repeat: true
         onTriggered: root.frame = (root.frame + 1) % 2
     }
@@ -64,7 +64,7 @@ Item {
     }
     PxIcon {
         id: sprite
-        visible: !root.hell && !root.mac
+        visible: !root.underworld && !root.mac
         pixel: root.pixel
         bitmap: !visible ? Frames.sleep : root.pace === "idle" ? Frames.sleep.map((r, i) => root.frame === 1 && i < 2 ? r.replace(/y/g, ".") : r) : Frames.run(root.frame)
         // "from the theme": the fur of the bar's icons (their 'f'), so the cat reads as one of them
@@ -76,7 +76,7 @@ Item {
     }
     CerberusSprite {
         id: cerberus
-        visible: root.hell && !root.mac
+        visible: root.underworld && !root.mac
         pixel: root.pixel
         frame: visible ? root.frame : 0
         asleep: !visible || root.pace === "idle"

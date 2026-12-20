@@ -30,20 +30,20 @@ Singleton {
     onWindowCountChanged: x11Lookup.running = true
 
     // the wallpaper menu's looks: list (the usual) · wings · harp (heaven's own, earned) ·
-    // pentagram (hell's own). While the demon rules, Y2K → Hell → "Right-click menu" takes over
+    // pentagram (underworld's own). While the demoness rules, Y2K → Underworld → "Right-click menu" takes over
     // (the circle's own unless turned off).
     readonly property var styles: ["list", "wings", "harp", "pentagram"]
     // heaven's own: feathers of two wings under a halo, the strings of a harp on a cloud
     readonly property var heavenly: ["wings", "harp"]
-    // the pentagram is hell's own: in heaven only once the portal is open (Angel.hellAllowed)
+    // the pentagram is underworld's own: in heaven only once the portal is open (Guardian.hellAllowed)
     // heaven's own are earned (services/Heaven): a locked one stays picked, the list shows meanwhile
-    readonly property string chosen: !styles.includes(Config.desktop.menuStyle) || (Config.desktop.menuStyle === "pentagram" && !Angel.hellAllowed) || !Heaven.menuOk(Config.desktop.menuStyle) ? "list" : Config.desktop.menuStyle
-    // in hell (Y2K → Hell → "Right-click menu"): "circle" is the circle's own (story/circles.json
+    readonly property string chosen: !styles.includes(Config.desktop.menuStyle) || (Config.desktop.menuStyle === "pentagram" && !Guardian.hellAllowed) || !Heaven.menuOk(Config.desktop.menuStyle) ? "list" : Config.desktop.menuStyle
+    // in underworld (Y2K → Underworld → "Right-click menu"): "circle" is the circle's own (story/circles.json
     // → dress: the pentagram before any circle, then one of the circles' looks), or one look always
     readonly property string hellPick: Config.y2k.hellMenu === "circle" ? HellLook.dressMenu : Config.y2k.hellMenu
     readonly property bool hellPickOk: !heavenly.includes(hellPick) && (styles.includes(hellPick) || HellLook.dressMenuIds.includes(hellPick))
     // heaven's own looks stay in heaven: "as usual" with one of them chosen gets the circle's own
-    readonly property bool hellish: Angel.demon && (hellPickOk || heavenly.includes(chosen))
+    readonly property bool hellish: Guardian.demoness && (hellPickOk || heavenly.includes(chosen))
     readonly property string style: !hellish ? chosen : hellPickOk ? hellPick : HellLook.dressMenu
     // everything but the list is a full-screen popup (RadialMenu)
     readonly property bool overlay: style !== "list"

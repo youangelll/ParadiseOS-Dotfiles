@@ -7,17 +7,17 @@ import Quickshell.Io
 import qs.config
 import "../novel/NovelCore.js" as Core
 
-// The game (Story). ParadiseOS is a story played over the real desktop: the angel in the
-// corner, the demon who takes over when the player throws the angel down, hell's nine
+// The game (Story). ParadiseOS is a story played over the real desktop: the guardian in the
+// corner, the demoness who takes over when the player throws the guardian down, underworld's nine
 // circles. What the player sees depends on what they chose — not on a counter.
 //
 //   the save    ~/.config/paradise/save.json (services/SaveSchema): who rules, the sins,
-//               where in hell, every choice. Moved here once from settings.json (y2k.*) and
+//               where in underworld, every choice. Moved here once from settings.json (y2k.*) and
 //               ~/.local/state/paradise/novel.json; never touched by the installer or updates.
 //   sins        one story variable per circle (vars.limbo … vars.treachery). The scenes'
 //               answers `set` them, and so do things done outside the scenes
-//               (story/game.json → actions: flinging the angel, spinning the wheel…: act()).
-//   a fall      the angel thrown down: the player lands in the circle of their heaviest sin
+//               (story/game.json → actions: flinging the guardian, spinning the wheel…: act()).
+//   a fall      the guardian thrown down: the player lands in the circle of their heaviest sin
 //               among those no fall has begun in yet (fell()). Two players, two hells.
 //   the way out Dante's: down, through the bottom. A try (Ask → Seek the way out, or the
 //               wheel) is a trial scene in the circle (story/scenes, trigger "trial"): the
@@ -26,11 +26,11 @@ import "../novel/NovelCore.js" as Core
 //               the player into limbo; the pact (after a few failed tries, or the portal) is
 //               the short way, with a mark left in heaven. Outcomes: stars | pact | limbo.
 //   transitions the screen goes dark, a low blow in the dark, the circle's number and name
-//               come up (modules/y2k/CircleTransition); hell's look follows HellLook.circle.
+//               come up (modules/y2k/CircleTransition); underworld's look follows HellLook.circle.
 //
-// Off (`paradise game off`, Mod+Ctrl+Shift+Escape, Settings): no angel, demon, novel or hell —
+// Off (`paradise game off`, Mod+Ctrl+Shift+Escape, Settings): no guardian, demoness, novel or underworld —
 // plain dotfiles, at once. Calm (Motion.calm — Settings → Appearance → Motion): no flashes,
-// shaking or sudden loud sounds; Motion "off": no animations, heaven ⇄ hell at once.
+// shaking or sudden loud sounds; Motion "off": no animations, heaven ⇄ underworld at once.
 // Nothing here reads the player's files, windows' contents or browser: the story knows only
 // what the shell knows anyway (the name, the time, the uptime, the music playing).
 Singleton {
@@ -41,10 +41,10 @@ Singleton {
     readonly property string file: Config.dir + "/save.json"
     property bool ready: false
     property alias player: save.player
-    property alias hell: save.hell
+    property alias underworld: save.underworld
     // the achievements' part of the save (services/Achievements)
     property alias feats: save.achievements
-    // petting the helper (services/Angel): her tenderness
+    // petting the helper (services/Guardian): her tenderness
     property alias pets: save.pet
     // the flip phone's messages, calls and Snake (services/PhoneLine)
     property alias phone: save.phone
@@ -57,33 +57,33 @@ Singleton {
     // ---- the rules and the voices (story/game.json, story/voices.json, story/contract.json) ----
     property var rules: ({})
     property var voices: ({})
-    property var angelVoice: ({})          // story/angel.json: her lines as she cools
+    property var angelVoice: ({})          // story/guardian.json: her lines as she cools
     readonly property var order: rules.order && rules.order.length ? rules.order : ["limbo", "lust", "gluttony", "greed", "wrath", "heresy", "violence", "fraud", "treachery"]
     readonly property int attemptMinutes: rules.attempt || 10
     readonly property int pactAfter: rules.pactAfter || 3
     readonly property int limboAfter: rules.limboAfter || 3
     readonly property int limboReturnMinutes: rules.limboReturn || 10
-    // heaven ⇄ hell: a switch this soon after the last is instant; the same transition
+    // heaven ⇄ underworld: a switch this soon after the last is instant; the same transition
     // sound no oftener than this (story/game.json → pace, C1)
     readonly property int quickSwitchMs: ((rules.pace || {}).quickSwitch || 60) * 1000
     readonly property int soundGapMs: ((rules.pace || {}).soundGap || 2) * 1000
 
-    readonly property bool inHell: player.character === "demon"
+    readonly property bool inHell: player.character === "demoness"
 
-    // ---- the angel's warmth (story/game.json → angel) ----
-    // 0 warm · 1 reserved · 2 cool · 3 cold (the cold route, for good) · 4 fallen (past cold, for
-    // good: angel.fallen). Every throw adds its chill; a day without one gives a step back;
+    // ---- the guardian's warmth (story/game.json → guardian) ----
+    // 0 warm · 1 reserved · 2 cool · 3 cold (the cold route, for good) · 4 cast_down (past cold, for
+    // good: guardian.cast_down). Every throw adds its frost; a day without one gives a step back;
     // nothing on screen says so.
-    readonly property var angelRules: rules.angel || ({})
+    readonly property var angelRules: rules.guardian || ({})
     readonly property var chillSteps: angelRules.steps && angelRules.steps.length === 3 ? angelRules.steps : [1, 2, 3]
-    readonly property int chill: player.chill || 0
-    readonly property int angelStep: player.fallen ? 4 : player.coldRoute ? 3 : chill >= chillSteps[2] ? 3 : chill >= chillSteps[1] ? 2 : chill >= chillSteps[0] ? 1 : 0
-    readonly property string angelStepName: ["warm", "reserved", "cool", "cold", "fallen"][angelStep]
+    readonly property int frost: player.frost || 0
+    readonly property int angelStep: player.cast_down ? 4 : player.coldRoute ? 3 : frost >= chillSteps[2] ? 3 : frost >= chillSteps[1] ? 2 : frost >= chillSteps[0] ? 1 : 0
+    readonly property string angelStepName: ["warm", "reserved", "cool", "cold", "cast_down"][angelStep]
     // past cold: a trip down that begins with her on the cold route, or after more than
     // `moreThan` betrayals, changes her by the time the player is back (fell() marks it, rose()
     // turns her); she then shows as `look` whatever Settings pick
-    readonly property var fallenRules: angelRules.fallen || ({})
-    readonly property bool angelFallen: !!player.fallen
+    readonly property var fallenRules: angelRules.cast_down || ({})
+    readonly property bool angelFallen: !!player.cast_down
     readonly property string fallenLook: fallenRules.look || "ophanim"
     readonly property real fallenTalk: fallenRules.talkEvery > 0 ? fallenRules.talkEvery : 1
     function isBetrayal(name) {
@@ -100,7 +100,7 @@ Singleton {
             "betrayals": player.betrayals || 0
         };
         _beforeThrow = null;
-        if (player.fallen || player.fallenDue)
+        if (player.cast_down || player.fallenDue)
             return;
         const limit = fallenRules.moreThan === undefined ? 5 : fallenRules.moreThan;
         if ((was.cold && fallenRules.coldRoute !== false) || was.betrayals > limit)
@@ -109,37 +109,37 @@ Singleton {
     function chillBy(n) {
         if (!n)
             return;
-        save.player.chill = Math.max(0, chill + n);
+        save.player.frost = Math.max(0, frost + n);
         save.player.lastThrow = Date.now();
-        if (!player.coldRoute && player.chill >= chillSteps[2]) {
+        if (!player.coldRoute && player.frost >= chillSteps[2]) {
             save.player.coldRoute = true;
             save.player.coldSince = Date.now();
         }
     }
     // a day without a throw: one step warmer (never out of the cold route)
     function thaw() {
-        if (!ready || player.coldRoute || chill <= 0)
+        if (!ready || player.coldRoute || frost <= 0)
             return;
         const day = (angelRules.thawHours || 24) * 3600000;
         const since = Math.max(player.lastThrow || 0, player.thawAt || 0);
         const days = Math.floor((now() - since) / day);
         if (days <= 0 || since <= 0)
             return;
-        save.player.chill = Math.max(0, chill - days);
+        save.player.frost = Math.max(0, frost - days);
         save.player.thawAt = since + days * day;
     }
     Timer {
-        running: root.ready && root.chill > 0 && !root.player.coldRoute
+        running: root.ready && root.frost > 0 && !root.player.coldRoute
         interval: 3600000
         repeat: true
         onTriggered: root.thaw()
     }
-    // ---- each circle's demon and the player (story/game.json → closeness, item 12) ----
+    // ---- each circle's demoness and the player (story/game.json → closeness, item 12) ----
     // 0 a stranger · 1 acquainted · 2 close · 3 your own — her own count, kept across falls
     readonly property var closeRules: rules.closeness || ({})
     readonly property var closeSteps: closeRules.steps && closeRules.steps.length === 3 ? closeRules.steps : [3, 8, 15]
     function closePoints(cid) {
-        const c = (hell.close || {})[cid || circle];
+        const c = (underworld.close || {})[cid || circle];
         return c ? (c.points || 0) : 0;
     }
     function closeStepOf(points) {
@@ -150,15 +150,15 @@ Singleton {
         const g = (closeRules.gifts || {})[cid || circle];
         return g ? I18n.label(g) : I18n.t("подарок", "a gift");
     }
-    // talk | gift | stay with the demon of this circle: {ok, step, stepUp} or {ok: false, wait (min)}
+    // talk | gift | stay with the demoness of this circle: {ok, step, stepUp} or {ok: false, wait (min)}
     function demonAct(kind) {
-        const a = (rules.actions || {})["demon." + kind];
+        const a = (rules.actions || {})["demoness." + kind];
         if (!enabled || !ready || !inHell || !circle || !a)
             return {
                 "ok": false,
                 "wait": 0
             };
-        const rec = Object.assign({}, (hell.close || {})[circle] || {});
+        const rec = Object.assign({}, (underworld.close || {})[circle] || {});
         const left = (a.every || 0) * 60000 - (now() - (rec[kind + "At"] || 0));
         if (left > 0)
             return {
@@ -168,9 +168,9 @@ Singleton {
         const before = closeStepOf(rec.points || 0);
         rec.points = (rec.points || 0) + (a.close || 0);
         rec[kind + "At"] = now();
-        const all = Object.assign({}, hell.close || {});
+        const all = Object.assign({}, underworld.close || {});
         all[circle] = rec;
-        save.hell.close = all;
+        save.underworld.close = all;
         const look = HellLook.looks[circle] || {};
         if (a.sin && look.sin) {
             const set = {};
@@ -200,7 +200,7 @@ Singleton {
         return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
-    // her line for the step she is at (story/angel.json → <step> → kind), "" when warm or none;
+    // her line for the step she is at (story/guardian.json → <step> → kind), "" when warm or none;
     // past cold, a situation without her own lines takes the cold ones. Never the same line
     // twice in a row
     property var _lastLine: ({})
@@ -208,7 +208,7 @@ Singleton {
         if (inHell || angelStep === 0)
             return "";
         let step = angelStepName, list = (angelVoice[step] || {})[kind];
-        if ((!list || !list.length) && step === "fallen") {
+        if ((!list || !list.length) && step === "cast_down") {
             step = "cold";
             list = (angelVoice.cold || {})[kind];
         }
@@ -222,12 +222,12 @@ Singleton {
         const l = list[i];
         return render(Array.isArray(l) ? (I18n.english ? l[1] : l[0]) : l);
     }
-    readonly property string circle: hell.circle || ""
-    readonly property int depth: (hell.path || []).length
+    readonly property string circle: underworld.circle || ""
+    readonly property int depth: (underworld.path || []).length
     // the pact's mark: something of hers stays in heaven (the emblem keeps its horns)
-    readonly property bool marked: !!hell.pact && !inHell
-    // limbo: the demon is gone and the angel hasn't come yet
-    readonly property bool limbo: !!hell.limbo && inHell
+    readonly property bool marked: !!underworld.pact && !inHell
+    // limbo: the demoness is gone and the guardian hasn't come yet
+    readonly property bool limbo: !!underworld.limbo && inHell
 
     // ---- the game's clock ----
     // Date.now(), moved forward by the self-test (scripts/test-ui.sh) instead of waiting
@@ -254,8 +254,8 @@ Singleton {
             save.player.cursedUntil = t + 3600000;
             fixed.push("cursedUntil");
         }
-        if ((hell.limboSince || 0) > t + slack) {
-            save.hell.limboSince = t;
+        if ((underworld.limboSince || 0) > t + slack) {
+            save.underworld.limboSince = t;
             fixed.push("limboSince");
         }
         if (fixed.length)
@@ -338,7 +338,7 @@ Singleton {
         repairClock();
         thaw();
         HellLook.circle = inHell && circle ? circle : "base";
-        if (inHell && (hell.amnesty || limboOver()))
+        if (inHell && (underworld.amnesty || limboOver()))
             freeSoon.restart();
     }
     // the shell has just started: let it settle (her sprite, the wallpaper) before she goes
@@ -350,21 +350,21 @@ Singleton {
     // someone who fell under the old rules (three lucky pleas, before the circles) is let
     // out at the first start after the update; limbo ends once the player was away long
     // enough — a start of the shell long after limbo began counts too (a reboot, the night:
-    // limboSince is in the save, the away timer in Angel is not)
+    // limboSince is in the save, the away timer in Guardian is not)
     function freeIfDue(atStart) {
         if (!enabled || !inHell)
             return false;
-        if (Angel.transition) {
+        if (Guardian.transition) {
             if (atStart)
                 freeSoon.restart();
             return false;
         }
-        if (hell.amnesty) {
+        if (underworld.amnesty) {
             outcome("amnesty");
             return true;
         }
         if (atStart && limboOver()) {
-            Angel.getOut("limbo");
+            Guardian.getOut("limbo");
             return true;
         }
         return false;
@@ -378,7 +378,7 @@ Singleton {
         }
     }
     function limboOver() {
-        return !!hell.limbo && (hell.limboSince || 0) > 0 && now() - hell.limboSince >= limboReturnMinutes * 60000;
+        return !!underworld.limbo && (underworld.limboSince || 0) > 0 && now() - underworld.limboSince >= limboReturnMinutes * 60000;
     }
     // the first start with a save: what the player had before it is carried over
     FileView {
@@ -419,15 +419,15 @@ Singleton {
         }
         if (n)
             save.novel = n;
-        // someone already in hell lands in a circle like any fall — and is let out at once:
+        // someone already in underworld lands in a circle like any fall — and is let out at once:
         // they fell under the old rules, whatever their plea counter says (issue #31)
-        if (save.player.character === "demon") {
+        if (save.player.character === "demoness") {
             const c = circleForFall();
-            save.hell.circle = c;
-            save.hell.path = [c];
-            save.hell.fallCircles = [c];
-            save.hell.falls = 1;
-            save.hell.amnesty = true;
+            save.underworld.circle = c;
+            save.underworld.path = [c];
+            save.underworld.fallCircles = [c];
+            save.underworld.falls = 1;
+            save.underworld.amnesty = true;
         }
         writeSoon.restart();
     }
@@ -464,14 +464,14 @@ Singleton {
         }
     }
     FileView {
-        path: Quickshell.shellDir + "/story/angel.json"
+        path: Quickshell.shellDir + "/story/guardian.json"
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {
             try {
                 root.angelVoice = JSON.parse(text());
             } catch (e) {
-                console.warn("story/angel.json: " + e);
+                console.warn("story/guardian.json: " + e);
             }
         }
     }
@@ -510,23 +510,23 @@ Singleton {
             "circle": circle,
             "n": circleN(circle),
             "depth": depth,
-            "attempts": hell.attempts || 0,
-            "silences": hell.silences || 0,
-            "falls": hell.falls || 0,
+            "attempts": underworld.attempts || 0,
+            "silences": underworld.silences || 0,
+            "falls": underworld.falls || 0,
             "returns": player.returns || 0,
-            // the angel's warmth: chill (the throws, thawing), warmth 0 warm … 3 cold, coldRoute
-            "chill": chill,
+            // the guardian's warmth: frost (the throws, thawing), warmth 0 warm … 3 cold, coldRoute
+            "frost": frost,
             "warmth": angelStep,
             "coldRoute": !!player.coldRoute,
-            "fallen": !!player.fallen,
+            "cast_down": !!player.cast_down,
             "betrayals": player.betrayals || 0,
-            // this circle's demon and the player: closeness 0 a stranger … 3 your own, points
+            // this circle's demoness and the player: closeness 0 a stranger … 3 your own, points
             "closeness": inHell && circle ? closeStepOf(closePoints(circle)) : 0,
             "closePoints": inHell && circle ? closePoints(circle) : 0,
-            "pact": !!hell.pact,
+            "pact": !!underworld.pact,
             "pactAfter": pactAfter,
             "limboAfter": limboAfter,
-            "realm": inHell ? "hell" : "heaven",
+            "realm": inHell ? "underworld" : "heaven",
             // her diary read behind her back (services/Diary)
             "trust": Diary.trust,
             "diaryCaught": player.diaryCaught || 0
@@ -556,7 +556,7 @@ Singleton {
         const a = (rules.actions || {})[name];
         if (!a)
             return false;
-        if (a.realm && a.realm !== (inHell ? "hell" : "heaven"))
+        if (a.realm && a.realm !== (inHell ? "underworld" : "heaven"))
             return false;
         // every time it is done counts for the achievements, the sins only as often as `every`
         Achievements.note("act:" + name);
@@ -574,10 +574,10 @@ Singleton {
             save.player.betrayals = (player.betrayals || 0) + 1;
         }
         applySet(a.set);
-        chillBy(a.chill || 0);
+        chillBy(a.frost || 0);
         return true;
     }
-    // a scene's answer (services/Novel): the log, and silence in hell is counted
+    // a scene's answer (services/Novel): the log, and silence in underworld is counted
     function chose(scene, node, index, tone) {
         save.choices = (save.choices || []).concat([{
                     "scene": scene,
@@ -589,7 +589,7 @@ Singleton {
         if (tone === "silent") {
             act("choice.silent");
             if (inHell)
-                save.hell.silences = (hell.silences || 0) + 1;
+                save.underworld.silences = (underworld.silences || 0) + 1;
         }
     }
     // a choice made outside the story's scenes, kept in the log (the wizard's first one)
@@ -604,7 +604,7 @@ Singleton {
 
     // ---- circles ----
     function circleForFall() {
-        const used = hell.fallCircles || [];
+        const used = underworld.fallCircles || [];
         let pool = order.filter(id => !used.includes(id));
         if (!pool.length)
             pool = order.slice();
@@ -619,74 +619,74 @@ Singleton {
         return best || (pool.includes("limbo") ? "limbo" : pool[0]);
     }
     function setCircle(id) {
-        const changed = (hell.circle || "") !== (id || "");
-        save.hell.circle = id || "";
+        const changed = (underworld.circle || "") !== (id || "");
+        save.underworld.circle = id || "";
         HellLook.circle = id || "base";
         if (changed && id && inHell)
             Achievements.note("circle", id);
         // the circle's own painting goes up (unseen: this runs while the screen is dark)
         if (changed && id && inHell)
-            Angel.newHell();
+            Guardian.newHell();
     }
-    // the angel went down (Angel.becomeDemon, halfway through the swap); `target`: a dev jump
+    // the guardian went down (Guardian.becomeDemon, halfway through the swap); `target`: a dev jump
     function fell(target) {
         const began = Date.now();
         const c = order.includes(target) ? target : circleForFall();
-        let used = (hell.fallCircles || []).filter(x => order.includes(x));
+        let used = (underworld.fallCircles || []).filter(x => order.includes(x));
         if (used.length >= order.length)
             used = [];
-        save.hell.fallCircles = used.concat([c]);
-        save.hell.falls = (hell.falls || 0) + 1;
+        save.underworld.fallCircles = used.concat([c]);
+        save.underworld.falls = (underworld.falls || 0) + 1;
         Achievements.note("fall");
-        save.hell.path = [c];
-        save.hell.attempts = 0;
-        save.hell.silences = 0;
-        save.hell.limbo = false;
+        save.underworld.path = [c];
+        save.underworld.attempts = 0;
+        save.underworld.silences = 0;
+        save.underworld.limbo = false;
         markDescent(began);
         setCircle(c);
         return c;
     }
-    // the angel is back (Angel.becomeAngel): hell is over for this time. `counted` false: the
+    // the guardian is back (Guardian.becomeAngel): underworld is over for this time. `counted` false: the
     // game switched off, no comeback — what was to change her waits for a real one
     function rose(counted) {
         // the trip that was to change her is over: she comes back changed
         if (counted !== false && player.fallenDue) {
             save.player.fallenDue = false;
-            save.player.fallen = true;
+            save.player.cast_down = true;
             save.player.fallenSince = now();
         }
-        save.hell.path = [];
-        save.hell.attempts = 0;
-        save.hell.silences = 0;
-        save.hell.limbo = false;
-        save.hell.amnesty = false;
+        save.underworld.path = [];
+        save.underworld.attempts = 0;
+        save.underworld.silences = 0;
+        save.underworld.limbo = false;
+        save.underworld.amnesty = false;
         setCircle("");
         Novel.stopScene();
     }
     // a circle deeper (a trial answered right), with the transition
     function deeper() {
         const i = order.indexOf(circle);
-        const next = order.slice(i + 1).find(id => !(hell.path || []).includes(id));
+        const next = order.slice(i + 1).find(id => !(underworld.path || []).includes(id));
         if (!next)
             return outcome("stars");
         enter(next);
         return true;
     }
-    // into a circle: dark, the blow, its name, then the demon meets you there
+    // into a circle: dark, the blow, its name, then the demoness meets you there
     function enter(id) {
-        save.hell.path = (hell.path || []).filter(x => x !== id).concat([id]);
-        save.hell.attempts = 0;
+        save.underworld.path = (underworld.path || []).filter(x => x !== id).concat([id]);
+        save.underworld.attempts = 0;
         CircleFx.run(id, () => root.setCircle(id), () => root.greet());
     }
-    // the demon's first words in a circle (story/voices.json → enter)
+    // the demoness's first words in a circle (story/voices.json → enter)
     function greet() {
         const l = voiceLine("enter");
         if (l)
-            Angel.say(l, null, 9000);
+            Guardian.say(l, null, 9000);
     }
     // a try failed (a trial's wrong answer): too many silences sink the player into limbo
     function stay() {
-        if ((hell.silences || 0) >= limboAfter && !hell.limbo)
+        if ((underworld.silences || 0) >= limboAfter && !underworld.limbo)
             return Novel.playScene("limbo") || outcome("limbo");
         return true;
     }
@@ -696,20 +696,20 @@ Singleton {
     // the buttons: "Seek the way out · I · 7 min" — the wait is shown, not guessed (issue #31)
     function tryLabel(base, circleWord) {
         const left = Math.ceil((nextTry - now()) / 60000);
-        return base + " · " + (circleWord ? circleWord + " " : "") + Theme.roman(circleN(circle)) + (left > 0 && !hell.limbo ? " · " + I18n.t(left + " мин", left + " min") : "");
+        return base + " · " + (circleWord ? circleWord + " " : "") + Theme.roman(circleN(circle)) + (left > 0 && !underworld.limbo ? " · " + I18n.t(left + " мин", left + " min") : "");
     }
     // a try to get out: the circle's trial (`free`: the wheel's plea, no waiting). A try
     // is never swallowed without a word (issue #31): there is always a trial, a reply
     // with the minutes left, or what is in the way
     function attempt(free) {
-        if (!enabled || !inHell || Angel.transition)
-            return "not in hell";
+        if (!enabled || !inHell || Guardian.transition)
+            return "not in underworld";
         repairClock();
         if (freeIfDue(false))
             return "out";
-        if (hell.limbo) {
+        if (underworld.limbo) {
             // nobody in the corner to say it: a notification (a draft line)
-            Quickshell.execDetached(["notify-send", "-a", "ParadiseOS", I18n.t("Лимб", "Limbo"), I18n.t("Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт.", "Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the angel will find you.")]);
+            Quickshell.execDetached(["notify-send", "-a", "ParadiseOS", I18n.t("Лимб", "Limbo"), I18n.t("Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт.", "Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the guardian will find you.")]);
             return "limbo";
         }
         if (Novel.sceneBusy) {
@@ -722,7 +722,7 @@ Singleton {
                 if (!Novel.sceneShown())
                     Novel.resumeScene();
                 if (!Novel.sceneShown())
-                    Angel.say(I18n.t("Сначала ответь на то, что уже спрошено.", "Answer what you've already been asked first."));
+                    Guardian.say(I18n.t("Сначала ответь на то, что уже спрошено.", "Answer what you've already been asked first."));
                 return "busy";
             }
         }
@@ -730,52 +730,52 @@ Singleton {
         if (!free && t < nextTry) {
             act("plea.early");
             const l = voiceLine("wait");
-            Angel.say((l || I18n.t("Рано. Ещё %1 мин.", "Too soon. %1 more min.")).replace("%1", Math.max(1, Math.ceil((nextTry - t) / 60000))));
+            Guardian.say((l || I18n.t("Рано. Ещё %1 мин.", "Too soon. %1 more min.")).replace("%1", Math.max(1, Math.ceil((nextTry - t) / 60000))));
             return "wait";
         }
         save.player.lastPlea = t;
-        save.hell.attempts = (hell.attempts || 0) + 1;
+        save.underworld.attempts = (underworld.attempts || 0) + 1;
         if (Novel.playScene("trial"))
             return "trial";
         // no trial written for this circle: the way is open
         deeper();
         return "deeper";
     }
-    // the portal in hell is the pact's door, not a way out by itself
+    // the portal in underworld is the pact's door, not a way out by itself
     function portal() {
         act("portal");
         return Novel.playScene("pact");
     }
-    // an outcome: stars (the bottom passed, the angel comes) · pact (signed: out now, a mark
-    // stays) · limbo (neither here nor there until the angel finds you) · amnesty (fell
+    // an outcome: stars (the bottom passed, the guardian comes) · pact (signed: out now, a mark
+    // stays) · limbo (neither here nor there until the guardian finds you) · amnesty (fell
     // under the old rules, before the circles: let out once, after the update)
     function outcome(kind) {
         Achievements.note("outcome", kind);
-        save.hell.outcomes = (hell.outcomes || []).concat([{
+        save.underworld.outcomes = (underworld.outcomes || []).concat([{
                     "kind": kind,
                     "circle": circle,
                     "at": now()
                 }]).slice(-50);
         if (kind === "pact")
-            save.hell.pact = true;
+            save.underworld.pact = true;
         else if (kind === "stars")
-            save.hell.pact = false;     // the honest way out washes the mark off
+            save.underworld.pact = false;     // the honest way out washes the mark off
         if (kind === "limbo") {
-            save.hell.limbo = true;
-            save.hell.limboSince = now();
-            Angel.hush();
+            save.underworld.limbo = true;
+            save.underworld.limboSince = now();
+            Guardian.hush();
             if (circle !== "limbo")
                 CircleFx.run("limbo", () => root.setCircle("limbo"), null);
             return true;
         }
-        Angel.getOut(kind);
+        Guardian.getOut(kind);
         return true;
     }
-    // back at the computer after a while in limbo: the angel has found you
+    // back at the computer after a while in limbo: the guardian has found you
     function cameBack(awayMs) {
         if (!limbo || awayMs < limboReturnMinutes * 60000)
             return false;
-        Angel.getOut("limbo");
+        Guardian.getOut("limbo");
         return true;
     }
 
@@ -783,14 +783,14 @@ Singleton {
     property var contractText: ({})       // story/contract.json (draft texts)
     // signed: in force · washed: signed once, washed off on the way to the stars · none
     function pactState() {
-        if (hell.pact)
+        if (underworld.pact)
             return "signed";
-        return (hell.outcomes || []).some(o => o.kind === "pact") ? "washed" : "none";
+        return (underworld.outcomes || []).some(o => o.kind === "pact") ? "washed" : "none";
     }
     function contractPaper() {
         const st = pactState();
         const c = contractText[st] || {};
-        const signed = (hell.outcomes || []).filter(o => o.kind === "pact").pop();
+        const signed = (underworld.outcomes || []).filter(o => o.kind === "pact").pop();
         const where = signed && order.includes(signed.circle) ? Theme.roman(circleN(signed.circle)) + " — " + circleName(signed.circle) : I18n.t("портал", "the portal");
         const fill = s => render(s || "").replace(/%circle/g, where).replace(/%date/g, signed ? dateText(signed.at) : "");
         let text = fill(c.text);
@@ -803,7 +803,7 @@ Singleton {
             "text": text
         };
     }
-    // her words as she hands it over (contract.json → say.angel|demon.<state>)
+    // her words as she hands it over (contract.json → say.guardian|demoness.<state>)
     function contractLine(who, st) {
         const list = ((contractText.say || {})[who] || {})[st] || [];
         if (!list.length)
@@ -822,19 +822,19 @@ Singleton {
     function exitTerms() {
         if (!enabled || !inHell)
             return [];
-        if (hell.limbo)
-            return [I18n.t("Лимб. Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт", "Limbo. Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the angel will find you")];
-        const n = circleN(circle), a = hell.attempts || 0;
+        if (underworld.limbo)
+            return [I18n.t("Лимб. Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт", "Limbo. Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the guardian will find you")];
+        const n = circleN(circle), a = underworld.attempts || 0;
         const left = Math.ceil((nextTry - now()) / 60000);
-        const ahead = order.slice(Math.max(0, order.indexOf(circle)) + 1).filter(id => !(hell.path || []).includes(id)).length;
-        const toPact = pactAfter - a, toLimbo = limboAfter - (hell.silences || 0);
+        const ahead = order.slice(Math.max(0, order.indexOf(circle)) + 1).filter(id => !(underworld.path || []).includes(id)).length;
+        const toPact = pactAfter - a, toLimbo = limboAfter - (underworld.silences || 0);
         const word = (v, one, few, many) => v % 10 === 1 && v % 100 !== 11 ? one : v % 10 >= 2 && v % 10 <= 4 && (v % 100 < 12 || v % 100 > 14) ? few : many;
         const out = [];
         out.push(I18n.t("Круг " + Theme.roman(n) + " из IX — " + circleName(circle), "Circle " + Theme.roman(n) + " of IX — " + circleName(circle)));
         out.push(I18n.t("Выход — вниз, через дно: впереди " + ahead + " " + word(ahead, "круг", "круга", "кругов"), "The way out is down, through the bottom: " + ahead + " " + (ahead === 1 ? "circle" : "circles") + " ahead"));
         out.push(left > 0 ? I18n.t("Следующая попытка — через " + left + " мин («Искать выход»)", "Next try in " + left + " min (“Seek the way out”)") : I18n.t("Следующая попытка — сейчас («Искать выход»)", "Next try: now (“Seek the way out”)"));
         out.push(I18n.t("Попыток в этом круге: " + a, "Tries in this circle: " + a));
-        if (hell.pact)
+        if (underworld.pact)
             out.push(I18n.t("Договор подписан — короткого пути больше нет", "The pact is signed — there's no shorter way left"));
         else if (toPact > 0)
             out.push(toPact === 1 ? I18n.t("Короткий путь (договор) предложат на следующей попытке", "The short way (the pact) comes up at the next try") : I18n.t("Короткий путь (договор) предложат на " + toPact + "-й попытке в этом круге", "The short way (the pact) comes up at try " + toPact + " from now, in this circle"));
@@ -844,7 +844,7 @@ Singleton {
         return out;
     }
 
-    // ---- the demon's voice in this circle (story/voices.json) ----
+    // ---- the demoness's voice in this circle (story/voices.json) ----
     function voiceLine(kind) {
         const v = voices[HellLook.voice] || {};
         const list = v[kind];
@@ -856,18 +856,18 @@ Singleton {
     }
 
     // ---- on / off ----
-    // off: plain dotfiles at once — hell undone without a show, the corner empty, no novel
+    // off: plain dotfiles at once — underworld undone without a show, the corner empty, no novel
     function setEnabled(on) {
-        if (!on && player.character === "demon")
-            Angel.leaveNow();
+        if (!on && player.character === "demoness")
+            Guardian.leaveNow();
         Novel.stopScene();
         Config.game.enabled = !!on;
         return on ? "on" : "off";
     }
     // switched off some other way (settings.json edited, the setup wizard): the same
     onEnabledChanged: if (!enabled && ready && Config.settingsUi.skin !== "desktop10") {
-        if (player.character === "demon")
-            Angel.leaveNow();
+        if (player.character === "demoness")
+            Guardian.leaveNow();
         Novel.stopScene();
     }
 
@@ -906,42 +906,42 @@ Singleton {
         return JSON.stringify({
             "enabled": enabled,
             "calm": calm,
-            "realm": inHell ? "hell" : "heaven",
+            "realm": inHell ? "underworld" : "heaven",
             "circle": circle ? circleN(circle) + " " + circle : "",
-            "path": hell.path || [],
+            "path": underworld.path || [],
             "nextFall": circleForFall(),
             "sins": sins,
-            "attempts": hell.attempts || 0,
+            "attempts": underworld.attempts || 0,
             "nextTry": inHell ? Math.max(0, Math.ceil((nextTry - now()) / 60000)) + " min" : "",
-            "silences": hell.silences || 0,
-            "falls": hell.falls || 0,
+            "silences": underworld.silences || 0,
+            "falls": underworld.falls || 0,
             "returns": player.returns || 0,
             // past cold is the story's secret: only developer mode sees it (and the betrayals)
-            "angel": (angelStep > 3 && !dev ? "cold" : angelStepName) + " (chill " + chill + (player.coldRoute ? ", cold route" : "") + (dev ? ", betrayals " + (player.betrayals || 0) + (player.fallenDue ? ", fallen when back" : "") : "") + ")",
-            "close": hell.close || {},
-            "pact": !!hell.pact,
-            "limbo": !!hell.limbo,
-            "outcomes": (hell.outcomes || []).map(o => o.kind + "@" + o.circle),
+            "guardian": (angelStep > 3 && !dev ? "cold" : angelStepName) + " (frost " + frost + (player.coldRoute ? ", cold route" : "") + (dev ? ", betrayals " + (player.betrayals || 0) + (player.fallenDue ? ", cast_down when back" : "") : "") + ")",
+            "close": underworld.close || {},
+            "pact": !!underworld.pact,
+            "limbo": !!underworld.limbo,
+            "outcomes": (underworld.outcomes || []).map(o => o.kind + "@" + o.circle),
             "scene": Novel.sceneStatus(),
             "choices": (save.choices || []).length,
             "file": file
         }, null, 1);
     }
-    // jump into a circle (by id or number); from heaven the angel falls first
+    // jump into a circle (by id or number); from heaven the guardian falls first
     function jump(target) {
         const id = order.includes(target) ? target : order[(parseInt(target) || 0) - 1];
         if (!id)
             return "circles: 1–9 or " + order.join(" ");
         if (!inHell) {
             _jumpTo = id;
-            Angel.toHell();
+            Guardian.toHell();
             return "falling into " + id;
         }
         enter(id);
         return "ok";
     }
     property string _jumpTo: ""
-    // Angel asks where the fall lands: a dev jump wins over the sins
+    // Guardian asks where the fall lands: a dev jump wins over the sins
     function fallTarget() {
         const j = _jumpTo;
         _jumpTo = "";
@@ -949,25 +949,25 @@ Singleton {
     }
     function reset() {
         if (inHell)
-            Angel.leaveNow();
+            Guardian.leaveNow();
         Novel.stopScene();
         save.vars = ({});
         save.choices = [];
         save.novel = null;
         for (const k of ["path", "fallCircles", "outcomes"])
-            save.hell[k] = [];
-        save.hell.close = ({});
-        save.hell.circle = "";
-        save.hell.falls = 0;
-        save.hell.attempts = 0;
-        save.hell.silences = 0;
-        save.hell.limbo = false;
-        save.hell.pact = false;
+            save.underworld[k] = [];
+        save.underworld.close = ({});
+        save.underworld.circle = "";
+        save.underworld.falls = 0;
+        save.underworld.attempts = 0;
+        save.underworld.silences = 0;
+        save.underworld.limbo = false;
+        save.underworld.pact = false;
         save.player.lastPlea = 0;
         save.player.wheelAt = 0;
         save.player.returns = 0;
         save.player.pranks = [];
-        save.player.chill = 0;
+        save.player.frost = 0;
         save.player.lastThrow = 0;
         save.player.thawAt = 0;
         save.player.coldRoute = false;
@@ -975,7 +975,7 @@ Singleton {
         save.player.coldSeen = false;
         save.player.betrayals = 0;
         save.player.fallenDue = false;
-        save.player.fallen = false;
+        save.player.cast_down = false;
         save.player.fallenSince = 0;
         save.player.fallenSeen = false;
         save.player.trust = -1;

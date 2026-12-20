@@ -8,7 +8,7 @@ import qs.services
 import qs.widgets
 import qs.modules.serp
 
-// serp-skin: Serpantinum's system panel (syspanel) with ParadiseOS inside — you and the angel, the
+// serp-skin: Serpantinum's system panel (syspanel) with ParadiseOS inside — you and the guardian, the
 // sound / mic / brightness sliders, five quick tiles (Wi-Fi, Bluetooth, Do not disturb, Stay awake,
 // Eco), the Wi-Fi networks when asked, the latest notifications, and the power row (hold to
 // confirm). Rows slide in one after another (0/30/55/80/105/130 ms).
@@ -64,7 +64,7 @@ Item {
                         clip: true
                         SIcon {
                             anchors.centerIn: parent
-                            name: Angel.demon ? "angel-horns" : "angel"
+                            name: Guardian.demoness ? "guardian-horns" : "guardian"
                             size: Serp.px(20)
                             color: Serp.accent
                         }
@@ -74,13 +74,13 @@ Item {
                         spacing: Serp.px(1)
                         SText {
                             width: parent.width
-                            text: Quickshell.env("USER") || "angel"
+                            text: Quickshell.env("USER") || "guardian"
                             size: Serp.px(15)
                             black: true
                         }
                         SText {
                             width: parent.width
-                            text: Angel.demon ? "ParadiseOS · ад правит" : "ParadiseOS · Serpantinum"
+                            text: Guardian.demoness ? "ParadiseOS · ад правит" : "ParadiseOS · Serpantinum"
                             size: Serp.px(10)
                             dim: true
                         }

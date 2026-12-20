@@ -9,18 +9,18 @@ import "PhoneLore.js" as L
 
 // The flip phone's line (modules/sidebar/Phone): who calls, who texts, what the numbers you
 // dial answer, and its beeps. The texts are PhoneScripts.js.
-//   calls     the angel (the demon while she rules) rings a couple of times a day and when
+//   calls     the guardian (the demoness while she rules) rings a couple of times a day and when
 //             there is a reason: past midnight, a morning, back at the computer after half an
 //             hour, not petted for days; the very first call once. Never more than two by
 //             chance a day, never two within two hours, never over a full-screen window on the
-//             phone's screen, nor while locked or idle; the cold angel (Story.angelStep ≥ 2)
+//             phone's screen, nor while locked or idle; the cold guardian (Story.angelStep ≥ 2)
 //             doesn't call. A timer's end rings as the system (Config.phone.timerCalls).
 //             Ringing: the phone comes out shut and shakes; opening its lid answers, the red
 //             key declines (she says so from her corner), 25 s unanswered is a missed call
 //             and a message from her. Talking: her lines type out on the screen with her voice,
 //             you answer with 1 / 2 / 3; her last line said, she hangs up.
 //   messages  she texts now and then (one a day at most); yours get her answer in a few seconds
-//   numbers   777 the angel, 666 the demon (the other one answers while she rules), the codes
+//   numbers   777 the guardian, 666 the demoness (the other one answers while she rules), the codes
 //             and the contacts of PhoneScripts.js; anything else is a wrong number
 //   sounds    scripts/phone-sounds.py into ~/.local/share/paradise/sounds/phone (made once):
 //             the keys' DTMF, the lid, the motor, the beeper's notes, tunes rendered per spec
@@ -36,9 +36,9 @@ import "PhoneLore.js" as L
 //             (Phone: the plug pulled into its port); empty, it is off: her calls go to the
 //             voicemail, her messages wait for it to come on; dial 1 to hear the voicemail, the
 //             bad line eating some of her words (what she said whole, a sister may tell you later)
-//   the story the angel's hints (PhoneLore.js) come only here, a few a day at most, by the canon's
+//   the story the guardian's hints (PhoneLore.js) come only here, a few a day at most, by the canon's
 //             clock: a day since the first start is a second of her night, ten days a volume, and
-//             only the volumes already come; while the demon rules it is the sister of the circle
+//             only the volumes already come; while the demoness rules it is the sister of the circle
 //             who texts — as herself, remembering what you wrote and what you did (the stats)
 //   replies   her message answered with one of three lines (warm, teasing her for 2002, a question,
 //             care, dry — PhoneLore.options) or your own words; her answer goes by the tag
@@ -51,7 +51,7 @@ Singleton {
     function tr(pair) {
         return pair ? (en ? pair[1] : pair[0]) : "";
     }
-    readonly property string who: Angel.demon ? "demon" : "angel"
+    readonly property string who: Guardian.demoness ? "demoness" : "guardian"
     readonly property var tunes: S.tunes
     readonly property var looks: S.looks
     readonly property var stats: save && save.stats ? save.stats : ({})
@@ -68,7 +68,7 @@ Singleton {
                 "who": c.who
             }))
     function nameOf(w) {
-        if (w === "demon" && sister)
+        if (w === "demoness" && sister)
             return tr(L.sisters[sister].name);
         const c = S.contacts.find(c => c.who === w);
         return c ? tr(c.name) : w;
@@ -80,8 +80,8 @@ Singleton {
         return nameOf(m.from || m.to);
     }
 
-    // ---- the sister: the demon of the circle you are in, as herself ----
-    readonly property string sister: devSister || (Angel.demon && L.sisters[Story.circle] ? Story.circle : "")
+    // ---- the sister: the demoness of the circle you are in, as herself ----
+    readonly property string sister: devSister || (Guardian.demoness && L.sisters[Story.circle] ? Story.circle : "")
     property string devSister: ""          // a test stand's sister (Shell.dev)
     // her own way of writing (Ira: only capitals)
     function voiced(text, sis) {
@@ -453,16 +453,16 @@ Singleton {
 
     // ---- messages ----
     signal texted(string from)                 // a message came (the phone beeps and shakes a moment)
-    // extra: {sister, lore} — who of the sisters wrote it, which of the angel's hints it is
+    // extra: {sister, lore} — who of the sisters wrote it, which of the guardian's hints it is
     function receive(from, text, extra) {
         if (!save || !text)
             return;
         const m = Object.assign({
             "from": from,
-            "text": from === "demon" ? voiced(text, sister) : text,
+            "text": from === "demoness" ? voiced(text, sister) : text,
             "at": Date.now(),
             "read": false
-        }, from === "demon" && sister ? {
+        }, from === "demoness" && sister ? {
             "sister": sister
         } : {}, extra || {});
         // off: it waits for the phone to come on
@@ -486,7 +486,7 @@ Singleton {
         if (dead)
             return;
         tag = tag || tagOf(text);
-        const sis = to === "demon" ? sister : "";
+        const sis = to === "demoness" ? sister : "";
         save.sms = [Object.assign({
                 "to": to,
                 "text": text,
@@ -500,12 +500,12 @@ Singleton {
         remember(sis || to, text, tag);
         if (/люблю|love/i.test(text))
             bump("love");
-        if (tag === "tease" && to === "angel")
+        if (tag === "tease" && to === "guardian")
             bump("tease");
-        if (tag === "dry" && to === "angel")
+        if (tag === "dry" && to === "guardian")
             bump("dry");
         // she answers if she is the one in the corner; the other one, sometimes
-        if (to === "angel" || to === "demon") {
+        if (to === "guardian" || to === "demoness") {
             replyTimer.to = to;
             replyTimer.text = text;
             replyTimer.tag = tag;
@@ -525,12 +525,12 @@ Singleton {
             if (item && item.ask)
                 return tr(item.ask[1]);
         }
-        if (w === "demon" && sister) {
+        if (w === "demoness" && sister) {
             const r = L.sisters[sister].react;
             return tr(pick(r[tag] || r[["warm", "tease", "care", "dry", "ask"][Math.floor(Math.random() * 5)]], "react" + sister + tag));
         }
-        if (w === "angel" && tag && L.react.angel[tag])
-            return tr(pick(L.react.angel[tag], "react" + tag));
+        if (w === "guardian" && tag && L.react.guardian[tag])
+            return tr(pick(L.react.guardian[tag], "react" + tag));
         const rules = S.replies[w] || [];
         const hit = rules.find(r => r.re.test(text));
         return tr(pick(hit ? hit.r : S.replyElse[w], "reply" + w));
@@ -552,9 +552,9 @@ Singleton {
     // [{text, tag}]: something warm, a tease from 2026, then her hint's own question (or care,
     // a question, or a dry one)
     function replyOptions(m) {
-        if (!m || !m.from || (m.from !== "angel" && m.from !== "demon"))
+        if (!m || !m.from || (m.from !== "guardian" && m.from !== "demoness"))
             return [];
-        const set = m.from === "angel" ? L.options.angel : L.options.sister;
+        const set = m.from === "guardian" ? L.options.guardian : L.options.sister;
         const key = "opt" + m.from;
         const out = [{
                 "text": tr(pick(set.warm, key + "warm")),
@@ -579,7 +579,7 @@ Singleton {
         return out;
     }
 
-    // ---- what they remember of you: per who (the angel, each sister) your last words and tags ----
+    // ---- what they remember of you: per who (the guardian, each sister) your last words and tags ----
     function remember(w, text, tag) {
         if (!save || !w)
             return;
@@ -636,7 +636,7 @@ Singleton {
         const p = pick(S.pranks, "prank");
         if (!p || call || !on)
             return false;
-        return ring(p.voice === "demon" || p.voice === "angel" ? p.voice : root.who, "", {
+        return ring(p.voice === "demoness" || p.voice === "guardian" ? p.voice : root.who, "", {
             "kind": "prank",
             "name": tr(p.name),
             "voice": p.voice,
@@ -659,7 +659,7 @@ Singleton {
                 return false;
             const steps = extra && extra.steps ? extra.steps : sc ? sc.steps : [];
             if (steps.length)
-                _toVoicemail(w, steps, extra && extra.lore, w === "demon" ? sister : "");
+                _toVoicemail(w, steps, extra && extra.lore, w === "demoness" ? sister : "");
             _quota({
                 "last": Date.now()
             });
@@ -676,7 +676,7 @@ Singleton {
             "answers": [],
             "state": "ring",
             "since": Date.now(),
-            "sister": w === "demon" ? sister : ""
+            "sister": w === "demoness" ? sister : ""
         }, extra || {});
         if (!Sidebar.shown)
             Sidebar.show(false);
@@ -689,7 +689,7 @@ Singleton {
         return true;
     }
     // the tune rings while it rings, a pause between; a timer's call rings shorter
-    readonly property string ringtone: call && call.who === "system" ? S.tunes.system : (Config.phone.ringtone || S.tunes[call && call.who === "demon" ? "demon" : "angel"])
+    readonly property string ringtone: call && call.who === "system" ? S.tunes.system : (Config.phone.ringtone || S.tunes[call && call.who === "demoness" ? "demoness" : "guardian"])
     Timer {
         id: ringTune
         interval: 10
@@ -747,8 +747,8 @@ Singleton {
             bump("calls");
             if (c.kind === "her") {
                 Achievements.note("phone.call", c.who);
-                if (c.who === "demon")
-                    bump("demon");
+                if (c.who === "demoness")
+                    bump("demoness");
             }
         }
         call = c;
@@ -769,7 +769,7 @@ Singleton {
             if (!st)
                 return hangUp();
             text = tr(st.s);
-            if (call.kind === "her" && call.who === "demon")
+            if (call.kind === "her" && call.who === "demoness")
                 text = voiced(text, call.sister || sister);
             if (call.kind === "voice")
                 voice = st.voice || "none";
@@ -820,8 +820,8 @@ Singleton {
             if (!/[0-9A-Za-zÀ-ɏЀ-ӿ]/.test(c) || !root.loud)
                 return;
             const v = root.call.voice || (root.call.kind === "her" ? root.call.who : "none");
-            if ((v === "angel" || v === "demon") && Sounds.enabled("voice") && Sounds.ready)
-                Sounds.playFile(Sounds.dir + "/" + (v === "demon" ? "voiceDemon" : "voiceAngel") + ".wav", Sounds.volumeOf("voiceAngel") * 0.8);
+            if ((v === "guardian" || v === "demoness") && Sounds.enabled("voice") && Sounds.ready)
+                Sounds.playFile(Sounds.dir + "/" + (v === "demoness" ? "voiceDemon" : "voiceAngel") + ".wav", Sounds.volumeOf("voiceAngel") * 0.8);
             else if (v === "bark" && root.typed % 7 === 1)
                 Sounds.playFile(Sounds.dir + "/bark.ogg", Sounds.volumeOf("bark") * 0.7);
             else if (v === "robot" && root.typed % 2)
@@ -862,8 +862,8 @@ Singleton {
                 "seen": true
             });
             bump("turned");
-            if (c.who === root.who && Angel.present)
-                Angel.say(tr(pick(S.declined[c.who], "declined" + c.who)), null, 0, true);
+            if (c.who === root.who && Guardian.present)
+                Guardian.say(tr(pick(S.declined[c.who], "declined" + c.who)), null, 0, true);
         }
     }
 
@@ -890,7 +890,7 @@ Singleton {
                 "name": nameOf(contact.who),
                 "kind": "out"
             });
-            if (!Angel.present)
+            if (!Guardian.present)
                 return {
                     "kind": "info",
                     "text": tr(S.unavailable),
@@ -958,7 +958,7 @@ Singleton {
         if (code) {
             if (number.startsWith("*"))
                 Achievements.note("phone.code", number);
-            const text = tr(code).replace("%v", Updates.release && Updates.release.number ? String(Updates.release.number) : "").replace("%l", String(Angel.petLove)).replace("%t", I18n.time(new Date(), true));
+            const text = tr(code).replace("%v", Updates.release && Updates.release.number ? String(Updates.release.number) : "").replace("%l", String(Guardian.petLove)).replace("%t", I18n.time(new Date(), true));
             return {
                 "kind": "info",
                 "text": text,
@@ -985,7 +985,7 @@ Singleton {
         case "free":
             return false;
         case "pet":
-            return Angel.petLevel < n;
+            return Guardian.petLevel < n;
         case "snake":
             return (save ? save.snake || 0 : 0) < n;
         case "raid":
@@ -993,8 +993,8 @@ Singleton {
         case "sms":
         case "riddles":
             return (stats[r[0]] || 0) < n;
-        case "demon":
-            return !stats.demon;
+        case "demoness":
+            return !stats.demoness;
         case "gift":
             return !(save && (save.gifts || []).includes(item.key));
         }
@@ -1093,21 +1093,21 @@ Singleton {
         now = Date.now();
         bump("drops");
         Achievements.note("phone.drop");
-        if (Angel.present)
-            Angel.say(tr(pick(S.dropped[root.who], "drop" + root.who)), null, 0, true);
+        if (Guardian.present)
+            Guardian.say(tr(pick(S.dropped[root.who], "drop" + root.who)), null, 0, true);
     }
     function mend(quiet) {
         if (!cracked)
             return;
         save.cracked = 0;
-        if (!quiet && Angel.present)
-            Angel.say(tr(pick(S.fixed[root.who], "fix" + root.who)), null, 0, true);
+        if (!quiet && Guardian.present)
+            Guardian.say(tr(pick(S.fixed[root.who], "fix" + root.who)), null, 0, true);
     }
     // petting her mends it
     Connections {
-        target: Angel
+        target: Guardian
         function onPettingChanged() {
-            if (Angel.petting && root.cracked)
+            if (Guardian.petting && root.cracked)
                 root.mend(false);
         }
     }
@@ -1162,14 +1162,14 @@ Singleton {
             _loreSave({
                 "seen": loreSeen.concat([item.id])
             });
-            receive("angel", tr(item.s), {
+            receive("guardian", tr(item.s), {
                 "lore": item.id
             });
             return true;
         }
         if (!free())
             return false;
-        if (ring("angel", "lore", {
+        if (ring("guardian", "lore", {
             "steps": item.steps,
             "lore": item.id
         })) {
@@ -1181,7 +1181,7 @@ Singleton {
         }
         return false;
     }
-    // a sister writes: a recollection (your deeds, your words), the angel's lost voicemail told
+    // a sister writes: a recollection (your deeds, your words), the guardian's lost voicemail told
     // whole, or one of her own
     function sisterText() {
         const x = L.sisters[sister];
@@ -1199,7 +1199,7 @@ Singleton {
             }
         }
         if (Math.random() < 0.45) {
-            const said = saidTo("angel"), mine = saidTo(sister), n = sinCount(x.sin);
+            const said = saidTo("guardian"), mine = saidTo(sister), n = sinCount(x.sin);
             const can = x.recall.filter(r => r.needs === "sin" ? n > 0 : r.needs === "said" ? said.length > 0 : mine.length > 0);
             const r = pick(can, "recall" + sister);
             if (r) {
@@ -1211,12 +1211,12 @@ Singleton {
     }
     // the charger left in for two hours: the smell of smoke (once a charge)
     function smokeCheck() {
-        if (!plugged || batt.smoked || Angel.demon || Date.now() - (batt.plugAt || Date.now()) < 2 * 3600000)
+        if (!plugged || batt.smoked || Guardian.demoness || Date.now() - (batt.plugAt || Date.now()) < 2 * 3600000)
             return false;
         _battSet({
             "smoked": true
         });
-        receive("angel", tr(pick(L.smoke, "smoke")));
+        receive("guardian", tr(pick(L.smoke, "smoke")));
         return true;
     }
 
@@ -1263,7 +1263,7 @@ Singleton {
     }
     // may she call now (and why)?
     function free() {
-        return on && Config.phone.calls && !call && Angel.present && !Angel.transition && !Shell.locked && !Idle.active && !Shell.fullscreenOn(Sidebar.screenName) && !Sidebar.open && !(!Angel.demon && Story.angelStep >= 2);
+        return on && Config.phone.calls && !call && Guardian.present && !Guardian.transition && !Shell.locked && !Idle.active && !Shell.fullscreenOn(Sidebar.screenName) && !Sidebar.open && !(!Guardian.demoness && Story.angelStep >= 2);
     }
     function maybe(when) {
         if (!free())
@@ -1310,7 +1310,7 @@ Singleton {
             return maybe("late");
         if (h >= 7 && h < 11 && q.morning !== day && Math.random() < 0.08)
             return maybe("morning");
-        const pet = Angel.petSave && Angel.petSave.day ? Date.parse(Angel.petSave.day) : 0;
+        const pet = Guardian.petSave && Guardian.petSave.day ? Date.parse(Guardian.petSave.day) : 0;
         if (pet && Date.now() - pet > 2.5 * 86400000 && q.miss !== day && Math.random() < 0.2)
             return maybe("miss");
         if (h >= 10 && Math.random() < 0.008)
@@ -1346,8 +1346,8 @@ Singleton {
         // the charger in too long: she smells smoke
         if (smokeCheck())
             return;
-        // the story: her hint (two a day at most, a while apart); while the demon rules, the sister
-        if (!Angel.demon && h >= 9 && (q.loreDay !== day || (q.lore || 0) < 2) && Date.now() - (q.loreAt || 0) > 3 * 3600000 && Math.random() < 0.02) {
+        // the story: her hint (two a day at most, a while apart); while the demoness rules, the sister
+        if (!Guardian.demoness && h >= 9 && (q.loreDay !== day || (q.lore || 0) < 2) && Date.now() - (q.loreAt || 0) > 3 * 3600000 && Math.random() < 0.02) {
             if (loreOut())
                 _quota({
                     "loreDay": day,
@@ -1356,19 +1356,19 @@ Singleton {
                 });
             return;
         }
-        if (Angel.demon && sister && q.sister !== day && h >= 10 && Math.random() < 0.012) {
+        if (Guardian.demoness && sister && q.sister !== day && h >= 10 && Math.random() < 0.012) {
             _quota({
                 "sister": day
             });
-            receive("demon", sisterText());
+            receive("demoness", sisterText());
             return;
         }
         // 2002 slipping out of her: one a day at most
-        if (!Angel.demon && q.slip !== day && h >= 11 && Math.random() < 0.004) {
+        if (!Guardian.demoness && q.slip !== day && h >= 11 && Math.random() < 0.004) {
             _quota({
                 "slip": day
             });
-            receive("angel", tr(pick(L.slips, "slip")));
+            receive("guardian", tr(pick(L.slips, "slip")));
             return;
         }
         // a message out of the blue: one a day at most
@@ -1376,7 +1376,7 @@ Singleton {
             _quota({
                 "text": day
             });
-            receive(root.who, root.who === "demon" && sister ? sisterText() : tr(pick(S.texts[root.who], "text" + root.who)));
+            receive(root.who, root.who === "demoness" && sister ? sisterText() : tr(pick(S.texts[root.who], "text" + root.who)));
         }
     }
 }

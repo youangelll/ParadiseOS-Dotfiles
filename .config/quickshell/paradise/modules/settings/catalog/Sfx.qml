@@ -44,14 +44,14 @@ CatPage {
             "click": [I18n.t("Клик", "Click"), Sounds.clickStatus === "noperm" ? I18n.t("нет доступа к мыши (группа input) — клики не слышно", "No access to the mouse (the input group): clicks stay silent") : I18n.t("щелчок на клик, во всех окнах", "A tick on a click, in every window")],
             "clickRight": [I18n.t("Правый клик — свой звук", "Right click — its own sound"), I18n.t("выключено: правая кнопка щёлкает как левая", "Off: the right button ticks like the left")],
             "key": [I18n.t("Клавиши", "Keys"), I18n.t("звук набора на каждую клавишу; слышно только тебе", "A typing tick on every key; only you hear it")],
-            "angel": [I18n.t("Ангелочек говорит", "The angel speaks"), ""],
-            "demon": [I18n.t("Демоница говорит", "The demon speaks"), ""],
+            "guardian": [I18n.t("Ангелочек говорит", "The guardian speaks"), ""],
+            "demoness": [I18n.t("Демоница говорит", "The demoness speaks"), ""],
             "voice": [I18n.t("Голоса (пип-пип)", "Voices (pip-pip)"), I18n.t("как в Undertale: писк на каждую букву", "Like Undertale: a pip for every letter")],
-            "choir": [I18n.t("Хор ангела", "The angel's choir"), I18n.t("вместе с лучами", "With the rays")],
+            "choir": [I18n.t("Хор ангела", "The guardian's choir"), I18n.t("вместе с лучами", "With the rays")],
             "crack": [I18n.t("Удар по стеклу", "The glass punch"), ""],
             "rocks": [I18n.t("Тряска и камни", "Quake and rocks"), ""],
             "shatter": [I18n.t("Экран ломается", "The screen breaks"), ""],
-            "bark": [I18n.t("Цербер лает", "Cerberus barks"), I18n.t("когда Колесо Ада выпускает щенка", "When the Wheel of Hell lets the puppy out")],
+            "bark": [I18n.t("Цербер лает", "Cerberus barks"), I18n.t("когда Колесо Ада выпускает щенка", "When the Wheel of Underworld lets the puppy out")],
             "circleSin": [I18n.t("Грехи кругов", "The circles' sins"), I18n.t("переход в круг: монеты в Жадности, удар в Гневе, смешок в Обмане — у каждого круга два своих", "Going down a circle: coins in Greed, a punch in Wrath, a snicker in Fraud — two of its own for each circle")],
             "achievement": [I18n.t("Достижение", "Achievement"), I18n.t("когда выезжает карточка «Достижение получено»", "When the “Achievement earned” card slides in")],
             "stars": [I18n.t("Звёзды ✦", "Stars ✦"), I18n.t("награды Небес: вход дня, задания, пропуск — тихий перезвон", "Heaven's rewards: the day's login, tasks, the pass — a quiet chime")],
@@ -75,9 +75,9 @@ CatPage {
                 "label": I18n.t("Свой звук", "Its own"),
                 "value": ""
             }];
-        // the demon's own sounds stay hers: not offered in heaven
-        const hellish = ["demon", "crack", "rocks", "shatter", "bark", "circleSin"];
-        const others = Sounds.events.filter(e => e !== id && e !== "voice" && labels[e] && (Angel.hellShown || !hellish.includes(e))).map(e => ({
+        // the demoness's own sounds stay hers: not offered in heaven
+        const hellish = ["demoness", "crack", "rocks", "shatter", "bark", "circleSin"];
+        const others = Sounds.events.filter(e => e !== id && e !== "voice" && labels[e] && (Guardian.hellShown || !hellish.includes(e))).map(e => ({
                     "label": "♪ " + labelOf(e),
                     "value": e
                 }));
@@ -374,8 +374,8 @@ CatPage {
         }
     }
     CatGroup {
-        name: "angel-demon"
-        title: Angel.hellShown ? I18n.t("Голос ангела и демоницы", "The angel's and the demon's voice") : I18n.t("Голос ангела", "The angel's voice")
+        name: "guardian-demoness"
+        title: Guardian.hellShown ? I18n.t("Голос ангела и демоницы", "The guardian's and the demoness's voice") : I18n.t("Голос ангела", "The guardian's voice")
         icon: "heart"
         CatSlider {
             present: !Theme.desktop10
@@ -396,14 +396,14 @@ CatPage {
             wide: true
             CatBox {
                 Repeater {
-                    // the demon's own sounds (her lines, the glass, the rocks) only while she rules
-                    model: (Angel.hellShown ? ["angel", "demon", "voice", "choir", "crack", "rocks", "shatter", "bark"].concat(Story.enabled ? ["circleSin"] : []) : ["angel", "voice", "choir"]).concat(Story.enabled ? ["achievement", "stars"] : [])
+                    // the demoness's own sounds (her lines, the glass, the rocks) only while she rules
+                    model: (Guardian.hellShown ? ["guardian", "demoness", "voice", "choir", "crack", "rocks", "shatter", "bark"].concat(Story.enabled ? ["circleSin"] : []) : ["guardian", "voice", "choir"]).concat(Story.enabled ? ["achievement", "stars"] : [])
                     delegate: eventRow
                 }
             }
         }
         CatToggle {
-            present: Angel.hellShown && Story.enabled
+            present: Guardian.hellShown && Story.enabled
             label: I18n.t("Приложения тише между кругами", "Programs quiet between circles")
             hint: I18n.t("пока идёт переход, звук всех программ из микшера уходит в 0 и потом медленно возвращается к их уровню", "While a circle changes, every program in the mixer goes to 0, then slowly back to its own level")
             checked: Config.y2k.circleDuck

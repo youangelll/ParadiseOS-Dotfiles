@@ -634,7 +634,7 @@ PanelWindow {
             anchors.horizontalCenter: parent.horizontalCenter
             kind: "title"
             color: win.prize && win.prize.fresh ? win.glowColor : "#c8c0e0"
-            text: !win.prize ? "" : (win.prize.kind === "skin" ? I18n.t("скин ангела", "the angel's skin") : I18n.t("карточка в альбом", "a card for the album")) + (win.prize.fresh ? I18n.t(" · НОВОЕ!", " · NEW!") : I18n.t(" · повтор +%1 ✦", " · duplicate +%1 ✦").arg(win.prize.refund))
+            text: !win.prize ? "" : (win.prize.kind === "skin" ? I18n.t("скин ангела", "the guardian's skin") : I18n.t("карточка в альбом", "a card for the album")) + (win.prize.fresh ? I18n.t(" · НОВОЕ!", " · NEW!") : I18n.t(" · повтор +%1 ✦", " · duplicate +%1 ✦").arg(win.prize.refund))
         }
     }
 

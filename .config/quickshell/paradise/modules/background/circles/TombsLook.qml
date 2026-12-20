@@ -66,7 +66,7 @@ Item {
             Sounds.playSoft("key", 0.5);
     }
     function erupt() {
-        Sounds.play("demon");
+        Sounds.play("demoness");
         for (let i = 0; i < graves.count; i++) {
             const g = graves.itemAt(i);
             if (!g)

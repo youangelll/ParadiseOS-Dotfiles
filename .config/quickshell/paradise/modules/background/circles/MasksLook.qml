@@ -81,7 +81,7 @@ Item {
                 "run": () => {
                     look.fooled++;
                     look.swayV += 60;
-                    Sounds.play("demon");
+                    Sounds.play("demoness");
                     talk.say(who, HellToys.t(m.fooled), [], 1600);
                 }
             }, {

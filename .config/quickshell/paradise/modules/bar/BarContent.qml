@@ -5,11 +5,11 @@ import qs.services
 import qs.widgets
 
 // Left / center / right sections from BarLayout, across the taskbar or (on a side edge) in one
-// column. In hell
-// (BarLayout.hell) the widgets draw themselves in the circle's colours — the bar's roles
+// column. In underworld
+// (BarLayout.underworld) the widgets draw themselves in the circle's colours — the bar's roles
 // (Theme.hellBar*, HellLook.barRoles): icons as outlines in one colour on one grid, a square
 // cell each, a flat plate only while hovered or open (one height, one rule: BarItem,
-// PxButton.barInk), the accent only for a state; app icons and plugins without a hell look
+// PxButton.barInk), the accent only for a state; app icons and plugins without a underworld look
 // of their own through the sprite ramp (HellBarTint) — and `hellPlates` tells the window's
 // HellBarFrame where the runs of widgets are, so they sit on a calm plate and never on the
 // pattern. Nothing is re-rendered as a whole: each widget repaints only itself.
@@ -25,7 +25,7 @@ Item {
     property bool vertical: false
     property int itemHeight: Theme.u * 15
     readonly property bool above: BarLayout.edge === "bottom"
-    readonly property bool hellInk: BarLayout.hell
+    readonly property bool hellInk: BarLayout.underworld
     readonly property bool pixelBar: !Theme.desktop10 && above && !vertical && !hellInk && Config.settingsUi.skin === "classic"
     // where a section's widgets really are, in its own coordinates: [from, to] or null (a
     // stretched "Windows" counts as wide as its buttons)
@@ -50,7 +50,7 @@ Item {
         }
         return a < b ? [a, b] : null;
     }
-    // the runs of widgets in hell, in this item's coordinates: [{x, y, w, h}]
+    // the runs of widgets in underworld, in this item's coordinates: [{x, y, w, h}]
     readonly property var hellPlates: {
         if (!hellInk)
             return [];

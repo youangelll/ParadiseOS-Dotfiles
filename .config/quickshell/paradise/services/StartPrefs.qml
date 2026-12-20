@@ -274,7 +274,7 @@ Singleton {
     }
 
     // ---- the user block ----
-    readonly property string userName: Config.bar.userName || Quickshell.env("USER") || "angel"
+    readonly property string userName: Config.bar.userName || Quickshell.env("USER") || "guardian"
     readonly property string systemAvatar: faceProbe.found
     readonly property string avatar: Config.bar.avatar || systemAvatar
     readonly property string avatarUrl: avatar ? "file://" + avatar : ""

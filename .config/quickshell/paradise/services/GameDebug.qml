@@ -14,7 +14,7 @@ import qs.config
 //   core     owner/debug/GameDebugCore.qml once it is on disk and the owner check passed
 //            (or a dev instance: with no owner/debug there is nothing to load anyway)
 //   window   owner/debug/GameDebugWindow.qml (modules/LazyWindows), while `shown`
-// What other parts of the shell read stays here, so they work without the core: the demon's
+// What other parts of the shell read stays here, so they work without the core: the demoness's
 // skin override (StreamerCast, the corner helper), the open flag, the tab, the status line.
 Singleton {
     id: root
@@ -28,7 +28,7 @@ Singleton {
     property bool open: false
     readonly property bool shown: open && allowed
     property string tab: "state"
-    // the demon in the corner wears this circle's skin ("" — the circle's own, "-" — none)
+    // the demoness in the corner wears this circle's skin ("" — the circle's own, "-" — none)
     property string skin: ""
     // the last thing done, for the panel's status line
     property string log: ""

@@ -21,7 +21,7 @@ cat > "$T/home/.config/paradise/settings.json" <<'JSON'
 {"setup":{"complete":true},"appearance":{"language":"ru"},"bar":{"startStyle":"classic","edge":"left","allWindows":true,"taskPinned":["org.example.Editor"],"startPrefs":{"tiles":{"scale":140}}}}
 JSON
 # Quickshell's UI runs without layer-shell or a session bus on the build host.
-env -i HOME="$T/home" PATH="$PATH" USER=angel LANG=C.UTF-8 XDG_RUNTIME_DIR="$T/rt" \
+env -i HOME="$T/home" PATH="$PATH" USER=guardian LANG=C.UTF-8 XDG_RUNTIME_DIR="$T/rt" \
     QT_QPA_PLATFORM=offscreen LD_LIBRARY_PATH="$LIB" QML_IMPORT_PATH="$QML" QS_DISABLE_CRASH_HANDLER=1 QS_NO_RELOAD_POPUP=1 \
     PARADISE_DEV=1 PARADISE_TEST=1 PARADISE_TEST_SHOTS="${PARADISE_TEST_SHOTS:-}" \
     timeout 20 "$QS" -p "$T/root" > "$T/log" 2>&1 || { cat "$T/log"; exit 1; }
