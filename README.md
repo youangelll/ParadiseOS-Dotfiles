@@ -4,33 +4,28 @@
 
 **English** · [Русский](README.ru.md)
 
-![tape](https://img.shields.io/badge/tape-03%20·%20Uriel%20(Beta)-ff5cad?style=flat-square&labelColor=241432)
+![paradise](https://img.shields.io/badge/paradise-v1.0-ff5cad?style=flat-square&labelColor=241432)
 ![niri](https://img.shields.io/badge/niri-26.04-4fe3ff?style=flat-square&labelColor=241432)
 ![quickshell](https://img.shields.io/badge/quickshell-0.3-b36bff?style=flat-square&labelColor=241432)
 ![cachyos](https://img.shields.io/badge/CachyOS%20%2F%20Arch-♡-ffb3d9?style=flat-square&labelColor=241432)
 ![license](https://img.shields.io/badge/license-MIT-57e3a2?style=flat-square&labelColor=241432)
-![signal](https://img.shields.io/badge/signal-lost-ff5cad?style=flat-square&labelColor=241432)
+![signal](https://img.shields.io/badge/gateway-open-ff5cad?style=flat-square&labelColor=241432)
 
 </div>
 
 <img src="docs/readme/footage/cobweb-tl.svg" width="110" align="left" alt="">
 
 ```text
-CASE ............. #0031-12
-ADDRESS .......... flat 14, fourth floor
-CALL ............. 01.01.2003, 00:14. neighbours: smell of burning
-OCCUPANT ......... aged 22. lived alone. expelled from university
-SEIZED ........... desktop tower: case melted, drive intact
-                   disc "SAVE YOURSELF", logo: a wheel with eyes
-                   glasses, wired, cheap
-                   ashtray
-                   VHS-C tapes, 12 pcs., labelled by hand
-CONDITION ........ drive reads. last save: 31.12.2002 23:59:59
+PROJECT .......... ParadiseOS
+BASE ............. CachyOS / Arch Linux
+SHELL ............ niri + Quickshell
+BUILD ............ 2026
+STATUS ........... gateway open
 ```
 
 <img src="docs/readme/footage/stamp-evidence.svg" width="240" align="right" alt="A red rubber stamp: EVIDENCE · DO NOT ERASE">
 
-> **DETECTIVE.** The tapes were under the desk in a tin biscuit box. The labels are about the drive; the footage is about her. On the drive is a desktop for **CachyOS / Arch** on [**niri**](https://github.com/YaLTeR/niri) with a shell on [**Quickshell**](https://quickshell.org). Build date: 2026. This is impossible. We have put all of it here. Someone is sitting in the corner of the panel. Identity not established.
+> **GATEWAY.** ParadiseOS is a dotfiles desktop for **CachyOS / Arch** on [**niri**](https://github.com/YaLTeR/niri) with a shell on [**Quickshell**](https://quickshell.org). It is a fork of AngelOS, rebranded and reshaped into its own project. Everything here is open: take it, copy it, change it. MIT, no secrets.
 
 <img src="docs/screenshots/pixel-dark.png" width="100%" alt="Still from the drive, at night: the Win98-style taskbar with pixel hearts, the clock, system monitor and music widgets, a terminal with fastfetch, the wallpaper with a ring in the sky over the water">
 
@@ -38,7 +33,7 @@ CONDITION ........ drive reads. last save: 31.12.2002 23:59:59
 
 > [!NOTE]
 > Every still and clip on this page was re-shot by us on a clean install, in a nested niri session with an empty
-> home: user `angel`, nobody's notifications, nobody's chats. In a nested session niri uses `Alt` as `Mod`; on real
+> home: user `paradise`, nobody's notifications, nobody's chats. In a nested session niri uses `Alt` as `Mod`; on real
 > hardware `Mod` is **Super / Windows** (⌘ in the macOS look), and that is what the key tables say.
 
 <div align="center">
@@ -52,7 +47,7 @@ CONDITION ........ drive reads. last save: 31.12.2002 23:59:59
 | [03](#tape-03) | *the wallpaper breathes* | | [09](#tape-09) | *other people's things* · plugins |
 | [04](#tape-04) | *i right-clicked* · menus, widgets | | [10](#tape-10) | *it looks after itself* · updates |
 | [05](#tape-05) | *everything can be changed* · settings | | [11](#tape-11) | *what it runs on* · hardware |
-| [06](#tape-06) | *windows on a strip* · niri, terminal | | [12](#tape-12) | *save yourself* · the repository |
+| [06](#tape-06) | *windows on a strip* · niri, terminal | | [12](#tape-12) | *gateway open* · the repository |
 | | | | [▤](#tape-keys) | *taped under the keyboard* · keys |
 
 </div>
@@ -194,16 +189,16 @@ has it started?\
 ![The wallpaper at night: stars, ripples on the water, a glint running over the ring, rings on the water](docs/demo/live-wall.gif)
 
 <div align="center">
-<img src="docs/readme/release-01-angel.png" width="100%" alt="Release 01 Angel: Feathers, Lake, Ophanim, Wires; day over night">
-<img src="docs/readme/release-02-archangel.png" width="75%" alt="Release 02 Archangel: Dead, Life, Numb; day over night">
-<img src="docs/readme/release-03-uriel-beta.png" width="66%" alt="Release 03 Uriel (Beta): the edge of the world, in 16:9, 9:16 and 21:9; day over night">
+<img src="docs/readme/release-01-paradise.png" width="100%" alt="Release 01 Paradise: light, water, garden; day over night">
+<img src="docs/readme/release-02-garden.png" width="75%" alt="Release 02 Garden: bloom, rest, stillness; day over night">
+<img src="docs/readme/release-03-gate.png" width="66%" alt="Release 03 Gate: the edge of the world, in 16:9, 9:16 and 21:9; day over night">
 
-<sub>▶ <b>EVIDENCE 03-A</b> · contents of <code>~/Pictures/ParadiseOS/</code>: 01 Angel · 02 Archangel · 03 Uriel (Beta), day over night</sub>
+<sub>▶ <b>EVIDENCE 03-A</b> · contents of <code>~/Pictures/ParadiseOS/</code>: 01 Paradise · 02 Garden · 03 Gate, day over night</sub>
 </div>
 
 ![The pixel mosaic transition between the wallpapers of the three releases](docs/demo/wallpaper.gif)
 
-<sub><b>DETECTIVE.</b> There is an ashtray in shot on tape 03. The butts are stubbed out down to the filter, every one. Tidy.</sub>
+<sub><b>GATEWAY.</b> There is an ashtray in shot on tape 03. The butts are stubbed out down to the filter, every one. Tidy.</sub>
 
 <details>
 <summary>✉ <b>inventory, tape 3</b> · live wallpaper</summary>
@@ -617,14 +612,14 @@ scripts/demo/                the stand the stills and clips on this page were sh
 docs/                        the stills and clips of this page
 ```
 
-<sub><b>DETECTIVE.</b> One butt in the ashtray, not stubbed out. Case closed. There is no one to return the drive to. We set the system clock to 2003. It keeps going back.</sub>
+<sub><b>GATEWAY.</b> One butt in the ashtray, not stubbed out. Case closed. There is no one to return the drive to. We set the system clock to 2003. It keeps going back.</sub>
 
 <details>
 <summary>✉ <b>inventory, tape 12</b> · license, checks</summary>
 
 <br>
 
-MIT, all of it: the dotfiles, the shell, the wallpapers. See [`LICENSE`](LICENSE), © 2026 MixaDoDs. Parts made by
+MIT, all of it: the dotfiles, the shell, the wallpapers. See [`LICENSE`](LICENSE), © 2026 youangelll. Parts made by
 others keep their own licenses, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md), and so does how release 5 «2002»'s
 wallpapers were made: with an image model, from the author's prompts, cleaned up by hand. The repository holds no credentials, API
 keys, tokens, browser profiles, cookies, history, caches, keyrings or app state, and `scripts/check.sh` fails if one
@@ -640,7 +635,7 @@ ever gets in. Your ParadiseOS settings (`~/.config/paradise`) stay yours.
 <a id="tape-keys"></a>
 <img src="docs/readme/footage/tape-keys.svg" width="100%" alt="APPENDIX. Label: taped under the keyboard">
 
-> **DETECTIVE.** Taped to the underside of the keyboard; the paper did not burn. I have quit smoking. Not because of this case.
+> **GATEWAY.** Taped to the underside of the keyboard; the paper did not burn. I have quit smoking. Not because of this case.
 >
 > Each look has its own profile: [`keybinds.kdl`](.config/niri/cfg/keybinds.kdl) only picks one, [`keybinds-common.kdl`](.config/niri/cfg/keybinds-common.kdl) (both looks) plus [`keybinds-pixel.kdl`](.config/niri/cfg/keybinds-pixel.kdl) or [`keybinds-macos.kdl`](.config/niri/cfg/keybinds-macos.kdl). Settings → Keyboard edits the one in front.
 

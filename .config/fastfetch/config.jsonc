@@ -5,9 +5,9 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
     "type": "file-raw",
-    "source": "@HOME@/.config/fastfetch/paradise-logo.txt",
+    "source": "@HOME@/.config/fastfetch/logo.txt",
     "width": 44,
-    "height": 15,
+    "height": 17,
     "padding": {
       "top": 0,
       "left": 1,
