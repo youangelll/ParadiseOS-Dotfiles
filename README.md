@@ -25,7 +25,33 @@ STATUS ........... gateway open
 
 <img src="docs/readme/footage/stamp-evidence.svg" width="240" align="right" alt="A red rubber stamp: EVIDENCE · DO NOT ERASE">
 
-> **GATEWAY.** ParadiseOS is a dotfiles desktop for **CachyOS / Arch** on [**niri**](https://github.com/YaLTeR/niri) with a shell on [**Quickshell**](https://quickshell.org). It is a fork of AngelOS, rebranded and reshaped into its own project. Everything here is open: take it, copy it, change it. MIT, no secrets.
+> **GATEWAY.** ParadiseOS is a dotfiles desktop for **CachyOS / Arch** on [**niri**](https://github.com/YaLTeR/niri) with a shell on [**Quickshell**](https://quickshell.org). It grew from AngelOS but is now its own project: rebranded, reshaped, with its own wallpapers, palette, game story and update channel. Everything here is open: take it, copy it, change it. MIT, no secrets.
+
+## What ParadiseOS is
+
+ParadiseOS is not a Linux distribution — it's a set of **dotfiles** that transform Arch Linux or CachyOS into a personal desktop with:
+
+- **niri** — a tiling window manager (windows line up on an endless horizontal ribbon)
+- **Quickshell** — a customisable shell: panel, widgets, launcher, lock screen, SDDM theme
+- **fish** — a friendly interactive shell with a pure prompt, fastfetch, eza, fzf
+- **Pixel Paradise look** — a pastel pixel-art theme; **Golden Gate** — a macOS-like skin with Dock, menu bar and Liquid Glass
+- **A built-in game** — a guardian in the corner of the panel, achievements, chests, a story that follows your choices (can be turned off)
+- **Plugins** — community plugins from a catalog, plus your own via Plugin Studio
+- **Self-updating** — Settings → Updates checks for new versions, snapshots everything before changing, and can roll back
+
+## How it differs from AngelOS
+
+| | AngelOS | ParadiseOS |
+|---|---------|------------|
+| Name | AngelOS | ParadiseOS |
+| Theme | Pixel, macOS | Paradise (pastel), Golden Gate |
+| Guardian/angel | angel | guardian of the garden |
+| Wallpapers | Angel, Archangel, Uriel | Paradise, Garden, Gate |
+| Palette | NEEDY GIRL OVERDOSE neon | Paradise pastel (pink, lavender, gold, sky) |
+| Update channel | MixaDoDs/AngelOS-Dotfiles | youangelll/ParadiseOS-Dotfiles |
+| Game story | angel vs demon | guardian vs demoness |
+| Command | `angelos` | `paradise` |
+
 
 <img src="docs/screenshots/pixel-dark.png" width="100%" alt="Still from the drive, at night: the Win98-style taskbar with pixel hearts, the clock, system monitor and music widgets, a terminal with fastfetch, the wallpaper with a ring in the sky over the water">
 
