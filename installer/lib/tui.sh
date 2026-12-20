@@ -68,7 +68,7 @@ CHAT_RU=(
   "ни одной мысли, только niri"
   "самая сладкая часть стрима"
 )
-CHAT_NICKS=(angel_fan_02 pixel_kitty overdose_enjoyer niri_nyan pastel.exe internet_angel hearts4u tilde_chan)
+CHAT_NICKS=(guardian_fan_02 pixel_kitty paradise_enjoyer niri_nyan pastel.exe internet_paradise hearts4u tilde_chan)
 
 chat_line() {
   local src=CHAT_EN

@@ -45,7 +45,7 @@
 #   NO_MUSIC=1                     no music and no sounds (off by itself over SSH, without a sound
 #                                  server and on the author's machine)
 #   INTERACTIVE=0                  no questions even on a terminal
-#   PARADISE_GAME=1|0               ParadiseOS is also a game played over the desktop (an guardian, a demoness,
+#   PARADISE_GAME=1|0               ParadiseOS is also a game played over the desktop (a guardian, a demoness,
 #                                  a story that follows your choices); 0 = plain dotfiles without it.
 #                                  Asked interactively; unattended runs leave the current choice alone.
 #                                  Later: `paradise game on|off`, Mod+Ctrl+Shift+Escape leaves it at once
